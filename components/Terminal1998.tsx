@@ -59,6 +59,12 @@ const ASK_CHIPS = {
   ko: ['ASK 대우조선해양은 어떻게 됐나요?', 'ASK 대우의 오늘 주가는 얼마인가요?'],
 };
 
+/** Smaller cells on phones so the 34-column banner still fits a 360px screen. */
+function termFontSize() {
+  if (typeof window === 'undefined') return 16;
+  return window.innerWidth < 520 ? 11 : window.innerWidth < 900 ? 14 : 16;
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export default function Terminal1998(props: Props) {
@@ -179,7 +185,7 @@ export default function Terminal1998(props: Props) {
     if (!host.current) return null;
     const term = new Terminal({
       fontFamily: '"D2Coding", "Cascadia Mono", Consolas, "Malgun Gothic", monospace',
-      fontSize: 16,
+      fontSize: termFontSize(),
       lineHeight: 1.18,
       cursorBlink: true,
       cursorStyle: 'block',
@@ -261,6 +267,7 @@ export default function Terminal1998(props: Props) {
 
     const onResize = () => {
       if (!propsRef.current.visible) return;
+      if (term.options.fontSize !== termFontSize()) term.options.fontSize = termFontSize();
       try {
         fit.fit();
       } catch {}

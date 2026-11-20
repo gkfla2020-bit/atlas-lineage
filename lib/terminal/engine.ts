@@ -294,12 +294,21 @@ function askLines(q: string, lang: Lang, cols: number): string[] {
     return out;
   }
   ans.sentences.forEach((s, i) => {
-    out.push(...para(`${i === 0 ? 'A.' : '  '} ${s.text} [${i + 1}]`, cols, '  '));
+    const mark = s.dateBasis.length ? `[${i + 1}*]` : `[${i + 1}]`;
+    out.push(...para(`${i === 0 ? 'A.' : '  '} ${s.text} ${mark}`, cols, '  '));
+    if (s.editorNote) out.push(...para(`${t(lang, "* Editor's note: ", '* 편집자 주: ')}${s.editorNote}`, cols, '     ', A.hi));
   });
   out.push('');
   ans.sentences.forEach((s, i) => {
     out.push(...para(`[${i + 1}] ${s.source.publishedAt} · ${s.source.title} · ${publisherLabel(s.source, lang)}   READ ${s.eventNo}`, cols, '  ', A.d));
     out.push(`      ${A.link(s.source.url)}`);
+    if (s.dateBasis.length) {
+      out.push(...para(t(lang, `Date basis for [${i + 1}*] (cross-checks, not Seoul Economic Daily sources):`, `[${i + 1}*] 날짜 근거 (교차 확인 기록, 서울경제 기사 아님):`), cols, '      ', A.hi));
+      for (const c of s.dateBasis) {
+        out.push(...para(`${c.publisher} · ${c.date} · ${c.title}`, cols, '        '));
+        out.push(`        ${A.link(c.url)}`);
+      }
+    }
   });
   return out;
 }

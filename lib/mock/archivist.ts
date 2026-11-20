@@ -3,7 +3,7 @@
  * sentence is that event's own vetted summary from daewoo.json, cited to its source.
  * Questions that match nothing get the fixed "not recorded" reply.
  */
-import type { Lang, Localized, SourceArticle } from '@/lib/types';
+import type { CrossCheck, Lang, Localized, SourceArticle } from '@/lib/types';
 import { eventById, eventNo, L } from '@/lib/archive/load';
 
 export interface ArchivistSentence {
@@ -11,6 +11,13 @@ export interface ArchivistSentence {
   eventNo: number;
   eventId: string;
   source: SourceArticle;
+  /** Editor's correction on the cited article (the excerpt itself stays verbatim). */
+  editorNote: string | null;
+  /**
+   * When the cited article is corrected, the sentence's date rests on these records instead.
+   * They are date cross-checks, not Seoul Economic Daily sources.
+   */
+  dateBasis: CrossCheck[];
 }
 
 export interface ArchivistAnswer {
@@ -84,7 +91,15 @@ export function ask(question: string, lang: Lang): ArchivistAnswer {
   if (!best) return { matched: false, topic: null, sentences: [], text: L(NOT_RECORDED, lang) };
   const sentences = best.events.map((id) => {
     const e = eventById.get(id)!;
-    return { text: L(e.summary, lang), eventNo: eventNo.get(id)!, eventId: id, source: e.sourceArticle };
+    const corrected = [e.sourceArticle, ...e.additionalSources].find((s) => s.editorNote);
+    return {
+      text: L(e.summary, lang),
+      eventNo: eventNo.get(id)!,
+      eventId: id,
+      source: e.sourceArticle,
+      editorNote: corrected ? L(corrected.editorNote, lang) : null,
+      dateBasis: corrected ? (e.crossChecks ?? []) : [],
+    };
   });
   return { matched: true, topic: best.id, sentences, text: sentences.map((s) => s.text).join(' ') };
 }

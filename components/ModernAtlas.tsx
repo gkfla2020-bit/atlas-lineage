@@ -6,6 +6,7 @@ import { daewoo, events, eventNo, L } from '@/lib/archive/load';
 import { YEAR_MIN, YEAR_MAX } from '@/lib/mock/lineage-state';
 import { yearOf } from '@/lib/lineage/dates';
 import LineageGraph from './LineageGraph';
+import LineageList from './LineageList';
 import CompanyPanel from './CompanyPanel';
 import ArchivistPanel from './ArchivistPanel';
 
@@ -23,6 +24,15 @@ export default function ModernAtlas({ lang, onFilm }: Props) {
   const [selected, setSelected] = useState<string>('daewoo-shipbuilding');
   const [tab, setTab] = useState<Tab>('company');
   const timer = useRef<number | null>(null);
+  // Below 720px the node graph is unreadable; show the same state as a vertical tree.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 720px)');
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
@@ -53,7 +63,7 @@ export default function ModernAtlas({ lang, onFilm }: Props) {
     { value: ko ? '2위 · 41개' : 'No. 2 · 41', label: ko ? '1998년 재계 순위 · 계열사' : 'rank and affiliates, 1998', eventId: 'evt-1998-peak' },
     { value: '12', label: ko ? '워크아웃 계열사 · 1999-08-26' : 'affiliates into workout · 1999-08-26', eventId: 'evt-1999-08-26-workout' },
     { value: '2000-04', label: ko ? '그룹 해체' : 'group dissolved', eventId: 'evt-2000-04-group-dissolved' },
-    { value: String(currentGroups), label: ko ? '옛 계열사를 가진 현재 그룹 (확인 기록)' : 'groups hold its former companies now (verified)', eventId: null },
+    { value: String(currentGroups), label: ko ? '옛 계열사를 가진 현재 그룹·회사 (확인 기록)' : 'groups and companies hold its former companies now (verified)', eventId: null },
   ];
 
   const pickNode = (id: string) => {
@@ -80,8 +90,8 @@ export default function ModernAtlas({ lang, onFilm }: Props) {
               title={k.eventId ? (ko ? '출처 기사 보기' : 'View source article') : undefined}
             >
               <strong>{k.value}</strong>
-              <span>{k.label}</span>
               {k.eventId && <em>#{eventNo.get(k.eventId)} ▸</em>}
+              <span>{k.label}</span>
             </button>
           ))}
         </div>
@@ -101,7 +111,11 @@ export default function ModernAtlas({ lang, onFilm }: Props) {
               <span><i className="lg lg-unk" /> {ko ? '확인 중 · 마지막 확인' : 'Being verified / last verified'}</span>
             </div>
           </div>
-          <LineageGraph year={year} lang={lang} selected={selected} onSelect={pickNode} onEdgeFilm={(id) => onFilm(id)} />
+          {narrow ? (
+            <LineageList year={year} lang={lang} selected={selected} onSelect={pickNode} />
+          ) : (
+            <LineageGraph year={year} lang={lang} selected={selected} onSelect={pickNode} onEdgeFilm={(id) => onFilm(id)} />
+          )}
         </div>
 
         <aside className="side">
