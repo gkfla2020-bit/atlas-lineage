@@ -1,0 +1,135 @@
+# Daewoo source ledger (handoff, 2026-11-20)
+
+Read this first in a new session. It lists every article ID received or found in the first
+session, the corrections that changed the data, and what is still open. The data itself is
+`data/groups/daewoo.json` (56 sources, 18 affiliates, 62 events, 21 gaps, 146 citations, all
+references resolve, no excerpt over 200 characters).
+
+## Source rules in force (latest first)
+1. **2026-11-20 09:53, user:** excerpts of up to
+   200 characters from other outlets' stories (Yonhap included) may be quoted. Always show
+   publisher, reporter, input date and original link. Never invent anything not verified.
+   (This replaces the 09:32 rule that Yonhap stories carried no excerpt.)
+2. Primary source per turning point: a Seoul Economic Daily staff article when one exists;
+   Yonhap stories carried on sedaily.com (`wire: "yonhap"`) are secondary unless nothing else exists.
+3. Publication date = the article page's input date (`article:published_time`, KST), not the
+   date a search engine shows.
+4. Non-SED records (FSS, Yonhap's own site) are used only as date cross-checks (`crossChecks`).
+5. If no www.sedaily.com page exists, a Naver News copy of the same SED story (press code 011)
+   may be cited and is labelled "Seoul Economic Daily via Naver News" (`via: "naver-news"`).
+6. Do not bypass the www.sedaily.com search page's human check. Find IDs with
+   Google `site:sedaily.com <keywords>` instead; `/NewsView/<code>` redirects to `/article/<id>`.
+
+## Corrections that changed the data
+| Time | From | Correction | Applied |
+|---|---|---|---|
+| 09:08 | Aside | Period articles are openable at `www.sedaily.com/article/<id>`; the "retrospective sources first" premise was wrong | Yes: contemporary staff articles are now primary; design.md decision rewritten |
+| 09:17 | Aside | LICENSE holder = "Seoul Economic Daily" (user confirms before the public repo) | Yes |
+| 09:24 | Aside | DSME left the workout on **2001-08-23**; 10444915's "2002년 8월" is wrong | Yes: event dated 2001-08-23, editor's note on the citation, FSS + Yonhap cross-checks |
+| 09:24 | Aside | Doosan Infracore rename/closing = 10435004, **2005-04-29** | Yes |
+| 09:32 | Aside | 10099961 is the primary source for the 1999-08-26 workout; 10444915 is a Yonhap story | Yes |
+| 09:32 | Aside | ID list 1–18 (see table) | Yes, all fetched and checked |
+| 09:59 | Aside | Hanwha Ocean launch 13680252; KG steps 13425247/13469849/13519714; Mirae closing 11366224; Daeyu 11808852; Dongbu via Naver | Yes |
+| own | Kiro | en.sedaily.com URLs for GM Korea (2026-01-01) and Doosan/SK Siltron (2025-12-17) answer 404 | Not cited |
+| own | Kiro | Two 2019 staff articles date the group's dissolution to April 2000; era.dissolved = 2000 | Yes |
+
+## Article ledger
+Status: **확인** = fetched and quoted as primary · **보조** = fetched, secondary or unused ·
+**gap** = still missing (see `gaps` in daewoo.json). IDs are `www.sedaily.com/article/<id>`
+unless marked en (en.sedaily.com) or Naver.
+
+| Turning point | Date | Article ID | Outlet · reporter (input date) | Status |
+|---|---|---|---|---|
+| Daewoo Industrial founded | 1967-03-22 | 12500036 | SED 박시진 (2019-12-10) | 확인 (retrospective) |
+| Saehan Motor stake bought | 1978-07 | 10097618 | SED 정승량 (1999-08-06) | 확인 |
+| Okpo shipyard / Daewoo Shipbuilding | 1978 | 12500837 | SED 박한신 (2019-12-10) | 확인 |
+| Renamed Daewoo Motor | 1983 | 10097618 | SED 정승량 | 확인 |
+| Daewoo–GM split | 1992-10 | 10097618 | SED 정승량 | 보조 (event not entered) |
+| "Global management" | 1993-03-22 | 10444915 | Yonhap via SED (2005-06-13) | 보조 (not entered) |
+| Daewoo–GM alliance MOU | 1998-02 | 10097618 | SED 정승량 | 확인 |
+| Ssangyong Motor acquired | 1998 | 10444915 | Yonhap via SED | 보조 only → gap |
+| No. 2 group, 41 affiliates | 1998 | 12499840 | SED 양철민 (2019-12-10) | 확인 |
+| Plan 41 → 10 affiliates | 1998-12-08 | 10444915 | Yonhap via SED | 보조 (not entered) |
+| Daewoo Corp. self-rescue 263bn | 1999-05-03 | 10084258 | SED 김형기 (1999-05-03) | 확인 |
+| Samsung Motors big deal fails | 1999-06 | 10444915 | Yonhap via SED | 보조 (not entered) |
+| Creditors' 4tn new support, collateral | 1999-07-19 | 10095095 | SED 김영기 (1999-07-19) | 확인 |
+| 12 affiliates into workout | 1999-08-26 | 10099961 | SED 김영기 (1999-08-27) | 확인; 10444915 보조 |
+| 10 affiliates under bank management | 1999-09-06 | 10444915 | Yonhap via SED | 보조 only → gap |
+| KAI launched | 1999-10-01 | 10104455 · 10097943 | SED 이훈 (1999-10-10) · 손동영 (1999-08-10) | 확인 · 보조 |
+| Kim's resignation accepted | 1999-11 | 10444915 | Yonhap via SED | 보조 (not entered) |
+| KDB stake in DSME | 1999 | en 2026-10-05 | SED English edition | 확인 (retrospective) |
+| Group dissolved | 2000-04 | 12500036 · 12499840 | SED 박시진 · 양철민 (2019-12-10) | 확인 |
+| Ssangyong Motor separated | 2000-04 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Daewoo Heavy split approved | 2000-06-27 | 10144107 · 10139653 | SED 임석훈 (2000-06-27 · 2000-05-16) | 확인 · 보조 |
+| Construction arm → Daewoo E&C (plan) | 2000-08-11 | 10148886 | SED 권구찬 (2000-08-11) | 확인 |
+| Daewoo Motor final default | 2000-11 | 10157013 · 10157061 | SED 이진우 · 김상연 (2000-11-08) | 확인 (10157084, 10157065 are Yonhap, unused) |
+| Daewoo Corp. split into three | 2000-12-27 | 10162736 | Yonhap via SED (2000-12-26) | 보조 as primary → gap |
+| DSME exits workout | 2001-08-23 | 10444915 (+ FSS 2001-09-05, Yonhap 2009-01-21 cross-checks) | Yonhap via SED | corrected; gap for a period SED article |
+| Daewoo Comprehensive Machinery exits | 2001-11 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Daewoo Motor sold to GM ($1.2bn) | 2002-04-30 | 10256784 | SED, no byline (2002-12-26) | 확인 |
+| GM Daewoo launched | 2002-10-17 | 10472690 | Yonhap via SED (2005-10-16), date derived | gap (launch-day article) |
+| Daewoo Electronics good/bad split | 2002 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Daewoo Telecom divisions split/sold | 2002 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Daewoo Motor Sales exits | 2002-11 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Daewoo E&C, Daewoo Intl exit | 2003-12 | 10444915 | Yonhap via SED | 보조 only → gap |
+| SAIC buys Ssangyong Motor | 2004-10 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Supreme Court 23.0358tn penalties | 2005-04 | en 2026-09-06 | SED English edition | 확인 (retrospective) |
+| Matlin Patterson buys Orion Electric | 2005-04 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Doosan Infracore (rename + closing) | 2005-04-29 | 10435004 | SED 김홍길 (2005-04-29) | 확인 |
+| June 2005 status (KDB/Daewoo Sec., Hyundai Card, liquidation, Daewoo Electronics) | 2005-06-13 | 10444915 | Yonhap via SED | 보조 only → gap |
+| Kim returns, surrenders | 2005-06-14 | 10445219 · 10445212 | SED, no byline (2005-06-14) | 확인 · 보조 |
+| High Court 17.9253tn penalties | 2006-11 | 12500623 · en 2026-09-06 | SED 윤경환 (2019-12-10) | 확인 (retrospective) |
+| Kumho signs for 72.1% of Daewoo E&C | 2006-11-15 | 10561334 | SED, no byline (2006-11-15) | 확인; closing date gap |
+| Dayyani deal for Daewoo Electronics fails | 2010 | en 2026-09-30 | SED English edition | 확인 (retrospective) |
+| KDB to buy Daewoo E&C alone | 2010-08-04 | 10806440 | SED 서정명 (2010-08-04) | 확인 |
+| POSCO to buy 68% of Daewoo Intl | 2010-08-26 | 10811876 | SED, no byline | 확인 (보조) |
+| POSCO signs SPA | 2010-08-30 | 10812450 | SED, no byline | 확인 |
+| POSCO adds Daewoo Intl as affiliate (67.96%) | 2010-11-01 | 10827577 | SED 이재유 (2010-11-01) | 확인 |
+| KDB PEF pays 1tn into Daewoo E&C | 2010-12-29 | 10843236 | SED, no byline | 확인 |
+| GM Daewoo → GM Korea announced | 2011-01-20 | 10854376 | SED, no byline | 확인; effective date gap |
+| Dongbu main contract | 2013-01-08 | Naver 011/0002294063 | SED via Naver News | 확인 |
+| Dongbu 138bn investment split | 2013-02-04 | Naver 011/0002301736 | SED 김종성 via Naver News | 보조 (unused) |
+| KAMCO closes Daewoo Electronics sale | 2013-02-15 | Naver 011/0002304834 | SED via Naver News (Aside: 서민우) | 확인 |
+| DSME accounting scandal, KDB support | 2015 | en 2026-10-05 | SED English edition | 확인 (retrospective) |
+| Mirae preferred bidder | 2015-12 | — | — | gap |
+| 'KDB' dropped from Daewoo Securities name | 2016-04-03 | 11364162 | SED 김민형 | 보조 (unused) |
+| Mirae pays balance, closing agreement | 2016-04-07 | 11366224 | SED 유주희 (2016-04-07) | 확인 |
+| Merged Mirae Asset Daewoo launched | 2016-12-29 | 11499665 | SED 김현상 (2016-12-29) | 확인 |
+| Daeyu signs for Dongbu Daewoo Electronics | 2018-02-09 | 11808852 | SED 김경민 (2018-02-10) | 확인 |
+| Plan to revive the name 대우전자 | 2018-02-20 | 11818091 | SED 한재영 | 보조 (unused); closing/rename gap |
+| POSCO Daewoo → POSCO International | 2019-04 | 12499840 | SED 양철민 (2019-12-10) | 확인 |
+| Kim Woo-choong dies | 2019-12-09 | 12500623 | SED 윤경환 (2019-12-10) | 확인 |
+| Companies still named Daewoo | 2019-12-10 | 12500036 · 12500837 · 12499840 | SED 박시진 · 박한신 · 양철민 | 확인 |
+| HHI–KDBI sign for Doosan Infracore | 2021-02-05 | 12976991 | SED 한동희 | 확인 |
+| Mirae Asset Daewoo → Mirae Asset Securities | 2021-03 | 13005053 | SED 이혜진 (2021-03-09) | 확인; AGM approval gap |
+| FTC approves Doosan Infracore deal | 2021-07-27 | 13139989 | SED 김우보 | 확인 |
+| Renamed Hyundai Doosan Infracore | 2021 | 13224617 | SED 박효정 (2021-11-03) | 확인 |
+| Jungheung acquires Daewoo E&C | 2021 | en 2026-08-06 | SED English edition | 확인; Korean article gap |
+| KG to buy Ssangyong (scoop) | 2022-06-27 | 13424479 | SED 임세원·김선영 | 보조 (unused) |
+| Court approves KG as final buyer | 2022-06-28 | 13425247 · 13425443 | SED 김창영 · 김선영·김창영 | 확인 · 보조 |
+| Rehabilitation plan approved, KG owner | 2022-08-26 | 13469849 | SED 김창영 | 확인 |
+| Rehabilitation ends | 2022-11-11 | 13519714 · 13520125 | SED 최성욱 · 김기혁 | 확인 · 보조 |
+| Renamed KG Mobility | 2023-03-22 | 13624008 | SED 김기혁 | 확인 |
+| DSME rename planned | 2023-05-14 | 13670716 | SED 유창욱 | 보조 (unused) |
+| Hanwha completes takeover, Hanwha Ocean | 2023-05-23 | 13680252 | SED 박호현 (2023-05-24) | 확인 |
+| Standalone forfeiture law | 2026-08-20 | en 2026-09-06 | SED English edition | 확인 |
+
+Current successors (all en.sedaily.com, fetched 2026-11-20): Hanwha Ocean (2026-10-05,
+2026-04-28) · POSCO International (2026-11-19, 2026-08-07) · Daewoo E&C/Jungheung (2026-08-06) ·
+KAI (2026-08-20) · GM Korea (2026-04-10) · Mirae Asset Securities (2026-04-01) ·
+KG Mobility (2026-08-03) · Hyundai Card/Hyundai Motor Group (2026-11-18).
+Last verified only (not current): Doosan Infracore→Hyundai Doosan Infracore (2021) ·
+Winia Daewoo (2019) · Orion Electric (2005).
+
+## Open items for the next session
+1. Hooks and steering were **not** seen to run in this Kiro Crew session: its workspace root is
+   `C:\Users\seung\.kiro\crew\workspace`, and saving `data/groups/daewoo.json` produced no hook
+   output. Check them in a Kiro session opened at `atlas-lineage/`, and only then describe them
+   in the Devpost text. The hook and MCP commands point to scripts that do not exist yet
+   (`scripts/validate-data.ts`, `check-i18n.ts`, `check-gitignore.mjs`,
+   `hooks/guard-gitignore.mjs`, `mcp/lineage-mcp.ts`).
+2. `npm run verify:sources` is not written yet; titles, dates and excerpts above were checked
+   with `scripts/research/fetch-articles.ts` (full texts cached in git-ignored `.cache/`).
+3. With the 200-character rule, Yonhap excerpts may now replace the `wireSummary` lines that
+   remain in daewoo.json (Orion Electric successor, Daewoo Corp. split, GM Daewoo launch).
+4. 21 gaps are listed in daewoo.json `gaps`; the search hints there are for people, not facts.
