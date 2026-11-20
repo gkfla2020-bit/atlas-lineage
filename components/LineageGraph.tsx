@@ -61,10 +61,9 @@ type AffData = { kind: 'aff'; lang: Lang; year: number; st: AffiliateState; base
 type OwnData = { kind: 'own'; lang: Lang; name: Localized; color: string; count: number; ownerKind: OwnerKind; atlas: boolean; selected: boolean };
 type HubData = { kind: 'hub'; lang: Lang; year: number };
 
-const AffNode = memo(function AffNode({ data }: NodeProps<Node<AffData>>) {
-  const { st, lang, base, parentName, selected, fresh } = data;
+/** Status badge for a company at a given year (shared by the graph and the narrow-screen list). */
+export function affChip(st: AffiliateState, lang: Lang, parentName: Localized | null): { chip: string; chipCls: string } {
   const ko = lang === 'ko';
-  const renamed = L(st.name, lang) !== L(base, lang);
   let chip = '';
   let chipCls = 'chip-neutral';
   if (!st.formed) {
@@ -80,6 +79,21 @@ const AffNode = memo(function AffNode({ data }: NodeProps<Node<AffData>>) {
     chip = ko ? '대우그룹 계열' : 'Daewoo affiliate';
     chipCls = 'chip-member';
   }
+  return { chip, chipCls };
+}
+
+/** Display order of the 18 records (roots, each followed by its spin-offs). */
+const byRow = (a: { id: string }, b: { id: string }) => (ROWS[a.id] ?? 99) - (ROWS[b.id] ?? 99);
+export const DISPLAY_ORDER: string[] = daewoo.affiliates
+  .filter((a) => !a.parentId)
+  .sort(byRow)
+  .flatMap((r) => [r.id, ...daewoo.affiliates.filter((c) => c.parentId === r.id).sort(byRow).map((c) => c.id)]);
+
+const AffNode = memo(function AffNode({ data }: NodeProps<Node<AffData>>) {
+  const { st, lang, base, parentName, selected, fresh } = data;
+  const ko = lang === 'ko';
+  const renamed = L(st.name, lang) !== L(base, lang);
+  const { chip, chipCls } = affChip(st, lang, parentName);
   return (
     <div className={`gnode aff ${st.formed ? '' : 'ghost'} ${st.ended ? 'ended' : ''} ${selected ? 'sel' : ''} ${fresh ? 'fresh' : ''}`}>
       <Handle type="target" position={Position.Left} />
@@ -149,7 +163,7 @@ export default function LineageGraph({ year, lang, selected, onSelect, onEdgeFil
       ['l-hub', X.hub, ko ? '그룹' : 'GROUP'],
       ['l-root', X.root, ko ? '1998년 계열사' : '1998 AFFILIATES'],
       ['l-child', X.child, ko ? '분할·분리 법인' : 'SPIN-OFFS'],
-      ['l-own', X.owner, ko ? `년 소유·관리 주체` : `OWNER / CONTROLLER, `],
+      ['l-own', X.owner, ko ? `${year}년 소유·관리 주체` : `${year} OWNER / CONTROLLER`],
     ];
     for (const [id, x, text] of labels)
       nodes.push({ id, type: 'label', position: { x, y: -58 }, draggable: false, selectable: false, data: { text } });

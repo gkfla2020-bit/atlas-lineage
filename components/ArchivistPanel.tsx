@@ -80,8 +80,13 @@ export default function ArchivistPanel({ lang, onFilm }: Props) {
                   <span key={i} className="sent">
                     {s.text}
                     <button className="cite" onClick={() => onFilm(s.eventId)} title={s.source.title}>
-                      [{i + 1}]
+                      [{i + 1}{s.dateBasis.length ? '*' : ''}]
                     </button>{' '}
+                    {s.editorNote && (
+                      <span className="ed-note">
+                        <b>{ko ? '* 편집자 주' : "* Editor's note"}</b> {s.editorNote}
+                      </span>
+                    )}
                   </span>
                 ))}
                 {shown < ans.sentences.length && <span className="typing">···</span>}
@@ -97,6 +102,20 @@ export default function ArchivistPanel({ lang, onFilm }: Props) {
                       </a>
                       <small>{publisherLabel(s.source, lang)}</small>
                       <button onClick={() => onFilm(s.eventId)}>{ko ? '마이크로필름' : 'Microfilm'} ▸</button>
+                      {s.dateBasis.length > 0 && (
+                        <div className="date-basis">
+                          <span>
+                            {ko
+                              ? `[${i + 1}*] 날짜 근거 · 교차 확인 기록 (서울경제 기사 아님)`
+                              : `[${i + 1}*] Date basis · cross-checks (not Seoul Economic Daily sources)`}
+                          </span>
+                          {s.dateBasis.map((c) => (
+                            <a key={c.url} href={c.url} target="_blank" rel="noopener noreferrer">
+                              {c.publisher} · {c.date} · {c.title} ↗
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ol>
