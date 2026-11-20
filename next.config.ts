@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  devIndicators: false,
   // ssh2 and the AWS SDK only run on the server; never bundle them for the browser.
   serverExternalPackages: ['ssh2', '@aws-sdk/client-bedrock-runtime'],
   async headers() {
