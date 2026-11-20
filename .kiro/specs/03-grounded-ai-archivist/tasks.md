@@ -1,0 +1,29 @@
+# Tasks: 03 Grounded AI Archivist
+
+- [ ] 1. Facts
+  - [ ] 1.1 `lib/archivist/facts.ts`: events, transitions, successors, membership, chairman → facts (en, ko)
+  - _Requirements: 1.1, 2.1_
+- [ ] 2. Grounded compiler
+  - [ ] 2.1 `lib/archivist/compiler.ts`: entity linking, intents, year filter, ranking, notices
+  - [ ] 2.2 Write property test for **Property 8** (answers fully cited)
+  - [ ] 2.3 Write property test for **Property 9** (unknown subjects not answered)
+  - _Requirements: 1.1–1.5, 2.1–2.3_
+- [ ] 3. Citation guard and LLM adapter
+  - [ ] 3.1 `lib/archivist/guard.ts`
+  - [ ] 3.2 Write property test for **Property 5** (guard)
+  - [ ] 3.3 `lib/archivist/llm.ts` (Bedrock Converse, off by default) with a fake for tests
+  - _Requirements: 3.1–3.4_
+- [ ] 4. API route and limits
+  - [ ] 4.1 `app/api/ask/route.ts`: validation, rate limit, token budget, cache, fallback
+  - [ ] 4.2 Tests: 429 + Retry-After, 500-character limit, guard fallback
+  - _Requirements: 4.1–4.4_
+- [ ] 5. Cache
+  - [ ] 5.1 `scripts/build-cache.ts` → `data/cache/answers.json` (16 questions × en/ko)
+  - [ ] 5.2 Drift test (cache == recompiled answers)
+  - _Requirements: 5.1–5.3_
+- [ ] 6. UI
+  - [ ] 6.1 Archivist panel with suggested questions and citation chips (date · title · link)
+  - [ ] 6.2 Offline fallback in the browser with an "offline archivist" label
+  - [ ] 6.3 Terminal `ASK` uses the same compiler, footnote citations with URLs
+  - _Requirements: 1.2, 6.1, 6.2_
+- [ ] 7. (Needs approval) Enable Bedrock: model choice, AWS account, budget, and a cost estimate before the first call
