@@ -51,4 +51,6 @@ shipped without it.
 `LICENSE` body copied from the SPDX License List data repository
 (`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched
 2026-11-20, 1,078 bytes, SHA-256 `b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5`).
-Only the copyright line was edited; the holder name is still to be confirmed.
+Only the copyright line was edited: `Copyright (c) 2026 Seoul Economic Daily` (set on
+2026-11-20 on the product owner's side). The LICENSE copyright holder must be confirmed by
+the user one final time before the public repository is created.

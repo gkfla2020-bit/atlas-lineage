@@ -10,6 +10,9 @@ next-env.d.ts
 # local runtime state (SSH host key lives here; never commit it)
 .bbs/
 
+# full article texts fetched for research; only short excerpts may enter data/ (rights)
+.cache/
+
 # logs and test artefacts
 *.log
 test-results/

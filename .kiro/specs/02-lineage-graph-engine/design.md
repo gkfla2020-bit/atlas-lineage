@@ -105,12 +105,15 @@ Sources say "in 2021" or "in April that year". Storing `2021-01-01` would invent
 Dates are strings of 4, 7 or 10 characters, compared by their earliest possible day
 (`2021` → 2021-01-01), and displayed exactly as stored.
 
-### Decision: retrospective sources first
-On 2026-11-20 the www.sedaily.com search page showed an anti-automation check, and no
-1999–2005 Korean clipping could be fetched without bypassing it. Version 1 therefore cites
-2026 en.sedaily.com articles that state the historical facts (`kind: 'retrospective'`).
-Each such event gets a `contemporary-source` gap so the microfilm viewer can say a period
-clipping is pending.
+### Decision: contemporary sources first (corrected 2026-11-20)
+The first draft assumed period clippings were unreachable because the www.sedaily.com search
+page shows a human check. That premise was wrong: period articles open directly at
+`www.sedaily.com/article/<id>` (found through ordinary web search, never by bypassing the
+check). Each turning point therefore cites a Seoul Economic Daily staff article from the time
+as its primary source where one exists; 2019 and 2026 retrospectives and Yonhap stories carried
+by Seoul Economic Daily are secondary. Turning points still without a period article carry a
+`contemporary-source` gap. Excerpts are limited to 200 characters and always shown with
+publisher, reporter, input date and link (see `data/notes/daewoo-source-ledger.md`).
 
 ### Decision: year range 1998–2026
 The directive suggested 1998–2024. Verified turning points reach 2026 (the August 2026

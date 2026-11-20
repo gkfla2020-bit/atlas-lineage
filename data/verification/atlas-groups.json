@@ -1,0 +1,21 @@
+{
+  "source": "https://en.sedaily.com/atlas/groups",
+  "readAt": "2026-11-20",
+  "method": "Read-only GET of the groups page; IDs taken from the <id>_history_<years>.html names it lists. Group screen URL pattern: https://en.sedaily.com/atlas/groups?g=<id> (from atlas.js movedScreen()).",
+  "count": 102,
+  "ids": [
+    "ak", "amorepacific", "bando", "bgf", "bithumb", "booyoung", "bs", "celltrion", "cj", "coupang",
+    "daebang", "daekwang", "daemyung-chemical", "daishin-securities", "daou-kiwoom", "db", "dl", "dn",
+    "dongkuk", "dongwon", "doosan", "dunamu", "e-land", "ecopro", "eugene", "eukor", "global-sae-a",
+    "gm-korea", "gs", "hanjin", "hankook-company", "hansol", "hanwha", "harim", "hd-hyundai", "hdc",
+    "heesung", "hitejinro", "hl", "hmm", "hoban", "hybe", "hyosung", "hyundai-department-store",
+    "hyundai-marine-fire", "hyundai-motor", "iljin-global", "is-holdings", "joongang", "jungheung",
+    "kakao", "kcc", "kg", "kolmar-korea", "kolon", "korea-aerospace-industries", "korea-hc",
+    "korean-teachers-credit-union", "krafton", "kt", "ktg", "kumho-petrochemical", "kyobo-life", "lg",
+    "lig", "line", "lotte", "ls", "lx", "mdm", "mirae-asset", "naver", "netmarble", "nexon-games",
+    "nonghyup", "nongshim", "oci", "ok-financial-group", "orion", "paradise", "posco", "qcp", "s-oil",
+    "sajo", "samchully", "sampyo-cement", "samsung", "samyang", "seah", "shieldus", "shinsegae",
+    "shinyoung", "sinokor", "sk", "sm", "sono-international", "taekwang", "taeyoung", "toss", "wonik",
+    "woongjin", "youngpoong"
+  ]
+}
