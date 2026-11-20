@@ -1,0 +1,28 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# local runtime state (SSH host key lives here; never commit it)
+.bbs/
+
+# logs and test artefacts
+*.log
+test-results/
+playwright-report/
+
+# environment (secrets stay out of git; .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# NOTE: /.kiro must stay committed (Kiroween rule). The guard-kiro-gitignore hook and
+# tests/unit/gitignore.test.ts fail if any line here hides .kiro or its subfolders.

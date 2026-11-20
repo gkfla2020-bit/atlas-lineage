@@ -1,0 +1,27 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block .gitignore edits that would hide .kiro",
+      "description": "Kiroween requires /.kiro (specs, steering, hooks) to be committed. Before any built-in write tool runs, this reads the tool input from STDIN, computes the resulting .gitignore and exits 2 (blocking the write) if any .kiro path would be ignored.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/guard-gitignore.mjs"
+      },
+      "timeout": 15
+    },
+    {
+      "name": "Re-check .gitignore after save",
+      "description": "Catches edits made outside the agent's write tools: after .gitignore is saved, fails loudly if .kiro or any of its subfolders is ignored.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])\\.gitignore$",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent check:gitignore"
+      },
+      "timeout": 30
+    }
+  ]
+}
