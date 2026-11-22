@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate research ingest on save",
+      "description": "When the research mapping module (lib/ingest/), the ingest script (scripts/research/ingest*.ts) or lib/types.ts is saved, runs the ingest in check mode against the research folder outside the repository: row validation, URL look-alike log, first-load gate and the Seoul Economic Daily grounding check (see .kiro/steering/research-data.md). Writes nothing. Exits 0 with a skip message when no research folder is configured. Non-zero exit sends the issue list to the agent.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(lib[\\\\/]ingest[\\\\/][^\\\\/]+\\.ts|scripts[\\\\/]research[\\\\/]ingest[^\\\\/]*\\.ts|lib[\\\\/]types\\.ts)$",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent validate:research"
+      },
+      "timeout": 120
+    }
+  ]
+}

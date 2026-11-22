@@ -19,6 +19,8 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "check:i18n": "tsx scripts/check-i18n.ts",
     "check:gitignore": "node scripts/check-gitignore.mjs",
+    "check:public": "node scripts/check-public-files.mjs",
+    "validate:research": "tsx scripts/research/ingest.ts --check",
     "verify:sources": "tsx scripts/verify-sources.ts",
     "build:cache": "tsx scripts/build-cache.ts",
     "mcp": "node --import tsx scripts/mcp/lineage-mcp.ts"
