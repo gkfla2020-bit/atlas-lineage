@@ -3,9 +3,12 @@
 ATLAS Lineage is a grounded archive of where the companies of the Daewoo Group went after
 the group broke up in 1999–2000. Visitors explore it two ways: through a 1998-style
 PC-communication terminal (amber or green phosphor, typed commands) and through a modern
-lineage graph whose year slider moves from 1998 to today. Every fact links to a Seoul
-Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026 entry
+lineage graph whose year slider moves from 1998 to today. Every fact links to a verified
+source (a Seoul Economic Daily article, an article by a BigKinds-listed news outlet or an
+official record), shown in a microfilm-style viewer. It is a Kiroween 2026 entry
 (Resurrection category). Version 1 covers the Daewoo Group only.
+
+**Submitted by Seoul Economic Daily (Organization).**
 
 **Status (2026-11-20): clickable mockup.** The product owner reviews it before deciding on
 the full build. See [docs/mockup/README.md](docs/mockup/README.md).
@@ -32,12 +35,14 @@ lib/archive/         Loads data/groups/daewoo.json and resolves citations to sou
 lib/mock/            Mockup-only logic: per-year lineage state, prepared archivist answers
 lib/terminal/        Command engine (HELP, LIST, TRACE, EVENT, READ, ASK, GAPS, ...) -> ANSI text
 lib/lineage, lib/text, lib/sources, lib/types.ts   Shared helpers and data types
+data/README.md       Rights notice for the article titles and excerpts in data/
 data/groups/         daewoo.json: 56 sources, 18 companies, 62 events, 21 gaps
 data/notes/          daewoo-source-ledger.md: every article ID, corrections, open items
 data/verification/   atlas-groups.json: ATLAS group IDs read from en.sedaily.com (read-only)
 scripts/research/    Article fetch and cache-search tools used to verify sources
 docs/                DEVLOG.md, mockup/ (notes and screenshots)
-.kiro/               Kiro specs (01 terminal, 02 lineage graph, 03 AI archivist),
+.kiro/               Kiro specs (01 terminal, 02 lineage graph, 03 AI archivist,
+                     04 research ingest),
                      steering, hooks, MCP settings. Must stay committed.
 ```
 
@@ -45,15 +50,21 @@ docs/                DEVLOG.md, mockup/ (notes and screenshots)
 
 Full rules: `.kiro/steering/journalism-grounding.md` and `data/notes/daewoo-source-ledger.md`.
 
-- Every fact needs a Seoul Economic Daily article. Excerpts of up to 200 characters from other outlets carried on its pages
-  (Yonhap included) may be quoted. Publisher, reporter, input date and original link are
-  always shown.
+- Every fact needs an accepted source: a Seoul Economic Daily article, an article by a news
+  outlet listed in BigKinds (decided by the outlet that wrote the story, not by the URL, and
+  confirmed by a person), or an official record of the Korea Fair Trade Commission, DART,
+  the courts or the Official Gazette. Other media are used only as date cross-checks and
+  search hints.
+- A source counts as verified only when its excerpt is found word for word on the page.
+- Excerpts: other outlets' articles, title and body within 200 characters and never
+  translated (English screens show our own summary with the publisher, date, title and
+  link); Seoul Economic Daily articles and official records, 200 characters in Korean or
+  30 words in English. Publisher, reporter, input date and original link are always shown.
 - The publication date is the article page's input date (KST).
 - Nothing unverified is shown as fact. Missing items are recorded as gaps and shown as
   "Being verified / 확인 중". Successors are never inferred from general knowledge.
-- Records from other publishers (FSS, Yonhap's own site) are used only as date
-  cross-checks. When an article is corrected (editor's note), its date rests on those
-  cross-checks, which are labelled as not being Seoul Economic Daily sources.
+- When an article is corrected (editor's note), its date rests on date cross-checks from
+  other records (for example the FSS), which are labelled as cross-checks, not sources.
 - en.sedaily.com is read-only. Nothing in this repository writes to production systems.
 
 ## Mockup scope
@@ -72,5 +83,6 @@ Screenshots: [docs/mockup/screens/](docs/mockup/screens/).
 
 ## License
 
-MIT (see LICENSE). The copyright holder line is to be confirmed by the product owner
-before any public repository is created.
+- Code: MIT (see LICENSE). Copyright (c) 2026 Seoul Economic Daily.
+- Article titles and excerpts in `data/`, Seoul Economic Daily's included, belong to their
+  publishers. The MIT License does not apply to them. See [data/README.md](data/README.md).

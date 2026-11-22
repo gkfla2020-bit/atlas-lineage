@@ -25,46 +25,60 @@ research, 2026-11-22). They add to `journalism-grounding.md`, `product.md` and
 
 ## 2. First-load gate
 A row is loaded only when all three hold:
-1. At least one source it cites has `verified_opened: true` in its exchange row. Only those
-   sources are carried as citations. A later "열림" result in `research/verify` does not count
-   until the team decides so (logged in `docs/DEVLOG.md`).
+1. At least one source it cites is verified: its opening check in `research/verify` says
+   "열림" and its excerpt check says "일치". Neither `verified_opened: true` nor "열림"
+   alone counts (decided 2026-11-23). Only verified sources are carried as citations.
 2. For events, `confidence` is `high` or `medium`.
-3. Cross-review classified the row as "load as is".
+3. Cross-review classified the row as "load as is". Until verdicts exist, nothing from the
+   research is written to the repository; check mode only previews (decision D1,
+   2026-11-23).
 
 Rows that fail stay out and are listed in the load report with the reason. Any change to the
 gate is one line in `docs/DEVLOG.md`.
 
 Passing the gate is necessary, not sufficient. A row becomes a fact in `data/groups/` only
-under `journalism-grounding.md`: a Seoul Economic Daily citation with a passing
-`verify:sources` record. Other sources that pass the gate may only become `crossChecks` or
-gap search hints.
+with an accepted source under `journalism-grounding.md` rule 1 (a Seoul Economic Daily
+article, an article by an outlet a person confirmed as listed in BigKinds, or an official
+record of the KFTC, DART, a court or the Official Gazette) and a passing `verify:sources`
+record. Other sources that pass the gate may only become `crossChecks` or gap search hints.
 
-## 3. Date kinds
+## 3. Source classes
+- Classify a source by the outlet or body that wrote it (the `publisher` field), never by
+  the URL's domain. Naver or Daum copies and archive tags count as the original outlet; a
+  wire story carried by another outlet counts as the wire service's.
+- Outlet listing comes only from the person-filled confirmation table. An empty entry means
+  "확인 필요": the source supports nothing yet.
+
+## 4. Date kinds
 - Every exchange date has a kind: `announced`, `contract`, `approval`, `closing`, `passed`,
   `promulgated`, `effective`, `applied`, `repealed`, `registered`, `postponed` or `unknown`.
 - Keep each kind as its own dated record. Never merge two kinds into one date, and never
   replace `unknown` with a guess.
 
-## 4. URL characters
+## 5. URL characters
 - Some research URLs contain look-alike characters: `∶` (U+2236) for `:` and `·` (U+00B7)
   for `.`. Replace them in URL fields only and log every change (row id, before, after).
   Never touch `·` in names or text.
 - `null`, `""` and `"unknown"` URLs are missing. A source without a URL cannot be cited.
 
-## 5. Excerpts
-- Exchange excerpts (`excerpt_original`) are at most 200 characters for news and 300 for
-  official documents (`official_*`, `court`), counted in Unicode code points. Longer rows are
-  rejected, not trimmed.
-- This limit applies to research input only. A citation excerpt in `data/groups/` keeps the
-  existing limit (spec 02, validator code `EXCERPT_LENGTH`) and stays verbatim.
+## 6. Excerpts
+- Input check: exchange excerpts (`excerpt_original`) are at most 200 characters for news
+  and 300 for official documents (`official_*`, `court`), counted in Unicode code points.
+  Longer rows are rejected, not trimmed.
+- In `data/groups/` the archive limits of `journalism-grounding.md` rule 1 apply: other
+  outlets, title and excerpt together within 200 characters and never translated; Seoul
+  Economic Daily and official records, 200 characters in Korean or 30 words in English.
+  Code never shortens an excerpt to fit; an editor picks a verbatim part.
+- Excerpts over 125 characters were matched by a tool's judgment. A person opens the
+  original again before such a source is used in the demo.
 
-## 6. Conflicts and relations
+## 7. Conflicts and relations
 - When sources disagree, keep every claim with its source. Code never picks a value; only a
   person with a source resolves it.
 - Keep `continuity` (`same_legal_entity`, `business_only`, `partial`, `unknown`). A company
   that keeps the legal entity and one that only keeps the business are different relations.
 
-## 7. Records and wording
+## 8. Records and wording
 - One line per load decision in `docs/DEVLOG.md`: date, what changed, why, affected IDs.
 - New sources go to `data/notes/daewoo-source-ledger.md` in its existing table format.
 - Anything not loaded or not verified uses the existing wording: "확인 중" / "Being

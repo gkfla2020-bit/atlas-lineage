@@ -25,8 +25,9 @@ type PartialDate = string;                       // 'YYYY' | 'YYYY-MM' | 'YYYY-M
 interface SourceArticle {
   title: string;                                 // verbatim headline
   publishedAt: string;                           // YYYY-MM-DD, KST
-  url: string;                                   // https://*.sedaily.com/...
-  excerpt: string;                               // verbatim, ≤ 30 words
+  url: string;                                   // https; accepted source (journalism-grounding rule 1)
+  excerpt: string;                               // verbatim; limit by source (journalism-grounding rule 1)
+  // ➕ publisher, source class and our summary for other outlets: see spec 04 design
   lang: 'en' | 'ko';                             // ➕
   kind: 'contemporary' | 'retrospective';        // ➕
 }
@@ -112,8 +113,9 @@ page shows a human check. That premise was wrong: period articles open directly 
 check). Each turning point therefore cites a Seoul Economic Daily staff article from the time
 as its primary source where one exists; 2019 and 2026 retrospectives and Yonhap stories carried
 by Seoul Economic Daily are secondary. Turning points still without a period article carry a
-`contemporary-source` gap. Excerpts are limited to 200 characters and always shown with
-publisher, reporter, input date and link (see `data/notes/daewoo-source-ledger.md`).
+`contemporary-source` gap. Accepted sources and excerpt limits follow `journalism-grounding.md`
+rule 1 (decided 2026-11-23); excerpts are always shown with publisher, reporter, input date
+and link (see `data/notes/daewoo-source-ledger.md`).
 
 ### Decision: year range 1998–2026
 The directive suggested 1998–2024. Verified turning points reach 2026 (the August 2026
@@ -148,7 +150,7 @@ that period; otherwise the last verified owner holds.
 ## Validation (`lib/lineage/validate.ts`)
 Returns `{ ok, issues: { code, path, message }[] }`. Codes include `TIME_INVERSION`,
 `FUTURE_DATE`, `EVENT_AFTER_SOURCE`, `SELF_SUCCESSION`, `SUCCESSION_CYCLE`, `SOURCE_URL`,
-`SOURCE_DATE`, `EXCERPT_LENGTH`, `MISSING_GAP`, `UNKNOWN_REFERENCE`, `DUPLICATE_ID`,
+`SOURCE_CLASS` (publisher not accepted or not yet confirmed), `SOURCE_DATE`, `EXCERPT_LENGTH`, `MISSING_GAP`, `UNKNOWN_REFERENCE`, `DUPLICATE_ID`,
 `ATLAS_ID`, `I18N_MISSING`, `INCONSISTENT_SOURCE` (same URL, different title or date).
 
 ## Correctness properties
@@ -168,10 +170,13 @@ finds, self-succession is always reported, and `traceLineage` terminates within
 **Validates: Requirements 3.1–3.3**
 
 **Property 3 (directive PBT 3): every event is sourced.**
-*For any* generated event, the validator accepts it if and only if `sourceArticle.url` is an
-https URL on sedaily.com and `sourceArticle.publishedAt` is a valid non-empty date (and the
-excerpt is 1–30 words). Every event in the shipped Daewoo file passes and has a passing
-verification record.
+*For any* generated event, the validator accepts it if and only if `sourceArticle` is an
+accepted source (journalism-grounding rule 1) with an https URL, `sourceArticle.publishedAt`
+is a valid non-empty date, and the excerpt is non-empty and within its limit (other outlets:
+title + excerpt ≤ 200 characters; Seoul Economic Daily and official records: ≤ 200
+characters in Korean or ≤ 30 words in English). Changing only the URL's domain never changes
+the verdict. Every event in the shipped Daewoo file passes and has a passing verification
+record.
 **Validates: Requirements 4.1–4.5**
 
 **Property 7: snapshot monotonicity.**

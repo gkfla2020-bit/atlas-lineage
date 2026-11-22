@@ -3,7 +3,7 @@
   "hooks": [
     {
       "name": "Validate lineage JSON on save",
-      "description": "Runs the JSON Schema check and the semantic validator (time order, succession cycles, mandatory Seoul Economic Daily sources, gaps, ATLAS IDs) whenever a group file under data/groups is saved. Non-zero exit sends the issue list to the agent.",
+      "description": "Runs the JSON Schema check and the semantic validator (time order, succession cycles, mandatory accepted sources: Seoul Economic Daily, BigKinds-listed outlets confirmed by a person, official records of the KFTC, DART, courts and the Official Gazette; excerpt limits, gaps, ATLAS IDs) whenever a group file under data/groups is saved. Non-zero exit sends the issue list to the agent.",
       "trigger": "PostFileSave",
       "matcher": "data[\\\\/]groups[\\\\/][^\\\\/]+\\.json$",
       "action": {

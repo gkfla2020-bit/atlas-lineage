@@ -727,6 +727,6 @@
   "meta": {
     "lastVerified": "2026-11-20",
     "editor": "Kiro (agent), with Aside review, for Seoul Economic Daily",
-    "note": "Excerpts up to 200 characters, quoted with publisher, reporter, input date and link. Yonhap stories are marked wire: yonhap. npm run verify:sources has not been run yet."
+    "note": "Excerpts quoted with publisher, reporter, input date and link; sources and limits follow .kiro/steering/journalism-grounding.md rule 1 (2026-11-23). Yonhap stories are marked wire: yonhap. npm run verify:sources has not been run yet."
   }
 }

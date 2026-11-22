@@ -47,6 +47,35 @@ shipped without it.
   standalone-forfeiture law.
 - **Result:** the range is 1998–2026 (spec 02, decision "year range").
 
+## 2026-11-23: product owner decisions
+
+- **Entry:** submitted by Seoul Economic Daily (Organization), approved by the company's CEO.
+  README states "Submitted by Seoul Economic Daily (Organization)".
+- **Research ingest, D1 = option A:** nothing from the 2026-11-22 deep research is written to
+  `data/` until cross-review verdicts arrive. The ingest's check mode only previews what
+  would load.
+- **Fact sources widened:** Seoul Economic Daily articles, articles by news outlets listed in
+  BigKinds, and official records of the KFTC, DART, the courts and the Official Gazette.
+  Listing is decided by the outlet that wrote the story, not by the URL, and confirmed by a
+  person; until then it is "확인 필요". Other media stay date cross-checks and search hints.
+  Changed in `journalism-grounding.md`, `research-data.md`, `product.md`, spec 02
+  (requirements 4.1, 6.1; design), spec 03, spec 04, the `validate-lineage-json` hook text,
+  the source ledger and README. Under the old rule the research could support at most 2
+  distinct facts.
+- **Gate condition (a) changed:** a research source counts only when its opening check found
+  the excerpt verbatim ("일치"). "열림" alone and the researcher's `verified_opened` alone no
+  longer count. Excerpts over 125 characters were judged by a tool, so a person re-opens the
+  original before one is used in the demo. Affects every research row; preview counts are in
+  spec 04 requirements.
+- **Excerpt limits aligned:** `journalism-grounding.md` said 30 words while the source ledger
+  and spec 02 design said 200 characters. Now: other outlets' articles, title and body
+  within 200 characters, never translated (English screens show our own summary with the
+  publisher, date, title and link); Seoul Economic Daily articles and official records, 200
+  characters in Korean or 30 words in English.
+- **Data license:** code is MIT; article titles and excerpts in `data/` (Seoul Economic
+  Daily's included) belong to their publishers and are not MIT (README, `data/README.md`).
+  LICENSE is unchanged so GitHub keeps recognising it as MIT.
+
 ## License text provenance
 `LICENSE` body copied from the SPDX License List data repository
 (`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched
@@ -54,3 +83,5 @@ shipped without it.
 Only the copyright line was edited: `Copyright (c) 2026 Seoul Economic Daily` (set on
 2026-11-20 on the product owner's side). The LICENSE copyright holder must be confirmed by
 the user one final time before the public repository is created.
+2026-11-23: confirmed together with the organization entry; the holder stays
+"Seoul Economic Daily".

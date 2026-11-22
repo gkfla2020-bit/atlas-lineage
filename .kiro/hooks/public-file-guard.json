@@ -3,9 +3,9 @@
   "hooks": [
     {
       "name": "Warn when internal material is created in the repository",
-      "description": "Raw research reports, review packets, run logs, the research kit guide (it names team members), research JSON Lines files, handoff notes (docs/HANDOFF_*.md) and .env files must not reach the public GitHub repository. When the agent creates such a file, this lists every offending file that is tracked or not ignored and exits 1, so the agent warns the user. It never edits .gitignore and never hides /.kiro.",
+      "description": "Raw research reports, review packets and results, run logs, the research kit guide (it names team members), research JSON Lines files, the outlet and search worklists, anything from the research folder's _internal/ area, handoff notes (docs/HANDOFF_*.md) and .env files must not reach the public GitHub repository. When the agent creates such a file, this lists every offending file that is tracked or not ignored and exits 1, so the agent warns the user. It never edits .gitignore and never hides /.kiro.",
       "trigger": "PostFileCreate",
-      "matcher": "((^|[\\\\/])research[\\\\/](raw|review|meta|verify|jsonl)[\\\\/]|_검수[^\\\\/]*\\.md$|RUN_(LOG|PROMPT)_[^\\\\/]*\\.md$|_다음작업\\.md$|00_(설계_및_실행가이드|읽어주세요)\\.md$|(ASIDE_명령|전달_안내)\\.md$|\\.jsonl$|(^|[\\\\/])docs[\\\\/]HANDOFF_[^\\\\/]*\\.md$|(^|[\\\\/])\\.env(\\.[^\\\\/]+)?$)",
+      "matcher": "((^|[\\\\/])research[\\\\/](raw|review|meta|verify|jsonl)[\\\\/]|(^|[\\\\/])_internal[\\\\/]|_검수[^\\\\/]*\\.md$|RUN_(LOG|PROMPT)_[^\\\\/]*\\.md$|_다음작업\\.md$|00_(설계_및_실행가이드|읽어주세요)\\.md$|(ASIDE_명령|전달_안내)\\.md$|빅카인즈_[^\\\\/]*\\.md$|\\.jsonl$|(^|[\\\\/])docs[\\\\/]HANDOFF_[^\\\\/]*\\.md$|(^|[\\\\/])\\.env(\\.[^\\\\/]+)?$)",
       "action": {
         "type": "command",
         "command": "npm run --silent check:public"
@@ -16,7 +16,7 @@
       "name": "Warn when internal material is saved in the repository",
       "description": "Same check as above for files the agent saves or modifies.",
       "trigger": "PostFileSave",
-      "matcher": "((^|[\\\\/])research[\\\\/](raw|review|meta|verify|jsonl)[\\\\/]|_검수[^\\\\/]*\\.md$|RUN_(LOG|PROMPT)_[^\\\\/]*\\.md$|_다음작업\\.md$|00_(설계_및_실행가이드|읽어주세요)\\.md$|(ASIDE_명령|전달_안내)\\.md$|\\.jsonl$|(^|[\\\\/])docs[\\\\/]HANDOFF_[^\\\\/]*\\.md$|(^|[\\\\/])\\.env(\\.[^\\\\/]+)?$)",
+      "matcher": "((^|[\\\\/])research[\\\\/](raw|review|meta|verify|jsonl)[\\\\/]|(^|[\\\\/])_internal[\\\\/]|_검수[^\\\\/]*\\.md$|RUN_(LOG|PROMPT)_[^\\\\/]*\\.md$|_다음작업\\.md$|00_(설계_및_실행가이드|읽어주세요)\\.md$|(ASIDE_명령|전달_안내)\\.md$|빅카인즈_[^\\\\/]*\\.md$|\\.jsonl$|(^|[\\\\/])docs[\\\\/]HANDOFF_[^\\\\/]*\\.md$|(^|[\\\\/])\\.env(\\.[^\\\\/]+)?$)",
       "action": {
         "type": "command",
         "command": "npm run --silent check:public"

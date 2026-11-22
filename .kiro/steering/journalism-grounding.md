@@ -7,27 +7,52 @@ inclusion: always
 These rules apply to every data file, every UI string that states a fact, and every answer
 the archivist produces. They exist because a lineage archive that is wrong once is useless.
 
-## 1. Every factual claim needs a Seoul Economic Daily source
-- Allowed sources: articles published by Seoul Economic Daily (`www.sedaily.com`,
-  `en.sedaily.com`, including its English edition). Other outlets, Wikipedia and memory
-  may be used only as **search leads** written into a gap note. They are never cited.
-- A source record is: `title`, `publishedAt` (YYYY-MM-DD, KST), `url` (https),
-  `excerpt` (verbatim, at most 30 words, copied from the article body), `lang`, and
-  `kind` (`contemporary` = written at the time of the event, `retrospective` = written later).
+## 1. Every factual claim needs an accepted source
+Accepted sources (decided by the product owner on 2026-11-23):
+- **Seoul Economic Daily articles** (`www.sedaily.com`, `en.sedaily.com`, including its
+  English edition).
+- **Articles by news outlets listed in BigKinds.** Listing is decided by the outlet that
+  wrote the article, never by the URL's domain. A copy on Naver News or Daum News counts as
+  the original outlet's article; a wire story carried by another outlet counts as the wire
+  service's. A person confirms whether an outlet is listed. Until then the outlet is
+  "확인 필요" and supports no claim. Never guess an outlet's listing.
+- **Official records** of the Korea Fair Trade Commission (KFTC), DART, the courts and the
+  Official Gazette.
+
+Everything else (outlets not listed in BigKinds, foreign media, blogs, wikis,
+encyclopedias, company pages, memory) is used only for date cross-checks (`crossChecks`)
+and as search hints in a gap note. It is never cited as the source of a claim.
+
+- A source record is: `title`, `publisher`, `publishedAt` (YYYY-MM-DD, KST), `url` (https),
+  `excerpt` (verbatim, copied from the body, within the limits below), `lang`, and `kind`
+  (`contemporary` = written at the time of the event, `retrospective` = written later).
+- Excerpt limits:
+  - Other outlets' articles: the title and the body excerpt together stay within 200
+    characters. Never translate them. English screens show our own summary together with
+    the original's publisher, date, title and link.
+  - Seoul Economic Daily articles and official records: at most 200 characters in Korean or
+    30 words in English.
+  - Characters are Unicode code points. Words are separated by spaces.
 - A claim is supported only when its excerpt says it. Do not combine two articles into a
   conclusion neither of them states.
 
 ## 2. Verify before writing
-- Open the article and confirm the title, the publication date and that the excerpt appears
-  in the body. `npm run verify:sources` does this mechanically and writes
+- Open the source and confirm the title, the publication date and that the excerpt appears
+  verbatim in the body. A source counts as verified only when the excerpt is found verbatim
+  on the page ("일치"). A page that merely opens ("열림") is not enough, and neither is a
+  researcher's own `verified_opened` flag.
+- Excerpts longer than 125 characters were matched by a tool's judgment, not by a literal
+  comparison. A person opens the original again before such a source is used in the demo.
+- `npm run verify:sources` does the check mechanically and writes
   `data/verification/sources.json`; `npm test` fails if a cited URL has no passing record.
 - Search results go stale. Two en.sedaily.com URLs returned by a search engine on
   2026-11-20 answered HTTP 404. Never cite a URL that has not been fetched.
 - The same English article can live under several section paths (`/politics/`, `/news/`,
   `/culture/`). Prefer the URL that was fetched and verified; record the others only as
   aliases.
-- Do not bypass anti-automation screens (the www.sedaily.com search page shows one). Ask a
-  person to run that search and hand over the article URL instead.
+- Do not bypass anti-automation screens (the www.sedaily.com search page shows one). A
+  person runs such searches, including every BigKinds search, and hands over the article
+  URL. Never scrape BigKinds.
 
 ## 3. Unverified means "gap", not "probably"
 - If a date, URL, excerpt or successor relation cannot be verified, add an entry to the

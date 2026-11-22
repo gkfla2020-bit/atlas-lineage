@@ -34,10 +34,16 @@ an affiliate already in the chain, and SHALL report the cycle path.
 3.3 WHEN tracing a lineage THE SYSTEM SHALL terminate even on invalid (cyclic) data.
 
 ## Requirement 4: Every event has a source (directive PBT 3)
-4.1 THE SYSTEM SHALL reject a timeline event whose `sourceArticle.url` is not an `https` URL
-on `sedaily.com` or a subdomain, or whose `sourceArticle.publishedAt` is empty or not a
-valid `YYYY-MM-DD` date.
-4.2 THE SYSTEM SHALL reject a source excerpt that is empty or longer than 30 words.
+4.1 THE SYSTEM SHALL reject a timeline event whose `sourceArticle` is not an accepted source
+(`journalism-grounding.md` rule 1, decided 2026-11-23: a Seoul Economic Daily article, an
+article by an outlet a person confirmed as listed in BigKinds, or an official record of the
+KFTC, DART, a court or the Official Gazette), whose URL is not `https`, or whose
+`publishedAt` is empty or not a valid `YYYY-MM-DD` date. Acceptance follows the outlet that
+wrote the article, never the URL's domain.
+4.2 THE SYSTEM SHALL reject an empty excerpt and an excerpt over its limit: for another
+outlet's article, title and excerpt together over 200 characters; for a Seoul Economic Daily
+article or an official record, over 200 characters (Korean) or 30 words (English).
+Characters are Unicode code points.
 4.3 THE SYSTEM SHALL require every successor and every transition to resolve to at least one
 source (directly or through its event).
 4.4 IF an affiliate has no verified successor or no membership evidence THEN THE SYSTEM SHALL
@@ -62,8 +68,9 @@ second with a visible Pause control, and SHALL not auto-play WHILE reduced motio
 
 ## Requirement 6: Microfilm viewer (F3)
 6.1 WHEN the user opens a timeline event THE SYSTEM SHALL show the date, our localized title
-and summary, the policy or legislative context, the verbatim excerpt, the source title and
-publication date, and a link to the original Seoul Economic Daily article.
+and summary, the policy or legislative context, the verbatim excerpt, the source's publisher,
+title and publication date, and a link to the original. For another outlet's article the
+English view SHALL show our summary instead of a translation of the excerpt.
 6.2 WHEN the source is retrospective THE SYSTEM SHALL say so and state that the
 contemporary clipping is an archive gap.
 6.3 THE SYSTEM SHALL close the viewer on Esc and return focus to the element that opened it.
