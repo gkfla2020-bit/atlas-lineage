@@ -7,7 +7,7 @@
  * - 법인: 회사 그 자체가 바뀜. 지분 인수·합병·사명 변경·워크아웃·부도·청산·계열 분리
  * - 사업: 사업부·자산이 다른 회사로 옮겨 감. 분할·빅딜(사업 맞교환)·상표
  */
-import type { Affiliate, Localized, TransitionType } from '@/lib/types';
+import type { Affiliate, Localized, Transition, TransitionType } from '@/lib/types';
 import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
 import type { ArchiveEvent } from './archive-types';
 import type { GlobalCompany } from './global';
@@ -71,20 +71,28 @@ function yearsFrom(last: number | null) {
   return last === null ? null : Math.max(0, last - START);
 }
 
-export function summarizeAffiliate(a: Affiliate, extra: ArchiveEvent[] = [], childCount = 0): CompanySummary {
+/**
+ * 날짜순 이전 기록과, 그 이전이 손바뀜(지배 주체가 바뀜)인지.
+ * 요약의 손바뀜 횟수와 WHOIS 연도별 흐름의 *손바뀜 표시가 이 함수 하나에서 나온다.
+ */
+export function affiliateSteps(a: Affiliate): { tr: Transition; ownerChange: boolean }[] {
   const trs = [...a.transitions].sort((x, y) => x.date.localeCompare(y.date));
   let owner = '대우그룹';
-  const owners = [owner];
-  let changes = 0;
-  for (const t of trs) {
-    if (!OWNERSHIP_TRANSITIONS.has(t.type) || !t.to) continue;
-    const next = t.to.name.ko;
-    if (next !== owner) {
-      changes++;
-      owner = next;
-      owners.push(next);
-    }
-  }
+  return trs.map((tr) => {
+    if (!OWNERSHIP_TRANSITIONS.has(tr.type) || !tr.to || tr.to.name.ko === owner) return { tr, ownerChange: false };
+    owner = tr.to.name.ko;
+    return { tr, ownerChange: true };
+  });
+}
+
+/** 리서치 사건 중 손바뀜으로 세는 유형(인수·매각·합병). */
+export const isResearchOwnerChange = (type: string) => OWNERSHIP_RESEARCH_TYPES.has(type);
+
+export function summarizeAffiliate(a: Affiliate, extra: ArchiveEvent[] = [], childCount = 0): CompanySummary {
+  const steps = affiliateSteps(a);
+  const trs = steps.map((s) => s.tr);
+  const owners = ['대우그룹', ...steps.filter((s) => s.ownerChange).map((s) => s.tr.to!.name.ko)];
+  const changes = owners.length - 1;
   const lastYear = trs.length ? yearOf(trs[trs.length - 1]!.date) : null;
   const liquidated = trs.some((t) => t.type === 'liquidation');
   let fate: Fate = 'unknown';
@@ -114,7 +122,7 @@ export function summarizeAffiliate(a: Affiliate, extra: ArchiveEvent[] = [], chi
 /** 공개 계보가 없는 명단 회사(비공개 리서치 사건만 있는 경우). */
 export function summarizeResearch(events: ArchiveEvent[], status2026: string | null, statusDocs: string[], memberDocs: string[]): CompanySummary {
   const sorted = [...events].sort((x, y) => x.date.localeCompare(y.date));
-  const changes = sorted.filter((e) => OWNERSHIP_RESEARCH_TYPES.has(e.type)).length;
+  const changes = sorted.filter((e) => isResearchOwnerChange(e.type)).length;
   const lastYear = sorted.length ? yearOf(sorted[sorted.length - 1]!.date) : null;
   const fate: Fate =
     status2026 === 'active' ? 'alive' : status2026 === 'merged_away' ? 'merged' : status2026 === 'bankrupt' || status2026 === 'liquidated' ? 'liquidated' : 'unknown';

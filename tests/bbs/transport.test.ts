@@ -87,3 +87,17 @@ describe('telnet IAC filter', () => {
     expect(size).toEqual([80, 25]);
   });
 });
+describe('BBS input while a page is open', () => {
+  it('a whole command sent at once (BYE) is not cut to its first letter', async () => {
+    const { BbsConnection } = await import('@/server/bbs/connection');
+    let ended = false;
+    const conn = new BbsConnection(() => {}, () => (ended = true), { repo: fixtureRepo, lang: 'ko', fast: true, transport: 'test' });
+    conn.start();
+    conn.input('LINEAGE #1\r');
+    expect(conn.session.pager, 'LINEAGE #1 should need more than one page').not.toBeNull();
+    conn.input('BYE\r');
+    await new Promise((r) => setTimeout(r, 300));
+    expect(ended).toBe(true);
+    conn.close();
+  });
+});

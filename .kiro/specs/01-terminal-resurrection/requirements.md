@@ -170,6 +170,16 @@ These requirements supersede the mockup command list where they conflict.
 2. Every lineage step SHALL be tagged [ENTITY] (the company itself changed) or [BUSINESS] (a
    business moved to another company).
 
+### Requirement S8: WHOIS year-by-year flow (2026-11-23, user request)
+1. After the company information, `WHOIS <company>` SHALL show a year-by-year flow 1998 → 2026:
+   one line per recorded step in date order, tagged [ENTITY] or [BUSINESS], ending with the 2026
+   line.
+2. A step SHALL be marked `*owner change` exactly when the summary counts it (same function).
+3. A step without an opened source SHALL be tagged `미확인`; a human review verdict SHALL be shown
+   when one exists.
+4. WHEN a company split, each branch SHALL show where it is in 2026, or its last verified name and
+   date followed by "later unverified".
+5. WHEN no step is recorded, the flow SHALL say `미확인` instead of being empty.
 ### Note (2026-11-23): Requirement 4.4 superseded
 The grid is fixed at 80×25 (S1.1), so SSH/telnet clients are not re-wrapped to their window
 width. A client smaller than 80×25 gets a one-line notice to enlarge the window.

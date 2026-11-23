@@ -6,7 +6,7 @@ exports[`HELP > English 1`] = `
   HELP                this list
   TRACE 37            the 37 Daewoo affiliates of 1998 (KFTC list)
   TRACE 41            same list, with a note on the "41" figure
-  WHOIS <company>     2026 status and evidence IDs
+  WHOIS <company>     company info, year-by-year flow, 2026 state
   LINEAGE <company>   merge/split tree 1998 -> 2026
   SOURCE <doc id>     source panel: title, dates, URL, hashes, excerpt
   TO 2026             switch to the 2026 view
@@ -31,7 +31,7 @@ exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
   HELP                명령 목록
   TRACE 37            1998년 대우 계열사 37곳 (공정위 지정)
   TRACE 41            같은 목록 + '41개사' 안내
-  WHOIS <company>     2026년 현재 상태와 근거 문서 ID
+  WHOIS <company>     회사 정보·연도별 흐름·2026년 상태
   LINEAGE <company>   합병·분할 계보 1998 -> 2026
   SOURCE <doc id>     출처 패널: 문서명·날짜·URL·해시·발췌
   TO 2026             2026 화면으로 전환

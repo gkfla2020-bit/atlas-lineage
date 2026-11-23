@@ -6,7 +6,19 @@ import type { Lang, Localized } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
 import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
-import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, researchLayer, summarizeAffiliate, summarizeGlobal, summarizeResearch, type CompanySummary, type Layer } from '@/lib/archive/summary';
+import {
+  FATE_LABEL,
+  LAYER_LABEL,
+  TRANSITION_LAYER,
+  affiliateSteps,
+  isResearchOwnerChange,
+  researchLayer,
+  summarizeAffiliate,
+  summarizeGlobal,
+  summarizeResearch,
+  type CompanySummary,
+  type Layer,
+} from '@/lib/archive/summary';
 import type { GlobalCompany, GlobalEvent } from '@/lib/archive/global';
 import { A, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
 
@@ -278,6 +290,106 @@ function edgarUrl(cik: string) {
   return `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}`;
 }
 
+// ------------------------------------------------- WHOIS 연도별 흐름
+// 한 줄에 사건 하나, 날짜순. 줄마다 근거 문서 ID는 LINEAGE가 보여 준다.
+// 손바뀜 표시는 요약의 손바뀜 횟수와 같은 규칙(lib/archive/summary.ts)에서 나온다.
+
+type FlowItem = { date: string; shown: string; text: string; style?: (s: string) => string };
+
+const ownMark = (lang: Lang) => t(lang, ' *owner change', ' *손바뀜');
+
+/** 열람 확인·검수 전(기본)은 표시하지 않고, 미확인과 사람 검수 결과만 붙인다. */
+function flowTag(e: Pick<ArchiveEvent, 'verified' | 'review'> | null, lang: Lang): string {
+  if (!e) return ` · ${lb('unverified', lang)}`;
+  if (e.review) return ` · ${lb(e.review.verdict, lang)}`;
+  return e.verified ? '' : ` · ${lb('unverified', lang)}`;
+}
+const flowStyle = (e: Pick<ArchiveEvent, 'verified' | 'review'> | null) => (e && eventOk(e) ? undefined : A.hi);
+
+/** 갈래 회사의 지금 상태. 현재로 확인되지 않은 이름은 확인한 날짜와 함께만 쓴다. */
+function nowText(s: CompanySummary, lang: Lang): string {
+  const name = s.now.name ? L(s.now.name, lang) : null;
+  if (s.now.state === 'exists') return `2026 ${name ?? t(lang, 'entity exists', '법인 존속')}`;
+  if (s.now.state === 'gone') return `2026 ${t(lang, 'no entity', '법인 없음')}`;
+  if (name && s.now.asOf) return t(lang, `${s.now.asOf} ${name} (later unverified)`, `${s.now.asOf} ${name} (이후 미확인)`);
+  return `2026 ${lb('unverified', lang)}`;
+}
+
+function companyFlow(c: Company, repo: ArchiveRepo, lang: Lang): FlowItem[] {
+  const items: FlowItem[] = [];
+  const g = c.global;
+  if (g) {
+    for (const e of g.events) {
+      const title = lang === 'en' && e.title.en ? e.title.en : e.title.ko;
+      items.push({ date: e.date, shown: e.date, text: `${layerTag(e.layer, lang)} ${title}${e.owner_change ? ownMark(lang) : ''}${flowTag(e, lang)}`, style: flowStyle(e) });
+    }
+  }
+  const a = c.affiliate;
+  if (a) {
+    for (const { tr, ownerChange } of affiliateSteps(a)) {
+      const ev = repo.publicEvent(tr.eventId);
+      const to = tr.to ? ` -> ${L(tr.to.name, lang)}` : tr.newName ? ` -> ${L(tr.newName, lang)}` : '';
+      items.push({
+        date: tr.date,
+        shown: (tr.dateQualifier === 'by' ? '<=' : '') + tr.date,
+        text: `${layerTag(TRANSITION_LAYER[tr.type], lang)} ${L(TRANSITION_LABEL[tr.type], lang)}${to}${ownerChange ? ownMark(lang) : ''}${flowTag(ev, lang)}`,
+        style: flowStyle(ev),
+      });
+    }
+    for (const k of repo.children(c)) {
+      const split = k.affiliate?.transitions.find((x) => x.type === 'split' || x.type === 'separated');
+      items.push({
+        date: split?.date ?? '9999',
+        shown: split ? (split.dateQualifier === 'by' ? '<=' : '') + split.date : t(lang, 'no date', '날짜 미확인'),
+        text: `${layerTag('business', lang)} ${t(lang, 'branch', '갈래')} -> ${companyName(k, lang)} · ${nowText(companySummary(k, repo), lang)}`,
+      });
+    }
+  }
+  if (!g) {
+    for (const e of repo.eventsFor(c)) {
+      const label = RESEARCH_TYPE[e.type] ? L(RESEARCH_TYPE[e.type], lang) : e.type;
+      const kind = e.date_kind && e.date_kind !== 'unknown' ? `(${e.date_kind})` : '';
+      const title = lang === 'en' && e.title.en ? e.title.en : e.title.ko;
+      // 공개 계보가 있는 회사는 요약이 리서치 사건을 손바뀜으로 세지 않으므로 표시도 하지 않는다.
+      const own = !a && isResearchOwnerChange(e.type) ? ownMark(lang) : '';
+      const from = a ? t(lang, ' · research', ' · 리서치') : '';
+      items.push({ date: e.date, shown: e.date, text: `${layerTag(researchLayer(e.type), lang)} ${label}${kind} ${title}${own}${flowTag(e, lang)}${from}`, style: flowStyle(e) });
+    }
+  }
+  return items.sort((x, y) => x.date.localeCompare(y.date));
+}
+
+/** WHOIS 아래쪽: 연도별 흐름. end = 2026년 줄(미국 회사는 마지막 공시 사건이 그 역할을 해서 없음). */
+function flowBlock(c: Company, repo: ArchiveRepo, end: { text: string; style?: (s: string) => string } | null, lang: Lang, cols: number): string[] {
+  const items = companyFlow(c, repo, lang);
+  const out = ['', ...para(t(lang, 'YEAR BY YEAR  1998 -> 2026', '연도별 흐름  1998 -> 2026'), cols, '  ', A.b)];
+  if (!items.length) {
+    out.push(...para(t(lang, `${lb('unverified', lang)} :: no verified change between 1998 and 2026.`, '미확인 :: 1998~2026 사이 확인된 변화 기록이 없습니다.'), cols, '  ', A.hi));
+  }
+  // '<=2005-06-13'(12칸)도 한 칸 띄우도록 날짜 칸은 정보 칸보다 한 칸 넓다.
+  let prev = '';
+  for (const it of items) {
+    out.push(...field(it.shown === prev ? '' : it.shown, it.text, cols, FLOW_W, it.style));
+    prev = it.shown;
+  }
+  if (end) out.push(...field('2026', end.text, cols, FLOW_W, end.style));
+  return out;
+}
+const FLOW_W = LW + 1;
+
+function flowLegend(lang: Lang, cols: number): string[] {
+  return para(
+    t(
+      lang,
+      '[ENTITY] company changed · [BUSINESS] business moved · *owner change: control moved · untagged: source opened, not reviewed · sources per step: LINEAGE',
+      '[법인] 회사 자체 변화 · [사업] 사업이 다른 회사로 감 · *손바뀜: 지배 주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE',
+    ),
+    cols,
+    '  ',
+    A.d,
+  );
+}
+
 function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
   const out = [...header(`WHOIS :: ${g.name}${g.ticker ? ` (${g.ticker})` : ''}`, cols), ...summaryBlock(c, repo, lang, cols)];
   const base = g.events[0];
@@ -294,8 +406,9 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
   out.push(...field('EDGAR', edgarUrl(g.cik), cols));
   out.push(...field(t(lang, 'EVIDENCE', '근거'), docs.slice(0, 3).join(', ') + (docs.length > 3 ? t(lang, ` +${docs.length - 3} more`, ` 외 ${docs.length - 3}건`) : ''), cols));
   for (const gap of g.gaps) out.push(...field(t(lang, 'GAP', '빈칸'), gap, cols, LW, A.hi));
-  out.push('');
-  out.push(...para(t(lang, 'SOURCE <id> opens a filing panel. Quotes were matched to the SEC originals.', 'SOURCE <문서ID>로 공시 패널 보기. 발췌는 SEC 원문과 대조함'), cols, '  '));
+  out.push(...flowBlock(c, repo, null, lang, cols));
+  out.push(...flowLegend(lang, cols));
+  out.push(...para(t(lang, 'Quotes were matched to the SEC originals.', '발췌는 SEC 원문과 대조함'), cols, '  ', A.d));
   return out;
 }
 
@@ -333,17 +446,23 @@ export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): s
   out.push(...field('1998', names, cols));
   const docs: string[] = [];
   const a = c.affiliate;
+  // 2026년 줄: 위 회사 정보와 아래 연도별 흐름의 마지막 줄이 같은 값을 쓴다.
+  let end: { text: string; style?: (s: string) => string };
   if (a?.successor) {
     const s = a.successor;
     const grp = s.group ? ` / ${L(s.group, lang)}` : '';
+    const asOf = s.current ? t(lang, `current (${s.asOf})`, `현재 (${s.asOf} 기준)`) : t(lang, `last verified ${s.asOf}; later status unverified`, `마지막 확인 ${s.asOf} · 이후 미확인`);
     out.push(...field('2026', `${L(s.name, lang)}${grp}`, cols, LW, A.b));
-    out.push(...field(t(lang, 'AS OF', '기준'), s.current ? t(lang, `current (${s.asOf})`, `현재 (${s.asOf} 기준)`) : t(lang, `last verified ${s.asOf}; later status unverified`, `마지막 확인 ${s.asOf} · 이후 미확인`), cols));
+    out.push(...field(t(lang, 'AS OF', '기준'), asOf, cols));
+    end = { text: `${L(s.name, lang)}${grp} · ${asOf}`, style: s.current ? A.b : A.hi };
     docs.push(...s.evidence.map((e) => e.id));
     out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(docs.length > 0, lang), cols));
     if (s.atlasUrl) out.push(...field('ATLAS', s.atlasUrl, cols));
   } else if (a && a.status !== 'unknown' && STATUS_LABEL[a.status]) {
     const last = a.transitions[a.transitions.length - 1];
-    out.push(...field('2026', t(lang, `no single successor: ${L(STATUS_LABEL[a.status], lang)}`, `단일 승계 법인 없음: ${L(STATUS_LABEL[a.status], lang)}`), cols, LW, A.b));
+    const v = t(lang, `no single successor: ${L(STATUS_LABEL[a.status], lang)}`, `단일 승계 법인 없음: ${L(STATUS_LABEL[a.status], lang)}`);
+    out.push(...field('2026', v, cols, LW, A.b));
+    end = { text: v, style: A.b };
     if (last) {
       const ev = repo.publicEvent(last.eventId);
       out.push(...field(t(lang, 'LAST EVENT', '마지막 사건'), `${last.date} ${L(TRANSITION_LABEL[last.type], lang)}`, cols));
@@ -354,12 +473,15 @@ export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): s
   } else if (c.roster && c.roster.status_2026 && c.roster.status_2026 !== 'unknown') {
     const st = STATUS_2026[c.roster.status_2026];
     const grp = c.roster.current_group_ko ? ` / ${c.roster.current_group_ko}` : '';
-    out.push(...field('2026', `${st ? L(st, lang) : c.roster.status_2026}${grp}`, cols, LW, A.b));
+    const now = `${st ? L(st, lang) : c.roster.status_2026}${grp}`;
+    out.push(...field('2026', now, cols, LW, A.b));
     docs.push(...c.roster.status_sources);
     const v = docs.some((d) => repo.source(d)?.verified);
     out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(v, lang), cols, LW, v ? undefined : A.hi));
+    end = { text: v ? now : `${now} · ${lb('unverified', lang)}`, style: v ? A.b : A.hi };
   } else {
     out.push(...field('2026', lb('unverified', lang), cols, LW, A.hi));
+    end = { text: lb('unverified', lang), style: A.hi };
     const gaps = a ? repo.gapsFor(a.id) : [];
     if (gaps.length) out.push(...field(t(lang, 'GAP', '빈칸'), gaps.map((g) => `${g.id}: ${L(g.subject, lang)}`).join(' · '), cols));
     else out.push(...field(t(lang, 'GAP', '빈칸'), t(lang, 'no verified source for the 2026 state', '2026년 상태를 뒷받침하는 확인된 출처 없음'), cols));
@@ -374,8 +496,8 @@ export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): s
       ),
     );
   }
-  out.push('');
-  out.push(...para(t(lang, 'SOURCE <id> opens a source panel.', 'SOURCE <문서ID>로 출처 패널 보기'), cols, '  '));
+  out.push(...flowBlock(c, repo, end, lang, cols));
+  out.push(...flowLegend(lang, cols));
   return out;
 }
 
@@ -550,7 +672,7 @@ export function help(lang: Lang, cols: number): string[] {
     ['HELP', 'this list', '명령 목록'],
     ['TRACE 37', 'the 37 Daewoo affiliates of 1998 (KFTC list)', '1998년 대우 계열사 37곳 (공정위 지정)'],
     ['TRACE 41', 'same list, with a note on the "41" figure', '같은 목록 + \'41개사\' 안내'],
-    ['WHOIS <company>', '2026 status and evidence IDs', '2026년 현재 상태와 근거 문서 ID'],
+    ['WHOIS <company>', 'company info, year-by-year flow, 2026 state', '회사 정보·연도별 흐름·2026년 상태'],
     ['LINEAGE <company>', 'merge/split tree 1998 -> 2026', '합병·분할 계보 1998 -> 2026'],
     ['SOURCE <doc id>', 'source panel: title, dates, URL, hashes, excerpt', '출처 패널: 문서명·날짜·URL·해시·발췌'],
     ['TO 2026', 'switch to the 2026 view', '2026 화면으로 전환'],

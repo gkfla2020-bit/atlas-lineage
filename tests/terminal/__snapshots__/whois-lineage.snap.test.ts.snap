@@ -124,19 +124,19 @@ exports[`WHOIS > English alias finds the same company 1`] = `
   ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
   EVIDENCE    en-2026-10-05-kdb-stakes, en-2026-04-28-ftc-hanwha-dsme
 
-  SOURCE <id> opens a source panel.
+  YEAR BY YEAR 1998 -> 2026
+  1999         [ENTITY] KDB support -> Korea Development Bank (KDB) *owner
+               change
+  2000         [BUSINESS] Split -> Daewoo Shipbuilding
+  2001-08-23   [ENTITY] Out of workout
+  2015         [ENTITY] KDB support -> Korea Development Bank (KDB)
+  2023-05-23   [ENTITY] Acquired -> Hanwha Group *owner change
+  2026         Hanwha Ocean / Hanwha Group · current (2026-10-05)
+  [ENTITY] company changed · [BUSINESS] business moved · *owner change:
+  control moved · untagged: source opened, not reviewed · sources per step:
+  LINEAGE
   1.lineage 2.first source 3.main menu
 ATLAS>
-
-
-
-
-
-
-
-
-
-
 "
 `;
 
@@ -208,17 +208,45 @@ exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence 
   ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
   근거        en-2026-10-05-kdb-stakes, en-2026-04-28-ftc-hanwha-dsme
 
-  SOURCE <문서ID>로 출처 패널 보기
+  연도별 흐름 1998 -> 2026
+  1999         [법인] 산업은행 지원 -> 산업은행 *손바뀜
+  2000         [사업] 분할 -> 대우조선공업
+  2001-08-23   [법인] 워크아웃 졸업
+  2015         [법인] 산업은행 지원 -> 산업은행
+  2023-05-23   [법인] 인수 -> 한화그룹 *손바뀜
+  2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)
+  [법인] 회사 자체 변화 · [사업] 사업이 다른 회사로 감 · *손바뀜: 지배 주체
+  변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
   1.계보 보기 2.첫 근거 사료 3.주메뉴
 ATLAS>
 
 
+"
+`;
 
+exports[`WHOIS year-by-year flow > 대우조선해양: company info, then one line per year from 1999 to 2026 1`] = `
+"ATLAS> WHOIS 대우조선해양
+ WHOIS :: 대우조선해양
+   요약  손바뀜 2회 | 25년 (1998-2023) | 결과 매각 | 근거 사료 3건
+         2026 법인 존속: 한화오션 | 사건: 법인 4 · 사업 1
+  1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
+  2026        한화오션 / 한화그룹
+  기준        현재 (2026-10-05 기준)
+  상태        열람 확인·검수 전
+  ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
+  근거        en-2026-10-05-kdb-stakes, en-2026-04-28-ftc-hanwha-dsme
 
-
-
-
-
+  연도별 흐름 1998 -> 2026
+  1999         [법인] 산업은행 지원 -> 산업은행 *손바뀜
+  2000         [사업] 분할 -> 대우조선공업
+  2001-08-23   [법인] 워크아웃 졸업
+  2015         [법인] 산업은행 지원 -> 산업은행
+  2023-05-23   [법인] 인수 -> 한화그룹 *손바뀜
+  2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)
+  [법인] 회사 자체 변화 · [사업] 사업이 다른 회사로 감 · *손바뀜: 지배 주체
+  변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
+  1.계보 보기 2.첫 근거 사료 3.주메뉴
+ATLAS>
 
 
 "

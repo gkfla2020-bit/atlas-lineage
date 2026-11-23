@@ -93,7 +93,12 @@ export class BbsConnection {
     if (s.pager) {
       const map: Partial<Record<Key['k'], string>> = { enter: 'Enter', pgup: 'PageUp', pgdn: 'PageDown', esc: 'Escape' };
       if (k.k === 'text') {
-        for (const ch of k.text) s.key(ch);
+        // 쪽 넘기기 키는 쪽이 열려 있는 동안만 쓴다. 쪽이 닫히면 남은 글자는 입력 줄로 간다
+        // (한 번에 온 'BYE'가 첫 글자만 남고 사라지지 않게).
+        const chars = [...k.text];
+        let i = 0;
+        while (i < chars.length && s.pager) s.key(chars[i++]!);
+        if (i < chars.length) s.type(chars.slice(i).join(''));
         return;
       }
       if (map[k.k]) {
