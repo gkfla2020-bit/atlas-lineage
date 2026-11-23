@@ -4,6 +4,7 @@
  * calculation in the terminal must use these helpers, never `string.length`
  * (steering: retro-ux-accessibility.md).
  */
+import { cp949Width } from './cp949';
 
 function isZeroWidth(cp: number): boolean {
   return (
@@ -35,10 +36,26 @@ function isWide(cp: number): boolean {
   );
 }
 
+/**
+ * Width on the 1998 grid (CP949 rule, lib/text/cp949.ts): ASCII 1, CP949 two-byte glyph 2.
+ * A character CP949 cannot encode is drawn as `?` (or its ASCII fallback), so it takes 1.
+ * Zero-width characters are dropped by `sanitizeForGrid` and take 0.
+ */
 export function charWidth(ch: string): number {
   const cp = ch.codePointAt(0);
   if (cp === undefined) return 0;
   if (cp < 0x20 || (cp >= 0x7f && cp < 0xa0)) return 0; // control characters
+  if (cp >= 0x200b && cp <= 0x200f) return 0;
+  if (cp === 0x2060 || cp === 0xfeff || (cp >= 0xfe00 && cp <= 0xfe0f)) return 0;
+  const w = cp949Width(ch);
+  return w === 2 ? 2 : 1;
+}
+
+/** Unicode-range width used before the CP949 rule (kept for reference and comparison tests). */
+export function unicodeWidth(ch: string): number {
+  const cp = ch.codePointAt(0);
+  if (cp === undefined) return 0;
+  if (cp < 0x20 || (cp >= 0x7f && cp < 0xa0)) return 0;
   if (isZeroWidth(cp)) return 0;
   return isWide(cp) ? 2 : 1;
 }
