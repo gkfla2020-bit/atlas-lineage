@@ -21,7 +21,11 @@
     "check:gitignore": "node scripts/check-gitignore.mjs",
     "verify:sources": "tsx scripts/verify-sources.ts",
     "build:cache": "tsx scripts/build-cache.ts",
-    "mcp": "node --import tsx scripts/mcp/lineage-mcp.ts"
+    "mcp": "node --import tsx scripts/mcp/lineage-mcp.ts",
+    "check:private": "node scripts/check-no-private.mjs",
+    "test:private": "vitest run --config vitest.private.config.ts",
+    "import:research": "tsx tools/import-research.ts",
+    "migrate:sources": "tsx scripts/migrate-sources.ts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",

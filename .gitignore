@@ -29,3 +29,6 @@ Thumbs.db
 
 # NOTE: /.kiro must stay committed (Kiroween rule). The guard-kiro-gitignore hook and
 # tests/unit/gitignore.test.ts fail if any line here hides .kiro or its subfolders.
+# internal documents and private research never enter this repo (see docs/DEVLOG.md)
+*.docx
+private/
