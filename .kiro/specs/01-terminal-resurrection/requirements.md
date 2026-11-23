@@ -145,3 +145,27 @@ These requirements supersede the mockup command list where they conflict.
    private folder name or a `.docx` file is in the repository.
 3. The production build SHALL NOT contain private data; `/api/private-archive` answers only
    in development and only to localhost.
+
+## Step 2 addendum (2026-11-23): pre-DART dial-up identity
+
+### Requirement S5: Dial-up session
+1. On first visit THE terminal SHALL show the modem handshake `ATZ` → `OK` → `ATDT 1998` →
+   `CONNECT 2400` and stream output at 2400 bps (240 characters per second, 8N1).
+2. THE terminal SHALL offer a [2400 BPS | FAST] toggle in the top-right of the bezel and the F2
+   key; the choice SHALL be remembered (localStorage `atlas.speed`).
+3. WHILE output is streaming, any key or [SKIP] SHALL write the rest at once. Lookups themselves
+   SHALL still finish within 300 ms; the streaming is presentation, not waiting.
+4. THE bezel header SHALL read "1998 Korea pre-DART Dial-up Terminal" in English.
+
+### Requirement S6: BBS navigation
+1. After connecting, THE terminal SHALL show a numbered main menu; `GO <code>` and `GO <n>` SHALL
+   open the same screens (`GO MAIN`, `DAEWOO`, `WHOIS`, `LINEAGE`, `SOURCE`, `US`, `2026`).
+2. WHEN a screen shows a numbered list, typing a bare number SHALL run that item.
+3. Output longer than one screen (23 content lines) SHALL be paged with [N]ext, [P]rev and [Q]uit;
+   the pager prompt line SHALL be erased cleanly (no half wide glyph left behind).
+
+### Requirement S7: Summary and layers
+1. WHOIS and LINEAGE SHALL start with: owner changes, years from 1998 to the last record, fate of
+   the 1998 entity (survived / merged / sold / liquidated / unverified) and the number of sources.
+2. Every lineage step SHALL be tagged [ENTITY] (the company itself changed) or [BUSINESS] (a
+   business moved to another company).

@@ -61,7 +61,7 @@ function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null
   const focusKey = focus ? focus.join('|') : '';
   useEffect(() => {
     const id = window.setTimeout(() => {
-      if (focus && focus.length) rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.18, duration: 450, minZoom: 0.55, maxZoom: 1.15 });
+      if (focus && focus.length) rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.12, duration: 450, minZoom: 0.45, maxZoom: 1.15 });
       else rf.fitView({ padding: 0.06, duration: 350 });
     }, 40);
     return () => window.clearTimeout(id);

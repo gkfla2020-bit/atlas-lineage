@@ -18,7 +18,7 @@ import { companySummary } from '@/lib/terminal/commands';
 
 export const YEAR0 = 1998;
 export const YEAR_END = 2026;
-export const PX_YEAR = 64;
+export const PX_YEAR = 46;
 export const LANE_H = 46;
 export const X0 = 220;
 
@@ -103,7 +103,7 @@ class Builder {
   /** 줄 안에서 앞 노드와 겹치지 않는 x */
   place(lane: number, x: number): number {
     const last = this.laneX.get(lane) ?? -Infinity;
-    const nx = Math.max(x, last + 118);
+    const nx = Math.max(x, last + 112);
     this.laneX.set(lane, nx);
     return nx;
   }

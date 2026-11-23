@@ -86,3 +86,33 @@ each with what is missing, why it matters and search hints.
 and Chinese once those locales are enabled in `lib/i18n/config.ts`.
 9.2 WHEN a group file or message catalogue is saved THE SYSTEM SHALL run the
 `check-i18n-parity` hook and list missing keys per locale.
+
+## Step 2 addendum (2026-11-23): 2026 intelligence dashboard
+
+These requirements replace the light mockup view (`components/ModernAtlas.tsx`, no longer mounted).
+
+### Requirement G1: Graph model
+1. THE graph SHALL be built deterministically from the data (`lib/graph/build.ts`): one lane per
+   company, x = year (1998 → 2026), one edge per recorded event carrying its type, layer
+   (entity / business) and evidence document IDs.
+2. Entity events SHALL advance the company's own line; business events SHALL branch to the company
+   or buyer that took the business.
+3. THE graph SHALL contain no cycles, and every edge SHALL carry evidence or be marked unverified.
+4. Private research events SHALL NOT be drawn in the graph; they appear only in the local inspector.
+
+### Requirement G2: Dashboard
+1. Totals (companies, events, unverified, sources opened, gaps, reviewed 0) SHALL be computed from
+   the data at runtime.
+2. THE graph SHALL support zoom, pan, a minimap and controls. WHEN a node is selected THE path
+   (ancestors and descendants) SHALL light up and the view SHALL zoom to it; other elements turn
+   grey without lowering text contrast.
+3. THE inspector SHALL show the same summary as the terminal WHOIS, the events with [entity] /
+   [business] tags, and source cards (title, publisher, date, URL, retrieval date, excerpt, excerpt
+   hash, page hash, status).
+4. Filters: Korea / US / both, and US thrived / failed. A year slider SHALL filter events by year.
+5. Below 720 px THE dashboard SHALL show the company list and inspector instead of the graph.
+
+### Requirement G3: Morph
+1. `TO 2026` SHALL turn the visible terminal glyphs into points that travel to the graph nodes and
+   reveal the dashboard, and the dashboard SHALL be usable within 4 seconds of the command.
+2. Any key or click SHALL skip the transition; reduced-motion users SHALL get a 0.3 s fade.

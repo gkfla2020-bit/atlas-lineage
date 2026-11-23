@@ -90,3 +90,37 @@ the user one final time before the public repository is created.
   `scripts/hooks/guard-gitignore.mjs` (blocks a `.gitignore` edit that would hide `/.kiro`),
   `scripts/check-i18n.ts` (en/ko parity of every localized field). The MCP server script in
   `.kiro/settings/mcp.json` (`scripts/mcp/lineage-mcp.ts`) is not written yet.
+
+## 2026-11-23 — Step 2: dial-up identity, US comparison, 2026 dashboard
+
+- **Terminal.** Output now goes through a queue and streams at 2400 bps (240 chars/s). Handshake
+  `ATZ / OK / ATDT 1998 / CONNECT 2400`. [2400 BPS | FAST] toggle and F2, remembered in
+  localStorage; first visit is 2400. Measured: handshake to main menu 2.1 s, menu streaming 4.4 s
+  at 2400; F2 flushes in 6 ms; FAST reload boots in 0.4 s.
+- **Navigation.** Numbered main menu on connect, `GO <code>`/`GO <n>`, bare numbers select list
+  items, [N]/[P]/[Q] pager (23 content lines per page). The pager prompt is erased on N/P/Q.
+- **KS C 5601 checks.** Streaming 1, 2, 3, 5 or 7 characters at a time gives the same screen and
+  attributes as FAST output; no orphaned wide-glyph halves after paging or at column 79.
+- **US corpus (approved 2026-11-23).** `tools/collect-sec.ts` (declared UA, ≤1 req/s, filings cached
+  in `.cache/sec/` only). 10 companies, 34 events, 37 sources; all 37 quotes found verbatim in
+  the filing text; 9 counterparty names found in the cited filings. Facts that differ from the
+  approved list or need a note:
+  - Walmart's fiscal year ends 31 January; the report covering calendar 1998 is for FY ended
+    1999-01-31 (filed 1999-04-19).
+  - Blockbuster had no 1998 10-K (listed 1999). Baseline = Viacom FY1998 10-K405 ("operates and
+    franchises BLOCKBUSTER VIDEO stores"), counted as one owner change; 2004 split-off is the second.
+  - Berkshire Hathaway: CIK 0001067983 was "NBH INC" until 1999-01-05 and filed the FY1998 10-K;
+    the old Berkshire is CIK 0000109694 (now OBH LLC).
+  - Apple's FY1998 annual report is a 10-K405 (filed 1998-12-23).
+  - Kodak emerged from Chapter 11 on 2013-09-03 as the same legal entity, so its fate is
+    "survived" even though it sits in the failed cohort; its imaging businesses went to KPP.
+  - Gaps kept blank: Enron and Blockbuster final dissolution dates; whether WorldCom equity moved
+    to creditors at its 2004 emergence (not counted as an owner change).
+- **2026 dashboard.** Replaces the light mockup. Graph built by `lib/graph/build.ts`
+  (128 nodes, 123 edges for both countries; builds in well under 50 ms). Path highlight zooms to
+  the selected lineage. Private research events appear only in the local inspector, never in the graph.
+- **Morph.** `TO 2026` → glyphs fly to node positions, curtain lifts, overlay gone at 3.1 s.
+  Measured from Enter to a working click on the dashboard: max 3.62 s over 5 runs (FAST and
+  2400 mixed, dev server); any key skips (0.66 s).
+- **Bug found by a test:** the Blockbuster and Kodak Chapter 11 quotes first stopped before the
+  words "voluntary petitions"; they were lengthened (still ≤ 200 chars) so the quote proves the filing.

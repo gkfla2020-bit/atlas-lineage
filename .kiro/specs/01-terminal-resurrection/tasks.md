@@ -48,3 +48,15 @@
 - [x] S16. Private snapshot tests, snapshots stored outside the repo (`vitest.private.config.ts`)
 - [ ] Step 2. Content review of research events; industry and breakup columns for the 37 rows
 - [ ] Step 3. 2026 graph view and the 4-second grid-to-graph transition
+
+## Step 2 (2026-11-23) — dial-up identity, US comparison, 2026 dashboard
+
+- [x] T1. Output queue at 2400 bps, GO/number menus, [N]/[P]/[Q] pager, summary header, entity/business tags (`lib/terminal/session.ts`, `navigation.ts`, `lib/archive/summary.ts`) — _S5–S7_
+- [x] T2. Canvas terminal wired to the queue: handshake, SKIP/FAST toggle + F2 (remembered), pre-DART header (`components/Terminal1998.tsx`, `lib/terminal/stream.ts`) — _S5_
+- [x] T3. KS C 5601 wide-glyph boundaries under streaming, paging and input (`tests/terminal/ksc5601-boundary.test.ts`) — _S1.3, S6.3_
+- [x] T4–T5. US corpus from SEC EDGAR: collector, 10 companies, validator (`tools/collect-sec.ts`, `data/global/us-corpus.json`) — steering `us-corpus-sources.md`
+- [x] T6. US companies in WHOIS/LINEAGE/SOURCE; GO US comparison — _S7_
+- [x] T7. Graph data layer (`lib/graph/build.ts`, `inspector.ts`) — spec 02 Step 2
+- [x] T8. Dark dashboard (`components/Dashboard2026.tsx`, `components/dash/*`) — spec 02 Step 2
+- [x] T9. TO 2026 morph (`lib/terminal/morph.ts`, `components/MorphOverlay.tsx`) — spec 02 Step 2
+- [ ] Next. Content review of research events; MCP server script (`scripts/mcp/lineage-mcp.ts`)

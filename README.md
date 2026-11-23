@@ -7,11 +7,21 @@ lineage graph whose year slider moves from 1998 to today. Every fact links to a 
 Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026 entry
 (Resurrection category). Version 1 covers the Daewoo Group only.
 
-**Status (2026-11-23): prototype.** Step 1 is done: a real 80×25 character-grid terminal
-(CP949 widths, 500-line scrollback, drawn on canvas) answering `HELP`, `TRACE 37`,
-`WHOIS`, `LINEAGE`, `SOURCE` and `TO 2026` from the archive data. The 2026 graph view is
-still the earlier mockup (Step 3). See [docs/DEVLOG.md](docs/DEVLOG.md) and
-[docs/mockup/README.md](docs/mockup/README.md).
+**Status (2026-11-23): prototype, Step 2.**
+
+- **1998 Korea pre-DART Dial-up Terminal.** A real 80×25 character grid drawn on canvas (CP949
+  widths, 500-line scrollback). It dials in (`ATZ` → `ATDT 1998` → `CONNECT 2400`) and streams at
+  2400 bps; [FAST] or F2 turns that off (remembered), any key skips. BBS navigation: numbered main
+  menu, `GO <code>`, bare numbers to pick from lists, [N]/[P]/[Q] paging.
+- **Commands on real data:** `TRACE 37`, `WHOIS`, `LINEAGE`, `SOURCE`, `GO US`, `TO 2026`. WHOIS and
+  LINEAGE open with owner changes, years, fate of the 1998 entity and source count, and tag each
+  step [ENTITY] (the company changed) or [BUSINESS] (a business moved elsewhere).
+- **Korea vs US.** Ten US companies (five that thrived, five that went through Chapter 11) traced
+  from SEC EDGAR primary filings. All 37 quotes were matched against the filing text.
+- **2026 view.** `TO 2026` turns the terminal's glyphs into the nodes of a dark knowledge graph
+  (zoom, pan, lineage-path highlight, evidence inspector, year slider) in about three seconds.
+
+See [docs/DEVLOG.md](docs/DEVLOG.md) and [docs/source-access-check.md](docs/source-access-check.md).
 
 ## Run it locally
 

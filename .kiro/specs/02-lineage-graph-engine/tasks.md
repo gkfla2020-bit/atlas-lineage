@@ -37,3 +37,10 @@
 - [ ] 8. i18n parity
   - [ ] 8.1 `scripts/check-i18n.ts` for the `check-i18n-parity` hook
   - _Requirements: 9.1, 9.2_
+
+## Step 2 (2026-11-23)
+
+- [x] G1. Graph builder with path and cycle checks (`lib/graph/build.ts`, `tests/graph/build.test.ts`) — _G1_
+- [x] G2. Inspector model shared with terminal summaries (`lib/graph/inspector.ts`) — _G2.3_
+- [x] G3. Dark dashboard with React Flow, filters, year slider, narrow layout (`components/Dashboard2026.tsx`, `components/dash/*`) — _G2_
+- [x] G4. TO 2026 morph overlay, skippable, reduced-motion fade (`components/MorphOverlay.tsx`, `tests/terminal/morph.test.ts`) — _G3_

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate US corpus on save",
+      "description": "When the SEC comparison corpus (data/global/*.json) is saved, runs the data validator: FY1998 baseline per company, Chapter 11 filing or gap for failed companies, quotes at most 200 characters with matching hashes, page hash present, owner-change count consistent. Non-zero exit sends the issue list to the agent.",
+      "trigger": "PostFileSave",
+      "matcher": "data[\\\\/]global[\\\\/][^\\\\/]+\\.json$",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent validate:data"
+      },
+      "timeout": 60
+    }
+  ]
+}
