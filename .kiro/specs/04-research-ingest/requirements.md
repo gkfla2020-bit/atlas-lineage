@@ -1,7 +1,7 @@
 # Requirements: 04 Research Ingest
 
-**Status:** approved by the product owner on 2026-11-23, after that day's decisions 1–5
-(listed at the end).
+**Status:** approved by the product owner on 2026-11-23, after that day's decisions 1–5;
+amended the same day with decisions 6–7 (listed at the end).
 
 ## Introduction
 On 2026-11-22 a deep-research run delivered Daewoo lineage findings as JSON Lines in an
@@ -34,13 +34,13 @@ they disagree, the repository rules win.
 | References that do not resolve | 1 (`A1-CON-0010` → `A1-SRC-0031`) |
 | URLs with look-alike characters / without a URL | 33 / 8 |
 | Excerpts over the input limits (200 news / 300 official) | 0 |
-| Sources by class | Seoul Economic Daily 10 · other news outlets 230 (61 outlets, listing not yet confirmed) · official records of the four bodies 10 (KFTC 6, courts 4) · other official 18 · not news or official 49 |
-| Sources verified (excerpt found verbatim, "일치") | 73 (other outlets 61, Seoul Economic Daily 4, KFTC and courts 3, other official 4, other 1) |
+| Sources by class | Seoul Economic Daily 10 · other news outlets 230 (61 outlets, listing not yet confirmed) · official records of the KFTC and courts 10 · other official 18 (9 KRX KIND filings marked accepted; 9 marked not accepted: company-site copies, library guides, a standards body) · not news or official 49 |
+| Sources verified (excerpt found verbatim, "일치") | 73 (other outlets 61, Seoul Economic Daily 4, KFTC and courts 3, other official 4 (all marked not accepted), other 1) |
 | Verified excerpts over 125 characters | 2, neither supporting an event below |
 | Events with confidence high or medium | 135 rows |
-| (가) supported now by a verified Seoul Economic Daily or official source | 6 rows (5 distinct events) |
-| (나) supported once an outlet's listing is confirmed | 53 rows (50 wait on a news outlet, 3 only on an official body outside the four) |
-| (다) need a person: re-open the original first / search BigKinds | 75 / 1 rows |
+| (가) supported now by a verified Seoul Economic Daily or accepted official source | 6 rows (5 distinct events) |
+| (나) supported once an outlet's listing is confirmed | 50 rows |
+| (다) need a person: re-open the original first / search BigKinds | 75 / 4 rows |
 | Other-outlet excerpts over 200 characters when the title is counted too (stricter reading) | 0 |
 | Cross-review verdicts | none yet |
 
@@ -136,9 +136,13 @@ original outlet; a wire story carried by another outlet counts as the wire servi
 5.3 THE SYSTEM SHALL take an outlet's BigKinds listing only from the outlet confirmation table
 (values `수록` / `미수록`). An empty entry SHALL mean "확인 필요": the outlet's articles SHALL
 NOT support a fact, and the load report SHALL count the rows waiting for that outlet.
-5.4 THE SYSTEM SHALL accept official records only from the KFTC, DART, the courts and the
-Official Gazette. Other official bodies SHALL be treated like an unconfirmed outlet until a
-person marks them accepted in the confirmation table.
+5.4 THE SYSTEM SHALL accept as official records the records of the KFTC, DART, the courts and
+the Official Gazette, and any other official source the confirmation table marks `인정`. The
+table applies the rule of `journalism-grounding.md` rule 1: disclosures, public notices,
+judgments and resolutions that KRX KIND or a government agency publishes as required by law
+are accepted; press releases and promotional material of companies and public institutions,
+and filings copied to a company's own website, are not. An entry marked `불인정` or left
+empty SHALL support no fact; an empty entry counts as "확인 필요".
 5.5 THE SYSTEM SHALL NOT guess an outlet's listing or an official body's acceptance.
 5.6 WHERE the mapping table links a gated row that is not supported by an accepted source to
 an existing event THE SYSTEM SHALL add its verified sources to that event's `crossChecks`
@@ -193,6 +197,9 @@ ledger's table format, and SHALL never change the hand-written sections.
 SHALL stop and report it.
 7.6 WHEN a write run completes THE SYSTEM SHALL append one line to `docs/DEVLOG.md`: date,
 counts loaded and excluded, affected IDs, report path.
+7.7 WHILE the product owner has not recorded that the rights to publish other outlets'
+excerpts in the public repository are confirmed THE SYSTEM SHALL refuse a write that adds
+another outlet's excerpt (`OUTLET_EXCERPT_RIGHTS`); such rows stay in check mode.
 
 ## Requirement 8: Load report and worklists
 8.1 THE SYSTEM SHALL print a summary in check mode and, in write mode, save the report to
@@ -227,9 +234,9 @@ other than `.env.example`.
 10.2 WHEN the agent creates or saves a matching file THE SYSTEM SHALL run the check through the
 `public-file-guard` hooks and pass the warning to the agent.
 10.3 THE SYSTEM SHALL NOT edit `.gitignore` to fix a finding and SHALL NOT hide `/.kiro`.
-10.4 The check SHALL pass before the public GitHub repository is created. On 2026-11-23 it
-would fail: `docs/HANDOFF_20261122.md` is tracked. Removing it from the history is a separate
-step that the product owner approves.
+10.4 The check SHALL pass before the public GitHub repository is created. (On 2026-11-23,
+with the product owner's approval, `docs/HANDOFF_20261122.md` was removed from the history
+and `docs/HANDOFF_*.md` is ignored.)
 
 ## Requirement 11: Hooks are seen to run before we describe them
 11.1 WHEN `lib/ingest/*`, `scripts/research/ingest*.ts` or `lib/types.ts` is saved THE SYSTEM
@@ -241,7 +248,9 @@ outcome logged in `docs/DEVLOG.md`.
 11.3 THE SYSTEM SHALL provide the targets those hooks call, or log them as missing:
 `scripts/validate-data.ts`, `scripts/check-i18n.ts`, `scripts/check-gitignore.mjs`,
 `scripts/hooks/guard-gitignore.mjs`, `scripts/check-public-files.mjs`,
-`scripts/research/ingest.ts`, and the MCP server `scripts/mcp/lineage-mcp.ts`.
+`scripts/research/ingest.ts`. The MCP server `scripts/mcp/lineage-mcp.ts` is spec 05's; if it
+is not built by 2026-11-30, the `lineage-archive` entry is removed from
+`.kiro/settings/mcp.json` before submission.
 
 ## Requirement 12: Property-based tests
 12.1 *For any* generated valid input, every reference in the mapped output resolves (sources,
@@ -274,5 +283,11 @@ words, and reject 201 and 31.
    between the two readings.
 5. **Recount:** see "Measured input". The outlet confirmation table and the BigKinds search
    list are kept outside the repository.
+6. **Official records:** disclosures, public notices, judgments and resolutions that KRX KIND
+   or a government agency publishes as required by law are accepted; press releases and
+   promotional material of companies and public institutions are not (5.4). The confirmation
+   table records each source; the product owner can correct it.
+7. **Other outlets' excerpts:** written only after the product owner confirms the rights for
+   the public repository; until then check mode only (7.7).
 
 A5 stays excluded until the team decides.

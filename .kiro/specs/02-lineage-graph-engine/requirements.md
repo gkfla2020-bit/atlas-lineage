@@ -37,8 +37,10 @@ an affiliate already in the chain, and SHALL report the cycle path.
 4.1 THE SYSTEM SHALL reject a timeline event whose `sourceArticle` is not an accepted source
 (`journalism-grounding.md` rule 1, decided 2026-11-23: a Seoul Economic Daily article, an
 article by an outlet a person confirmed as listed in BigKinds, or an official record of the
-KFTC, DART, a court or the Official Gazette), whose URL is not `https`, or whose
-`publishedAt` is empty or not a valid `YYYY-MM-DD` date. Acceptance follows the outlet that
+KFTC, DART, a court or the Official Gazette, or another official record a person accepted
+under that rule: a disclosure, notice, judgment or resolution that KRX KIND or a government
+agency publishes as required by law), whose URL is not `https`, or whose `publishedAt` is
+empty or not a valid `YYYY-MM-DD` date. For articles, acceptance follows the outlet that
 wrote the article, never the URL's domain.
 4.2 THE SYSTEM SHALL reject an empty excerpt and an excerpt over its limit: for another
 outlet's article, title and excerpt together over 200 characters; for a Seoul Economic Daily

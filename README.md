@@ -52,9 +52,11 @@ Full rules: `.kiro/steering/journalism-grounding.md` and `data/notes/daewoo-sour
 
 - Every fact needs an accepted source: a Seoul Economic Daily article, an article by a news
   outlet listed in BigKinds (decided by the outlet that wrote the story, not by the URL, and
-  confirmed by a person), or an official record of the Korea Fair Trade Commission, DART,
-  the courts or the Official Gazette. Other media are used only as date cross-checks and
-  search hints.
+  confirmed by a person), or an official record (a disclosure, public notice, judgment or
+  resolution that the Korea Exchange or a government agency publishes as required by law,
+  such as Korea Fair Trade Commission, DART, court and Official Gazette records). Company
+  and public-institution press releases and other media are used only as date cross-checks
+  and search hints.
 - A source counts as verified only when its excerpt is found word for word on the page.
 - Excerpts: other outlets' articles, title and body within 200 characters and never
   translated (English screens show our own summary with the publisher, date, title and

@@ -75,6 +75,28 @@ shipped without it.
 - **Data license:** code is MIT; article titles and excerpts in `data/` (Seoul Economic
   Daily's included) belong to their publishers and are not MIT (README, `data/README.md`).
   LICENSE is unchanged so GitHub keeps recognising it as MIT.
+- **Official records widened:** disclosures, public notices, judgments and resolutions that
+  the Korea Exchange (KRX KIND) or a government agency publishes as required by law count as
+  official records; press releases and promotional material of companies and public
+  institutions do not, and neither does a filing copied to a company's own website. The
+  outlet confirmation table (kept outside the repository) marks each such source 인정 or
+  불인정 under this rule: 9 KRX KIND filings accepted, 9 other official sources not. Preview
+  after this change: of 135 high/medium research events, 6 are supported now, 50 wait for an
+  outlet's listing, 75 need the original re-opened and 4 need a BigKinds search.
+- **Other outlets' excerpts:** none is written with `--write` until the product owner
+  confirms the rights to publish them in the public repository; until then check mode only
+  (spec 04 requirement 7.7).
+- **MCP server:** `lineage-archive` in `.kiro/settings/mcp.json` has no implementation yet.
+  Spec 05 starts after spec 04's tasks are approved. If it is not built by 2026-11-30, the
+  entry is removed from `mcp.json` before submission.
+- **History rewritten before the repository goes public:** the internal handoff note
+  (`docs/HANDOFF_20261122.md`) was removed from every commit and `docs/HANDOFF_*.md` is now
+  ignored; old versions of README, the source ledger and `daewoo.json` each lost one
+  internal sentence; commit e-mails changed to the GitHub noreply address. Names, dates,
+  messages and all other files are unchanged (checked commit by commit). Every commit ID
+  changed.
+- **Repository:** `seunghow/atlas-lineage` on GitHub. The product owner adds the remote and
+  pushes.
 
 ## License text provenance
 `LICENSE` body copied from the SPDX License List data repository

@@ -10,7 +10,10 @@ references resolve, no excerpt over 200 characters).
    news outlets listed in BigKinds, and official records of the KFTC, DART, the courts and the
    Official Gazette. Listing is decided by the outlet that wrote the story (Naver/Daum copies
    count as the original outlet, wire stories as the wire service) and confirmed by a person;
-   until then the outlet is "확인 필요". Everything else is for date cross-checks and search
+   until then the outlet is "확인 필요". Later the same day the official records were widened
+   to disclosures, public notices, judgments and resolutions that the Korea Exchange
+   (KRX KIND) or a government agency publishes as required by law; press releases and
+   promotional material of companies and public institutions do not count. Everything else is for date cross-checks and search
    hints only. A source counts as verified only when its excerpt is found verbatim on the
    page; excerpts over 125 characters are re-opened by a person before demo use. Excerpts:
    other outlets, title and body within 200 characters, never translated (English screens

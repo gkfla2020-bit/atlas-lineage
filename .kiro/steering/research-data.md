@@ -39,8 +39,12 @@ gate is one line in `docs/DEVLOG.md`.
 Passing the gate is necessary, not sufficient. A row becomes a fact in `data/groups/` only
 with an accepted source under `journalism-grounding.md` rule 1 (a Seoul Economic Daily
 article, an article by an outlet a person confirmed as listed in BigKinds, or an official
-record of the KFTC, DART, a court or the Official Gazette) and a passing `verify:sources`
-record. Other sources that pass the gate may only become `crossChecks` or gap search hints.
+record) and a passing `verify:sources` record. Other sources that pass the gate may only
+become `crossChecks` or gap search hints.
+
+Another outlet's excerpt is never written to the repository until the product owner
+confirms the rights to publish it in the public repository. Until then such rows stay in
+check mode.
 
 ## 3. Source classes
 - Classify a source by the outlet or body that wrote it (the `publisher` field), never by
@@ -48,6 +52,12 @@ record. Other sources that pass the gate may only become `crossChecks` or gap se
   wire story carried by another outlet counts as the wire service's.
 - Outlet listing comes only from the person-filled confirmation table. An empty entry means
   "확인 필요": the source supports nothing yet.
+- Official sources: the KFTC, DART, courts and the Official Gazette are accepted as such.
+  Any other official source (KRX KIND filings, other government agencies, company copies,
+  press releases) counts only where the confirmation table marks it "인정" under
+  `journalism-grounding.md` rule 1; "불인정" or an empty entry supports nothing. For a
+  filing, the disclosure system that published it decides, so the URL may be read to tell
+  a KRX KIND or DART filing from a copy on the company's own website.
 
 ## 4. Date kinds
 - Every exchange date has a kind: `announced`, `contract`, `approval`, `closing`, `passed`,

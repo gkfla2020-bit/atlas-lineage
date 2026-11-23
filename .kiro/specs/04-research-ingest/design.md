@@ -1,5 +1,8 @@
 # Design: 04 Research Ingest
 
+**Status:** approved by the product owner on 2026-11-23, with that day's later decisions on
+official records and other outlets' excerpts folded in.
+
 Requirements: `requirements.md` (approved 2026-11-23). Rules: `.kiro/steering/research-data.md`
 and `journalism-grounding.md` rule 1.
 
@@ -72,14 +75,22 @@ and `"unknown"` are missing.
 | `sed` | news kind, written by Seoul Economic Daily | yes |
 | `outlet` | news kind, written by any other outlet | only if the registry says `listed: true` |
 | `official` | `court` kind, or `official_*` from the KFTC, DART or the Official Gazette | yes |
-| `official-other` | `official_*` from another body (exchange disclosures, company sites) | only if the registry says `accepted: true` |
+| `official-other` | any other `official_*` source: KRX KIND filings, other government agencies, filings copied to a company's own site, press releases | only if the registry says `accepted: true` |
 | `other` | encyclopedia, academic, corporate, other | never; cross-checks and hints only |
 
 The writing outlet comes from `publisher`: portal and archive tags are removed (`(다음 전재)`,
 `(다음)`, `(아카이브)`), a wire tag names the writer (`(연합 전재)` → 연합뉴스, `(뉴시스)` →
-뉴시스), and spelling variants resolve through the registry. The URL's domain never decides
-the class; it is read only to recognise a DART document when the publisher field names the
-filing company.
+뉴시스), and spelling variants resolve through the registry. For news the URL's domain never
+decides the class. For filings the disclosure system decides, so the host is read to
+recognise a DART or KRX KIND filing when the publisher field names the filing company, and
+to tell it from a copy on the company's own site.
+
+`official-other` acceptance follows `journalism-grounding.md` rule 1 (decided 2026-11-23):
+disclosures, public notices, judgments and resolutions that KRX KIND or a government agency
+publishes as required by law are `인정`; press releases and promotional material of
+companies and public institutions, and company-site copies, are `불인정`. A person (or the
+agent applying the rule, for the person to correct) records the value per row in the
+confirmation table.
 
 ### Outlet registry (`data/verification/publishers.json`, committed)
 ```json
@@ -88,8 +99,8 @@ filing company.
   "outlets": [
     { "name": "한국일보", "variants": ["한국일보"], "listed": true, "confirmedAt": "YYYY-MM-DD" }
   ],
-  "officialBodies": [
-    { "name": "한국거래소 KIND", "variants": ["한국거래소 KIND"], "accepted": false, "confirmedAt": "YYYY-MM-DD" }
+  "officialSources": [
+    { "publisher": "대우건설(KRX KIND)", "kind": "official_filing", "host": "kind.krx.co.kr", "accepted": true, "confirmedAt": "YYYY-MM-DD" }
   ]
 }
 ```
@@ -97,8 +108,10 @@ filing company.
   values are `수록` / `미수록` and `인정` / `불인정`; any other value fails
   (`BAD_CONFIRMATION_VALUE`) and nothing is imported. An empty cell creates no entry, which
   means "확인 필요".
-- It holds outlet names and listing only: no people's names and no usage terms. The four
-  official bodies are fixed in code. Check mode prints the diff; `--write` saves it.
+- `officialSources` entries are keyed by publisher as printed, kind and host, so accepting a
+  company's KRX KIND filing never accepts that company's own site or press releases.
+- It holds outlet names, listing and acceptance only: no people's names and no usage terms.
+  The four official bodies are fixed in code. Check mode prints the diff; `--write` saves it.
 
 ## Verification evidence
 1. Research opening check: verified means `결과 = 열림` and `발췌 일치 = 일치`.
@@ -119,19 +132,21 @@ type Bucket = 'ga' | 'na' | 'da-reopen' | 'da-search';
 ```
 - (a) at least one cited source verified; (b) events only; (c) review verdicts (next section).
 - Buckets for high and medium events, independent of (c), as in the 2026-11-23 preview:
-  - **가** a verified `sed` or `official` source within its archive limit.
-  - **나** otherwise, a verified `outlet` or `official-other` source within its limit; the
-    report names the outlets or bodies it waits for.
+  - **가** a verified source within its archive limit that supports a fact now: `sed`,
+    `official`, or an `outlet` / `official-other` source the table marks `수록` / `인정`.
+  - **나** otherwise, a verified `outlet` or `official-other` source whose table entry is
+    still empty; the report names the outlets or bodies it waits for. Entries marked
+    `미수록` or `불인정` never count.
   - **다-reopen** otherwise, a cited candidate source with a URL that is not usable yet (not
     opened, no excerpt, partial match, over the limit); the report lists source IDs and reasons.
   - **다-search** everything else (only `other` sources, or no URL).
 - D1 = A: `--write` exits 1 with `NO_VERDICTS` while no verdict file exists.
 
-## Review verdicts (proposal, shared with Bill X-Ray)
+## Review verdicts (shared with Bill X-Ray)
 The research kit's shared review command (`parts/90`, section 2) asks each reviewer for an
 issue table (location, issue type 1–10, recommended action) and three ID lists: "그대로 적재
-가능", "보강 후 적재", "재조사 필요". Proposed machine-readable form, one line per judged row,
-identical in both projects:
+가능", "보강 후 적재", "재조사 필요". The machine-readable form below, one line per judged row,
+is used by both projects (product owner, 2026-11-23):
 
 ```json
 {"type":"review_verdict","id":"A3-RVW-0001","row_id":"A3-EVT-0001","verdict":"load_as_is","issues":[],"action":null,"packet":"A3_검수.md","reviewer":"tool:gpt","reviewed_at":"YYYY-MM-DD"}
@@ -156,8 +171,8 @@ identical in both projects:
   `load_as_is`.
 - To get the lines directly, one sentence can be added to the review command's output format
   ("끝에 ```jsonl 블록으로 행마다 판정 한 줄"), so the kit's `extract_jsonl.py` reads it like
-  other data blocks. That change belongs to the research kit. Bill X-Ray's code was not
-  opened for this proposal; its owner confirms the format there.
+  other data blocks. That change belongs to the research kit. The product owner arranges the
+  same format on the Bill X-Ray side; this repository does not touch Bill X-Ray.
 
 ## Mapping table (`data/ingest/daewoo-map.json`, committed)
 A person writes or confirms it; the ingest only reads it.
@@ -174,9 +189,13 @@ A person writes or confirms it; the ingest only reads it.
     "confirmedAt": "YYYY-MM-DD"
   }],
   "crossChecks": [{ "exchangeId": "<SRC id>", "eventId": "<archive event id>" }],
-  "gapHints": [{ "gapId": "<archive gap id>", "terms": ["<search term>"] }]
+  "gapHints": [{ "gapId": "<archive gap id>", "terms": ["<search term>"] }],
+  "rights": { "outletExcerpts": null }
 }
 ```
+- `rights.outletExcerpts`: `null` until the product owner confirms the rights to publish other
+  outlets' excerpts in the public repository; then the confirmation date (`YYYY-MM-DD`).
+  Only the date is stored, never the terms or their source (7.7).
 - `citations[].excerpt`: optional verbatim part an editor chose (5.8), checked as a substring
   of the verified excerpt. `citations[].summary`: required for `outlet` citations (5.9).
 - Rows describing the same fact in two modules (for example A3R-EVT-0009 and A2R-EVT-0004)
@@ -201,7 +220,8 @@ person confirms Yonhap's listing. This spec changes no data.
 
 ## Write mode
 Preconditions, fail closed: research dir found; verdicts found (D1); outlet registry present
-when an `outlet` citation is planned; every planned fact confirmed in the mapping table;
+when an `outlet` citation is planned; `rights.outletExcerpts` set when an `outlet` excerpt is
+planned (`OUTLET_EXCERPT_RIGHTS`, 7.7); every planned fact confirmed in the mapping table;
 `daewoo.json` passes the validator before the run; the generated ledger block is unchanged.
 1. Build the new group object in memory. Add events, transitions, sources, citations,
    cross-checks and gap hints; never edit a record without `research` provenance.
@@ -236,7 +256,7 @@ offender and exits 1. Node built-ins only; it never edits `.gitignore`.
 | guard-kiro-gitignore (PostFileSave) | `npm run check:gitignore` | missing | this spec (no other task has it) |
 | validate-research-ingest (PostFileSave) | `npm run validate:research` | missing | this spec |
 | public-file-guard (PostFileCreate, PostFileSave) | `npm run check:public` | missing | this spec |
-| MCP server `lineage-archive` | `scripts/mcp/lineage-mcp.ts` | missing | no spec yet; logged as missing |
+| MCP server `lineage-archive` | `scripts/mcp/lineage-mcp.ts` | missing | spec 05 (starts after these tasks are approved); removed from `mcp.json` before submission if not built by 2026-11-30 |
 
 A last task opens Kiro at `atlas-lineage/`, fires each entry once and logs the outcome in
 `docs/DEVLOG.md` before the Devpost text names it.
@@ -267,13 +287,17 @@ A last task opens Kiro at `atlas-lineage/`, fires each entry once and logs the o
   sources".
 - The `lib/types.ts` comment "One Seoul Economic Daily article" changes with the type update.
 
-## Decisions in this design (for approval)
-1. Outlet registry `data/verification/publishers.json`: outlet names and listing only, built
-   from the person-filled table.
+## Decisions in this design (approved 2026-11-23)
+1. Outlet registry `data/verification/publishers.json`: outlet names, listing and official-source
+   acceptance only, built from the person-filled table.
 2. Mapping table `data/ingest/daewoo-map.json`: a fact needs `confirmedAt` from a person.
-3. Review verdict format above, shared with Bill X-Ray (`row_id` plus three verdict codes).
+3. Review verdict format above, used by ATLAS Lineage and Bill X-Ray (`row_id` plus three
+   verdict codes).
 4. A person's re-checks in `data/verification/human-checks.json`, without names.
 5. Yonhap stories carried on sedaily.com count as Yonhap articles. No data changes; the
    validator flags them until Yonhap's listing is confirmed.
-6. Exchange disclosures (KRX KIND) and company documents stay `official-other`: not accepted
-   unless a person marks the body accepted. Three events wait only on this.
+6. KRX KIND filings and other government agencies' legally required records are accepted
+   per row in the confirmation table; company-site copies and press releases are not. On
+   2026-11-23: 9 KRX KIND filings `인정`, 9 other official sources `불인정`. No accepted
+   filing has a verified excerpt yet, so the preview's 가 count is unchanged.
+7. Other outlets' excerpts are written only after `rights.outletExcerpts` is set (7.7).

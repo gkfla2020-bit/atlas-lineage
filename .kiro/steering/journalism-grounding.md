@@ -16,12 +16,18 @@ Accepted sources (decided by the product owner on 2026-11-23):
   the original outlet's article; a wire story carried by another outlet counts as the wire
   service's. A person confirms whether an outlet is listed. Until then the outlet is
   "확인 필요" and supports no claim. Never guess an outlet's listing.
-- **Official records** of the Korea Fair Trade Commission (KFTC), DART, the courts and the
-  Official Gazette.
+- **Official records**: disclosures, public notices, judgments and resolutions that the
+  Korea Exchange (KRX KIND) or a government agency publishes as required by law, including
+  the records of the Korea Fair Trade Commission (KFTC), DART, the courts and the Official
+  Gazette. Press releases and promotional material of companies and public institutions are
+  not official records, and neither is a filing copied to a company's own website (the same
+  filing on DART or KRX KIND is). Official sources other than the KFTC, DART, the courts and
+  the Official Gazette count only after a person marks them accepted under this rule.
 
 Everything else (outlets not listed in BigKinds, foreign media, blogs, wikis,
-encyclopedias, company pages, memory) is used only for date cross-checks (`crossChecks`)
-and as search hints in a gap note. It is never cited as the source of a claim.
+encyclopedias, company pages and press releases, memory) is used only for date cross-checks
+(`crossChecks`) and as search hints in a gap note. It is never cited as the source of a
+claim.
 
 - A source record is: `title`, `publisher`, `publishedAt` (YYYY-MM-DD, KST), `url` (https),
   `excerpt` (verbatim, copied from the body, within the limits below), `lang`, and `kind`
