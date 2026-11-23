@@ -1,0 +1,170 @@
+# Tasks: 05 Teammate Port
+
+**Status:** Draft, awaiting the product owner's approval.
+
+Design: `design.md` (draft). Order: 0 → 6 can run once the spec is approved; 7 waits for the
+answer to open question 1; 8 follows 6; 9 needs a verification run or a person; 10 needs its
+own approval; 11 comes last. No task fetches, merges or cherry-picks from the teammate
+repository, no task pushes or deploys, and no task edits the source clone.
+
+Every task that copies a file (marked **port**) commits with the author set in the process
+environment: `GIT_AUTHOR_NAME` = `gkfla2020-bit`, `GIT_AUTHOR_EMAIL` = the noreply address built
+from id 248151274 and the host `users.noreply.github.com`, `GIT_AUTHOR_DATE` = the time of the
+commit. The committer stays this repository's identity; `git config` is never run. The commit
+message names the teammate commits at `a78df27` that last changed the files. Every
+**adaptation** task commits with this repository's own identity. Before each commit the
+exclusion scan prints 0 and `npm run check:public` exits 0.
+
+- [ ] 0. Preparation (no file from the source clone enters)
+  - [ ] 0.1 Build the exclusion list outside this repository from the source clone and the
+    private inventory report (Requirement 4.5); print only counts when it runs
+  - [ ] 0.2 Write the commit helper that sets the author variables and refuses to run when
+    `git config` would be touched or the scan count is above 0 (kept outside the repository)
+  - [ ] 0.3 Read the teammate's private-folder expression locally and add every pattern that
+    `check:public` lacks to its private list outside the repository (never into a file here)
+  - [ ] 0.4 Checkpoint with the product owner: approval of this spec and answers to open
+    questions 1 to 16, or acceptance of the defaults
+  - _Requirements: 1.1–1.4, 2.1–2.3, 4.5, 15.3_
+- [ ] 1. Text and grid layer
+  - [ ] 1.1 **Port** `lib/text/cp949.ts`, `lib/terminal/grid.ts`, `ansi.ts`, `format.ts`,
+    `parser.ts` and the tests `cp949`, `grid`, `ansi`, `parser` (no `.snap` file)
+  - [ ] 1.2 **Port** the merge of `lib/text/width.ts`: existing `displayWidth()` callers keep
+    working; record each kept difference in the commit message
+  - [ ] 1.3 Adaptation: regenerate `grid` and `ansi` snapshots; read the diff before committing
+  - [ ] 1.4 Run `npm run typecheck`, `npm test`, `npm run check:public`; one DEVLOG line
+  - _Requirements: 3.1, 5.1, 5.3, 5.5, 14.1, 14.3_
+- [ ] 2. Archive layer and the US cut
+  - [ ] 2.1 **Port** `lib/archive/archive-types.ts`, `repo.ts`, `summary.ts`
+  - [ ] 2.2 Adaptation: keep only the public types in `archive-types.ts`; delete the private
+    archive, roster and review types and the code that reads them
+  - [ ] 2.3 Adaptation: cut every `data/global/` import, the US summary and the ticker and CIK
+    lookup (design, "The US paths"); confirm no import of `data/global/` remains
+  - [ ] 2.4 Adaptation: add `citationsOf()` to `lib/archive/load.ts` and read it where the
+    teammate read `event.sources`; add `verificationFor()` with records passed in
+  - [ ] 2.5 Write property test for **P4** (derived view equals `sourceArticle` plus
+    `additionalSources`; no excerpt on a wire story or another outlet's citation)
+  - [ ] 2.6 Check that `data/groups/daewoo.json` is byte-identical to its content before the
+    port (`git diff --exit-code -- data/groups/daewoo.json`)
+  - [ ] 2.7 Run the group checks; one DEVLOG line
+  - _Requirements: 3.1, 6.3, 6.4, 6.8, 6.9, 7.1–7.6, 8.1–8.5, 14.10, 17.1, 17.2_
+- [ ] 3. Terminal core and the 2400 bps terminal
+  - [ ] 3.1 **Port** `lib/terminal/commands.ts`, `navigation.ts`, `session.ts`, `stream.ts`,
+    `keys.ts`, `vt.ts`
+  - [ ] 3.2 **Port** the merge of `lib/terminal/engine.ts` and `lib/mock/archivist.ts`: keep the
+    "Archive summary" label and the 2026-11-23 wording; list any dropped command in the message
+  - [ ] 3.3 Write a test that every command and alias of Requirement 9.2 still answers, and run
+    it before and after the merge
+  - [ ] 3.4 **Port** the tests `stream`, `ksc5601-boundary`, `perf`, `perf-measure` and `helpers`;
+    replace the private fixture with a small public fixture of invented companies (no `FIX-` id
+    copied from the teammate's fixture)
+  - [ ] 3.5 **Port** the five snapshot tests; make `whois-lineage` read dates from the data;
+    regenerate all snapshots and read each diff (Requirement 14.3, 14.4)
+  - [ ] 3.6 Write the test of Requirement 14.5: the 15 events that cite `sed-10444915` show
+    "Archive summary" and no excerpt label
+  - [ ] 3.7 Adaptation: `TRACE 37` and `TRACE 41` answer "This information is not recorded in the
+    archive."; remove the verdict display from `WHOIS` and `LINEAGE`
+  - [ ] 3.8 Adaptation: the evidence labels of Requirement 7 in `SOURCE`, `WHOIS` and `LINEAGE`
+  - [ ] 3.9 Run the group checks, including `perf` (300 ms); one DEVLOG line
+  - _Requirements: 3.3, 5.3, 7.1–7.6, 9.1–9.7, 14.1, 14.3–14.5_
+- [ ] 4. BBS
+  - [ ] 4.1 **Port** `server/bbs/connection.ts`, `index.ts`, `ssh.ts`, `telnet.ts`
+  - [ ] 4.2 **Port** `tests/bbs/server.test.ts`, `transport.test.ts`, `vt-screen.ts`
+  - [ ] 4.3 Adaptation: cut the private archive attachment and the `ATLAS_PRIVATE_DIR` option from
+    `index.ts`; keep the loopback default
+  - [ ] 4.4 Run `npm run bbs` and connect with the system `ssh` client and a raw TCP client on
+    `127.0.0.1`; note the result in `docs/DEVLOG.md` (the transcript file waits for task 11)
+  - [ ] 4.5 Run the group checks; one DEVLOG line
+  - _Requirements: 3.1, 4.8, 5.2, 11.3, 11.4, 14.1, 14.7_
+- [ ] 5. BBS hardening
+  - [ ] 5.1 Read the installed `ssh2` 1.17.0 and `@types/ssh2` 1.15.6 for the pre-authentication
+    hook point and for a handshake timeout option; write the finding into the DEVLOG line
+  - [ ] 5.2 `server/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
+    sliding minute and the fixed table (design, "New: `server/bbs/limits.ts`")
+  - [ ] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line
+  - [ ] 5.4 Time to reach the shell, the cap on connections before the shell, the total session
+    timer
+  - [ ] 5.5 Root guard in `index.ts` (`process.getuid?.() === 0` prints one line, exit 1)
+  - [ ] 5.6 Remove every place that prints an error text from a socket; handle errors silently;
+    cap the telnet subnegotiation buffer and test an over-long one (Requirement 11.6)
+  - [ ] 5.7 Tests with a real `ssh2` client: `exec`, subsystem (SFTP), `direct-tcpip`,
+    `tcpip-forward`, a global request, agent and X11 each refused; the `shell` request opens no
+    process
+  - [ ] 5.8 Tests for the root guard (injected user id), the global and per-address limits, the
+    pre-shell timeout and the total session time (injected clock)
+  - [ ] 5.9 Write property tests for **P2** (limits) and **P3** (sliding minute)
+  - [ ] 5.10 Write the test of **P5**: no console, stdout, stderr or file write holds a client
+    address during connect, refusal, close and error; the only file written is the host key
+  - [ ] 5.11 Checkpoint with the product owner: confirm or change the default numbers (OQ 5),
+    and write the numbers to `docs/DEVLOG.md`
+  - _Requirements: 11.1–11.6, 12.1–12.9, 14.8, 14.9_
+- [ ] 6. Scripts, validator and MCP server
+  - [ ] 6.1 **Port** `scripts/check-i18n.ts` (spec 02 task 8.1), `scripts/check-gitignore.mjs`,
+    `scripts/hooks/guard-gitignore.mjs`, `scripts/lib/kiro-ignore.mjs` (spec 04 task 8.2)
+  - [ ] 6.2 **Port** `scripts/validate-data.ts` and `tests/data/validate.test.ts`, then adapt
+    them to Requirement 15.1 (spec 02 task 3.2): other-outlet excerpt is an error, excerpt limits,
+    our sentence required, references resolve; no `verified`, `sources[]`, hash, US or private
+    check
+  - [ ] 6.3 Write property test for spec 02 **Property 3** against the adapted validator (a
+    citation is accepted if and only if the rule of `journalism-grounding.md` rule 1 holds)
+  - [ ] 6.4 `npm install --save-exact @modelcontextprotocol/sdk@1.32.2 zod@4.6.7 --save-dev`;
+    list the lockfile change in the commit message; read `npm audit` and `npm ls` and report them
+    without fixing
+  - [ ] 6.5 **Port** `scripts/mcp/lineage-mcp.ts` and `tests/tools/mcp.test.ts`; adaptation: no
+    `data/global/` import, `validate_lineage` calls the adapted validator and returns counts and
+    issue codes only
+  - [ ] 6.6 Update `.kiro/settings/mcp.json`: `run_terminal_command` in `autoApprove` if OQ 11
+    allows; start the server once with the Kiro configuration and call each tool once
+  - [ ] 6.7 Run the group checks; one DEVLOG line
+  - _Requirements: 3.2, 3.4, 13.1–13.8, 14.1, 15.1–15.5_
+- [ ] 7. Web terminal renderer (needs the answer to open question 1)
+  - [ ] 7.1 IF canvas: amend `tech.md`, `product.md` and spec 01 design D1 and D2 with the
+    product owner's approval, then **port** `lib/terminal/render.ts` and the merge of
+    `components/Terminal1998.tsx`, `components/App.tsx`, `app/layout.tsx` and the terminal rules
+    of `app/globals.css`; cut the dashboard and morph parts; remove `@xterm/*`
+  - [ ] 7.2 IF xterm.js stays: feed the ported VT renderer's bytes to xterm.js, keep the packages
+    and skip the render test
+  - [ ] 7.3 Keep the CRT overlay, the keyboard use and the screen-reader mode of
+    `retro-ux-accessibility.md`; measure phone width (360 px) with the page open and read a
+    screenshot of each state
+  - [ ] 7.4 **Port** the tests `render` (canvas only); run the group checks and `npm run build`
+  - _Requirements: 3.3, 10.1–10.4, 13.5_
+- [ ] 8. Specs, hooks and steering
+  - [ ] 8.1 Add to `.kiro/specs/01-terminal-resurrection/` the addendum of Requirement 16.1 and
+    the ported tasks of 16.2, edited as the design says, with a status line
+  - [ ] 8.2 **Port** `.kiro/hooks/test-terminal-transports.json`; keep `validate-lineage-json.json`;
+    do not port the two hooks of Requirement 16.4
+  - [ ] 8.3 In a Kiro session opened at this repository's root, fire each hook entry once
+    (eight entries in six files after this port) and log the outcome in `docs/DEVLOG.md`; this
+    closes spec 04 tasks 8.2 and 8.3 only for the entries that were seen to run
+  - [ ] 8.4 Write the list of each steering difference of OQ 12 into `docs/DEVLOG.md` as
+    "not ported", with the product owner's answer
+  - _Requirements: 15.6, 16.1–16.6_
+- [ ] 9. Data candidates (needs a match check)
+  - [ ] 9.1 For each of the six English-edition sources of Requirement 6.1, open the page and
+    find the quote word for word; record the result (match or not) in
+    `data/verification/sources.json` through `verify:sources` (spec 02 task 2.4) or by a
+    person's check
+  - [ ] 9.2 For each match within 30 words, propose the citation that receives it; the product
+    owner approves the line before `daewoo.json` changes
+  - [ ] 9.3 Run `npm run validate:data`; one DEVLOG line with the affected ids
+  - _Requirements: 6.1, 6.8_
+- [ ] 10. `meta.editor` (needs the product owner's approval)
+  - [ ] 10.1 Propose the new `meta.editor` text and the removal of the mentions of Aside in the
+    source ledger; wait for approval
+  - [ ] 10.2 Apply it in one adaptation commit; one DEVLOG line
+  - _Requirements: 6.7, 6.8_
+- [ ] 11. Documents after the port
+  - [ ] 11.1 Rewrite `docs/KIRO_USAGE.md` sections 2, 4, 5 and 8 and its pre-publication text
+    from what the repository then shows; where it does not show how a file was written, say so
+  - [ ] 11.2 Fix every README and `docs/KIRO_USAGE.md` line that says no automated tests exist or
+    that no SSH or telnet server exists
+  - [ ] 11.3 Rewrite spec 04 requirement 10.1 so it says that `scripts/check-public-files.mjs`
+    also checks file contents; update requirement 11.2 and the hook count
+  - [ ] 11.4 Update the `docs/DEVLOG.md` line on the MCP server; add the port decisions
+  - [ ] 11.5 Write `docs/DEMO.md` from a run of `npm run bbs` here (the teammate's file is not
+    ported)
+  - [ ] 11.6 Final run: `npm run typecheck`, `npm test`, `npm run build`, `npm run validate:data`,
+    `npm run check:i18n`, `npm run check:public`, `git diff --check`, `git status`; and check
+    with `git log --format` that every port commit has the teammate as author and this
+    repository's identity as committer
+  - _Requirements: 2.5, 5.5, 18.1–18.4_
