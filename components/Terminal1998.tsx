@@ -2,8 +2,10 @@
 
 /**
  * 1998 단말기 화면. 80×25 문자 그리드(lib/terminal/grid.ts)를 canvas에 직접 그린다.
- * 화면 상태·입력 편집·명령 실행은 모두 TerminalSession이 맡고, 이 컴포넌트는 키 입력을 넘기고
- * 셀을 그리기만 한다. 명령은 동기로 실행되며 스피너나 기다림 표시는 없다.
+ * - 화면 상태·입력 편집·명령 실행·쪽 넘기기·번호 선택은 TerminalSession이 맡는다.
+ * - 명령 조회는 바로 끝나고, 결과 글자는 2400bps(초당 240자)로 흘러나온다(전송 연출).
+ *   오른쪽 위 [FAST] 또는 F2로 즉시 끄고, 출력 중 아무 키나 누르면 남은 글자가 바로 다 나온다.
+ *   고른 속도는 localStorage에 기억한다. 스피너는 없다.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
@@ -12,9 +14,9 @@ import { createRepo } from '@/lib/archive/repo';
 import { daewoo } from '@/lib/archive/load';
 import { todayKst } from '@/lib/lineage/dates';
 import { COLS, ROWS } from '@/lib/terminal/grid';
-import { writeAnsi } from '@/lib/terminal/ansi';
 import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
-import { TerminalSession } from '@/lib/terminal/session';
+import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
+import { charsDue, readSpeed, writeSpeed } from '@/lib/terminal/stream';
 import type { Effect } from '@/lib/terminal/engine';
 
 interface Props {
@@ -26,23 +28,24 @@ interface Props {
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
   onPhosphor: (p: Theme) => void;
-  onModern: () => void;
+  onModern: (snapshot?: GridSnapshot) => void;
   onFilm: (eventId: string) => void;
+}
+
+/** TO 2026 모핑용: 지금 화면에 보이는 글자 칸의 화면 좌표. */
+export interface GridSnapshot {
+  rect: { left: number; top: number; width: number; height: number };
+  cellW: number;
+  cellH: number;
+  glyphs: { x: number; y: number; ch: string }[];
+  theme: Theme;
 }
 
 const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas, "Malgun Gothic", monospace';
 const LINE = 1.2;
+const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
-const CHIPS = [
-  'HELP',
-  'TRACE 37',
-  'TRACE 41',
-  'WHOIS 대우조선해양',
-  'LINEAGE 대우중공업',
-  'SOURCE sed-10099961',
-  'TRACE 9999',
-  'TO 2026',
-];
+const CHIPS = ['GO MAIN', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
 
 async function fetchPrivate(): Promise<PrivateArchive | null> {
   try {
@@ -66,7 +69,13 @@ export default function Terminal1998(props: Props) {
   const metrics = useRef({ cellW: 9, cellH: 18, baseline: 14, font: 15 });
   const glyphWidths = useRef(new Map<string, number>());
   const narrowRef = useRef(false);
+  const dirty = useRef(true);
+  const drained = useRef<(() => void)[]>([]);
+  const skipWait = useRef<() => void>(() => {});
+  const bootingRef = useRef(true);
   const [booted, setBooted] = useState(false);
+  const [fast, setFastState] = useState(false);
+  const [streaming, setStreaming] = useState(false);
   const [live, setLive] = useState('');
   const [privateOn, setPrivateOn] = useState(false);
   const [online, setOnline] = useState(0);
@@ -79,7 +88,7 @@ export default function Terminal1998(props: Props) {
     if (!ctx) return;
     const m = metrics.current;
     const g = s.grid;
-    const cursor = g.viewOffset === 0 && blinkOn.current && g.col < COLS ? { row: g.row, col: g.col } : null;
+    const cursor = g.viewOffset === 0 && blinkOn.current && g.col < COLS && !s.busy ? { row: g.row, col: g.col } : null;
     const ops = cellsToDrawOps(g.visibleRows(), propsRef.current.phosphor, m, cursor);
     ctx.textBaseline = 'alphabetic';
     ctx.font = `${m.font}px ${FONT}`;
@@ -113,16 +122,16 @@ export default function Terminal1998(props: Props) {
         ctx.fillRect(o.x, o.y, o.w, 1);
       }
     }
-    // 좁은 화면(가로 스크롤)에서는 커서가 보이도록 가로 위치를 맞춘다.
     const box = boxRef.current;
     if (narrowRef.current && box && g.viewOffset === 0) {
       const cx = Math.min(g.col, COLS - 1) * m.cellW;
       if (cx < box.scrollLeft) box.scrollLeft = Math.max(0, cx - 4 * m.cellW);
       else if (cx + 2 * m.cellW > box.scrollLeft + box.clientWidth) box.scrollLeft = cx + 4 * m.cellW - box.clientWidth;
     }
+    dirty.current = false;
   }, []);
 
-  /** 상자 크기에 맞춰 80×25가 들어가는 글자 크기를 고른다. */
+  /** 상자 크기에 맞춰 80×25가 들어가는 글자 크기를 고른다(정수 픽셀 칸). */
   const layout = useCallback(() => {
     const cv = canvasRef.current;
     const box = boxRef.current;
@@ -133,12 +142,9 @@ export default function Terminal1998(props: Props) {
     const bh = Math.max(150, box.clientHeight);
     ctx.font = `100px ${FONT}`;
     const ratio = ctx.measureText('M').width / 100 || 0.6;
-    // 칸 크기를 정수 픽셀로 맞춘다. 소수점 칸은 반전 줄에 세로 이음매를 만든다.
-    // 좁은 화면에서도 칸 폭은 6px(글자 약 10px) 밑으로 줄이지 않고 가로 스크롤로 보여 준다.
     const narrow = window.innerWidth < 720;
     narrowRef.current = narrow;
     const fitW = Math.floor(bw / COLS);
-    // 높이에 맞는 칸 폭: 칸 높이 = (칸 폭 / ratio) × LINE ≤ bh / ROWS
     const fitH = Math.floor((bh * ratio) / (ROWS * LINE));
     const cellW = narrow ? Math.max(6, fitW) : Math.max(5, Math.min(fitW, fitH));
     const font = Math.round((cellW / ratio) * 10) / 10;
@@ -154,59 +160,109 @@ export default function Terminal1998(props: Props) {
     draw();
   }, [draw]);
 
-  const applyEffects = useCallback(
-    (effects: Effect[]) => {
+  /** 출력이 다 나올 때까지 기다린다(FAST면 바로). */
+  const whenDrained = useCallback(
+    () =>
+      new Promise<void>((res) => {
+        const s = sessionRef.current;
+        if (!s || !s.busy) return res();
+        drained.current.push(res);
+      }),
+    [],
+  );
+
+  const setSpeed = useCallback((nextFast: boolean) => {
+    const s = sessionRef.current;
+    setFastState(nextFast);
+    writeSpeed(window.localStorage, nextFast ? 'fast' : '2400');
+    if (s) {
+      s.setFast(nextFast);
+      dirty.current = true;
+    }
+    if (nextFast) skipWait.current();
+  }, []);
+
+  /** 출력 중 키: 남은 글자를 바로 다 쓴다(이번 출력만, 속도 설정은 그대로). */
+  const skip = useCallback(() => {
+    const s = sessionRef.current;
+    if (!s) return;
+    s.flushAll();
+    skipWait.current();
+    dirty.current = true;
+  }, []);
+
+  const snapshot = useCallback((): GridSnapshot | undefined => {
+    const s = sessionRef.current;
+    const cv = canvasRef.current;
+    if (!s || !cv) return undefined;
+    const r = cv.getBoundingClientRect();
+    const m = metrics.current;
+    const glyphs: GridSnapshot['glyphs'] = [];
+    s.grid.visibleRows().forEach((row, y) =>
+      row.forEach((c, x) => {
+        if (!c.wideTail && c.ch.trim()) glyphs.push({ x, y, ch: c.ch });
+      }),
+    );
+    return { rect: { left: r.left, top: r.top, width: r.width, height: r.height }, cellW: m.cellW, cellH: m.cellH, glyphs, theme: propsRef.current.phosphor };
+  }, []);
+
+  const finish = useCallback(
+    async (r: SubmitResult) => {
+      await whenDrained();
+      setLive(r.text);
       const p = propsRef.current;
-      for (const e of effects) {
+      for (const e of r.effects as Effect[]) {
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
         if (e.type === 'crt') p.onCrt(e.on);
         if (e.type === 'microfilm') p.onFilm(e.eventId);
-        if (e.type === 'mode') p.onModern();
+        if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
+        if (e.type === 'mode') p.onModern(snapshot());
         if (e.type === 'bye') {
           const s = sessionRef.current;
           if (s) {
             s.grid.clear();
             s.boot(todayKst());
+            dirty.current = true;
           }
         }
       }
     },
-    [],
+    [setSpeed, snapshot, whenDrained],
   );
 
   const submit = useCallback(() => {
     const s = sessionRef.current;
     if (!s) return;
     const r = s.submit();
-    setLive(r.text);
-    draw();
-    applyEffects(r.effects);
-  }, [applyEffects, draw]);
+    dirty.current = true;
+    void finish(r);
+  }, [finish]);
 
   const runChip = useCallback(
     (cmd: string) => {
       const s = sessionRef.current;
-      if (!s) return;
-      const r = s.run(cmd);
-      setLive(r.text);
-      draw();
-      applyEffects(r.effects);
+      if (!s || bootingRef.current) return;
+      const r = s.enter(cmd);
+      dirty.current = true;
+      void finish(r);
       inputRef.current?.focus();
     },
-    [applyEffects, draw],
+    [finish],
   );
 
-  // 세션 만들기 + 접속 장면(1초 이내, 아무 키나 누르면 건너뜀)
+  // 세션 + 접속 장면(ATZ → OK → ATDT 1998 → CONNECT 2400) + 주메뉴
   useEffect(() => {
-    const s = new TerminalSession({ lang: propsRef.current.lang });
+    const startFast = readSpeed(window.localStorage) === 'fast';
+    setFastState(startFast);
+    const s = new TerminalSession({ lang: propsRef.current.lang, fast: startFast });
     sessionRef.current = s;
     let cancelled = false;
-    let skip: () => void = () => {};
     const wait = (ms: number) =>
       new Promise<void>((res) => {
+        if (s.fast) return res();
         const id = window.setTimeout(res, ms);
-        skip = () => {
+        skipWait.current = () => {
           window.clearTimeout(id);
           res();
         };
@@ -214,48 +270,84 @@ export default function Terminal1998(props: Props) {
     const priv = fetchPrivate();
     layout();
     (async () => {
-      writeAnsi(s.grid, '> ATDT 1998');
-      s.grid.newline();
-      draw();
-      const data = await Promise.race([priv, wait(400).then(() => null)]);
+      for (const h of HANDSHAKE) {
+        s.print([h.text.startsWith('CONNECT') ? `\x1b[1m${h.text}\x1b[22m` : h.text]);
+        dirty.current = true;
+        await whenDrained();
+        if (cancelled) return;
+        await wait(h.wait);
+        if (cancelled) return;
+      }
+      s.print(['']);
+      const data = await Promise.race([priv, new Promise<null>((r) => window.setTimeout(() => r(null), s.fast ? 300 : 0))]);
       if (cancelled) return;
       if (data) {
         s.repo = createRepo(daewoo, data);
         setPrivateOn(true);
       }
-      writeAnsi(s.grid, '\x1b[1mCONNECT 9600\x1b[22m');
-      s.grid.newline();
-      s.grid.newline();
-      draw();
-      await wait(250);
-      if (cancelled) return;
-      if (!s.repo) {
-        const late = await Promise.race([priv, Promise.resolve(null)]);
-        if (late) {
+      s.lang = propsRef.current.lang;
+      s.boot(todayKst());
+      dirty.current = true;
+      bootingRef.current = false;
+      setBooted(true);
+      inputRef.current?.focus();
+      if (!data) {
+        const late = await priv;
+        if (late && !cancelled) {
           s.repo = createRepo(daewoo, late);
           setPrivateOn(true);
         }
       }
-      s.lang = propsRef.current.lang;
-      s.boot(todayKst());
-      draw();
-      setBooted(true);
-      inputRef.current?.focus();
     })();
-    (window as unknown as { __skipBoot?: () => void }).__skipBoot = () => skip();
     return () => {
       cancelled = true;
+      skipWait.current();
       sessionRef.current = null;
     };
-  }, [draw, layout]);
+  }, [layout, whenDrained]);
+
+  // 전송 루프: 프레임마다 지난 시간만큼 글자를 꺼내 쓴다.
+  useEffect(() => {
+    let raf = 0;
+    let last = performance.now();
+    let carry = 0;
+    let wasBusy = false;
+    const tick = (now: number) => {
+      const s = sessionRef.current;
+      const dt = now - last;
+      last = now;
+      if (s && s.busy) {
+        const d = charsDue(dt, CPS, carry);
+        carry = d.carry;
+        if (d.n > 0) {
+          s.pump(d.n);
+          dirty.current = true;
+        }
+      } else carry = 0;
+      const busy = !!s?.busy;
+      if (busy !== wasBusy) {
+        wasBusy = busy;
+        setStreaming(busy);
+      }
+      if (!busy && drained.current.length) {
+        const list = drained.current;
+        drained.current = [];
+        list.forEach((f) => f());
+      }
+      if (dirty.current) draw();
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [draw]);
 
   useEffect(() => {
     if (sessionRef.current) sessionRef.current.lang = lang;
   }, [lang]);
 
   useEffect(() => {
-    draw();
-  }, [phosphor, draw]);
+    dirty.current = true;
+  }, [phosphor]);
 
   useEffect(() => {
     const onResize = () => layout();
@@ -265,7 +357,7 @@ export default function Terminal1998(props: Props) {
       ? 0
       : window.setInterval(() => {
           blinkOn.current = !blinkOn.current;
-          draw();
+          dirty.current = true;
         }, 530);
     const clock = window.setInterval(() => setOnline((x) => x + 1), 1000);
     return () => {
@@ -273,7 +365,18 @@ export default function Terminal1998(props: Props) {
       if (blink) window.clearInterval(blink);
       window.clearInterval(clock);
     };
-  }, [draw, layout]);
+  }, [layout]);
+
+  // F2: 어디서 눌러도 속도 전환(터미널이 보일 때)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'F2' || !propsRef.current.visible) return;
+      e.preventDefault();
+      setSpeed(!(sessionRef.current?.fast ?? false));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [setSpeed]);
 
   useEffect(() => {
     if (!visible) return;
@@ -286,10 +389,18 @@ export default function Terminal1998(props: Props) {
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     const s = sessionRef.current;
-    if (!s) return;
-    if (!booted) {
-      (window as unknown as { __skipBoot?: () => void }).__skipBoot?.();
+    if (!s || e.key === 'F2') return;
+    // 접속 장면·출력 중: 아무 키 = 남은 글자 바로 쓰기
+    if (bootingRef.current || s.busy) {
+      skip();
       e.preventDefault();
+      return;
+    }
+    if (s.pager && PAGER_CODES.has(e.code)) {
+      const k = e.code === 'KeyN' ? 'n' : e.code === 'KeyP' ? 'p' : e.code === 'KeyQ' ? 'q' : e.code === 'Space' ? ' ' : e.code === 'NumpadEnter' ? 'Enter' : e.code;
+      s.key(k);
+      e.preventDefault();
+      dirty.current = true;
       return;
     }
     if (composing.current || e.nativeEvent.isComposing) return;
@@ -304,21 +415,21 @@ export default function Terminal1998(props: Props) {
     else if (k === 'l' && e.ctrlKey) {
       s.grid.clear();
       s.prompt();
-    }
-    else handled = false;
+      s.flushAll();
+    } else handled = false;
     if (handled) {
       e.preventDefault();
       blinkOn.current = true;
-      draw();
+      dirty.current = true;
     }
   };
 
   const takeText = (text: string) => {
     const s = sessionRef.current;
-    if (!s || !booted || !text) return;
+    if (!s || bootingRef.current || !text) return;
     s.type(text);
     blinkOn.current = true;
-    draw();
+    dirty.current = true;
   };
 
   const onInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
@@ -336,13 +447,34 @@ export default function Terminal1998(props: Props) {
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
       <div className="bezel">
+        <div className="bezel-head">
+          <span className="bezel-title" lang="en">
+            1998 Korea pre-DART Dial-up Terminal
+          </span>
+          <div className="speed" role="group" aria-label={ko ? '전송 속도' : 'Line speed'}>
+            {streaming && !fast && (
+              <button type="button" className="speed-skip" onClick={skip} title={ko ? '이번 출력 바로 다 보기 (아무 키)' : 'Show the rest now (any key)'}>
+                SKIP ▸▸
+              </button>
+            )}
+            <button type="button" className={`speed-opt ${!fast ? 'on' : ''}`} aria-pressed={!fast} onClick={() => setSpeed(false)}>
+              2400 BPS
+            </button>
+            <button type="button" className={`speed-opt ${fast ? 'on' : ''}`} aria-pressed={fast} onClick={() => setSpeed(true)}>
+              FAST ▸▸
+            </button>
+            <kbd className="speed-key" title={ko ? 'F2로 전환' : 'Press F2 to toggle'}>
+              F2
+            </kbd>
+          </div>
+        </div>
         <div className="screen" onClick={() => inputRef.current?.focus()}>
           <div
             ref={boxRef}
             className="grid-host"
             onWheel={(e) => {
               sessionRef.current?.grid.scrollView(e.deltaY < 0 ? 3 : -3);
-              draw();
+              dirty.current = true;
             }}
           >
             <canvas ref={canvasRef} className="grid-canvas" role="img" aria-label={ko ? '80×25 문자 단말기 화면' : '80×25 character terminal screen'} />
@@ -376,22 +508,15 @@ export default function Terminal1998(props: Props) {
       </div>
 
       <div className="term-status">
-        <span className="st-cell inv">F1 HELP</span>
-        <span className="st-cell">9600 BPS</span>
+        <span className="st-cell inv">GO MAIN</span>
+        <span className="st-cell">{fast ? 'FAST' : '2400 BPS'}</span>
         <span className="st-cell">GUEST</span>
         <span className="st-cell">
           {ko ? '접속' : 'ONLINE'} {hh}:{mm}:{ss}
         </span>
         <span className="st-cell grow">
-          {privateOn
-            ? ko
-              ? '비공개 아카이브 연결됨 (로컬 전용)'
-              : 'Private archive connected (local only)'
-            : ko
-              ? '공개 데이터만'
-              : 'Public data only'}
-          {' · PgUp/PgDn '}
-          {ko ? '스크롤백' : 'scrollback'}
+          {privateOn ? (ko ? '비공개 아카이브 연결됨 (로컬 전용)' : 'Private archive connected (local only)') : ko ? '공개 데이터만' : 'Public data only'}
+          {ko ? ' · 번호 선택 · [N]다음 [P]이전 [Q]그만' : ' · type a number · [N]ext [P]rev [Q]uit'}
         </span>
       </div>
 

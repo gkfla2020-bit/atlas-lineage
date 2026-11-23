@@ -315,13 +315,24 @@ export class TerminalSession {
     return { command, ran, effects: out.effects, ms, text: out.lines.map(stripAnsi).join('\n'), pages };
   }
 
-  /** 입력 + 실행 + 출력 모두 쓰기(테스트·빠른 명령 버튼용). */
-  run(line: string): SubmitResult {
+  /** 줄을 출력 대기열에 넣는다(접속 장면 등). FAST면 바로 쓴다. */
+  print(lines: string[]): void {
+    this.enqueueLines(lines);
+    if (this.fast) this.flushAll();
+  }
+
+  /** 입력 + 실행. 출력은 지금 속도(2400bps 또는 FAST)대로 나온다(빠른 명령 버튼용). */
+  enter(line: string): SubmitResult {
     if (this.busy) this.flushAll();
     if (this.pager) this.closePager();
     this.replaceInput('');
     this.type(line);
-    const r = this.submit();
+    return this.submit();
+  }
+
+  /** 입력 + 실행 + 출력 모두 쓰기(테스트용). */
+  run(line: string): SubmitResult {
+    const r = this.enter(line);
     this.flushAll();
     return r;
   }

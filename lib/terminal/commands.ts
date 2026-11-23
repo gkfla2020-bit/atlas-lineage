@@ -109,9 +109,10 @@ export function traceCount(n: number | null, raw: string, repo: ArchiveRepo, lan
     }
     out.push(...para(L({ en: roster.basis.order_note_en, ko: roster.basis.order_note_ko }, lang), cols, '  '));
     out.push('');
-    const nameW = 24;
-    const indW = 10;
-    const disW = 14;
+    // 영어 'UNVERIFIED'(10자)와 'sold/acquired'(13자)가 칸을 넘지 않게: 2+5+22+12+15+상태(≤19) = 75칸
+    const nameW = 22;
+    const indW = 12;
+    const disW = 15;
     out.push(
       A.u(
         `  ${padEndToWidth(t(lang, 'NO', '순번'), 5)}${padEndToWidth(t(lang, 'COMPANY', '회사'), nameW)}${padEndToWidth(t(lang, 'INDUSTRY', '업종'), indW)}${padEndToWidth(t(lang, 'BREAKUP', '해체 방식'), disW)}${t(lang, 'STATUS', '상태')}`,
