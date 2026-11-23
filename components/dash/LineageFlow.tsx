@@ -15,6 +15,7 @@ import {
   ReactFlow,
   ViewportPortal,
   useReactFlow,
+  useStore,
   type Edge,
   type Node,
   type NodeProps,
@@ -70,8 +71,16 @@ function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null
   return null;
 }
 
+/** 멀리서 볼 때(축소) 글자를 화면 기준 약 12px로 유지하는 배율과, 작은 단계 이름을 숨길지 여부 */
+export function semanticZoom(zoom: number): { far: boolean; kz: number } {
+  const z = zoom > 0 ? zoom : 1;
+  return { far: z < 0.72, kz: Math.max(1, Math.min(3, 12 / (11.5 * z))) };
+}
+
 export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey }: Props) {
   const ko = lang === 'ko';
+  const zoom = useStore((st) => st.transform[2]);
+  const sz = semanticZoom(zoom);
   const path = useMemo(() => (selected ? pathFor(graph, selected) : null), [graph, selected]);
 
   const nodes: Node<LinData>[] = useMemo(
@@ -82,6 +91,8 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
         position: { x: n.x, y: n.y },
         draggable: false,
         connectable: false,
+        // 회사·묶음·결과 이름은 중간 단계 점보다 위에 그린다(축소했을 때 이름이 가려지지 않게)
+        zIndex: n.kind === 'state' || n.kind === 'branch' ? 0 : 1,
         ariaLabel: ko ? n.label.ko : n.label.en,
         data: {
           label: ko ? n.label.ko : n.label.en,
@@ -140,6 +151,8 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
       onPaneClick={() => onSelect(null)}
       proOptions={{ hideAttribution: true }}
       colorMode="dark"
+      className={sz.far ? 'lf far' : 'lf'}
+      style={{ ['--kz' as string]: sz.far ? sz.kz.toFixed(2) : '1' }}
     >
       <FitOnChange fitKey={fitKey} focus={path ? [...path.nodes].filter((id) => !id.startsWith('g:')) : null} />
       <ViewportPortal>

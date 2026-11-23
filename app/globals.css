@@ -644,3 +644,12 @@ a { color: inherit; }
 /* TO 2026 모핑 막: 맨 위에 덮고, 끝나면 사라진다 */
 .morph { position: fixed; inset: 0; z-index: 200; pointer-events: auto; cursor: pointer; }
 .morph-canvas { width: 100%; height: 100%; display: block; }
+
+/* 그래프 의미 확대: 멀리서는 회사·2026 결과 이름만 크게, 중간 단계는 점으로 */
+.lf.far .ln-state .ln-label, .lf.far .ln-branch .ln-label { display: none; }
+.lf.far .ln-state, .lf.far .ln-branch { padding: 0; min-height: 0; width: calc(10px * var(--kz)); height: calc(10px * var(--kz)); border-radius: 50%; }
+.lf.far .ln-company, .lf.far .ln-outcome, .lf.far .ln-group { max-width: calc(150px * var(--kz)); min-height: 0; padding: calc(2px * var(--kz)) calc(6px * var(--kz)); }
+.lf.far .ln-company .ln-label, .lf.far .ln-outcome .ln-label, .lf.far .ln-group .ln-label { font-size: calc(11.5px * var(--kz)); }
+.lf.far .ln-dot { width: calc(7px * var(--kz)); height: calc(7px * var(--kz)); }
+.lf.far .yr-tick { font-size: calc(11px * var(--kz)); }
+.lf.far .le-label { font-size: calc(10.5px * var(--kz)); }

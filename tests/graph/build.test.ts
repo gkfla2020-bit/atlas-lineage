@@ -91,3 +91,14 @@ describe('inspector', () => {
     expect(inspect(repo, 'no-such-company')).toBeNull();
   });
 });
+
+describe('semantic zoom', async () => {
+  const { semanticZoom } = await import('@/components/dash/LineageFlow');
+  it('far below 0.72 zoom; label scale keeps about 12 px on screen, capped at 3x', () => {
+    expect(semanticZoom(1)).toEqual({ far: false, kz: 1.0434782608695652 });
+    const z = semanticZoom(0.4);
+    expect(z.far).toBe(true);
+    expect(11.5 * z.kz * 0.4).toBeCloseTo(12);
+    expect(semanticZoom(0.1).kz).toBe(3);
+  });
+});
