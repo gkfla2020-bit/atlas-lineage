@@ -2,8 +2,8 @@
 
 **Status:** approved by the product owner on 2026-11-23, with that day's later decisions on
 official records and other outlets' excerpts folded in; amended on 2026-11-23 for the 08:55
-decision (other outlets' citations carry no excerpt; the `rights` gate is removed); awaiting
-the product owner's re-approval.
+decision (other outlets' citations carry no excerpt; the `rights` gate is removed); re-approved
+by the product owner on 2026-11-23 after that amendment.
 
 Requirements: `requirements.md` (approved 2026-11-23). Rules: `.kiro/steering/research-data.md`
 and `journalism-grounding.md` rule 1.
@@ -307,5 +307,5 @@ A last task opens Kiro at `atlas-lineage/`, fires each entry once and logs the o
    2026-11-23: 9 KRX KIND filings `인정`, 9 other official sources `불인정`. No accepted
    filing has a verified excerpt yet, so the preview's 가 count is unchanged.
 7. Other outlets' citations are written without an excerpt (amended 2026-11-23 08:55,
-   awaiting re-approval; replaces the `rights.outletExcerpts` gate): our sentence from the
+   re-approved 2026-11-23; replaces the `rights.outletExcerpts` gate): our sentence from the
    mapping table plus the research source row id as the link to the private excerpt (7.7).

@@ -108,6 +108,10 @@ shipped without it.
   and the label of a summary-only citation in the microfilm viewer and terminal `READ`
   ("Excerpt being verified" became "Archive summary", because no excerpt will follow).
   Old git history keeps the excerpts; there is no history rewrite.
+- **08:55 decision approved (evening):** the product owner approved the application of the
+  08:55 decision, re-approved spec 04 requirements and design and approved its tasks on
+  2026-11-23. A person still compares the 15 Yonhap summary sentences with the private
+  excerpts before the demo.
 - **MCP server:** `lineage-archive` in `.kiro/settings/mcp.json` has no implementation yet.
   Spec 05 starts after spec 04's tasks are approved. If it is not built by 2026-11-30, the
   entry is removed from `mcp.json` before submission.

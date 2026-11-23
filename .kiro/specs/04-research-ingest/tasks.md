@@ -1,7 +1,7 @@
 # Tasks: 04 Research Ingest
 
 **Status:** amended on 2026-11-23 for the 08:55 decision (other outlets' citations carry no
-excerpt); awaiting the product owner's re-approval.
+excerpt); approved by the product owner on 2026-11-23 (first approval of this file).
 
 Design: `design.md` (approved 2026-11-23). Order: 1 → 5 make check mode complete; 8 can run at
 any time; 6 and 7 matter once cross-review verdicts and the mapping table exist. No task

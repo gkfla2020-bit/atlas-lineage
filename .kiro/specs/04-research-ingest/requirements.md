@@ -3,7 +3,7 @@
 **Status:** approved by the product owner on 2026-11-23, after that day's decisions 1–5;
 amended the same day with decisions 6–7 (listed at the end); amended on 2026-11-23 for the
 08:55 decision (other outlets' citations carry no excerpt; requirements 5.8, 5.9, 7.7, 12.6
-and decisions 4, 7, 8); awaiting the product owner's re-approval.
+and decisions 4, 7, 8); re-approved by the product owner on 2026-11-23 after that amendment.
 
 ## Introduction
 On 2026-11-22 a deep-research run delivered Daewoo lineage findings as JSON Lines in an
@@ -295,8 +295,8 @@ An excerpt on another outlet's citation is always rejected.
    table records each source; the product owner can correct it.
 7. **Other outlets' excerpts:** (superseded by decision 8) written only after the product
    owner confirms the rights for the public repository.
-8. **Other outlets' citations carry no excerpt (2026-11-23 08:55, amended; awaiting
-   re-approval):** the public repository and screens show publisher, date, title, link and
+8. **Other outlets' citations carry no excerpt (2026-11-23 08:55, amended; re-approved
+   2026-11-23):** the public repository and screens show publisher, date, title, link and
    our own sentence. The verbatim excerpt (title and excerpt within 200 characters) stays in
    the private research folder, linked by research source row id. The BigKinds terms check
    is no longer a condition for writing (5.8, 5.9, 7.7). Old git history keeps the excerpts
