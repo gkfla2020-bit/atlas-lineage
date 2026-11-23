@@ -2,7 +2,11 @@
   "mcpServers": {
     "lineage-archive": {
       "command": "node",
-      "args": ["--import", "tsx", "scripts/mcp/lineage-mcp.ts"],
+      "args": [
+        "--import",
+        "tsx",
+        "scripts/mcp/lineage-mcp.ts"
+      ],
       "env": {},
       "disabled": false,
       "autoApprove": [
@@ -10,7 +14,8 @@
         "search_archive",
         "trace_affiliate",
         "list_gaps",
-        "check_i18n"
+        "check_i18n",
+        "run_terminal_command"
       ]
     }
   }
