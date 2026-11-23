@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`80×25 grid > snapshot: mixed Korean/ASCII screen 1`] = `
+"ATLAS> TRACE 37
+대우그룹 계열사 37곳 :: 공정위 1998-04-15
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+`;

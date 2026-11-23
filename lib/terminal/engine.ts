@@ -5,14 +5,20 @@
  */
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
-import { padEndToWidth, truncateToWidth, wrapToWidth, displayWidth } from '@/lib/text/width';
+import { padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
 import { children, stateAt, TRANSITION_LABEL, YEAR_MAX } from '@/lib/mock/lineage-state';
 import { ask, PREPARED } from '@/lib/mock/archivist';
 import { yearOf } from '@/lib/lineage/dates';
+import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
+import { A, header, para, rule, t } from './format';
+import { parse } from './parser';
+import { help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
+
+export { A };
 
 export type Effect =
   | { type: 'clear' }
-  | { type: 'mode'; mode: 'modern' }
+  | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
   | { type: 'lang'; lang: Lang }
   | { type: 'color'; theme: 'amber' | 'green' }
   | { type: 'crt'; on: boolean }
@@ -22,6 +28,10 @@ export type Effect =
 export interface EngineContext {
   lang: Lang;
   cols: number;
+  /** 조회 데이터. 없으면 공개 데이터만 쓴다. */
+  repo?: ArchiveRepo;
+  /** 시각 함수(테스트에서 고정). */
+  now?: () => number;
 }
 
 export interface EngineOutput {
@@ -29,42 +39,15 @@ export interface EngineOutput {
   effects: Effect[];
 }
 
-const ESC = '\x1b[';
-export const A = {
-  b: (s: string) => `${ESC}1m${s}${ESC}22m`,
-  d: (s: string) => `${ESC}2m${s}${ESC}22m`,
-  r: (s: string) => `${ESC}7m${s}${ESC}27m`,
-  u: (s: string) => `${ESC}4m${s}${ESC}24m`,
-  hi: (s: string) => `${ESC}93m${s}${ESC}39m`,
-  link: (url: string, text = url) => `\x1b]8;;${url}\x07${ESC}4m${text}${ESC}24m\x1b]8;;\x07`,
-};
-
 const T = {
   unknown: { en: 'unknown command', ko: '알 수 없는 명령' },
 };
 
-function t(lang: Lang, en: string, ko: string) {
-  return lang === 'ko' ? ko : en;
-}
-
-/** Wrap plain text and apply a style to each wrapped line. */
-function para(text: string, cols: number, indent = '', style?: (s: string) => string): string[] {
-  const w = Math.max(12, cols - 1 - displayWidth(indent));
-  return wrapToWidth(text, w).map((l) => indent + (style ? style(l) : l));
-}
-
-function rule(cols: number, ch = '-') {
-  return A.d(ch.repeat(Math.max(10, Math.min(cols - 1, 78))));
-}
-
-function header(title: string, cols: number): string[] {
-  const w = Math.min(cols - 1, 78);
-  const inner = ` ${title} `;
-  const pad = Math.max(0, w - displayWidth(inner));
-  return [A.r(A.b(inner + ' '.repeat(pad)))];
-}
-
-export function banner(lang: Lang, cols: number, today: string): string[] {
+export function banner(lang: Lang, cols: number, today: string, repo: ArchiveRepo = PublicRepo): string[] {
+  const roster = repo.roster();
+  const privLine = roster
+    ? t(lang, `PRIVATE ARCHIVE CONNECTED (local only): ${roster.rows.length} AFFILIATES (KFTC 1998-04-15)`, `비공개 아카이브 연결됨(로컬 전용): 계열사 ${roster.rows.length}곳 (공정위 1998-04-15)`)
+    : t(lang, 'PUBLIC DATA ONLY: company-by-company 1998 roster not connected', '공개 데이터만: 1998 회사별 명단 미연결');
   const art = [
     '    _  _____ _        _    ____  ',
     '   / \\|_   _| |      / \\  / ___| ',
@@ -96,11 +79,12 @@ export function banner(lang: Lang, cols: number, today: string): string[] {
       ' ',
       A.d,
     ),
+    ...para(privLine, cols, ' '),
     rule(cols, '='),
     '',
     ...para(
-      t(lang, 'Type HELP and press Enter.  Try:  LIST   TRACE daewoo   EVENT 1999   ASK what happened to daewoo shipbuilding',
-        'HELP 입력 후 Enter.  예:  LIST   TRACE daewoo   EVENT 1999   ASK 대우조선해양은 어떻게 됐나요'),
+      t(lang, 'Type HELP and press Enter.  Try:  TRACE 37   WHOIS 대우조선해양   LINEAGE 대우중공업   SOURCE sed-10099961   TO 2026',
+        'HELP 입력 후 Enter.  예:  TRACE 37   WHOIS 대우조선해양   LINEAGE 대우중공업   SOURCE sed-10099961   TO 2026'),
       cols,
       ' ',
     ),
@@ -108,49 +92,7 @@ export function banner(lang: Lang, cols: number, today: string): string[] {
   ];
 }
 
-function help(lang: Lang, cols: number): string[] {
-  const rows: [string, string, string][] = [
-    ['HELP', 'this list', '명령 목록'],
-    ['LIST', 'Daewoo affiliates and where they went', '대우 계열사와 지금의 행방'],
-    ['TRACE daewoo', 'lineage tree of the whole group', '그룹 전체 계보 나무'],
-    ['TRACE <no|id>', "one company's chain of events (e.g. TRACE 6)", '한 회사의 변천 (예: TRACE 6)'],
-    ['EVENT <year>', 'turning points in a year (e.g. EVENT 1999)', '그 해의 분기점 (예: EVENT 1999)'],
-    ['READ <#no>', 'open the source article on microfilm', '출처 기사를 마이크로필름으로 열기'],
-    ['ASK <question>', 'ask the archivist (prepared demo answers)', '아키비스트에게 질문 (시연용 준비 답변)'],
-    ['GAPS', 'what the archive has not verified yet', '아직 확인하지 못한 항목'],
-    ['LANG EN|KO', 'switch language', '언어 전환'],
-    ['COLOR AMBER|GREEN', 'phosphor colour', '화면 색'],
-    ['CRT ON|OFF', 'scanline effect', '주사선 효과'],
-    ['CLS', 'clear the screen', '화면 지우기'],
-    ['MODERN', 'open the 2026 lineage view', '2026 계보 화면 열기'],
-  ];
-  const w = 20;
-  const out = [...header(t(lang, 'COMMANDS', '명령어'), cols)];
-  for (const [c, en, ko] of rows) {
-    const desc = t(lang, en, ko);
-    const lines = wrapToWidth(desc, Math.max(20, cols - 1 - w - 2));
-    out.push(`  ${A.b(padEndToWidth(c, w))}${lines[0]}`);
-    for (const l of lines.slice(1)) out.push(' '.repeat(w + 2) + l);
-  }
-  out.push('');
-  out.push(...para(t(lang, 'Real SSH/telnet access (ssh -p 1998 guest@host) is planned for the full build. Arrow keys recall history.',
-    '실제 SSH/telnet 접속(ssh -p 1998 guest@host)은 완성본에서 제공 예정입니다. 방향키로 이전 명령을 불러옵니다.'), cols, '  ', A.d));
-  return out;
-}
-
 const affiliates = daewoo.affiliates;
-function affByArg(arg: string): Affiliate | null {
-  const n = Number(arg);
-  if (Number.isInteger(n) && n >= 1 && n <= affiliates.length) return affiliates[n - 1]!;
-  const q = arg.toLowerCase();
-  return (
-    affiliates.find((a) => a.id === q) ??
-    affiliates.find((a) =>
-      [a.name.en, a.name.ko, ...(a.aliases.en ?? []), ...(a.aliases.ko ?? [])].some((x) => x.toLowerCase().includes(q)),
-    ) ??
-    null
-  );
-}
 
 function nowLine(a: Affiliate, lang: Lang): string {
   const s = stateAt(a, YEAR_MAX);
@@ -182,42 +124,8 @@ function list(lang: Lang, cols: number): string[] {
     for (const l of nowLines.slice(1)) out.push(' '.repeat(6 + nameW) + l);
   });
   out.push('');
-  out.push(...para(t(lang, '* = one of the 12 affiliates placed under workout on 1999-08-26.  TRACE <no> for details.',
-    '* = 1999-08-26 워크아웃 대상 12개사.  자세히: TRACE <번호>'), cols, '  ', A.d));
-  return out;
-}
-
-function trace(arg: string, lang: Lang, cols: number): string[] {
-  if (!arg || /^daewoo|^대우그룹$|^group$/i.test(arg)) return traceGroup(lang, cols);
-  const a = affByArg(arg);
-  if (!a) return para(t(lang, `No company matches "${arg}". Type LIST for numbers.`, `"${arg}"에 해당하는 회사가 없습니다. LIST로 번호를 확인하세요.`), cols, ' ');
-  const out = [...header(`TRACE :: ${L(a.name, lang)}`, cols)];
-  if (a.parentId) {
-    const p = affiliates.find((x) => x.id === a.parentId)!;
-    out.push(...para(t(lang, `part of ${p.name.en} until it was separated`, `${p.name.ko}에서 분리`), cols, '  ', A.d));
-  }
-  for (const tr of a.transitions) {
-    const e = eventById.get(tr.eventId);
-    const no = eventNo.get(tr.eventId);
-    const date = padEndToWidth((tr.dateQualifier === 'by' ? '<=' : '') + tr.date, 12);
-    const label = L(TRANSITION_LABEL[tr.type], lang);
-    const to = tr.to ? ` -> ${L(tr.to.name, lang)}` : tr.newName ? ` -> ${L(tr.newName, lang)}` : '';
-    out.push(`  ${A.b(date)} ${A.r(` ${label} `)}${to}`);
-    if (e) {
-      out.push(...para(L(e.title, lang), cols, '               '));
-      out.push(...para(`[#${no}] ${shortSource(e.sourceArticle, lang)}   READ ${no}`, cols, '               ', A.d));
-    }
-  }
-  out.push('');
-  if (a.successor) {
-    const s = a.successor;
-    out.push(`  ${A.hi(A.b('NOW'))}  ${A.b(L(s.name, lang))}${s.group ? ` / ${L(s.group, lang)}` : ''}`);
-    out.push(...para(s.current ? t(lang, `current as of ${s.asOf}`, `${s.asOf} 기준 현재`) : t(lang, `last verified ${s.asOf}; later status being verified`, `${s.asOf} 마지막 확인, 이후는 확인 중`), cols, '       ', A.d));
-    for (const ev of s.evidence) out.push(...para(`${ev.publishedAt} ${ev.title}`, cols, '       ', A.d));
-    if (s.atlasUrl) out.push(`       ${t(lang, 'View on Sedaily ATLAS:', '서울경제 ATLAS에서 보기:')} ${A.link(s.atlasUrl)}`);
-  } else {
-    out.push(`  ${A.hi(A.b('NOW'))}  ${t(lang, 'Successor being verified (확인 중). See GAPS.', '승계 법인 확인 중. GAPS 참고.')}`);
-  }
+  out.push(...para(t(lang, '* = one of the 12 affiliates placed under workout on 1999-08-26.  LINEAGE #<no> for details.',
+    '* = 1999-08-26 워크아웃 대상 12개사.  자세히: LINEAGE #<번호>'), cols, '  ', A.d));
   return out;
 }
 
@@ -240,7 +148,7 @@ function traceGroup(lang: Lang, cols: number): string[] {
     });
   });
   out.push('');
-  out.push(...para(t(lang, 'TRACE <no> for one company.  EVENT 1999 for the year of the collapse.', 'TRACE <번호>로 한 회사 보기.  EVENT 1999로 붕괴의 해 보기.'), cols, '  ', A.d));
+  out.push(...para(t(lang, 'LINEAGE #<no> for one company.  EVENT 1999 for the year of the collapse.', 'LINEAGE #<번호>로 한 회사 보기.  EVENT 1999로 붕괴의 해 보기.'), cols, '  ', A.d));
   return out;
 }
 
@@ -322,75 +230,73 @@ function gaps(lang: Lang, cols: number): string[] {
   return out;
 }
 
+
 export function runCommand(line: string, ctx: EngineContext): EngineOutput {
   const effects: Effect[] = [];
-  const raw = line.slice(0, 500).trim();
   const { lang, cols } = ctx;
-  if (!raw) return { lines: [], effects };
-  const [cmdRaw, ...rest] = raw.split(/\s+/);
-  const cmd = (cmdRaw ?? '').toUpperCase();
-  const arg = rest.join(' ');
+  const repo = ctx.repo ?? PublicRepo;
+  const out = (lines: string[]): EngineOutput => ({ lines, effects });
   try {
-    switch (cmd) {
+    const c = parse(line);
+    switch (c.kind) {
+      case 'EMPTY':
+        return out([]);
       case 'HELP':
-      case '?':
-      case '도움말':
-        return { lines: help(lang, cols), effects };
-      case 'LIST':
-      case 'LS':
-        return { lines: list(lang, cols), effects };
+        return out(mainHelp(lang, cols));
       case 'TRACE':
-        return { lines: trace(arg, lang, cols), effects };
+        if (c.target === 'group') return out(traceGroup(lang, cols));
+        if (c.target === 'count') return out(traceCount(c.n, c.raw, repo, lang, cols));
+        return out(traceCount(null, c.raw, repo, lang, cols));
+      case 'WHOIS':
+        return out(whois(c.q, repo, lang, cols));
+      case 'LINEAGE':
+        return out(lineage(c.q, repo, lang, cols));
+      case 'SOURCE':
+        return out(sourcePanel(c.docId, repo, lang, cols));
+      case 'TO': {
+        const r = toYear(c.year, c.raw, lang, cols);
+        if (r.go) effects.push({ type: 'mode', mode: 'modern', year: 2026, requestedAt: (ctx.now ?? Date.now)() });
+        return out(r.lines);
+      }
+      case 'LIST':
+        return out(list(lang, cols));
       case 'EVENT':
-      case 'EVENTS': {
-        const y = Number(arg);
-        if (!Number.isInteger(y)) return { lines: para(t(lang, 'Usage: EVENT <year>, e.g. EVENT 1999', '사용법: EVENT <연도>, 예: EVENT 1999'), cols, ' '), effects };
-        return { lines: eventLines(y, lang, cols), effects };
-      }
+        if (c.year === null) return out(para(t(lang, 'Usage: EVENT <year>, e.g. EVENT 1999', '사용법: EVENT <연도>, 예: EVENT 1999'), cols, ' '));
+        return out(eventLines(c.year, lang, cols));
       case 'READ':
-        return { lines: read(arg, lang, cols, effects), effects };
+        return out(read(c.arg, lang, cols, effects));
       case 'ASK':
-        return { lines: askLines(arg, lang, cols), effects };
+        return out(askLines(c.q, lang, cols));
       case 'GAPS':
-        return { lines: gaps(lang, cols), effects };
-      case 'LANG': {
-        const l = arg.toLowerCase().startsWith('k') ? 'ko' : 'en';
-        effects.push({ type: 'lang', lang: l });
-        return { lines: [l === 'ko' ? ' 언어: 한국어' : ' LANGUAGE: ENGLISH'], effects };
-      }
+        return out(gaps(lang, cols));
+      case 'LANG':
+        effects.push({ type: 'lang', lang: c.lang });
+        return out([c.lang === 'ko' ? ' 언어: 한국어' : ' LANGUAGE: ENGLISH']);
       case 'COLOR':
-      case 'COLOUR': {
-        const th = arg.toLowerCase().startsWith('g') ? 'green' : 'amber';
-        effects.push({ type: 'color', theme: th });
-        return { lines: [` PHOSPHOR: ${th.toUpperCase()}`], effects };
-      }
-      case 'CRT': {
-        const on = !/^off/i.test(arg);
-        effects.push({ type: 'crt', on });
-        return { lines: [` CRT ${on ? 'ON' : 'OFF'}`], effects };
-      }
+        effects.push({ type: 'color', theme: c.theme });
+        return out([` PHOSPHOR: ${c.theme.toUpperCase()}`]);
+      case 'CRT':
+        effects.push({ type: 'crt', on: c.on });
+        return out([` CRT ${c.on ? 'ON' : 'OFF'}`]);
       case 'CLS':
-      case 'CLEAR':
         effects.push({ type: 'clear' });
-        return { lines: [], effects };
+        return out([]);
       case 'MODERN':
-      case 'EXIT':
         effects.push({ type: 'mode', mode: 'modern' });
-        return { lines: [t(lang, ' Switching to the 2026 view...', ' 2026 화면으로 전환합니다...')], effects };
+        return out([t(lang, ' Switching to the 2026 view.', ' 2026 화면으로 전환합니다.')]);
       case 'BYE':
-      case 'QUIT':
         effects.push({ type: 'bye' });
-        return { lines: ['', t(lang, ' NO CARRIER', ' 접속을 종료합니다 · NO CARRIER'), ''], effects };
-      default: {
-        const known = ['HELP', 'LIST', 'TRACE', 'EVENT', 'READ', 'ASK', 'GAPS', 'LANG', 'COLOR', 'CRT', 'CLS', 'MODERN', 'BYE'];
-        const sug = known.find((k) => k.startsWith(cmd.slice(0, 2)));
-        return {
-          lines: para(`?${L(T.unknown, lang)}: ${truncateToWidth(cmdRaw ?? '', 20)}${sug ? t(lang, `  Did you mean ${sug}?`, `  ${sug}을(를) 찾으셨나요?`) : ''}  HELP`, cols, ' '),
-          effects,
-        };
-      }
+        return out(['', t(lang, ' NO CARRIER', ' 접속을 종료합니다 · NO CARRIER'), '']);
+      case 'UNKNOWN':
+        return out(
+          para(
+            `?${L(T.unknown, lang)}: ${truncateToWidth(c.raw, 20)}${c.suggest ? t(lang, `  Did you mean ${c.suggest}?`, `  ${c.suggest}을(를) 찾으셨나요?`) : ''}  HELP`,
+            cols,
+            ' ',
+          ),
+        );
     }
   } catch (err) {
-    return { lines: [` ?SYSTEM ERROR ${(err as Error).message.slice(0, 40)}`], effects };
+    return out([` ?SYSTEM ERROR ${String((err as Error)?.message ?? err).slice(0, 40)}`]);
   }
 }

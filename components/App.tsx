@@ -7,7 +7,7 @@ import TopBar, { type Mode } from './TopBar';
 import ModernAtlas from './ModernAtlas';
 import Microfilm from './Microfilm';
 
-// xterm.js needs `window`; load the terminal only in the browser.
+// The canvas terminal measures fonts with `window`; load it only in the browser.
 const Terminal1998 = dynamic(() => import('./Terminal1998'), { ssr: false });
 
 export default function App() {

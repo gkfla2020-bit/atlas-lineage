@@ -1,0 +1,466 @@
+/**
+ * 메인 명령 6개: HELP, TRACE <수>, WHOIS, LINEAGE, SOURCE, TO 2026.
+ * 데이터는 모두 ArchiveRepo에서 온다. 없는 값은 지어내지 않고 `미확인`/`미수록`으로 보인다.
+ */
+import type { Lang, Localized } from '@/lib/types';
+import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
+import type { ArchiveRepo, Company } from '@/lib/archive/repo';
+import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
+import { A, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
+
+const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
+
+export const LABEL = {
+  opened: { en: 'source opened · not yet reviewed', ko: '열람 확인·검수 전' },
+  openedShort: { en: 'opened·unreviewed', ko: '열람·검수 전' },
+  unverified: { en: 'UNVERIFIED', ko: '미확인' },
+  notListed: { en: 'NOT IN ARCHIVE', ko: '미수록' },
+  pendingHash: { en: 'pending collection approval', ko: '수집 승인 대기' },
+  noQuote: { en: 'no excerpt', ko: '발췌 없음' },
+};
+/** 항목 라벨 폭 */
+const LW = 12;
+const lb = (k: keyof typeof LABEL, lang: Lang) => LABEL[k][lang === 'ko' ? 'ko' : 'en'];
+
+const STATUS_LABEL: Record<string, Localized> = {
+  split: { en: 'split', ko: '분할' },
+  acquired: { en: 'sold/acquired', ko: '매각·인수' },
+  merged: { en: 'merged', ko: '합병' },
+  renamed: { en: 'renamed', ko: '사명 변경' },
+  liquidated: { en: 'liquidated', ko: '청산' },
+  separated: { en: 'left the group', ko: '계열 분리' },
+};
+
+const RESEARCH_TYPE: Record<string, Localized> = {
+  group_designation: { en: 'designated', ko: '집단 지정' },
+  group_exit: { en: 'dropped from list', ko: '지정 제외' },
+  workout: { en: 'workout', ko: '워크아웃' },
+  bankruptcy: { en: 'default/bankruptcy', ko: '부도·파산' },
+  founding: { en: 'founded', ko: '설립' },
+  acquisition: { en: 'acquired', ko: '인수' },
+  sale: { en: 'sold', ko: '매각' },
+  split: { en: 'split', ko: '분할' },
+  merger: { en: 'merged', ko: '합병' },
+  rename: { en: 'renamed', ko: '사명 변경' },
+  liquidation: { en: 'liquidation', ko: '청산' },
+  court_receivership: { en: 'court receivership', ko: '법정관리' },
+  delisting: { en: 'delisted', ko: '상장폐지' },
+  listing: { en: 'listed', ko: '상장' },
+  trademark: { en: 'trademark', ko: '상표' },
+  other: { en: 'other', ko: '기타' },
+};
+
+const STATUS_2026: Record<string, Localized> = {
+  active: { en: 'active', ko: '존속' },
+  merged_away: { en: 'merged away', ko: '합병 소멸' },
+  bankrupt: { en: 'bankrupt', ko: '파산' },
+  liquidated: { en: 'liquidated', ko: '청산' },
+};
+
+function verifiedLabel(v: boolean, lang: Lang, short = false) {
+  return v ? lb(short ? 'openedShort' : 'opened', lang) : lb('unverified', lang);
+}
+
+function companyName(c: Company, lang: Lang) {
+  return lang === 'en' && c.name_en ? c.name_en : c.name_ko;
+}
+
+// ---------------------------------------------------------------- TRACE <수>
+
+export function traceCount(n: number | null, raw: string, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
+  const roster = repo.roster();
+  const basisKo = '기준: 공정위 1998-04-15 대규모기업집단 지정(04-16 게시), 대우 37개사';
+  const basisEn = 'Basis: KFTC large business group designation of 1998-04-15 (posted 04-16), Daewoo 37 affiliates';
+  if (n === 37 || n === 41) {
+    const out = [...header(t(lang, `TRACE ${n} :: DAEWOO GROUP, 37 AFFILIATES (1998)`, `TRACE ${n} :: 대우그룹 계열사 37곳 (1998)`), cols)];
+    out.push(...para(t(lang, basisEn, basisKo), cols, '  ', A.hi));
+    if (n === 41) {
+      out.push(
+        ...para(
+          roster
+            ? L({ en: roster.note41.text_en, ko: roster.note41.text_ko }, lang)
+            : t(
+                lang,
+                '"41 affiliates" is the figure in December 1998 restructuring reports; no company-by-company list has been verified. Showing the 37-company list.',
+                "'41개사'는 1998-12 구조조정 계획 보도 수치이며 회사별 명단은 미확인입니다. 37곳 목록을 보여 줍니다.",
+              ),
+          cols,
+          '  ',
+          A.hi,
+        ),
+      );
+    }
+    if (!roster) {
+      out.push('');
+      out.push(
+        ...para(
+          t(
+            lang,
+            'Private roster not connected: the company-by-company list is not in this build. Sources checked for the count:',
+            '비공개 명단 미연결: 회사별 명단은 이 배포본에 없습니다. 계열사 수를 확인할 때 본 출처:',
+          ),
+          cols,
+          '  ',
+        ),
+      );
+      out.push(...sourceList(repo.countClaimSources(), lang, cols));
+      return out;
+    }
+    out.push(...para(L({ en: roster.basis.order_note_en, ko: roster.basis.order_note_ko }, lang), cols, '  '));
+    out.push('');
+    const nameW = 24;
+    const indW = 10;
+    const disW = 14;
+    out.push(
+      A.u(
+        `  ${padEndToWidth(t(lang, 'NO', '순번'), 5)}${padEndToWidth(t(lang, 'COMPANY', '회사'), nameW)}${padEndToWidth(t(lang, 'INDUSTRY', '업종'), indW)}${padEndToWidth(t(lang, 'BREAKUP', '해체 방식'), disW)}${t(lang, 'STATUS', '상태')}`,
+      ),
+    );
+    let noInd = 0;
+    let noDis = 0;
+    let unv = 0;
+    for (const r of roster.rows) {
+      const c = repo.findCompany(r.affiliate_id ?? r.id).match;
+      const dis =
+        r.dissolution ??
+        (c?.affiliate && STATUS_LABEL[c.affiliate.status] ? L(STATUS_LABEL[c.affiliate.status], lang) : null);
+      if (!r.industry) noInd++;
+      if (!dis) noDis++;
+      if (!r.verified) unv++;
+      const name = truncateToWidth(lang === 'en' && r.name_en ? r.name_en : r.name_ko, nameW - 1);
+      const ind = r.industry ? truncateToWidth(r.industry, indW - 1) : lb('unverified', lang);
+      const status = verifiedLabel(r.verified, lang, true);
+      out.push(
+        `  ${A.b(padEndToWidth(String(r.order).padStart(2, '0'), 5))}${padEndToWidth(name, nameW)}${padEndToWidth(ind, indW)}${padEndToWidth(dis ? truncateToWidth(dis, disW - 1) : lb('unverified', lang), disW)}${r.verified ? status : A.hi(status)}`,
+      );
+    }
+    out.push('');
+    out.push(
+      ...para(
+        t(
+          lang,
+          `${roster.rows.length} rows · industry unverified ${noInd} · breakup unverified ${noDis} · membership source unverified ${unv} · reviewed 0`,
+          `${roster.rows.length}행 · 업종 미확인 ${noInd} · 해체 방식 미확인 ${noDis} · 명단 근거 미확인 ${unv} · 검수 0`,
+        ),
+        cols,
+        '  ',
+      ),
+    );
+    out.push(...para(t(lang, `Basis documents: ${roster.basis.doc_ids.join(', ')}  (SOURCE <id>)`, `근거 문서: ${roster.basis.doc_ids.join(', ')}  (SOURCE <id>)`), cols, '  '));
+    out.push(...para(t(lang, 'WHOIS <company> · LINEAGE <company> for one company.', '한 회사 보기: WHOIS <회사명> · LINEAGE <회사명>'), cols, '  '));
+    return out;
+  }
+  const shown = truncateToWidth(raw, 24);
+  const out = [...header(t(lang, `TRACE ${shown} :: NOT IN ARCHIVE`, `TRACE ${shown} :: 미수록`), cols)];
+  out.push(
+    ...para(
+      t(
+        lang,
+        `${lb('notListed', lang)} :: no record of the Daewoo Group having ${shown} affiliates.`,
+        `미수록 :: 대우그룹 계열사 수 ${shown}에 해당하는 기록이 없습니다.`,
+      ),
+      cols,
+      '  ',
+      A.hi,
+    ),
+  );
+  out.push(
+    ...para(
+      t(
+        lang,
+        'Recorded count: 37 (KFTC designation of 1998-04-15). TRACE 41 answers with the same 37-company list and a note.',
+        '수록된 계열사 수: 37 (공정위 1998-04-15 지정). TRACE 41은 같은 37곳 목록과 안내로 답합니다.',
+      ),
+      cols,
+      '  ',
+    ),
+  );
+  if (n !== null && n >= 1 && n <= repo.companies().filter((c) => c.no !== null).length) {
+    out.push(...para(t(lang, `To open company no. ${n}, type LINEAGE #${n}.`, `회사 번호 ${n}을(를) 보려면 LINEAGE #${n}`), cols, '  '));
+  }
+  out.push('');
+  out.push(...para(t(lang, 'Sources checked:', '확인한 출처:'), cols, '  ', A.b));
+  out.push(...sourceList(repo.countClaimSources(), lang, cols));
+  return out;
+}
+
+function sourceList(list: SourceDoc[], lang: Lang, cols: number): string[] {
+  if (list.length === 0) return para(t(lang, '(none)', '(없음)'), cols, '    ');
+  const out: string[] = [];
+  for (const s of list) {
+    out.push(...para(`- ${s.doc_id}  ${s.published_at}  ${s.publisher}`, cols, '    '));
+    out.push(...para(s.title, cols, '      '));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- WHOIS
+
+function candidatesOut(list: Company[], cmd: string, lang: Lang, cols: number): string[] {
+  const out = para(t(lang, `${list.length} companies match. Be more specific:`, `여러 회사가 해당합니다 (${list.length}). 하나를 골라 주세요:`), cols, '  ');
+  list.forEach((c, i) => {
+    out.push(`    ${String(i + 1).padStart(2, ' ')}. ${cmd} ${c.no !== null ? `#${c.no}` : c.name_ko}   ${A.d(companyName(c, lang))}`);
+  });
+  return out;
+}
+
+function notFound(q: string, repo: ArchiveRepo, cmd: string, lang: Lang, cols: number): string[] {
+  const shown = truncateToWidth(q, 30);
+  const out = [...header(`${cmd} :: ${lb('notListed', lang)}`, cols)];
+  out.push(...para(t(lang, `NOT IN ARCHIVE :: no company matches "${shown}".`, `미수록 :: '${shown}'에 해당하는 회사가 없습니다.`), cols, '  ', A.hi));
+  const sim = repo.similarCompanies(q);
+  if (sim.length) out.push(...para(t(lang, `Similar: ${sim.map((c) => c.name_ko).join(', ')}`, `비슷한 이름: ${sim.map((c) => c.name_ko).join(', ')}`), cols, '  '));
+  out.push(...para(t(lang, 'TRACE 37 lists every 1998 affiliate. LIST shows numbered records.', 'TRACE 37: 1998년 계열사 전체 · LIST: 번호가 붙은 기록'), cols, '  '));
+  return out;
+}
+
+export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
+  if (!q.trim()) return para(t(lang, 'Usage: WHOIS <company>   e.g. WHOIS 대우조선해양 · WHOIS #6', '사용법: WHOIS <회사명>   예: WHOIS 대우조선해양 · WHOIS #6'), cols, ' ');
+  const f = repo.findCompany(q);
+  if (!f.match && f.candidates.length > 1) return [...header(`WHOIS :: ${truncateToWidth(q, 30)}`, cols), ...candidatesOut(f.candidates, 'WHOIS', lang, cols)];
+  if (!f.match) return notFound(q, repo, 'WHOIS', lang, cols);
+  const c = f.match;
+  const out = [...header(`WHOIS :: ${companyName(c, lang)}`, cols)];
+  const names = [c.name_ko, c.name_en].filter(Boolean).join(' / ');
+  out.push(...field('1998', names, cols));
+  const docs: string[] = [];
+  const a = c.affiliate;
+  if (a?.successor) {
+    const s = a.successor;
+    const grp = s.group ? ` / ${L(s.group, lang)}` : '';
+    out.push(...field('2026', `${L(s.name, lang)}${grp}`, cols, LW, A.b));
+    out.push(...field(t(lang, 'AS OF', '기준'), s.current ? t(lang, `current (${s.asOf})`, `현재 (${s.asOf} 기준)`) : t(lang, `last verified ${s.asOf}; later status unverified`, `마지막 확인 ${s.asOf} · 이후 미확인`), cols));
+    docs.push(...s.evidence.map((e) => e.id));
+    out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(docs.length > 0, lang), cols));
+    if (s.atlasUrl) out.push(...field('ATLAS', s.atlasUrl, cols));
+  } else if (a && a.status !== 'unknown' && STATUS_LABEL[a.status]) {
+    const last = a.transitions[a.transitions.length - 1];
+    out.push(...field('2026', t(lang, `no single successor: ${L(STATUS_LABEL[a.status], lang)}`, `단일 승계 법인 없음: ${L(STATUS_LABEL[a.status], lang)}`), cols, LW, A.b));
+    if (last) {
+      const ev = repo.publicEvent(last.eventId);
+      out.push(...field(t(lang, 'LAST EVENT', '마지막 사건'), `${last.date} ${L(TRANSITION_LABEL[last.type], lang)}`, cols));
+      if (ev) docs.push(...ev.sources.map((s) => s.doc_id));
+    }
+    out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(docs.length > 0, lang), cols));
+    out.push(...field(t(lang, 'NEXT', '이어서'), `LINEAGE ${c.no !== null ? `#${c.no}` : c.name_ko}`, cols));
+  } else if (c.roster && c.roster.status_2026 && c.roster.status_2026 !== 'unknown') {
+    const st = STATUS_2026[c.roster.status_2026];
+    const grp = c.roster.current_group_ko ? ` / ${c.roster.current_group_ko}` : '';
+    out.push(...field('2026', `${st ? L(st, lang) : c.roster.status_2026}${grp}`, cols, LW, A.b));
+    docs.push(...c.roster.status_sources);
+    const v = docs.some((d) => repo.source(d)?.verified);
+    out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(v, lang), cols, LW, v ? undefined : A.hi));
+  } else {
+    out.push(...field('2026', lb('unverified', lang), cols, LW, A.hi));
+    const gaps = a ? repo.gapsFor(a.id) : [];
+    if (gaps.length) out.push(...field(t(lang, 'GAP', '빈칸'), gaps.map((g) => `${g.id}: ${L(g.subject, lang)}`).join(' · '), cols));
+    else out.push(...field(t(lang, 'GAP', '빈칸'), t(lang, 'no verified source for the 2026 state', '2026년 상태를 뒷받침하는 확인된 출처 없음'), cols));
+  }
+  if (docs.length) out.push(...field(t(lang, 'EVIDENCE', '근거'), [...new Set(docs)].join(', '), cols));
+  if (c.roster) {
+    out.push(
+      ...field(
+        t(lang, '1998 LIST', '1998 명단'),
+        t(lang, `KFTC 1998-04-15 designation, row ${c.roster.order} · ${verifiedLabel(c.roster.verified, lang)}`, `공정위 1998-04-15 지정 37곳 중 ${c.roster.order}번 · ${verifiedLabel(c.roster.verified, lang)}`),
+        cols,
+      ),
+    );
+  }
+  out.push('');
+  out.push(...para(t(lang, 'SOURCE <id> opens a source panel.', 'SOURCE <문서ID>로 출처 패널 보기'), cols, '  '));
+  return out;
+}
+
+// ---------------------------------------------------------------- LINEAGE
+
+function wrapTree(prefix: string, cont: string, text: string, cols: number, style?: (s: string) => string): string[] {
+  const w = Math.max(12, cols - 1 - Math.max(prefix.length, cont.length));
+  return wrapToWidth(text, w).map((l, i) => (i === 0 ? prefix : cont) + (style ? style(l) : l));
+}
+
+function researchLines(evs: ArchiveEvent[], pre: string, lang: Lang, cols: number): string[] {
+  const out: string[] = [];
+  const sorted = [...evs].sort((x, y) => x.date.localeCompare(y.date));
+  sorted.forEach((e, i) => {
+    const last = i === sorted.length - 1;
+    const label = RESEARCH_TYPE[e.type] ? L(RESEARCH_TYPE[e.type], lang) : e.type;
+    const kind = e.date_kind && e.date_kind !== 'unknown' ? `(${e.date_kind})` : '';
+    out.push(...wrapTree(`${pre}${last ? '`-- ' : '+-- '}`, `${pre}${last ? '    ' : '|   '}`, `${padEndToWidth(e.date, 10)} ${label}${kind} ${lang === 'en' && e.title.en ? e.title.en : e.title.ko}`, cols));
+    const ids = [...new Set(e.sources.map((s) => s.doc_id))].join(', ');
+    const tag = verifiedLabel(e.verified, lang, true);
+    out.push(...wrapTree(`${pre}${last ? '    ' : '|   '}  `, `${pre}${last ? '    ' : '|   '}  `, `[${ids}] ${tag}`, cols, e.verified ? A.d : A.hi));
+  });
+  return out;
+}
+
+function companyTree(c: Company, repo: ArchiveRepo, pre: string, lang: Lang, cols: number, depth: number): string[] {
+  const out: string[] = [];
+  const a = c.affiliate;
+  type Item = { date: string; lines: (p: string, cont: string) => string[] };
+  const items: Item[] = [];
+  for (const tr of a?.transitions ?? []) {
+    items.push({
+      date: tr.date,
+      lines: (p, cont) => {
+        const ev = repo.publicEvent(tr.eventId);
+        const to = tr.to ? ` -> ${L(tr.to.name, lang)}` : tr.newName ? ` -> ${L(tr.newName, lang)}` : '';
+        const date = (tr.dateQualifier === 'by' ? '<=' : '') + tr.date;
+        const ls = wrapTree(p, cont, `${padEndToWidth(date, 10)} ${L(TRANSITION_LABEL[tr.type], lang)}${to}`, cols);
+        const ids = ev ? [...new Set(ev.sources.map((s) => s.doc_id))].join(', ') : '';
+        ls.push(...wrapTree(cont + '  ', cont + '  ', ev ? `[${ids}] ${verifiedLabel(ev.verified, lang, true)}` : lb('unverified', lang), cols, ev?.verified ? A.d : A.hi));
+        return ls;
+      },
+    });
+  }
+  const kids = depth < 3 ? repo.children(c) : [];
+  for (const k of kids) {
+    const split = k.affiliate?.transitions.find((x) => x.type === 'split' || x.type === 'separated');
+    items.push({
+      date: split?.date ?? '9999',
+      lines: (p, cont) => [
+        ...wrapTree(p, cont, `${t(lang, 'branch', '갈래')} :: ${companyName(k, lang)}`, cols, A.b),
+        ...companyTree(k, repo, cont, lang, cols, depth + 1),
+      ],
+    });
+  }
+  items.sort((x, y) => x.date.localeCompare(y.date));
+  items.forEach((it, i) => {
+    const last = i === items.length - 1 && !a?.successor;
+    out.push(...it.lines(`${pre}${last ? '`-- ' : '+-- '}`, `${pre}${last ? '    ' : '|   '}`));
+  });
+  if (a?.successor) {
+    const s = a.successor;
+    const when = s.current ? t(lang, `now (${s.asOf})`, `현재 (${s.asOf})`) : t(lang, `last verified ${s.asOf}`, `마지막 확인 ${s.asOf}`);
+    out.push(...wrapTree(`${pre}\`-- `, `${pre}    `, `2026 ${L(s.name, lang)}${s.group ? ` / ${L(s.group, lang)}` : ''}  ${when}`, cols, A.hi));
+    out.push(...wrapTree(`${pre}      `, `${pre}      `, `[${s.evidence.map((e) => e.id).join(', ')}]`, cols, A.d));
+  }
+  return out;
+}
+
+export function lineage(q: string, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
+  if (!q.trim()) return para(t(lang, 'Usage: LINEAGE <company>   e.g. LINEAGE 대우중공업 · LINEAGE #4', '사용법: LINEAGE <회사명>   예: LINEAGE 대우중공업 · LINEAGE #4'), cols, ' ');
+  const f = repo.findCompany(q);
+  if (!f.match && f.candidates.length > 1) return [...header(`LINEAGE :: ${truncateToWidth(q, 30)}`, cols), ...candidatesOut(f.candidates, 'LINEAGE', lang, cols)];
+  if (!f.match) {
+    if (/^#\d+$/.test(q.trim())) {
+      const max = repo.companies().filter((c) => c.no !== null).length;
+      return [
+        ...header(`LINEAGE :: ${lb('notListed', lang)}`, cols),
+        ...para(t(lang, `NOT IN ARCHIVE :: company number ${q.trim()} (numbers run #1-#${max}; see LIST).`, `미수록 :: 회사 번호 ${q.trim()} (번호는 #1-#${max}, LIST 참고)`), cols, '  ', A.hi),
+      ];
+    }
+    return notFound(q, repo, 'LINEAGE', lang, cols);
+  }
+  const c = f.match;
+  const out = [...header(`LINEAGE :: ${companyName(c, lang)}  1998 -> 2026`, cols)];
+  out.push(`  ${A.b(companyName(c, lang))} ${A.d('(1998)')}`);
+  const pub = companyTree(c, repo, '  ', lang, cols, 0);
+  out.push(...pub);
+  const research = repo.eventsFor(c);
+  if (research.length) {
+    out.push('');
+    out.push(...para(t(lang, `Research records (${research.length}, local only):`, `리서치 기록 (${research.length}건, 로컬 전용):`), cols, '  ', A.b));
+    out.push(...researchLines(research, '  ', lang, cols));
+  }
+  if (!pub.length && !research.length) {
+    out.push(...para(t(lang, `${lb('unverified', lang)} :: no verified change between 1998 and 2026 for this company.`, '미확인 :: 1998~2026 사이 확인된 변화 기록이 없습니다.'), cols, '  ', A.hi));
+    const gaps = c.affiliate ? repo.gapsFor(c.affiliate.id) : [];
+    for (const g of gaps) out.push(...para(`${g.id}: ${L(g.subject, lang)}`, cols, '    '));
+  }
+  out.push('');
+  out.push(...para(t(lang, '<= date: the source states the situation as of that date.  SOURCE <id> for evidence.', '<=날짜: 그 날짜 기준으로 확인된 상태.  근거: SOURCE <문서ID>'), cols, '  '));
+  return out;
+}
+
+// ---------------------------------------------------------------- SOURCE
+
+export function sourcePanel(docId: string, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
+  const id = docId.trim();
+  if (!id) return para(t(lang, 'Usage: SOURCE <doc id>   e.g. SOURCE sed-10099961', '사용법: SOURCE <문서ID>   예: SOURCE sed-10099961'), cols, ' ');
+  const s = repo.source(id);
+  if (!s) {
+    const shown = truncateToWidth(id, 40);
+    const out = [...header(`SOURCE :: ${lb('notListed', lang)}`, cols)];
+    out.push(...para(t(lang, `NOT IN ARCHIVE :: document ID ${shown}`, `미수록 :: 문서 ID ${shown}`), cols, '  ', A.hi));
+    const sim = repo.similarSources(id);
+    if (sim.length) out.push(...para(t(lang, `Similar IDs: ${sim.join(', ')}`, `비슷한 ID: ${sim.join(', ')}`), cols, '  '));
+    return out;
+  }
+  const out = [...header(`SOURCE :: ${s.doc_id}`, cols)];
+  out.push(...field(t(lang, 'TITLE', '문서명'), s.title, cols, LW, A.b));
+  out.push(...field(t(lang, 'PUBLISHER', '발행'), [s.publisher, s.byline].filter(Boolean).join(' · '), cols));
+  out.push(...field(t(lang, 'PUBLISHED', '발행일'), s.published_at + (s.doc_id.startsWith('sed-') ? t(lang, ' (input, KST)', ' (입력, KST)') : ''), cols));
+  out.push(...field('URL', s.url ?? t(lang, 'no URL', 'URL 없음'), cols));
+  const basis =
+    s.retrieved_basis === 'source-ledger' ? t(lang, 'basis: source ledger', '근거: 출처 대장') : s.retrieved_basis === 'open-check' ? t(lang, 'basis: open-check log', '근거: 열람 확인 기록') : '';
+  out.push(...field(t(lang, 'RETRIEVED', '열람일'), s.retrieved_at ? `${s.retrieved_at}  (${basis})` : lb('unverified', lang), cols));
+  out.push(...field(t(lang, 'PAGE HASH', '원문 해시'), s.source_hash ?? lb('pendingHash', lang), cols));
+  const st =
+    s.access === 'opened'
+      ? verifiedLabel(s.verified, lang)
+      : s.access === 'no_url'
+        ? `${lb('unverified', lang)} (${t(lang, 'no URL', 'URL 없음')})`
+        : `${lb('unverified', lang)} (${t(lang, 'could not open', '열지 못함')}${s.access_note ? `: ${s.access_note}` : ''})`;
+  out.push(...field(t(lang, 'STATUS', '상태'), st, cols, LW, s.access === 'opened' && s.verified ? undefined : A.hi));
+  out.push(...field(t(lang, 'CITED BY', '인용'), t(lang, `${repo.citedBy(s.doc_id)} event(s)`, `사건 ${repo.citedBy(s.doc_id)}건`), cols));
+  if (s.quote) {
+    out.push(...field(t(lang, 'EXCERPT', '발췌'), `"${s.quote}"`, cols));
+    out.push(...field(t(lang, 'QUOTE HASH', '발췌 해시'), `sha256 ${s.quote_hash?.slice(0, 12) ?? ''}…`, cols));
+    if (s.quote_hash) out.push(`  ${' '.repeat(LW)}${A.d(s.quote_hash)}`);
+  } else {
+    const why = s.quote_rejected === 'over_200' ? t(lang, ' (over 200 characters, not stored)', ' (200자 초과로 넣지 않음)') : '';
+    out.push(...field(t(lang, 'EXCERPT', '발췌'), lb('noQuote', lang) + why, cols));
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- TO / HELP
+
+export function toYear(year: number | null, raw: string, lang: Lang, cols: number): { lines: string[]; go: boolean } {
+  if (year === 2026) {
+    return { lines: para(t(lang, 'Switching to the 2026 lineage view (graph rebuild arrives in Step 3).', '2026 계보 화면으로 전환합니다 (그래프 재구성은 Step 3)'), cols, ' '), go: true };
+  }
+  const shown = truncateToWidth(raw || '', 20);
+  return {
+    lines: para(t(lang, `TO ${shown}: only TO 2026 is supported.`, `TO ${shown}: TO 2026만 지원합니다.`), cols, ' '),
+    go: false,
+  };
+}
+
+export function help(lang: Lang, cols: number): string[] {
+  const main: [string, string, string][] = [
+    ['HELP', 'this list', '명령 목록'],
+    ['TRACE 37', 'the 37 Daewoo affiliates of 1998 (KFTC list)', '1998년 대우 계열사 37곳 (공정위 지정)'],
+    ['TRACE 41', 'same list, with a note on the "41" figure', '같은 목록 + \'41개사\' 안내'],
+    ['WHOIS <company>', '2026 status and evidence IDs', '2026년 현재 상태와 근거 문서 ID'],
+    ['LINEAGE <company>', 'merge/split tree 1998 -> 2026', '합병·분할 계보 1998 -> 2026'],
+    ['SOURCE <doc id>', 'source panel: title, dates, URL, hashes, excerpt', '출처 패널: 문서명·날짜·URL·해시·발췌'],
+    ['TO 2026', 'switch to the 2026 view', '2026 화면으로 전환'],
+  ];
+  const aux: [string, string, string][] = [
+    ['LIST', 'numbered company records', '번호가 붙은 회사 기록'],
+    ['TRACE daewoo', 'group tree', '그룹 전체 계보 나무'],
+    ['EVENT <year>', 'turning points in a year', '그 해의 분기점'],
+    ['READ <no>', 'open an article on microfilm', '기사를 마이크로필름으로'],
+    ['ASK <question>', 'archivist demo (prepared answers)', '아키비스트 시연 (준비된 답)'],
+    ['GAPS', 'what is not verified yet', '아직 확인하지 못한 항목'],
+    ['LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE', '', ''],
+  ];
+  const w = 20;
+  const rows = (list: [string, string, string][]) =>
+    list.flatMap(([c, en, ko]) => {
+      const desc = t(lang, en, ko);
+      if (!desc) return [`  ${A.b(c)}`];
+      const ls = wrapToWidth(desc, Math.max(20, cols - 1 - w - 2));
+      return [`  ${A.b(padEndToWidth(c, w))}${ls[0]}`, ...ls.slice(1).map((l) => ' '.repeat(w + 2) + l)];
+    });
+  return [
+    ...header(t(lang, 'COMMANDS', '명령어'), cols),
+    ...rows(main),
+    '',
+    ...para(t(lang, 'Auxiliary commands', '보조 명령'), cols, '  ', A.u),
+    ...rows(aux),
+    '',
+    ...para(t(lang, `Labels: "${LABEL.opened.en}" = the source page was opened; content review is still pending. "${LABEL.unverified.en}" = no opened source.`, `표시: '${LABEL.opened.ko}' = 출처 페이지를 열어 확인함, 내용 검수는 아직. '${LABEL.unverified.ko}' = 열어 확인한 출처 없음.`), cols, '  '),
+  ];
+}

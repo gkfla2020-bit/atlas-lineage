@@ -31,4 +31,4 @@ Thumbs.db
 # tests/unit/gitignore.test.ts fail if any line here hides .kiro or its subfolders.
 # internal documents and private research never enter this repo (see docs/DEVLOG.md)
 *.docx
-private/
+/private/

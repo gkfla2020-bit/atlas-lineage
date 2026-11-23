@@ -1,0 +1,79 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HELP > English 1`] = `
+"ATLAS> HELP
+ COMMANDS
+  HELP                this list
+  TRACE 37            the 37 Daewoo affiliates of 1998 (KFTC list)
+  TRACE 41            same list, with a note on the "41" figure
+  WHOIS <company>     2026 status and evidence IDs
+  LINEAGE <company>   merge/split tree 1998 -> 2026
+  SOURCE <doc id>     source panel: title, dates, URL, hashes, excerpt
+  TO 2026             switch to the 2026 view
+
+  Auxiliary commands
+  LIST                numbered company records
+  TRACE daewoo        group tree
+  EVENT <year>        turning points in a year
+  READ <no>           open an article on microfilm
+  ASK <question>      archivist demo (prepared answers)
+  GAPS                what is not verified yet
+  LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
+
+  Labels: "source opened · not yet reviewed" = the source page was opened;
+  content review is still pending. "UNVERIFIED" = no opened source.
+ATLAS>"
+`;
+
+exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
+"ATLAS> HELP
+ 명령어
+  HELP                명령 목록
+  TRACE 37            1998년 대우 계열사 37곳 (공정위 지정)
+  TRACE 41            같은 목록 + '41개사' 안내
+  WHOIS <company>     2026년 현재 상태와 근거 문서 ID
+  LINEAGE <company>   합병·분할 계보 1998 -> 2026
+  SOURCE <doc id>     출처 패널: 문서명·날짜·URL·해시·발췌
+  TO 2026             2026 화면으로 전환
+
+  보조 명령
+  LIST                번호가 붙은 회사 기록
+  TRACE daewoo        그룹 전체 계보 나무
+  EVENT <year>        그 해의 분기점
+  READ <no>           기사를 마이크로필름으로
+  ASK <question>      아키비스트 시연 (준비된 답)
+  GAPS                아직 확인하지 못한 항목
+  LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
+
+  표시: '열람 확인·검수 전' = 출처 페이지를 열어 확인함, 내용 검수는 아직.
+  '미확인' = 열어 확인한 출처 없음.
+ATLAS>"
+`;
+
+exports[`TO 2026 > emits the mode effect once with year and request time 1`] = `
+"ATLAS> TO 2026
+ 2026 계보 화면으로 전환합니다 (그래프 재구성은 Step 3)
+ATLAS>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+`;

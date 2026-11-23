@@ -1,0 +1,260 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LINEAGE > long company name wraps inside 80 columns 1`] = `
+"ATLAS> LINEAGE 가상장기명칭종합상사
+ LINEAGE :: 가상장기명칭종합상사개발투자금융산업주식회사 해외건설부문  1998…
+  가상장기명칭종합상사개발투자금융산업주식회사 해외건설부문 (1998)
+  미확인 :: 1998~2026 사이 확인된 변화 기록이 없습니다.
+
+  <=날짜: 그 날짜 기준으로 확인된 상태. 근거: SOURCE <문서ID>
+ATLAS>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+`;
+
+exports[`LINEAGE > roster company with an unverified event shows 미확인 1`] = `
+"ATLAS> LINEAGE 가상계열사 04
+ LINEAGE :: 가상계열사 04  1998 -> 2026
+  가상계열사 04 (1998)
+
+  리서치 기록 (2건, 로컬 전용):
+  +-- 1999-08-26 워크아웃(announced) 합성 사건: 워크아웃 결정
+  |     [FIX-SRC-0002] 열람·검수 전
+  \`-- 2003 매각(announced) 합성 사건: 매각(근거 열지 못함)
+        [FIX-SRC-0004] 미확인
+
+  <=날짜: 그 날짜 기준으로 확인된 상태. 근거: SOURCE <문서ID>
+ATLAS>
+
+
+
+
+
+
+
+
+
+
+
+
+"
+`;
+
+exports[`LINEAGE > ㈜대우 via #1 includes private records with 열람·검수 전 label 1`] = `
+"ATLAS> LINEAGE #1
+ LINEAGE :: ㈜대우  1998 -> 2026
+  ㈜대우 (1998)
+  +-- 1999-08-26 워크아웃
+  |     [sed-10099961, en-2026-04-28-age-of-banks, sed-10444915] 열람·검수 전
+  +-- 2000-12-27 분할
+  |     [sed-10162736, sed-10148886] 열람·검수 전
+  +-- 갈래 :: 대우인터내셔널
+  |   +-- 2000-12-27 분할 -> ㈜대우인터내셔널
+  |   |     [sed-10162736, sed-10148886] 열람·검수 전
+  |   +-- 2003-12 워크아웃 졸업
+  |   |     [sed-10444915] 열람·검수 전
+  |   +-- 2010-11-01 인수 -> 포스코
+  |   |     [sed-10827577] 열람·검수 전
+  |   +-- 2019-04 사명 변경 -> 포스코인터내셔널
+  |   |     [sed-12499840] 열람·검수 전
+  |   \`-- 2026 포스코인터내셔널 / 포스코그룹 현재 (2026-11-19)
+  |         [en-2026-11-19-posco-intl, en-2026-08-07-posco-holdings]
+  +-- 갈래 :: 대우건설
+  |   +-- 2000-12-27 분할 -> ㈜대우건설
+  |   |     [sed-10162736, sed-10148886] 열람·검수 전
+  |   +-- 2003-12 워크아웃 졸업
+  |   |     [sed-10444915] 열람·검수 전
+  |   +-- 2006-11-15 인수 -> 금호아시아나그룹
+  |   |     [sed-10561334] 열람·검수 전
+  |   +-- 2010-12-29 인수 -> 산업은행(KDB PEF)
+  |   |     [sed-10843236] 열람·검수 전
+  |   +-- 2021 인수 -> 중흥그룹
+  |   |     [en-2026-08-06-daewoo-enc-ceo] 열람·검수 전
+  |   \`-- 2026 대우건설 / 중흥그룹 현재 (2026-08-06)
+  |         [en-2026-08-06-daewoo-enc-ceo]
+  \`-- <=2005-06-13 청산
+        [sed-10444915] 열람·검수 전
+
+  리서치 기록 (1건, 로컬 전용):
+  \`-- 2000-12 분할(announced) 합성 사건: 분할
+        [FIX-SRC-0002] 열람·검수 전
+
+  <=날짜: 그 날짜 기준으로 확인된 상태. 근거: SOURCE <문서ID>
+ATLAS>"
+`;
+
+exports[`LINEAGE > 대우중공업: split tree with child branches to 2026 1`] = `
+"ATLAS> LINEAGE 대우중공업
+ LINEAGE :: 대우중공업  1998 -> 2026
+  대우중공업 (1998)
+  +-- 1999-08-26 워크아웃
+  |     [sed-10099961, en-2026-04-28-age-of-banks, sed-10444915] 열람·검수 전
+  +-- 1999-09-06 은행 관리 -> 채권은행(은행관리)
+  |     [sed-10444915] 열람·검수 전
+  +-- 2000 분할
+  |     [sed-10144107, sed-10139653] 열람·검수 전
+  +-- 갈래 :: 대우조선해양
+  |   +-- 1999 산업은행 지원 -> 산업은행
+  |   |     [en-2026-10-05-kdb-stakes] 열람·검수 전
+  |   +-- 2000 분할 -> 대우조선공업
+  |   |     [sed-10144107, sed-10139653] 열람·검수 전
+  |   +-- 2001-08-23 워크아웃 졸업
+  |   |     [sed-10444915] 열람·검수 전
+  |   +-- 2015 산업은행 지원 -> 산업은행
+  |   |     [en-2026-10-05-kdb-stakes] 열람·검수 전
+  |   +-- 2023-05-23 인수 -> 한화그룹
+  |   |     [sed-13680252, en-2026-04-28-ftc-hanwha-dsme,
+  |   |     en-2026-10-05-kdb-stakes] 열람·검수 전
+  |   \`-- 2026 한화오션 / 한화그룹 현재 (2026-10-05)
+  |         [en-2026-10-05-kdb-stakes, en-2026-04-28-ftc-hanwha-dsme]
+  +-- 갈래 :: 대우종합기계
+  |   +-- 2000 분할 -> 대우종합기계
+  |   |     [sed-10144107, sed-10139653] 열람·검수 전
+  |   +-- 2001-11 워크아웃 졸업
+  |   |     [sed-10444915] 열람·검수 전
+  |   +-- 2005-04-29 인수 -> 두산그룹(두산중공업)
+  |   |     [sed-10435004] 열람·검수 전
+  |   +-- 2021 인수 -> 현대중공업그룹
+  |   |     [sed-13224617] 열람·검수 전
+  |   \`-- 2026 현대두산인프라코어 / 현대중공업그룹 마지막 확인 2021
+  |         [sed-13224617]
+  +-- <=2005-06-13 청산
+  |     [sed-10444915] 열람·검수 전
+  \`-- 갈래 :: 대우중공업 항공부문
+      +-- 1999-10-01 빅딜 -> 한국항공우주산업(KAI)
+      |     [sed-10104455, sed-10097943, en-2026-08-20-kai-ownership]
+      |     열람·검수 전
+      \`-- 2026 한국항공우주산업(KAI) / 한국항공우주산업 현재 (2026-08-20)
+            [en-2026-08-20-kai-ownership]
+
+  <=날짜: 그 날짜 기준으로 확인된 상태. 근거: SOURCE <문서ID>
+ATLAS>"
+`;
+
+exports[`WHOIS > English alias finds the same company 1`] = `
+"ATLAS> WHOIS DSME
+ WHOIS :: Daewoo Shipbuilding & Marine Engineering (DSME)
+  1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
+  2026        Hanwha Ocean / Hanwha Group
+  AS OF       current (2026-10-05)
+  STATUS      source opened · not yet reviewed
+  ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
+  EVIDENCE    en-2026-10-05-kdb-stakes, en-2026-04-28-ftc-hanwha-dsme
+
+  SOURCE <id> opens a source panel.
+ATLAS>
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+`;
+
+exports[`WHOIS > ambiguous name lists candidates 1`] = `
+"ATLAS> WHOIS 가상계열사
+ WHOIS :: 가상계열사
+  여러 회사가 해당합니다 (10). 하나를 골라 주세요:
+     1. WHOIS 가상계열사 04   가상계열사 04
+     2. WHOIS 가상계열사 05   가상계열사 05
+     3. WHOIS 가상계열사 06   가상계열사 06
+     4. WHOIS 가상계열사 07   가상계열사 07
+     5. WHOIS 가상계열사 08   가상계열사 08
+     6. WHOIS 가상계열사 09   가상계열사 09
+     7. WHOIS 가상계열사 10   가상계열사 10
+     8. WHOIS 가상계열사 11   가상계열사 11
+     9. WHOIS 가상계열사 12   가상계열사 12
+    10. WHOIS 가상계열사 13   가상계열사 13
+ATLAS>
+
+
+
+
+
+
+
+
+
+
+"
+`;
+
+exports[`WHOIS > unknown name: 미수록 + suggestions, no exception 1`] = `
+"ATLAS> WHOIS 존재하지않는회사
+ WHOIS :: 미수록
+  미수록 :: '존재하지않는회사'에 해당하는 회사가 없습니다.
+  TRACE 37: 1998년 계열사 전체 · LIST: 번호가 붙은 기록
+ATLAS>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+`;
+
+exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence doc ID 1`] = `
+"ATLAS> WHOIS 대우조선해양
+ WHOIS :: 대우조선해양
+  1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
+  2026        한화오션 / 한화그룹
+  기준        현재 (2026-10-05 기준)
+  상태        열람 확인·검수 전
+  ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
+  근거        en-2026-10-05-kdb-stakes, en-2026-04-28-ftc-hanwha-dsme
+
+  SOURCE <문서ID>로 출처 패널 보기
+ATLAS>
+
+
+
+
+
+
+
+
+
+
+
+
+
+"
+`;

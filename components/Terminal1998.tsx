@@ -1,327 +1,297 @@
 'use client';
 
+/**
+ * 1998 단말기 화면. 80×25 문자 그리드(lib/terminal/grid.ts)를 canvas에 직접 그린다.
+ * 화면 상태·입력 편집·명령 실행은 모두 TerminalSession이 맡고, 이 컴포넌트는 키 입력을 넘기고
+ * 셀을 그리기만 한다. 명령은 동기로 실행되며 스피너나 기다림 표시는 없다.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Terminal } from '@xterm/xterm';
-import { FitAddon } from '@xterm/addon-fit';
 import type { Lang } from '@/lib/types';
-import { banner, runCommand, A } from '@/lib/terminal/engine';
-import { charWidth, displayWidth } from '@/lib/text/width';
+import type { PrivateArchive } from '@/lib/archive/archive-types';
+import { createRepo } from '@/lib/archive/repo';
+import { daewoo } from '@/lib/archive/load';
 import { todayKst } from '@/lib/lineage/dates';
-import { eventNo } from '@/lib/archive/load';
+import { COLS, ROWS } from '@/lib/terminal/grid';
+import { writeAnsi } from '@/lib/terminal/ansi';
+import { cellsToDrawOps, type Theme } from '@/lib/terminal/render';
+import { TerminalSession } from '@/lib/terminal/session';
+import type { Effect } from '@/lib/terminal/engine';
 
 interface Props {
   visible: boolean;
   lang: Lang;
   crt: boolean;
-  phosphor: 'amber' | 'green';
+  phosphor: Theme;
   filmOpen: boolean;
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
-  onPhosphor: (p: 'amber' | 'green') => void;
+  onPhosphor: (p: Theme) => void;
   onModern: () => void;
   onFilm: (eventId: string) => void;
 }
 
-const THEMES = {
-  amber: {
-    background: '#0d0802',
-    foreground: '#ffb43a',
-    cursor: '#ffd27a',
-    cursorAccent: '#0d0802',
-    selectionBackground: '#7a4a0a',
-    brightYellow: '#ffe3a1',
-    yellow: '#ffc861',
-  },
-  green: {
-    background: '#020d06',
-    foreground: '#3dff8f',
-    cursor: '#b5ffd3',
-    cursorAccent: '#020d06',
-    selectionBackground: '#0d5a2c',
-    brightYellow: '#c8ffe0',
-    yellow: '#8affbb',
-  },
-};
+const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas, "Malgun Gothic", monospace';
+const LINE = 1.2;
 
-const WORKOUT_NO = eventNo.get('evt-1999-08-26-workout');
-const PROMPT = `${A.b('ATLAS')}> `;
-
-const CHIPS: { cmd: string; en: string; ko: string }[] = [
-  { cmd: 'HELP', en: 'HELP', ko: 'HELP' },
-  { cmd: 'LIST', en: 'LIST', ko: 'LIST' },
-  { cmd: 'TRACE daewoo', en: 'TRACE daewoo', ko: 'TRACE daewoo' },
-  { cmd: 'EVENT 1999', en: 'EVENT 1999', ko: 'EVENT 1999' },
-  { cmd: 'TRACE 6', en: 'TRACE 6 (shipyard)', ko: 'TRACE 6 (조선)' },
-  { cmd: `READ ${WORKOUT_NO}`, en: `READ ${WORKOUT_NO} (microfilm)`, ko: `READ ${WORKOUT_NO} (마이크로필름)` },
+const CHIPS = [
+  'HELP',
+  'TRACE 37',
+  'TRACE 41',
+  'WHOIS 대우조선해양',
+  'LINEAGE 대우중공업',
+  'SOURCE sed-10099961',
+  'TRACE 9999',
+  'TO 2026',
 ];
-const ASK_CHIPS = {
-  en: ['ASK What happened to Daewoo Shipbuilding?', "ASK What is Daewoo's share price today?"],
-  ko: ['ASK 대우조선해양은 어떻게 됐나요?', 'ASK 대우의 오늘 주가는 얼마인가요?'],
-};
 
-/** Smaller cells on phones so the 34-column banner still fits a 360px screen. */
-function termFontSize() {
-  if (typeof window === 'undefined') return 16;
-  return window.innerWidth < 520 ? 11 : window.innerWidth < 900 ? 14 : 16;
+async function fetchPrivate(): Promise<PrivateArchive | null> {
+  try {
+    const r = await fetch('/api/private-archive', { cache: 'no-store' });
+    return r.ok ? ((await r.json()) as PrivateArchive) : null;
+  } catch {
+    return null;
+  }
 }
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export default function Terminal1998(props: Props) {
   const { lang, crt, phosphor, filmOpen, visible } = props;
-  const host = useRef<HTMLDivElement>(null);
-  const termRef = useRef<Terminal | null>(null);
-  const fitRef = useRef<FitAddon | null>(null);
-  const langRef = useRef(lang);
   const propsRef = useRef(props);
-  const busy = useRef(false);
-  const fast = useRef(false);
-  const line = useRef('');
-  const history = useRef<string[]>([]);
-  const histIdx = useRef(-1);
-  const [online, setOnline] = useState(0);
-  const [booted, setBooted] = useState(false);
-
   propsRef.current = props;
-  langRef.current = lang;
+  const sessionRef = useRef<TerminalSession | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const composing = useRef(false);
+  const blinkOn = useRef(true);
+  const metrics = useRef({ cellW: 9, cellH: 18, baseline: 14, font: 15 });
+  const [booted, setBooted] = useState(false);
+  const [live, setLive] = useState('');
+  const [privateOn, setPrivateOn] = useState(false);
+  const [online, setOnline] = useState(0);
 
-  const writeLines = useCallback(async (lines: string[], pace = 7, target?: Terminal) => {
-    const term = target ?? termRef.current;
-    if (!term) return;
-    for (const l of lines) {
-      if (termRef.current !== term) return; // a remount disposed this terminal
-      term.write(l + '\r\n');
-      if (!fast.current && pace > 0) await sleep(lines.length > 40 ? Math.max(2, pace / 2) : pace);
+  const draw = useCallback(() => {
+    const s = sessionRef.current;
+    const cv = canvasRef.current;
+    if (!s || !cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const m = metrics.current;
+    const g = s.grid;
+    const cursor = g.viewOffset === 0 && blinkOn.current && g.col < COLS ? { row: g.row, col: g.col } : null;
+    const ops = cellsToDrawOps(g.visibleRows(), propsRef.current.phosphor, m, cursor);
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `${m.font}px ${FONT}`;
+    for (const o of ops) {
+      if (o.op === 'rect') {
+        ctx.fillStyle = o.color;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+      } else if (o.op === 'text') {
+        ctx.fillStyle = o.color;
+        ctx.fillText(o.ch, o.x, o.y, o.maxWidth);
+      } else {
+        ctx.fillStyle = o.color;
+        ctx.fillRect(o.x, o.y, o.w, 1);
+      }
     }
   }, []);
 
-  const submit = useCallback(
-    async (input: string) => {
-      const term = termRef.current;
-      if (!term) return;
-      busy.current = true;
-      fast.current = false;
-      term.write('\r\n');
-      if (input.trim()) {
-        history.current.push(input);
-        if (history.current.length > 100) history.current.shift();
-      }
-      histIdx.current = -1;
-      const out = runCommand(input, { lang: langRef.current, cols: term.cols });
-      let reboot = false;
-      for (const e of out.effects) {
-        const p = propsRef.current;
-        if (e.type === 'clear') term.clear();
-        if (e.type === 'lang') {
-          langRef.current = e.lang;
-          p.onLang(e.lang);
-        }
+  /** 상자 크기에 맞춰 80×25가 들어가는 글자 크기를 고른다. */
+  const layout = useCallback(() => {
+    const cv = canvasRef.current;
+    const box = boxRef.current;
+    if (!cv || !box) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const bw = Math.max(320, box.clientWidth);
+    const bh = Math.max(200, box.clientHeight);
+    ctx.font = `100px ${FONT}`;
+    const ratio = ctx.measureText('M').width / 100 || 0.6;
+    const font = Math.max(7, Math.floor(Math.min(bw / (COLS * ratio), bh / (ROWS * LINE)) * 10) / 10);
+    const cellW = Math.round(font * ratio * 100) / 100;
+    const cellH = Math.round(font * LINE * 100) / 100;
+    metrics.current = { cellW, cellH, baseline: Math.round(font * 0.95), font };
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.ceil(COLS * cellW * dpr);
+    cv.height = Math.ceil(ROWS * cellH * dpr);
+    cv.style.width = `${COLS * cellW}px`;
+    cv.style.height = `${ROWS * cellH}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }, [draw]);
+
+  const applyEffects = useCallback(
+    (effects: Effect[]) => {
+      const p = propsRef.current;
+      for (const e of effects) {
+        if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
         if (e.type === 'crt') p.onCrt(e.on);
-        if (e.type === 'bye') reboot = true;
+        if (e.type === 'microfilm') p.onFilm(e.eventId);
+        if (e.type === 'mode') p.onModern();
+        if (e.type === 'bye') {
+          const s = sessionRef.current;
+          if (s) {
+            s.grid.clear();
+            s.boot(todayKst());
+          }
+        }
       }
-      await writeLines(out.lines);
-      const film = out.effects.find((e) => e.type === 'microfilm');
-      if (film && film.type === 'microfilm') propsRef.current.onFilm(film.eventId);
-      if (out.effects.some((e) => e.type === 'mode')) {
-        await sleep(250);
-        term.write('\r\n' + PROMPT);
-        line.current = '';
-        busy.current = false;
-        propsRef.current.onModern();
-        return;
-      }
-      if (reboot) {
-        await sleep(900);
-        term.clear();
-        term.write('\x1b[2J\x1b[H');
-        await boot(term);
-      }
-      term.write('\r\n' + PROMPT);
-      line.current = '';
-      busy.current = false;
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [writeLines],
+    [],
   );
 
-  const boot = useCallback(
-    async (term: Terminal) => {
-      const dial = 'ATDT 1998';
-      term.write(A.d('> '));
-      for (const ch of dial) {
-        if (termRef.current !== term) return;
-        term.write(ch);
-        if (!fast.current) await sleep(55);
-      }
-      term.write('\r\n');
-      if (!fast.current) await sleep(260);
-      term.write(A.d(langRef.current === 'ko' ? '  전화 거는 중 . . . ' : '  DIALING . . . '));
-      if (!fast.current) await sleep(520);
-      term.write(A.b('CONNECT 9600') + '\r\n\r\n');
-      if (!fast.current) await sleep(220);
-      if (termRef.current !== term) return;
-      await writeLines(banner(langRef.current, term.cols, todayKst()), 14, term);
-      fast.current = false;
+  const submit = useCallback(() => {
+    const s = sessionRef.current;
+    if (!s) return;
+    const r = s.submit();
+    setLive(r.text);
+    draw();
+    applyEffects(r.effects);
+  }, [applyEffects, draw]);
+
+  const runChip = useCallback(
+    (cmd: string) => {
+      const s = sessionRef.current;
+      if (!s) return;
+      const r = s.run(cmd);
+      setLive(r.text);
+      draw();
+      applyEffects(r.effects);
+      inputRef.current?.focus();
     },
-    [writeLines],
+    [applyEffects, draw],
   );
 
-  // Create the terminal once.
+  // 세션 만들기 + 접속 장면(1초 이내, 아무 키나 누르면 건너뜀)
   useEffect(() => {
-    let cleanup: (() => void) | null = null;
-    // Deferred: React StrictMode mounts twice in development; only the second mount builds a terminal.
-    const startId = window.setTimeout(() => {
-      cleanup = mount();
-    }, 0);
-    return () => {
-      window.clearTimeout(startId);
-      cleanup?.();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  function mount(): (() => void) | null {
-    if (!host.current) return null;
-    const term = new Terminal({
-      fontFamily: '"D2Coding", "Cascadia Mono", Consolas, "Malgun Gothic", monospace',
-      fontSize: termFontSize(),
-      lineHeight: 1.18,
-      cursorBlink: true,
-      cursorStyle: 'block',
-      scrollback: 2000,
-      theme: THEMES[propsRef.current.phosphor],
-      allowProposedApi: true,
-      linkHandler: {
-        activate: (_e, uri) => window.open(uri, '_blank', 'noopener,noreferrer'),
-      },
-    });
-    const fit = new FitAddon();
-    term.loadAddon(fit);
-    term.open(host.current);
-    termRef.current = term;
-    fitRef.current = fit;
-    try {
-      fit.fit();
-    } catch {}
-    term.focus();
-
-    const onData = (d: string) => {
-      if (busy.current) {
-        fast.current = true; // any key skips the pacing
-        return;
+    const s = new TerminalSession({ lang: propsRef.current.lang });
+    sessionRef.current = s;
+    let cancelled = false;
+    let skip: () => void = () => {};
+    const wait = (ms: number) =>
+      new Promise<void>((res) => {
+        const id = window.setTimeout(res, ms);
+        skip = () => {
+          window.clearTimeout(id);
+          res();
+        };
+      });
+    const priv = fetchPrivate();
+    layout();
+    (async () => {
+      writeAnsi(s.grid, '> ATDT 1998');
+      s.grid.newline();
+      draw();
+      const data = await Promise.race([priv, wait(400).then(() => null)]);
+      if (cancelled) return;
+      if (data) {
+        s.repo = createRepo(daewoo, data);
+        setPrivateOn(true);
       }
-      if (d === '\r') {
-        void submit(line.current);
-        return;
+      writeAnsi(s.grid, '\x1b[1mCONNECT 9600\x1b[22m');
+      s.grid.newline();
+      s.grid.newline();
+      draw();
+      await wait(250);
+      if (cancelled) return;
+      if (!s.repo) {
+        const late = await Promise.race([priv, Promise.resolve(null)]);
+        if (late) {
+          s.repo = createRepo(daewoo, late);
+          setPrivateOn(true);
+        }
       }
-      if (d === '\x7f' || d === '\b') {
-        if (!line.current) return;
-        const chars = Array.from(line.current);
-        const last = chars.pop()!;
-        line.current = chars.join('');
-        const w = charWidth(last);
-        term.write('\b \b'.repeat(Math.max(1, w)));
-        return;
-      }
-      if (d === '\x03') {
-        term.write('^C\r\n' + PROMPT);
-        line.current = '';
-        return;
-      }
-      if (d === '\x0c') {
-        term.clear();
-        return;
-      }
-      if (d === '\x1b[A' || d === '\x1b[B') {
-        const h = history.current;
-        if (!h.length) return;
-        if (d === '\x1b[A') histIdx.current = histIdx.current < 0 ? h.length - 1 : Math.max(0, histIdx.current - 1);
-        else histIdx.current = histIdx.current < 0 ? -1 : histIdx.current + 1;
-        const next = histIdx.current >= 0 && histIdx.current < h.length ? h[histIdx.current]! : '';
-        if (histIdx.current >= h.length) histIdx.current = -1;
-        const back = displayWidth(line.current);
-        term.write('\b \b'.repeat(back));
-        line.current = next;
-        term.write(next);
-        return;
-      }
-      if (d.startsWith('\x1b')) return; // other escape sequences: ignore
-      const clean = Array.from(d.replace(/[\r\n]+/g, ' '))
-        .filter((c) => c >= ' ' && c !== '\x7f')
-        .join('');
-      if (!clean) return;
-      if (displayWidth(line.current + clean) > 240) return;
-      line.current += clean;
-      term.write(clean);
-    };
-    const sub = term.onData(onData);
-
-    busy.current = true;
-    void boot(term).then(() => {
-      if (termRef.current !== term) return;
-      term.write(PROMPT);
-      busy.current = false;
+      s.lang = propsRef.current.lang;
+      s.boot(todayKst());
+      draw();
       setBooted(true);
-    });
-
-    const onResize = () => {
-      if (!propsRef.current.visible) return;
-      if (term.options.fontSize !== termFontSize()) term.options.fontSize = termFontSize();
-      try {
-        fit.fit();
-      } catch {}
-    };
-    window.addEventListener('resize', onResize);
-    const timer = window.setInterval(() => setOnline((s) => s + 1), 1000);
+      inputRef.current?.focus();
+    })();
+    (window as unknown as { __skipBoot?: () => void }).__skipBoot = () => skip();
     return () => {
-      sub.dispose();
-      window.removeEventListener('resize', onResize);
-      window.clearInterval(timer);
-      termRef.current = null;
-      term.dispose();
+      cancelled = true;
+      sessionRef.current = null;
     };
-  }
+  }, [draw, layout]);
 
   useEffect(() => {
-    if (termRef.current) termRef.current.options.theme = THEMES[phosphor];
-  }, [phosphor]);
+    if (sessionRef.current) sessionRef.current.lang = lang;
+  }, [lang]);
 
   useEffect(() => {
-    if (!filmOpen && visible) termRef.current?.focus();
-  }, [filmOpen, visible]);
+    draw();
+  }, [phosphor, draw]);
+
+  useEffect(() => {
+    const onResize = () => layout();
+    window.addEventListener('resize', onResize);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const blink = reduce
+      ? 0
+      : window.setInterval(() => {
+          blinkOn.current = !blinkOn.current;
+          draw();
+        }, 530);
+    const clock = window.setInterval(() => setOnline((x) => x + 1), 1000);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (blink) window.clearInterval(blink);
+      window.clearInterval(clock);
+    };
+  }, [draw, layout]);
 
   useEffect(() => {
     if (!visible) return;
     const id = window.setTimeout(() => {
-      try {
-        fitRef.current?.fit();
-      } catch {}
-      termRef.current?.focus();
+      layout();
+      if (!filmOpen) inputRef.current?.focus();
     }, 50);
     return () => window.clearTimeout(id);
-  }, [visible]);
+  }, [visible, filmOpen, layout]);
 
-  const typeCommand = useCallback(
-    async (cmd: string) => {
-      const term = termRef.current;
-      if (!term || busy.current) return;
-      busy.current = true;
-      if (line.current) {
-        term.write('\b \b'.repeat(displayWidth(line.current)));
-        line.current = '';
-      }
-      for (const ch of cmd) {
-        term.write(ch);
-        line.current += ch;
-        await sleep(cmd.length > 20 ? 14 : 32);
-      }
-      busy.current = false;
-      await submit(line.current);
-      term.focus();
-    },
-    [submit],
-  );
+  const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const s = sessionRef.current;
+    if (!s) return;
+    if (!booted) {
+      (window as unknown as { __skipBoot?: () => void }).__skipBoot?.();
+      e.preventDefault();
+      return;
+    }
+    if (composing.current || e.nativeEvent.isComposing) return;
+    const k = e.key;
+    let handled = true;
+    if (k === 'Enter') submit();
+    else if (k === 'Backspace') s.backspace();
+    else if (k === 'ArrowUp') s.historyUp();
+    else if (k === 'ArrowDown') s.historyDown();
+    else if (k === 'PageUp') s.grid.scrollView(12);
+    else if (k === 'PageDown') s.grid.scrollView(-12);
+    else if (k === 'l' && e.ctrlKey) {
+      s.grid.clear();
+      s.prompt();
+    }
+    else handled = false;
+    if (handled) {
+      e.preventDefault();
+      blinkOn.current = true;
+      draw();
+    }
+  };
+
+  const takeText = (text: string) => {
+    const s = sessionRef.current;
+    if (!s || !booted || !text) return;
+    s.type(text);
+    blinkOn.current = true;
+    draw();
+  };
+
+  const onInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
+    if (composing.current) return;
+    const el = e.currentTarget;
+    takeText(el.value);
+    el.value = '';
+  };
 
   const hh = String(Math.floor(online / 3600)).padStart(2, '0');
   const mm = String(Math.floor((online % 3600) / 60)).padStart(2, '0');
@@ -331,13 +301,42 @@ export default function Terminal1998(props: Props) {
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
       <div className="bezel">
-        <div className="screen" onClick={() => termRef.current?.focus()}>
-          <div ref={host} className="xterm-host" />
+        <div className="screen" onClick={() => inputRef.current?.focus()}>
+          <div
+            ref={boxRef}
+            className="grid-host"
+            onWheel={(e) => {
+              sessionRef.current?.grid.scrollView(e.deltaY < 0 ? 3 : -3);
+              draw();
+            }}
+          >
+            <canvas ref={canvasRef} className="grid-canvas" role="img" aria-label={ko ? '80×25 문자 단말기 화면' : '80×25 character terminal screen'} />
+          </div>
+          <textarea
+            ref={inputRef}
+            className="grid-input"
+            aria-label={ko ? '명령 입력' : 'Command input'}
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            onKeyDown={onKeyDown}
+            onInput={onInput}
+            onCompositionStart={() => (composing.current = true)}
+            onCompositionEnd={(e) => {
+              composing.current = false;
+              takeText(e.data);
+              e.currentTarget.value = '';
+            }}
+          />
+          <div className="sr-only" aria-live="polite">
+            {live}
+          </div>
           {crt && <div className="scanlines" aria-hidden />}
           {crt && <div className="vignette" aria-hidden />}
         </div>
         <div className="bezel-label">
-          <span className="led" /> ATLAS-98 &nbsp;·&nbsp; {ko ? '서울경제 아카이브 단말기' : 'SEOUL ECONOMIC DAILY ARCHIVE TERMINAL'}
+          <span className="led" /> ATLAS-98 &nbsp;·&nbsp; 80×25 · KS C 5601 &nbsp;·&nbsp;{' '}
+          {ko ? '서울경제 아카이브 단말기' : 'SEOUL ECONOMIC DAILY ARCHIVE TERMINAL'}
         </div>
       </div>
 
@@ -349,19 +348,22 @@ export default function Terminal1998(props: Props) {
           {ko ? '접속' : 'ONLINE'} {hh}:{mm}:{ss}
         </span>
         <span className="st-cell grow">
-          {ko ? '실제 SSH/telnet 접속 예정' : 'Real SSH/telnet access planned'}: <code>ssh -p 1998 guest@atlas-lineage</code>
+          {privateOn
+            ? ko
+              ? '비공개 아카이브 연결됨 (로컬 전용)'
+              : 'Private archive connected (local only)'
+            : ko
+              ? '공개 데이터만'
+              : 'Public data only'}
+          {' · PgUp/PgDn '}
+          {ko ? '스크롤백' : 'scrollback'}
         </span>
       </div>
 
       <div className="chips" aria-label={ko ? '빠른 명령' : 'Quick commands'}>
-        <span className="chips-label">{ko ? '눌러서 입력 ▸' : 'Click to type ▸'}</span>
+        <span className="chips-label">{ko ? '눌러서 실행 ▸' : 'Click to run ▸'}</span>
         {CHIPS.map((c) => (
-          <button key={c.cmd} className="chip" disabled={!booted} onClick={() => void typeCommand(c.cmd)}>
-            {ko ? c.ko : c.en}
-          </button>
-        ))}
-        {ASK_CHIPS[lang === 'ko' ? 'ko' : 'en'].map((c) => (
-          <button key={c} className="chip chip-ask" disabled={!booted} onClick={() => void typeCommand(c)}>
+          <button key={c} className="chip" disabled={!booted} onClick={() => runChip(c)}>
             {c}
           </button>
         ))}

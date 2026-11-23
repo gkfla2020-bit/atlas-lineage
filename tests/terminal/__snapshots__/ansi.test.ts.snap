@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ANSI to cell attributes > snapshot: HELP attribute runs 1`] = `
+"r0 c0-77 fg=3 bg=0 inv
+r1 c2-21 fg=3 bg=0
+r2 c2-21 fg=3 bg=0
+r3 c2-21 fg=3 bg=0
+r4 c2-21 fg=3 bg=0
+r5 c2-21 fg=3 bg=0
+r6 c2-21 fg=3 bg=0
+r7 c2-21 fg=3 bg=0
+r9 c2-19 fg=7 bg=0 ul
+r10 c2-21 fg=3 bg=0
+r11 c2-21 fg=3 bg=0
+r12 c2-21 fg=3 bg=0
+r13 c2-21 fg=3 bg=0
+r14 c2-21 fg=3 bg=0
+r15 c2-21 fg=3 bg=0
+r16 c2-52 fg=3 bg=0"
+`;

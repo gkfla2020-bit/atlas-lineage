@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import '@xterm/xterm/css/xterm.css';
 import '@xyflow/react/dist/style.css';
 import './globals.css';
 
