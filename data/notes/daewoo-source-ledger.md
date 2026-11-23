@@ -15,15 +15,21 @@ references resolve, no excerpt over 200 characters).
    (KRX KIND) or a government agency publishes as required by law; press releases and
    promotional material of companies and public institutions do not count. Everything else is for date cross-checks and search
    hints only. A source counts as verified only when its excerpt is found verbatim on the
-   page; excerpts over 125 characters are re-opened by a person before demo use. Excerpts:
-   other outlets, title and body within 200 characters, never translated (English screens
-   show our summary with publisher, date, title and link); Seoul Economic Daily and official
-   records, 200 characters in Korean or 30 words in English. Full text:
-   `.kiro/steering/journalism-grounding.md` rule 1.
-2. **2026-11-20 09:53, user:** excerpts from other outlets' stories (Yonhap included) may be
-   quoted. Always show publisher, reporter, input date and original link. Never invent
-   anything not verified. (This replaced the 09:32 rule that Yonhap stories carried no
-   excerpt. Limits now follow rule 1.)
+   page; excerpts over 125 characters are re-opened by a person before demo use. Excerpts
+   (amended by the 2026-11-23 08:55 decision, see the next entry): Seoul Economic Daily and
+   official records, 200 characters in Korean or 30 words in English; other outlets, no
+   excerpt. Full text: `.kiro/steering/journalism-grounding.md` rule 1.
+1a. **2026-11-23 08:55, product owner:** an article by any outlet other than Seoul Economic
+   Daily appears in the repository and on screens without an excerpt: publisher, date,
+   title, link and our own sentence (`wireSummary`). A Yonhap story carried on sedaily.com
+   is Yonhap's article. The verbatim excerpt used for the match check stays in the private
+   research folder (title and excerpt within 200 characters), linked by record and source
+   id (research source row id for deep-research rows). The BigKinds terms check is no longer
+   a condition for writing. Old git history keeps the excerpts it already holds.
+2. **2026-11-20 09:53, user (superseded 2026-11-23 08:55 for other outlets):** excerpts from
+   other outlets' stories (Yonhap included) may be quoted. Always show publisher, reporter,
+   input date and original link. Never invent anything not verified. (This replaced the 09:32
+   rule that Yonhap stories carried no excerpt.)
 3. Primary source per turning point: a Seoul Economic Daily staff article when one exists;
    Yonhap stories carried on sedaily.com (`wire: "yonhap"`) are secondary unless nothing else exists.
    Under rule 1 these are Yonhap articles: they count once a person confirms Yonhap's listing.
@@ -148,9 +154,9 @@ Winia Daewoo (2019) · Orion Electric (2005).
    `hooks/guard-gitignore.mjs`, `mcp/lineage-mcp.ts`).
 2. `npm run verify:sources` is not written yet; titles, dates and excerpts above were checked
    with `scripts/research/fetch-articles.ts` (full texts cached in git-ignored `.cache/`).
-3. Once Yonhap's BigKinds listing is confirmed (rule 1), Yonhap excerpts (title and body
-   within 200 characters, untranslated) may replace the `wireSummary` lines that remain in
-   daewoo.json (Orion Electric successor, Daewoo Corp. split, GM Daewoo launch); the English
-   view keeps our summary. Until then the three Yonhap stories in daewoo.json
-   (`sed-10162736`, `sed-10444915`, `sed-10472690`) wait for that confirmation.
+3. The three Yonhap stories in daewoo.json (`sed-10162736`, `sed-10444915`, `sed-10472690`)
+   carry our own `wireSummary` sentence and no excerpt (decision of 2026-11-23 08:55); their
+   verbatim excerpts are in the private research folder
+   (`_internal/archive-outlet-excerpts-20261123.json`). They still wait for a person to
+   confirm Yonhap's BigKinds listing before they count as accepted sources under rule 1.
 4. 21 gaps are listed in daewoo.json `gaps`; the search hints there are for people, not facts.

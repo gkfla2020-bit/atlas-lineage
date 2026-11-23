@@ -6,7 +6,10 @@
 
 ## Rights
 
-Article titles and excerpts quoted in this folder, Seoul Economic Daily's included, belong
-to their publishers. The MIT License in [/LICENSE](../LICENSE) covers the code of this
-repository and does not apply to them. Each quotation is shown with its publisher, date and
-a link to the original article.
+Article titles in this folder, and the excerpts of Seoul Economic Daily articles and
+official records, belong to their publishers. The MIT License in [/LICENSE](../LICENSE)
+covers the code of this repository and does not apply to them. Each quotation is shown with
+its publisher, date and a link to the original article. An article by any other outlet
+(a Yonhap story carried on sedaily.com included) appears without an excerpt: publisher,
+date, title, link and our own sentence. Its verbatim excerpt is kept outside this
+repository (decision of 2026-11-23).

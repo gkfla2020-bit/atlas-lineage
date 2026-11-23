@@ -58,10 +58,11 @@ Full rules: `.kiro/steering/journalism-grounding.md` and `data/notes/daewoo-sour
   and public-institution press releases and other media are used only as date cross-checks
   and search hints.
 - A source counts as verified only when its excerpt is found word for word on the page.
-- Excerpts: other outlets' articles, title and body within 200 characters and never
-  translated (English screens show our own summary with the publisher, date, title and
-  link); Seoul Economic Daily articles and official records, 200 characters in Korean or
-  30 words in English. Publisher, reporter, input date and original link are always shown.
+- Excerpts: Seoul Economic Daily articles and official records, 200 characters in Korean or
+  30 words in English. Other outlets' articles (a wire story carried on sedaily.com counts
+  as the wire service's) are shown without an excerpt: our own sentence with the
+  publisher, date, title and link. Their verbatim excerpts are kept outside the repository
+  for the match check. Publisher, reporter, input date and original link are always shown.
 - The publication date is the article page's input date (KST).
 - Nothing unverified is shown as fact. Missing items are recorded as gaps and shown as
   "Being verified / 확인 중". Successors are never inferred from general knowledge.
@@ -86,5 +87,5 @@ Screenshots: [docs/mockup/screens/](docs/mockup/screens/).
 ## License
 
 - Code: MIT (see LICENSE). Copyright (c) 2026 Seoul Economic Daily.
-- Article titles and excerpts in `data/`, Seoul Economic Daily's included, belong to their
-  publishers. The MIT License does not apply to them. See [data/README.md](data/README.md).
+- Article titles and the excerpts in `data/` (Seoul Economic Daily articles and official
+  records only) belong to their publishers. The MIT License does not apply to them. See [data/README.md](data/README.md).
