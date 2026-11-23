@@ -16,6 +16,8 @@ export interface GlobalEvent extends ArchiveEvent {
   layer: Layer;
   owner_change: boolean;
   note?: string;
+  /** 상대 회사(인수·합병·매각 상대). 인용한 공시에 이름이 있는 것만 */
+  counterparty?: string;
 }
 
 export interface GlobalSource extends SourceDoc {

@@ -172,6 +172,16 @@ export async function seal(): Promise<{ checked: number; found: number; missing:
   const byId = new Map((corpus.sources as CorpusSource[]).map((s) => [s.doc_id, s]));
   for (const c of corpus.companies) {
     for (const e of c.events) {
+      // 상대 회사 이름은 인용한 공시 본문에 실제로 있어야 한다.
+      if (e.counterparty) {
+        const texts = await Promise.all(
+          e.sources.map(async (r: { doc_id: string }) => {
+            const s = byId.get(r.doc_id)!;
+            return plainText((await fetchDoc(s.cik, s.accession, s.document ?? undefined)).body);
+          }),
+        );
+        if (!texts.some((t) => t.includes(e.counterparty))) missing.push(`${e.id}: counterparty "${e.counterparty}" not in cited filing`);
+      }
       e.sources = e.sources.map((r: { doc_id: string }) => {
         const s = byId.get(r.doc_id);
         if (!s) throw new Error(`${e.id}: unknown doc ${r.doc_id}`);

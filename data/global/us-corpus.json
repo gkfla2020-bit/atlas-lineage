@@ -305,7 +305,8 @@
           "origin": "public",
           "layer": "entity",
           "owner_change": false,
-          "note": "EDGAR 회사 정보: CIK 0001067983의 옛 이름 NBH INC(1998-08-10~1999-01-05), 옛 Berkshire는 CIK 0000109694(현 OBH LLC). FY1998 10-K는 새 CIK로 제출."
+          "note": "EDGAR 회사 정보: CIK 0001067983의 옛 이름 NBH INC(1998-08-10~1999-01-05), 옛 Berkshire는 CIK 0000109694(현 OBH LLC). FY1998 10-K는 새 CIK로 제출.",
+          "counterparty": "General Re Corporation"
         },
         {
           "id": "us-berkshire-2025-state",
@@ -534,7 +535,8 @@
           "same_as": [],
           "origin": "public",
           "layer": "business",
-          "owner_change": false
+          "owner_change": false,
+          "counterparty": "CCE Holdings, LLC"
         },
         {
           "id": "us-enron-2004-plan",
@@ -618,7 +620,8 @@
           "same_as": [],
           "origin": "public",
           "layer": "entity",
-          "owner_change": false
+          "owner_change": false,
+          "counterparty": "MCI Communications Corporation"
         },
         {
           "id": "us-worldcom-2002-ch11",
@@ -699,7 +702,8 @@
           "same_as": [],
           "origin": "public",
           "layer": "entity",
-          "owner_change": true
+          "owner_change": true,
+          "counterparty": "Verizon Communications Inc."
         }
       ],
       "gaps": [
@@ -802,7 +806,8 @@
           "same_as": [],
           "origin": "public",
           "layer": "business",
-          "owner_change": false
+          "owner_change": false,
+          "counterparty": "Barclays Capital Inc."
         },
         {
           "id": "us-lehman-2012-plan",
@@ -884,7 +889,8 @@
           "origin": "public",
           "layer": "entity",
           "owner_change": true,
-          "note": "Blockbuster는 1999년 상장이라 1998년 단독 10-K가 없다. 1998년 기준은 모회사 Viacom의 FY1998 10-K405다(결정 2026-11-23). Viacom 소유를 손바뀜 1회로 센다."
+          "note": "Blockbuster는 1999년 상장이라 1998년 단독 10-K가 없다. 1998년 기준은 모회사 Viacom의 FY1998 10-K405다(결정 2026-11-23). Viacom 소유를 손바뀜 1회로 센다.",
+          "counterparty": "Viacom Inc."
         },
         {
           "id": "us-blockbuster-2004-splitoff",
@@ -911,7 +917,8 @@
           "same_as": [],
           "origin": "public",
           "layer": "entity",
-          "owner_change": true
+          "owner_change": true,
+          "counterparty": "Viacom Inc."
         },
         {
           "id": "us-blockbuster-2010-ch11",
@@ -965,7 +972,8 @@
           "same_as": [],
           "origin": "public",
           "layer": "business",
-          "owner_change": false
+          "owner_change": false,
+          "counterparty": "DISH Network Corporation"
         },
         {
           "id": "us-blockbuster-2011-windup",
@@ -1128,7 +1136,8 @@
           "same_as": [],
           "origin": "public",
           "layer": "business",
-          "owner_change": false
+          "owner_change": false,
+          "counterparty": "KPP Holdco Limited"
         },
         {
           "id": "us-kodak-2025-state",
