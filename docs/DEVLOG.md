@@ -147,3 +147,19 @@ the user one final time before the public repository is created.
 - **Review ledger.** `npm run review -- pending|show|add|summary` records a teammate's verdict
   (approve / fix / reject, reviewer, time, note) in `<ATLAS_PRIVATE_DIR>/data/reviews.json`. The
   tool never decides; no verdicts have been recorded yet (reviewed 0).
+## 2026-11-23 (night) — WHOIS year-by-year flow, LICENSE, open decisions
+- **WHOIS flow.** The user pointed out that WHOIS should show the company's history, not only its
+  2026 state. WHOIS now keeps the company information and adds "연도별 흐름 / YEAR BY YEAR
+  1998 -> 2026": one line per recorded step in date order, tagged [법인]/[사업], ending with the
+  2026 line. `*손바뀜` comes from `affiliateSteps()` in `lib/archive/summary.ts`, the same function
+  the summary count uses, and a test checks the marks equal the count for every company. Steps
+  without an opened source show `미확인`; human review verdicts show when they exist. Branches show
+  where each business is in 2026, or the last verified name and date. LINEAGE is unchanged.
+- **Bug found while testing.** Over SSH/telnet, a command that arrived in one packet while a page
+  was open lost every letter but the first (`BYE` became `B`). The longer WHOIS made the live BBS
+  test hit it. Fixed in `server/bbs/connection.ts`; a regression test fails without the fix.
+- **LICENSE.** Copyright holder set to `Seoul Economic Daily` (user decision). The Kiroween rules
+  say a submission must be solely owned by the entrant; an organization enters through an
+  authorized representative (https://kiroween.devpost.com/rules, "Submission ownership").
+- **Open decisions.** Reviewer of the research events: not assigned yet. Judge access to the BBS:
+  agenda issue #1.

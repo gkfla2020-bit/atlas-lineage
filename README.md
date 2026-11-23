@@ -15,7 +15,9 @@ Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026
   menu, `GO <code>`, bare numbers to pick from lists, [N]/[P]/[Q] paging.
 - **Commands on real data:** `TRACE 37`, `WHOIS`, `LINEAGE`, `SOURCE`, `GO US`, `TO 2026`. WHOIS and
   LINEAGE open with owner changes, years, fate of the 1998 entity and source count, and tag each
-  step [ENTITY] (the company changed) or [BUSINESS] (a business moved elsewhere).
+  step [ENTITY] (the company changed) or [BUSINESS] (a business moved elsewhere). WHOIS then shows
+  the company information and a year-by-year flow 1998 → 2026, one line per step; LINEAGE shows
+  the full tree with the source IDs of every step.
 - **Korea vs US.** Ten US companies (five that thrived, five that went through Chapter 11) traced
   from SEC EDGAR primary filings. All 37 quotes were matched against the filing text.
 - **2026 view.** `TO 2026` turns the terminal's glyphs into the nodes of a dark knowledge graph
@@ -38,13 +40,13 @@ npm run dev
 
 Open http://127.0.0.1:3998 (the dev server binds to loopback only). Node 20.9 or later.
 
-`npm run typecheck` checks the types. No automated tests exist yet.
+`npm test` runs the tests and `npm run typecheck` checks the types.
 
 ## Folder structure
 
 ```
 app/                 Next.js app router: layout, page, global styles, icon
-components/          UI: App shell, TopBar, Terminal1998 (xterm.js), ModernAtlas,
+components/          UI: App shell, TopBar, Terminal1998 (own 80×25 canvas), ModernAtlas,
                      LineageGraph (React Flow), LineageList (narrow screens),
                      CompanyPanel, ArchivistPanel, Microfilm
 lib/archive/         Loads data/groups/daewoo.json and resolves citations to sources
@@ -76,7 +78,10 @@ Full rules: `.kiro/steering/journalism-grounding.md` and `data/notes/daewoo-sour
   cross-checks, which are labelled as not being Seoul Economic Daily sources.
 - en.sedaily.com is read-only. Nothing in this repository writes to production systems.
 
-## Mockup scope
+## Handoff mockup scope (2026-11-20)
+
+This section describes the mockup this repository started from. The status at the top of
+this file is current.
 
 Included: the 1998 terminal with working commands (HELP, LIST, TRACE daewoo, TRACE <no>,
 EVENT <year>, READ <no>, ASK, GAPS, LANG, COLOR, CRT, CLS, MODERN); the modern lineage graph
@@ -84,13 +89,21 @@ with year slider and playback (vertical tree below 720px); the microfilm article
 demo AI archivist with five prepared answers and a fixed reply for questions outside the
 archive; "View on Sedaily ATLAS" links on successor cards; English and Korean.
 
-Not included yet: real SSH/telnet server, Bedrock (live AI), rate limiting, Japanese and
-Chinese, property-based tests and hook automation, live ATLAS integration, deployment.
+Not in the mockup: real SSH/telnet server, Bedrock (live AI), rate limiting, Japanese and
+Chinese, property-based tests and hook automation, live ATLAS integration, deployment. Since
+added: the SSH/telnet BBS, property-based tests and hooks. Still not included: Bedrock, Japanese
+and Chinese, live ATLAS integration, deployment.
 
 Mockup notes and the real-versus-temporary data list: [docs/mockup/README.md](docs/mockup/README.md).
 Screenshots: [docs/mockup/screens/](docs/mockup/screens/).
 
 ## License
 
-MIT (see LICENSE). The copyright holder line is to be confirmed by the product owner
-before any public repository is created.
+MIT (see LICENSE). Copyright holder: Seoul Economic Daily (product owner's decision,
+2026-11-23).
+
+## Open decisions
+
+- Who reviews the content of the research events: not assigned yet (reviewed 0).
+- Whether judges can dial in to the BBS over the internet: agenda item
+  [#1](https://github.com/gkfla2020-bit/atlas-lineage/issues/1). Until then it stays on loopback.
