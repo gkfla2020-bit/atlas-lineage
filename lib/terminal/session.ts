@@ -317,6 +317,16 @@ export class TerminalSession {
     return { command, ran, effects: out.effects, ms, text: out.lines.map(stripAnsi).join('\n'), pages };
   }
 
+  /** 프롬프트 줄을 지우고 안내 줄을 쓴 뒤 프롬프트를 다시 낸다(BBS 알림용). */
+  notice(lines: string[]): void {
+    this.flushAll();
+    this.grid.carriageReturn();
+    this.grid.clearToEol();
+    this.enqueueLines(lines);
+    this.prompt();
+    if (this.fast) this.flushAll();
+  }
+
   /** 줄을 출력 대기열에 넣는다(접속 장면 등). FAST면 바로 쓴다. */
   print(lines: string[]): void {
     this.enqueueLines(lines);

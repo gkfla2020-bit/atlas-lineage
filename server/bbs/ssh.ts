@@ -1,0 +1,95 @@
+/**
+ * SSH 접속(오늘 심사위원 PC에 이미 있는 클라이언트로 들어오는 길): `ssh -p 1998 guest@127.0.0.1`.
+ * - 손님 계정: 비밀번호 없이(none·password·keyboard-interactive 모두 통과) 들어온다.
+ * - 셸(shell) 요청만 받는다. exec·subsystem(SFTP)·포워딩·에이전트·X11은 거절한다. 운영체제 셸은 절대 열지 않는다.
+ * - 호스트 키는 처음 실행할 때 .bbs/에 만들고(권한 600) 커밋하지 않는다.
+ */
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { StringDecoder } from 'node:string_decoder';
+import ssh2 from 'ssh2';
+import { BbsConnection, type ConnectionOptions } from './connection';
+
+const { Server, utils } = ssh2;
+
+export function hostKey(dir: string): Buffer {
+  const file = join(dir, 'host_ed25519');
+  if (!existsSync(file)) {
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
+    const k = utils.generateKeyPairSync('ed25519');
+    writeFileSync(file, k.private, { mode: 0o600 });
+    chmodSync(file, 0o600);
+  }
+  return readFileSync(file);
+}
+
+export function startSsh(port: number, host: string, keyDir: string, base: Omit<ConnectionOptions, 'transport'>, limits: { maxSessions: number; active: Set<unknown> }) {
+  const server = new Server({ hostKeys: [hostKey(keyDir)], banner: 'ATLAS Lineage BBS - guest access, no password needed.\r\n' }, (client) => {
+    client.on('authentication', (ctx) => {
+      if (ctx.method === 'none' || ctx.method === 'password' || ctx.method === 'keyboard-interactive') return ctx.accept();
+      return ctx.reject(['none', 'password', 'keyboard-interactive']);
+    });
+    client.on('ready', () => {
+      client.on('session', (accept) => {
+        const session = accept();
+        let cols = 80;
+        let rows = 25;
+        let conn: BbsConnection | null = null;
+        session.on('pty', (ok, _reject, info) => {
+          cols = info.cols;
+          rows = info.rows;
+          ok?.();
+        });
+        session.on('window-change', (ok, _reject, info) => {
+          ok?.();
+          conn?.resize(info.cols, info.rows);
+        });
+        session.on('env', (ok) => ok?.());
+        session.on('exec', (_a, reject) => reject?.());
+        session.on('subsystem', (_a, reject) => reject?.());
+        session.on('auth-agent', (_a, reject) => reject?.());
+        session.on('x11', (_a, reject) => reject?.());
+        session.on('shell', (ok) => {
+          if (limits.active.size >= limits.maxSessions) {
+            const ch = ok();
+            ch.end('Too many sessions. Try again later.\r\n');
+            return;
+          }
+          const ch = ok();
+          const dec = new StringDecoder('utf8');
+          conn = new BbsConnection(
+            (s) => {
+              if (ch.writable) ch.write(s.replace(/\n/g, '\r\n').replace(/\r\r\n/g, '\r\n'));
+            },
+            () => {
+              try {
+                ch.exit(0);
+                ch.end();
+              } catch {
+                /* 이미 닫힘 */
+              }
+            },
+            { ...base, transport: 'ssh' },
+          );
+          limits.active.add(conn);
+          ch.on('data', (d: Buffer) => conn!.input(dec.write(d)));
+          ch.on('close', () => {
+            limits.active.delete(conn);
+            conn?.close();
+          });
+          conn.start();
+          conn.resize(cols, rows);
+        });
+      });
+      client.on('tcpip', (_a, reject) => reject?.());
+      client.on('request', (_a, reject) => reject?.());
+    });
+    client.on('error', () => {
+      /* 접속자 끊김 */
+    });
+  });
+  return new Promise<InstanceType<typeof Server>>((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, () => resolve(server));
+  });
+}
