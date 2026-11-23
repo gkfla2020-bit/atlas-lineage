@@ -1,6 +1,6 @@
 # Tasks: 05 Teammate Port
 
-**Status:** Draft, awaiting the product owner's approval.
+**Status:** Approved by the product owner on 2026-11-24; port not started.
 
 Design: `design.md` (draft). Order: 0 → 6 can run once the spec is approved; 7 waits for the
 answer to open question 1; 8 follows 6; 9 needs a verification run or a person; 10 needs its
@@ -22,7 +22,7 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
     `git config` would be touched or the scan count is above 0 (kept outside the repository)
   - [ ] 0.3 Read the teammate's private-folder expression locally and add every pattern that
     `check:public` lacks to its private list outside the repository (never into a file here)
-  - [ ] 0.4 Checkpoint with the product owner: approval of this spec and answers to open
+  - [x] 0.4 Checkpoint with the product owner: approval of this spec and answers to open
     questions 1 to 16, or acceptance of the defaults
   - _Requirements: 1.1–1.4, 2.1–2.3, 4.5, 15.3_
 - [ ] 1. Text and grid layer

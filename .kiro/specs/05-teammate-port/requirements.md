@@ -1,6 +1,6 @@
 # Requirements: 05 Teammate Port
 
-**Status:** Draft, awaiting the product owner's approval.
+**Status:** Approved by the product owner on 2026-11-24; port not started.
 
 ## Introduction
 On 2026-11-24 the product owner decided that spec 05 is no longer "build the MCP server".
@@ -441,45 +441,66 @@ Each has the recommended default; none blocks drafting. Tasks marked "needs answ
    canvas renderer, amend `tech.md`, `product.md` and spec 01 design D1 and D2, and drop the two
    `@xterm/*` packages, because the ported tests and the KS C 5601 width rule are written for it.
    Until answered, group 7 does not start.
+   Answer (2026-11-24): the canvas renderer is adopted. `tech.md`, `product.md` and spec 01
+   design D1 and D2 are amended only when task group 7 runs, not now.
 2. **Private research tooling.** Port the review and import tools, or leave them out?
    *Default:* leave out; use spec 04's `ATLAS_RESEARCH_DIR` as the one variable name.
+   Answer (2026-11-24): default accepted.
 3. **Stored or derived fields.** *Default:* store none of `quote`, `quote_hash`, `retrieved_at`,
    `retrieved_basis`, `sources[]`, `verified`; derive `sources[]` at load (Requirement 6).
+   Answer (2026-11-24): default accepted.
 4. **Verification labels.** Until `verify:sources` runs, every source reads "Being verified".
    *Default:* build `scripts/verify-sources.ts` (spec 02 task 2.4) before the demo, not in
    this spec.
+   Answer (2026-11-24): default accepted.
 5. **BBS default numbers.** *Default:* global 32; per address 4 concurrent and 10 new per
    minute; 16 connections that have not reached the shell; 30 s to reach the shell; 30-minute
    total session; 4,096 entries in the address table; IPv6 addresses grouped by /64.
+   Answer (2026-11-24): default accepted as the starting numbers; the product owner confirms
+   them at task 5.11.
 6. **Root guard override.** *Default:* none; the BBS never starts as root, also in a container.
+   Answer (2026-11-24): default accepted.
 7. **US paths.** *Default:* cut `GO US` and ticker or CIK lookup (Requirement 8), no empty
    corpus.
+   Answer (2026-11-24): default accepted.
 8. **`TRACE 37` and `TRACE 41`.** *Default:* answer "not recorded" until a KFTC roster comes
    in through spec 04 as an official record.
+   Answer (2026-11-24): default accepted.
 9. **Commit shape.** *Default:* a verbatim port commit, then an adaptation commit by this
    repository's identity (Requirement 5.4). Alternative: one commit per group with the cuts
    included, authored by the teammate.
+   Answer (2026-11-24): default accepted.
 10. **Dashboard, graph and morph** (`components/Dashboard2026.tsx`, `components/dash/`,
     `components/MorphOverlay.tsx`, `lib/graph/`, spec 01 and 02 Step 2 additions). *Default:*
     not in this spec; one later spec after 05, with spec 06 reserved for deployment.
+    Answer (2026-11-24): default accepted; the dashboard, graph and morph go to a later spec.
 11. **MCP packages.** The SDK adds 92 packages. *Default:* accept the SDK and `zod`, pin
     exactly, and auto-approve `run_terminal_command` (read-only, public data). Alternative: a
     hand-written stdio server with no dependency.
+    Answer (2026-11-24): default accepted.
 12. **Teammate steering differences.** *Default:* none ported. They are:
     `journalism-grounding.md` (Seoul Economic Daily only; no excerpt-match rule, no private
     copy check, no 125-character re-check; adds the private-research section and "verified
     means opened"), `product.md` (every fact links to a Seoul Economic Daily article),
     `us-corpus-sources.md` (SEC corpus rules, personal address). Ours are newer and win.
+    Answer (2026-11-24): default accepted.
 13. **`docs/DEMO.md`, screenshots and the teammate's `DEVLOG`.** *Default:* write our own after
     the port; the teammate's files were not read in full.
+    Answer (2026-11-24): default accepted.
 14. **Teammate's consent.** Both repositories carry the MIT licence with the same holder.
     *Default:* the product owner confirms that the teammate agrees to the copies being
     committed here under this repository's licence.
+    Answer (2026-11-24): the product owner confirms the teammate's consent.
 15. **`meta.editor` text.** *Default:* approve task 10: remove "with Aside review" from
     `meta.editor` and the mentions of Aside in the source ledger.
+    Answer (2026-11-24): default accepted; the new `meta.editor` text is confirmed at task 10.1.
 16. **`PreToolUse` guard.** The teammate's private-research hook blocks a shell command (git
     add, commit) before it runs; ours warns after a file is saved. *Default:* keep ours; a
     blocking variant is a spec 04 change, not part of this port.
+    Answer (2026-11-24): default accepted.
+
+Confirmed with the approval (2026-11-24): the 2400 bps start supersedes requirement 8 of spec
+01 and the `BAUD` command (Requirement 9.3).
 
 ## Decisions (2026-11-24, product owner)
 1. `atlas-lineage` is the submission repository; the teammate repository is read-only, never a

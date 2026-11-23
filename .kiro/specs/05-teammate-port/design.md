@@ -1,6 +1,6 @@
 # Design: 05 Teammate Port
 
-**Status:** Draft, awaiting the product owner's approval.
+**Status:** Approved by the product owner on 2026-11-24; port not started.
 
 Requirements: `requirements.md` (draft). Rules: `.kiro/steering/journalism-grounding.md`,
 `research-data.md`, `product.md`, `tech.md`, `structure.md`. Open questions are listed at the end

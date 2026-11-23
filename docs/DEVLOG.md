@@ -128,6 +128,14 @@ shipped without it.
 
 - **Kiro Crew:** the commits in this repository were made in Kiro Crew work windows (the
   product owner's statement, 2026-11-24).
+- **Spec 05 (teammate port) approved, port not started:** the product owner approved
+  `.kiro/specs/05-teammate-port/` (requirements, design, tasks) on 2026-11-24. No file from the
+  teammate repository has entered this repository. Answers: canvas renderer adopted (open
+  question 1), with `tech.md`, `product.md` and spec 01 D1 and D2 amended only when task group
+  7 runs; the teammate's consent confirmed (14); defaults accepted for the other questions,
+  except that the BBS numbers (5) are confirmed at task 5.11 and the new `meta.editor` text
+  (15) at task 10.1. Also confirmed: the 2400 bps start supersedes spec 01 requirement 8 and
+  the `BAUD` command; the dashboard, graph and morph go to a later spec (10). Task 0.4 ticked.
 
 ## License text provenance
 `LICENSE` body copied from the SPDX License List data repository
