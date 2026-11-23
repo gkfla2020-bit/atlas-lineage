@@ -15,7 +15,8 @@ export const PALETTES: Record<Theme, readonly string[]> = {
 
 export type DrawOp =
   | { op: 'rect'; x: number; y: number; w: number; h: number; color: string }
-  | { op: 'text'; x: number; y: number; ch: string; maxWidth: number; color: string }
+  /** wide = 전각 글자(두 칸). 화면은 글자를 두 칸 상자에 꽉 차게 그린다. */
+  | { op: 'text'; x: number; y: number; ch: string; maxWidth: number; wide: boolean; color: string }
   | { op: 'line'; x: number; y: number; w: number; color: string };
 
 export interface Metrics {
@@ -29,6 +30,14 @@ export function cellsToDrawOps(rows: Cell[][], theme: Theme, m: Metrics, cursor:
   const pal = PALETTES[theme];
   const ops: DrawOp[] = [{ op: 'rect', x: 0, y: 0, w: COLS * m.cellW, h: ROWS * m.cellH, color: pal[0]! }];
   rows.forEach((line, r) => {
+    const y = r * m.cellH;
+    const fgOps: DrawOp[] = [];
+    // 같은 배경색이 이어지는 칸은 사각형 하나로 칠한다(칸 사이 이음매가 생기지 않게).
+    let run: { x: number; w: number; color: string } | null = null;
+    const flush = () => {
+      if (run) ops.push({ op: 'rect', x: run.x, y, w: run.w, h: m.cellH, color: run.color });
+      run = null;
+    };
     for (let c = 0; c < line.length; c++) {
       const cell = line[c]!;
       if (cell.wideTail) continue;
@@ -39,12 +48,36 @@ export function cellsToDrawOps(rows: Cell[][], theme: Theme, m: Metrics, cursor:
       let bg: Color = cell.bg;
       if (cell.inverse !== isCursor) [fg, bg] = [bg, fg];
       const x = c * m.cellW;
-      const y = r * m.cellH;
       const w = span * m.cellW;
-      if (bg !== 0) ops.push({ op: 'rect', x, y, w, h: m.cellH, color: pal[bg]! });
-      if (cell.ch !== ' ' && cell.ch !== '') ops.push({ op: 'text', x, y: y + m.baseline, ch: cell.ch, maxWidth: w, color: pal[fg]! });
-      if (cell.underline) ops.push({ op: 'line', x, y: y + m.cellH - 2, w, color: pal[fg]! });
+      if (bg !== 0) {
+        const color = pal[bg]!;
+        if (run && run.color === color && run.x + run.w === x) run.w += w;
+        else {
+          flush();
+          run = { x, w, color };
+        }
+      } else flush();
+      if (cell.ch !== ' ' && cell.ch !== '') fgOps.push({ op: 'text', x, y: y + m.baseline, ch: cell.ch, maxWidth: w, wide, color: pal[fg]! });
+      if (cell.underline) fgOps.push({ op: 'line', x, y: y + m.cellH - 2, w, color: pal[fg]! });
     }
+    flush();
+    ops.push(...fgOps);
   });
   return ops;
+}
+
+/**
+ * 전각 글자를 두 칸 상자에 맞추는 방법. 1998년 한글 단말기 글꼴(16×16)은 한글이 영문 두 칸을
+ * 꽉 채웠다. 요즘 글꼴은 한글이 두 칸보다 좁아 음절 사이가 벌어지므로 가로로 늘려 맞춘다.
+ * - 글자 폭이 한 칸의 1.2배 이상(한글·한자): 상자의 94%가 되게 가로 배율을 준다(최대 1.8배).
+ * - 그보다 좁은 기호(·, ㈜ 일부 글꼴 등): 늘리지 않고 상자 가운데에 둔다.
+ * 돌려주는 값: 글자를 그릴 x 이동량과 가로 배율.
+ */
+export function fitWide(glyphW: number, boxW: number, cellW: number): { dx: number; scaleX: number } {
+  if (!(glyphW > 0)) return { dx: 0, scaleX: 1 };
+  if (glyphW >= cellW * 1.2) {
+    const scaleX = Math.min(1.8, (boxW * 0.94) / glyphW);
+    return { dx: (boxW - glyphW * scaleX) / 2, scaleX };
+  }
+  return { dx: Math.max(0, (boxW - glyphW) / 2), scaleX: 1 };
 }

@@ -417,6 +417,10 @@ a { color: inherit; }
   .bezel { min-height: 460px; padding: 10px 8px 8px; border-radius: 12px; }
   .screen { padding: 6px; border-radius: 8px; }
   .grid-host { inset: 6px; }
+  /* 80칸은 고정이다. 휴대폰에서는 글자를 읽을 수 있는 크기로 두고 가로로 밀어 본다. */
+  .bezel { flex: none; min-height: 0; }
+  .screen { flex: none; }
+  .grid-host { position: relative; inset: auto; display: block; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
   .bezel-label { font-size: 9.5px; letter-spacing: 1px; margin-top: 6px; }
   .term-status { flex-wrap: wrap; font-size: 11px; }
   .st-cell { padding: 4px 8px; }

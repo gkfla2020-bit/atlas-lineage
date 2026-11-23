@@ -13,7 +13,7 @@ import { daewoo } from '@/lib/archive/load';
 import { todayKst } from '@/lib/lineage/dates';
 import { COLS, ROWS } from '@/lib/terminal/grid';
 import { writeAnsi } from '@/lib/terminal/ansi';
-import { cellsToDrawOps, type Theme } from '@/lib/terminal/render';
+import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { TerminalSession } from '@/lib/terminal/session';
 import type { Effect } from '@/lib/terminal/engine';
 
@@ -64,6 +64,8 @@ export default function Terminal1998(props: Props) {
   const composing = useRef(false);
   const blinkOn = useRef(true);
   const metrics = useRef({ cellW: 9, cellH: 18, baseline: 14, font: 15 });
+  const glyphWidths = useRef(new Map<string, number>());
+  const narrowRef = useRef(false);
   const [booted, setBooted] = useState(false);
   const [live, setLive] = useState('');
   const [privateOn, setPrivateOn] = useState(false);
@@ -81,17 +83,42 @@ export default function Terminal1998(props: Props) {
     const ops = cellsToDrawOps(g.visibleRows(), propsRef.current.phosphor, m, cursor);
     ctx.textBaseline = 'alphabetic';
     ctx.font = `${m.font}px ${FONT}`;
+    const widths = glyphWidths.current;
     for (const o of ops) {
       if (o.op === 'rect') {
         ctx.fillStyle = o.color;
         ctx.fillRect(o.x, o.y, o.w, o.h);
       } else if (o.op === 'text') {
         ctx.fillStyle = o.color;
-        ctx.fillText(o.ch, o.x, o.y, o.maxWidth);
+        if (!o.wide) {
+          ctx.fillText(o.ch, o.x, o.y, o.maxWidth);
+          continue;
+        }
+        let gw = widths.get(o.ch);
+        if (gw === undefined) {
+          gw = ctx.measureText(o.ch).width;
+          widths.set(o.ch, gw);
+        }
+        const f = fitWide(gw, o.maxWidth, m.cellW);
+        if (f.scaleX === 1) ctx.fillText(o.ch, o.x + f.dx, o.y);
+        else {
+          ctx.save();
+          ctx.translate(o.x + f.dx, o.y);
+          ctx.scale(f.scaleX, 1);
+          ctx.fillText(o.ch, 0, 0);
+          ctx.restore();
+        }
       } else {
         ctx.fillStyle = o.color;
         ctx.fillRect(o.x, o.y, o.w, 1);
       }
+    }
+    // 좁은 화면(가로 스크롤)에서는 커서가 보이도록 가로 위치를 맞춘다.
+    const box = boxRef.current;
+    if (narrowRef.current && box && g.viewOffset === 0) {
+      const cx = Math.min(g.col, COLS - 1) * m.cellW;
+      if (cx < box.scrollLeft) box.scrollLeft = Math.max(0, cx - 4 * m.cellW);
+      else if (cx + 2 * m.cellW > box.scrollLeft + box.clientWidth) box.scrollLeft = cx + 4 * m.cellW - box.clientWidth;
     }
   }, []);
 
@@ -102,14 +129,22 @@ export default function Terminal1998(props: Props) {
     if (!cv || !box) return;
     const ctx = cv.getContext('2d');
     if (!ctx) return;
-    const bw = Math.max(320, box.clientWidth);
-    const bh = Math.max(200, box.clientHeight);
+    const bw = Math.max(200, box.clientWidth);
+    const bh = Math.max(150, box.clientHeight);
     ctx.font = `100px ${FONT}`;
     const ratio = ctx.measureText('M').width / 100 || 0.6;
-    const font = Math.max(7, Math.floor(Math.min(bw / (COLS * ratio), bh / (ROWS * LINE)) * 10) / 10);
-    const cellW = Math.round(font * ratio * 100) / 100;
-    const cellH = Math.round(font * LINE * 100) / 100;
+    // 칸 크기를 정수 픽셀로 맞춘다. 소수점 칸은 반전 줄에 세로 이음매를 만든다.
+    // 좁은 화면에서도 칸 폭은 6px(글자 약 10px) 밑으로 줄이지 않고 가로 스크롤로 보여 준다.
+    const narrow = window.innerWidth < 720;
+    narrowRef.current = narrow;
+    const fitW = Math.floor(bw / COLS);
+    // 높이에 맞는 칸 폭: 칸 높이 = (칸 폭 / ratio) × LINE ≤ bh / ROWS
+    const fitH = Math.floor((bh * ratio) / (ROWS * LINE));
+    const cellW = narrow ? Math.max(6, fitW) : Math.max(5, Math.min(fitW, fitH));
+    const font = Math.round((cellW / ratio) * 10) / 10;
+    const cellH = Math.ceil(font * LINE);
     metrics.current = { cellW, cellH, baseline: Math.round(font * 0.95), font };
+    glyphWidths.current.clear();
     const dpr = window.devicePixelRatio || 1;
     cv.width = Math.ceil(COLS * cellW * dpr);
     cv.height = Math.ceil(ROWS * cellH * dpr);
