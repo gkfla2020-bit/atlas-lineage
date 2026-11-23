@@ -71,7 +71,8 @@ shipped without it.
   and spec 02 design said 200 characters. Now: other outlets' articles, title and body
   within 200 characters, never translated (English screens show our own summary with the
   publisher, date, title and link); Seoul Economic Daily articles and official records, 200
-  characters in Korean or 30 words in English.
+  characters in Korean or 30 words in English. (The other-outlet half is superseded by the
+  08:55 decision below: other outlets carry no excerpt.)
 - **Data license:** code is MIT; article titles and excerpts in `data/` (Seoul Economic
   Daily's included) belong to their publishers and are not MIT (README, `data/README.md`).
   LICENSE is unchanged so GitHub keeps recognising it as MIT.
@@ -85,7 +86,28 @@ shipped without it.
   outlet's listing, 75 need the original re-opened and 4 need a BigKinds search.
 - **Other outlets' excerpts:** none is written with `--write` until the product owner
   confirms the rights to publish them in the public repository; until then check mode only
-  (spec 04 requirement 7.7).
+  (spec 04 requirement 7.7). (Superseded by the 08:55 decision below: no excerpt is written
+  at all and the rights gate is removed.)
+- **Other outlets carry no excerpt (08:55):** an article by any outlet other than Seoul
+  Economic Daily (a Yonhap story carried on sedaily.com included) appears in the repository
+  and on screens as publisher, date, title, link and our own sentence (`wireSummary`). The
+  verbatim excerpt for the match check stays in the private research folder, linked by
+  record id and source id (for research rows, the research source row id). The BigKinds
+  terms check is no longer a condition for writing; outlet listing, "일치"-only checks and the
+  125-character re-open rule stay. Why: the product owner decided it, and it removes the need to settle the
+  rights to other outlets' excerpts before anything is written. Affected IDs: `sed-10444915` (15 citations in
+  `evt-1998-ssangyong`, `evt-1999-08-26-workout`, `evt-1999-09-06-bank-management`,
+  `evt-2000-04-ssangyong-separated`, `evt-2001-08-23-dsme-exit`, `evt-2001-11-machinery-exit`,
+  `evt-2002-electronics-split`, `evt-2002-daewoo-telecom`, `evt-2002-11-motor-sales-exit`,
+  `evt-2003-12-enc-intl-exit`, `evt-2004-10-saic`, `evt-2005-04-orion`,
+  `evt-2005-06-13-kdb-securities`, `evt-2005-06-13-hyundai-card`,
+  `evt-2005-06-13-liquidation`); `sed-10162736` and `sed-10472690` already carried only our
+  sentence; three Yonhap quotes in `crossChecks` notes of `evt-1999-kdb-dsme`,
+  `evt-2000-06-27-heavy-split` and `evt-2001-08-23-dsme-exit` were replaced by our own words.
+  Changed: steering, specs 02, 03 and 04 (spec 04 awaits re-approval), data, ledger, READMEs,
+  and the label of a summary-only citation in the microfilm viewer and terminal `READ`
+  ("Excerpt being verified" became "Archive summary", because no excerpt will follow).
+  Old git history keeps the excerpts; there is no history rewrite.
 - **MCP server:** `lineage-archive` in `.kiro/settings/mcp.json` has no implementation yet.
   Spec 05 starts after spec 04's tasks are approved. If it is not built by 2026-11-30, the
   entry is removed from `mcp.json` before submission.
