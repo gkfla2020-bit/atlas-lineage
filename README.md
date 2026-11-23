@@ -13,6 +13,8 @@ official record), shown in a microfilm-style viewer. It is a Kiroween 2026 entry
 **Status (2026-11-20): clickable mockup.** The product owner reviews it before deciding on
 the full build. See [docs/mockup/README.md](docs/mockup/README.md).
 
+How Kiro was used to build this repository: [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md).
+
 ## Run it locally
 
 ```
