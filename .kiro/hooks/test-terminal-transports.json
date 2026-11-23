@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Terminal and BBS tests on save",
+      "description": "When terminal engine or BBS server code is saved, runs the terminal, KS C 5601 boundary and SSH/telnet transport-parity tests so the web, SSH and telnet screens stay identical.",
+      "trigger": "PostFileSave",
+      "matcher": "(lib[\\\\/]terminal|server[\\\\/]bbs)[\\\\/][^\\\\/]+\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run tests/terminal tests/bbs --reporter=dot"
+      },
+      "timeout": 120
+    }
+  ]
+}

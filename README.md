@@ -21,6 +21,12 @@ Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026
 - **2026 view.** `TO 2026` turns the terminal's glyphs into the nodes of a dark knowledge graph
   (zoom, pan, lineage-path highlight, evidence inspector, year slider) in about three seconds.
 
+- **Real dial-in.** The same session runs over SSH and telnet: `npm run bbs`, then
+  `ssh -p 1998 guest@127.0.0.1` (no password) or `telnet 127.0.0.1 2323`. Bound to loopback by
+  default; shells, exec, SFTP and forwarding are refused.
+- **Kiro MCP server.** `.kiro/settings/mcp.json` starts `lineage-archive` (validate, search, trace,
+  gaps, i18n, run a terminal command), read-only and public data only.
+
 See [docs/DEVLOG.md](docs/DEVLOG.md) and [docs/source-access-check.md](docs/source-access-check.md).
 
 ## Run it locally

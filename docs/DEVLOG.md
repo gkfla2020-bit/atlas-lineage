@@ -124,3 +124,26 @@ the user one final time before the public repository is created.
   2400 mixed, dev server); any key skips (0.66 s).
 - **Bug found by a test:** the Blockbuster and Kodak Chapter 11 quotes first stopped before the
   words "voluntary petitions"; they were lengthened (still ≤ 200 chars) so the quote proves the filing.
+
+## 2026-11-23 (evening) — remaining items
+
+- **US gaps.** WorldCom: the FY2003 10-K (filed 2004-04-29) states the old WorldCom/MCI group stock
+  was cancelled on emergence and about 296 million new MCI shares went to debt holders, so the 2004
+  emergence now counts as an owner change (2 in total). Blockbuster: the 2011 10-K says the case
+  "will be converted to a liquidation under Chapter 7" and the corporate existence terminated; no
+  later filing confirms it, so that stays a gap. Enron: no filing records the final dissolution;
+  EDGAR's last Enron filing is 2005-11-29. 40 sources, all quotes matched.
+- **Real dial-in.** `server/bbs/`: SSH on 1998 (ssh2, guest, no password) and telnet on 2323
+  (IAC/NAWS), loopback by default, 32 sessions, 10-minute idle, 4 KB/s input. Both run the same
+  `TerminalSession`; `lib/terminal/vt.ts` sends only changed cells. CP949 full-width symbols whose
+  Unicode width is ambiguous (`·`) are written so both 1-cell and 2-cell terminals line up; a
+  parity test caught the first version leaving an old character behind. Checked with macOS
+  `ssh` and `nc`; `ssh ... 'ls /'` is refused.
+- **MCP.** `scripts/mcp/lineage-mcp.ts` implements the server `.kiro/settings/mcp.json` pointed at,
+  with the official SDK. Public data only: MCP output enters an agent's context, and the research
+  notes must not leave the private folder.
+- **Graph overview.** Below 0.72 zoom the graph switches to an overview: steps become dots and the
+  company and 2026 names are scaled to about 12 px on screen.
+- **Review ledger.** `npm run review -- pending|show|add|summary` records a teammate's verdict
+  (approve / fix / reject, reviewer, time, note) in `<ATLAS_PRIVATE_DIR>/data/reviews.json`. The
+  tool never decides; no verdicts have been recorded yet (reviewed 0).

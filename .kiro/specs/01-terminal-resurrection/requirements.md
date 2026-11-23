@@ -169,3 +169,7 @@ These requirements supersede the mockup command list where they conflict.
    the 1998 entity (survived / merged / sold / liquidated / unverified) and the number of sources.
 2. Every lineage step SHALL be tagged [ENTITY] (the company itself changed) or [BUSINESS] (a
    business moved to another company).
+
+### Note (2026-11-23): Requirement 4.4 superseded
+The grid is fixed at 80×25 (S1.1), so SSH/telnet clients are not re-wrapped to their window
+width. A client smaller than 80×25 gets a one-line notice to enlarge the window.

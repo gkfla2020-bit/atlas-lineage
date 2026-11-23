@@ -28,7 +28,7 @@
   - [ ] 6.3 Top bar mode switch; URL state `?mode=&lang=`
   - _Requirements: 1.1–1.4, 6.1–6.4_
 - [ ] 7. Demo check
-  - [ ] 7.1 Run `npm run bbs` and connect with Windows OpenSSH; record the transcript in `docs/DEMO.md`
+  - [x] 7.1 Run `npm run bbs` and connect with OpenSSH (macOS `ssh`, 2026-11-23) and a raw TCP client; transcript in `docs/DEMO.md`
   - [ ] 7.2 (Needs approval) Decide whether and where to expose the SSH port publicly for judges
 
 ## Step 1 (2026-11-23) — grid engine and main commands
@@ -59,4 +59,7 @@
 - [x] T7. Graph data layer (`lib/graph/build.ts`, `inspector.ts`) — spec 02 Step 2
 - [x] T8. Dark dashboard (`components/Dashboard2026.tsx`, `components/dash/*`) — spec 02 Step 2
 - [x] T9. TO 2026 morph (`lib/terminal/morph.ts`, `components/MorphOverlay.tsx`) — spec 02 Step 2
-- [ ] Next. Content review of research events; MCP server script (`scripts/mcp/lineage-mcp.ts`)
+- [x] T10. Real SSH (1998) and telnet (2323) BBS on the same session (`server/bbs/*`, `lib/terminal/vt.ts`, `keys.ts`); transport-parity property test and live ssh2/TCP tests (`tests/bbs/*`) — _Requirement 4_
+- [x] T11. MCP server `lineage-archive` (`scripts/mcp/lineage-mcp.ts`), public data only
+- [x] T12. Human review ledger (`tools/review.ts`, private folder only); verdict labels in terminal and dashboard
+- [ ] Next. Teammate content review of research events (human, `npm run review`); decide whether to expose the BBS beyond loopback (7.2)
