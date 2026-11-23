@@ -1,0 +1,32 @@
+# Tasks: 01 Terminal Resurrection
+
+- [ ] 1. Text helpers
+  - [ ] 1.1 `lib/text/width.ts`: `displayWidth()` and `wrapToWidth()` (Hangul/CJK = 2 columns, combining marks = 0)
+  - _Requirements: 3.3, 4.4_
+- [ ] 2. Parser
+  - [ ] 2.1 `lib/terminal/parser.ts` with aliases (English and Korean) and closest-command suggestion
+  - [ ] 2.2 Write property test for **Property 4** (parser is total) — `tests/properties/p4-terminal-parser.test.ts`
+  - _Requirements: 2.1–2.5_
+- [ ] 3. Commands and renderer
+  - [ ] 3.1 `lib/terminal/commands.ts`: LIST, TRACE, YEAR, EVENT(S), OPEN, ASK, GAPS, SOURCES, LANG, COLOR, SCAN, BAUD, CLEAR, ABOUT, MODE, BYE, HELP
+  - [ ] 3.2 `lib/terminal/ansi.ts`: blocks → ANSI with amber/green themes and `COLOR OFF`
+  - [ ] 3.3 Banner (ANSI art, modem CONNECT line) in en/ko
+  - _Requirements: 2.2, 2.6, 5.1–5.3, 6.5, 7.1, 7.2_
+- [ ] 4. Session (line discipline)
+  - [ ] 4.1 `lib/terminal/session.ts`: echo, Backspace, history, Tab completion, Ctrl-C/L/U, pacing (BAUD)
+  - [ ] 4.2 Write property test for **Property 4b** (session never crashes, width respected)
+  - _Requirements: 3.1–3.4, 8.1, 8.2_
+- [ ] 5. BBS server
+  - [ ] 5.1 `server/bbs/telnet.ts`: IAC negotiation (ECHO, SGA, NAWS), CR handling
+  - [ ] 5.2 `server/bbs/ssh.ts`: guest auth, pty/shell only, refuse exec/subsystem/forwarding, host key in `.bbs/`
+  - [ ] 5.3 `server/bbs/index.ts`: loopback bind, limits (32 sessions, 10-minute idle, 4 KB/s input)
+  - [ ] 5.4 Write property test for **Property 6** (transport parity) and integration tests for SSH and telnet
+  - _Requirements: 4.1–4.8_
+- [ ] 6. Web terminal and mode switch
+  - [ ] 6.1 `components/terminal/WebTerminal.tsx` (xterm.js, screen-reader toggle)
+  - [ ] 6.2 CRT overlay: scanlines (low, toggle), flicker off and reduced-motion aware
+  - [ ] 6.3 Top bar mode switch; URL state `?mode=&lang=`
+  - _Requirements: 1.1–1.4, 6.1–6.4_
+- [ ] 7. Demo check
+  - [ ] 7.1 Run `npm run bbs` and connect with Windows OpenSSH; record the transcript in `docs/DEMO.md`
+  - [ ] 7.2 (Needs approval) Decide whether and where to expose the SSH port publicly for judges

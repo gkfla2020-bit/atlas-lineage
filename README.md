@@ -1,2 +1,77 @@
-# atlas-lineage
-Kiroween 2026 - ATLAS Lineage: 1998 Terminal (서울경제 인턴십/출품)
+# ATLAS Lineage: 1998 Terminal
+
+ATLAS Lineage is a grounded archive of where the companies of the Daewoo Group went after
+the group broke up in 1999–2000. Visitors explore it two ways: through a 1998-style
+PC-communication terminal (amber or green phosphor, typed commands) and through a modern
+lineage graph whose year slider moves from 1998 to today. Every fact links to a Seoul
+Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026 entry
+(Resurrection category). Version 1 covers the Daewoo Group only.
+
+**Status (2026-11-20): clickable mockup.** The product owner reviews it before deciding on
+the full build. See [docs/mockup/README.md](docs/mockup/README.md).
+
+## Run it locally
+
+```
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:3998 (the dev server binds to loopback only). Node 20.9 or later.
+
+`npm run typecheck` checks the types. No automated tests exist yet.
+
+## Folder structure
+
+```
+app/                 Next.js app router: layout, page, global styles, icon
+components/          UI: App shell, TopBar, Terminal1998 (xterm.js), ModernAtlas,
+                     LineageGraph (React Flow), LineageList (narrow screens),
+                     CompanyPanel, ArchivistPanel, Microfilm
+lib/archive/         Loads data/groups/daewoo.json and resolves citations to sources
+lib/mock/            Mockup-only logic: per-year lineage state, prepared archivist answers
+lib/terminal/        Command engine (HELP, LIST, TRACE, EVENT, READ, ASK, GAPS, ...) -> ANSI text
+lib/lineage, lib/text, lib/sources, lib/types.ts   Shared helpers and data types
+data/groups/         daewoo.json: 56 sources, 18 companies, 62 events, 21 gaps
+data/notes/          daewoo-source-ledger.md: every article ID, corrections, open items
+data/verification/   atlas-groups.json: ATLAS group IDs read from en.sedaily.com (read-only)
+scripts/research/    Article fetch and cache-search tools used to verify sources
+docs/                DEVLOG.md, mockup/ (notes and screenshots)
+.kiro/               Kiro specs (01 terminal, 02 lineage graph, 03 AI archivist),
+                     steering, hooks, MCP settings. Must stay committed.
+```
+
+## Data and source rules (summary)
+
+Full rules: `.kiro/steering/journalism-grounding.md` and `data/notes/daewoo-source-ledger.md`.
+
+- Every fact needs a Seoul Economic Daily article. Seoul Economic Daily is a BigKinds
+  member, so excerpts of up to 200 characters from other outlets carried on its pages
+  (Yonhap included) may be quoted. Publisher, reporter, input date and original link are
+  always shown.
+- The publication date is the article page's input date (KST).
+- Nothing unverified is shown as fact. Missing items are recorded as gaps and shown as
+  "Being verified / 확인 중". Successors are never inferred from general knowledge.
+- Records from other publishers (FSS, Yonhap's own site) are used only as date
+  cross-checks. When an article is corrected (editor's note), its date rests on those
+  cross-checks, which are labelled as not being Seoul Economic Daily sources.
+- en.sedaily.com is read-only. Nothing in this repository writes to production systems.
+
+## Mockup scope
+
+Included: the 1998 terminal with working commands (HELP, LIST, TRACE daewoo, TRACE <no>,
+EVENT <year>, READ <no>, ASK, GAPS, LANG, COLOR, CRT, CLS, MODERN); the modern lineage graph
+with year slider and playback (vertical tree below 720px); the microfilm article viewer; a
+demo AI archivist with five prepared answers and a fixed reply for questions outside the
+archive; "View on Sedaily ATLAS" links on successor cards; English and Korean.
+
+Not included yet: real SSH/telnet server, Bedrock (live AI), rate limiting, Japanese and
+Chinese, property-based tests and hook automation, live ATLAS integration, deployment.
+
+Mockup notes and the real-versus-temporary data list: [docs/mockup/README.md](docs/mockup/README.md).
+Screenshots: [docs/mockup/screens/](docs/mockup/screens/).
+
+## License
+
+MIT (see LICENSE). The copyright holder line is to be confirmed by the product owner
+before any public repository is created.
