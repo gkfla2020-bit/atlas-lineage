@@ -1,0 +1,133 @@
+/**
+ * 데이터 검증(훅 validate-lineage-json이 부른다).
+ * 공개 데이터는 항상, 비공개 데이터는 ATLAS_PRIVATE_DIR이 있을 때만 검사한다.
+ * 비공개 결과는 건수와 규칙 이름만 출력하고 내용·ID는 출력하지 않는다.
+ *
+ * 규칙: 사건마다 출처 1개 이상 · 필수 필드 · verified 불리언 · 발췌 200자 이하 ·
+ * quote_hash = sha256(NFC(quote)) · doc_id 참조 · 600자 넘는 문자열 금지(원문 전문 방지).
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+export const QUOTE_MAX = 200;
+export const STRING_MAX = 600;
+const sha = (s: string) => createHash('sha256').update(s.normalize('NFC'), 'utf8').digest('hex');
+
+export interface Issue {
+  rule: string;
+  at: string;
+}
+export interface Stats {
+  events: number;
+  verified: number;
+  unverified: number;
+  reviewed: number;
+  sources: number;
+  withQuote: number;
+}
+
+type Obj = Record<string, unknown>;
+const REF_KEYS = ['doc_id', 'url', 'retrieved_at', 'quote', 'quote_hash'] as const;
+
+function walkStrings(v: unknown, path: string, out: Issue[]) {
+  if (typeof v === 'string') {
+    if ([...v].length > STRING_MAX) out.push({ rule: 'string-too-long', at: path });
+  } else if (Array.isArray(v)) v.forEach((x, i) => walkStrings(x, `${path}[${i}]`, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walkStrings(x, `${path}.${k}`, out);
+}
+
+function checkQuote(q: unknown, h: unknown, at: string, out: Issue[]) {
+  if (q === null || q === undefined) {
+    if (h !== null && h !== undefined) out.push({ rule: 'hash-without-quote', at });
+    return;
+  }
+  if (typeof q !== 'string') return void out.push({ rule: 'quote-type', at });
+  if ([...q].length > QUOTE_MAX) out.push({ rule: 'quote-over-200', at });
+  if (h !== sha(q)) out.push({ rule: 'quote-hash-mismatch', at });
+}
+
+/** 사건 목록과 출처 ID 집합으로 공통 규칙을 검사한다. */
+export function checkEvents(events: Obj[], docIds: Set<string>, label: string): { issues: Issue[]; stats: Stats } {
+  const issues: Issue[] = [];
+  let verified = 0;
+  events.forEach((e, i) => {
+    const at = `${label}.events[${i}]`;
+    for (const k of ['id', 'date', 'type'] as const) if (typeof e[k] !== 'string' || !e[k]) issues.push({ rule: `missing-${k}`, at });
+    if (typeof e.verified !== 'boolean') issues.push({ rule: 'missing-verified', at });
+    else if (e.verified) verified++;
+    const src = e.sources;
+    if (!Array.isArray(src) || src.length === 0) return void issues.push({ rule: 'no-sources', at });
+    src.forEach((s: Obj, j: number) => {
+      const sat = `${at}.sources[${j}]`;
+      for (const k of REF_KEYS) if (!(k in s)) issues.push({ rule: `missing-${k}`, at: sat });
+      if (typeof s.doc_id !== 'string' || !docIds.has(s.doc_id)) issues.push({ rule: 'broken-doc-ref', at: sat });
+      checkQuote(s.quote, s.quote_hash, sat, issues);
+    });
+  });
+  return { issues, stats: { events: events.length, verified, unverified: events.length - verified, reviewed: 0, sources: docIds.size, withQuote: 0 } };
+}
+
+export function validatePublic(group: Obj): { issues: Issue[]; stats: Stats } {
+  const sources = (group.sources as Obj[]) ?? [];
+  const ids = new Set(sources.map((s) => String(s.id)));
+  const r = checkEvents((group.events as Obj[]) ?? [], ids, 'public');
+  sources.forEach((s, i) => {
+    const at = `public.sources[${i}]`;
+    if (typeof s.retrieved_at !== 'string') r.issues.push({ rule: 'missing-retrieved_at', at });
+    checkQuote(s.quote, s.quote_hash, at, r.issues);
+  });
+  walkStrings(group, 'public', r.issues);
+  r.stats.withQuote = sources.filter((s) => s.quote).length;
+  return r;
+}
+
+export function validatePrivate(a: { events: Obj[]; sources: Obj[]; roster: Obj }): { issues: Issue[]; stats: Stats } {
+  const ids = new Set(a.sources.map((s) => String(s.doc_id)));
+  const r = checkEvents(a.events, ids, 'private');
+  a.sources.forEach((s, i) => {
+    const at = `private.sources[${i}]`;
+    if (typeof s.verified !== 'boolean') r.issues.push({ rule: 'missing-verified', at });
+    checkQuote(s.quote, s.quote_hash, at, r.issues);
+  });
+  const rows = ((a.roster?.rows as Obj[]) ?? []);
+  rows.forEach((row, i) => {
+    for (const id of (row.membership_sources as string[]) ?? []) if (!ids.has(id)) r.issues.push({ rule: 'broken-doc-ref', at: `private.roster.rows[${i}]` });
+  });
+  walkStrings(a, 'private', r.issues);
+  r.stats.withQuote = a.sources.filter((s) => s.quote).length;
+  return r;
+}
+
+function loadPrivate(dir: string) {
+  const f = (n: string) => JSON.parse(readFileSync(join(dir, 'data', n), 'utf8'));
+  return { roster: f('roster-ftc-1998-04.json'), events: f('events.json'), sources: f('sources.json'), report: f('import-report.json') };
+}
+
+if (process.argv[1] && /validate-data/.test(process.argv[1])) {
+  let failed = false;
+  const group = JSON.parse(readFileSync(resolve(process.cwd(), 'data/groups/daewoo.json'), 'utf8'));
+  const pub = validatePublic(group);
+  const s = pub.stats;
+  console.log(`public: events ${s.events} (verified ${s.verified}, unverified ${s.unverified}, reviewed ${s.reviewed}), sources ${s.sources} (quote ${s.withQuote}), issues ${pub.issues.length}`);
+  for (const i of pub.issues.slice(0, 30)) console.log(`  ${i.rule}\t${i.at}`);
+  if (pub.issues.length) failed = true;
+
+  const dir = process.env.ATLAS_PRIVATE_DIR;
+  if (dir && existsSync(join(dir, 'data', 'events.json'))) {
+    const a = loadPrivate(dir);
+    const pr = validatePrivate(a);
+    const p = pr.stats;
+    console.log(`private: events ${p.events} (opened ${p.verified}, unverified ${p.unverified}, reviewed ${p.reviewed}), sources ${p.sources} (quote ${p.withQuote}), roster ${a.roster.rows.length}, issues ${pr.issues.length}`);
+    const counts = new Map<string, number>();
+    for (const i of pr.issues) counts.set(i.rule, (counts.get(i.rule) ?? 0) + 1);
+    for (const [rule, n] of counts) console.log(`  ${rule}\t${n}`);
+    const t = a.report.target;
+    const diff = [p.events - t.total, p.verified - t.verified, p.unverified - t.unverified];
+    console.log(`private target ${t.total}/${t.verified}/${t.unverified} vs actual ${p.events}/${p.verified}/${p.unverified} (diff ${diff.join('/')})`);
+    if (pr.issues.length) failed = true;
+  } else {
+    console.log('private: not connected (ATLAS_PRIVATE_DIR unset or empty)');
+  }
+  process.exit(failed ? 1 : 0);
+}

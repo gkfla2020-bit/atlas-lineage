@@ -39,6 +39,12 @@ export interface SourceRecord {
    * "Seoul Economic Daily via Naver News".
    */
   via?: 'naver-news';
+  /** Step 1 (scripts/migrate-sources.ts): when the page was fetched and on what record. */
+  retrieved_at?: string;
+  retrieved_basis?: 'source-ledger';
+  /** First verbatim excerpt cited from this source (<= 200 chars) and sha256(NFC(quote)). */
+  quote?: string | null;
+  quote_hash?: string | null;
 }
 
 /** A claim's reference to a source, as stored in the group file. */
@@ -169,6 +175,9 @@ export interface TimelineEventOf<S> {
   sourceArticle: S;
   additionalSources: S[];
   crossChecks?: CrossCheck[];
+  /** Step 1 directive form: every event carries >= 1 source and a verified flag. */
+  sources?: { doc_id: string; url: string | null; retrieved_at: string | null; quote: string | null; quote_hash: string | null }[];
+  verified?: boolean;
 }
 
 export type GapClaimType =
