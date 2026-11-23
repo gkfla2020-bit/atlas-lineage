@@ -99,6 +99,48 @@ export function validatePrivate(a: { events: Obj[]; sources: Obj[]; roster: Obj 
   return r;
 }
 
+/**
+ * 미국 비교 코퍼스(data/global/us-corpus.json) 검사.
+ * 공통 규칙 + 회사마다 FY1998 기준 공시, 원문 해시(64자), 해체군은 Chapter 11 공시 또는 gap.
+ */
+export function validateGlobal(c: Obj): { issues: Issue[]; stats: Stats & { companies: number } } {
+  const sources = (c.sources as Obj[]) ?? [];
+  const byId = new Map(sources.map((x) => [String(x.doc_id), x]));
+  const companies = (c.companies as Obj[]) ?? [];
+  const events = companies.flatMap((co) => ((co.events as Obj[]) ?? []));
+  const r = checkEvents(events, new Set(byId.keys()), 'global');
+  sources.forEach((x, i) => {
+    const at = `global.sources[${i}]`;
+    checkQuote(x.quote, x.quote_hash, at, r.issues);
+    if (!x.quote) r.issues.push({ rule: 'no-quote', at });
+    if (typeof x.source_hash !== 'string' || !/^[0-9a-f]{64}$/.test(x.source_hash)) r.issues.push({ rule: 'missing-source-hash', at });
+    if (typeof x.retrieved_at !== 'string') r.issues.push({ rule: 'missing-retrieved_at', at });
+    if (x.verified !== true) r.issues.push({ rule: 'quote-not-found-in-filing', at });
+  });
+  companies.forEach((co, i) => {
+    const at = `global.companies[${i}]`;
+    const evs = (co.events as Obj[]) ?? [];
+    if (!evs.length) r.issues.push({ rule: 'no-events', at });
+    const base = evs.find((e) => e.type === 'baseline' || (typeof e.id === 'string' && /-1998-/.test(e.id)));
+    const baseDoc = base ? byId.get(String(((base.sources as Obj[]) ?? [])[0]?.doc_id)) : undefined;
+    const period = String(baseDoc?.period ?? '');
+    const annual = /^10-K/.test(String(baseDoc?.form ?? ''));
+    // FY1998: 결산일이 1998년. Walmart처럼 1월 결산이면 1999-01까지 1998년으로 본다.
+    if (!base || !annual || !(period.startsWith('1998') || period.startsWith('1999-01'))) r.issues.push({ rule: 'no-fy1998-annual-report', at });
+    for (const e of evs) {
+      if (e.layer !== 'entity' && e.layer !== 'business') r.issues.push({ rule: 'missing-layer', at: `${at}.${e.id}` });
+      if (typeof e.owner_change !== 'boolean') r.issues.push({ rule: 'missing-owner_change', at: `${at}.${e.id}` });
+    }
+    const owners = evs.filter((e) => e.owner_change === true).length;
+    if (co.owner_changes !== owners) r.issues.push({ rule: 'owner-count-mismatch', at });
+    if (co.cohort === 'failed' && !evs.some((e) => e.type === 'chapter11') && !((co.gaps as string[]) ?? []).length) r.issues.push({ rule: 'failed-without-chapter11-or-gap', at });
+    if (!['alive', 'merged', 'sold', 'liquidated', 'unknown'].includes(String(co.fate))) r.issues.push({ rule: 'bad-fate', at });
+  });
+  walkStrings(c, 'global', r.issues);
+  r.stats.withQuote = sources.filter((x) => x.quote).length;
+  return { issues: r.issues, stats: { ...r.stats, companies: companies.length } };
+}
+
 function loadPrivate(dir: string) {
   const f = (n: string) => JSON.parse(readFileSync(join(dir, 'data', n), 'utf8'));
   return { roster: f('roster-ftc-1998-04.json'), events: f('events.json'), sources: f('sources.json'), report: f('import-report.json') };
@@ -112,6 +154,15 @@ if (process.argv[1] && /validate-data/.test(process.argv[1])) {
   console.log(`public: events ${s.events} (verified ${s.verified}, unverified ${s.unverified}, reviewed ${s.reviewed}), sources ${s.sources} (quote ${s.withQuote}), issues ${pub.issues.length}`);
   for (const i of pub.issues.slice(0, 30)) console.log(`  ${i.rule}\t${i.at}`);
   if (pub.issues.length) failed = true;
+
+  const gfile = resolve(process.cwd(), 'data/global/us-corpus.json');
+  if (existsSync(gfile)) {
+    const g = validateGlobal(JSON.parse(readFileSync(gfile, 'utf8')));
+    const gs = g.stats;
+    console.log(`global(US): companies ${gs.companies}/10, events ${gs.events} (verified ${gs.verified}, unverified ${gs.unverified}, reviewed ${gs.reviewed}), sources ${gs.sources} (quote ${gs.withQuote}), issues ${g.issues.length}`);
+    for (const i of g.issues.slice(0, 30)) console.log(`  ${i.rule}\t${i.at}`);
+    if (g.issues.length) failed = true;
+  }
 
   const dir = process.env.ATLAS_PRIVATE_DIR;
   if (dir && existsSync(join(dir, 'data', 'events.json'))) {

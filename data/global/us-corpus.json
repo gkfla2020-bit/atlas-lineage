@@ -1,12 +1,2055 @@
 {
   "schemaVersion": 1,
   "country": "US",
-  "status": "pending-approval",
+  "status": "collected",
   "status_note": {
-    "en": "Collection from SEC EDGAR (primary filings) has not been approved yet. No company is listed until its filings are opened and quoted.",
-    "ko": "SEC EDGAR(1차 공시) 수집 승인 전입니다. 공시를 열어 인용하기 전에는 회사를 싣지 않습니다."
+    "en": "10 companies from SEC EDGAR primary filings (approved 2026-11-23). Every quote was matched against the filing text; full filings are not stored.",
+    "ko": "SEC EDGAR 1차 공시로 확인한 10개사(2026-11-23 승인). 발췌는 모두 공시 원문과 대조했고, 공시 전문은 저장하지 않는다."
   },
-  "target": { "thrived": 5, "failed": 5 },
-  "companies": [],
-  "sources": []
+  "target": {
+    "thrived": 5,
+    "failed": 5
+  },
+  "rules": {
+    "baseline": "FY1998 annual report (Walmart: FY ending 1999-01-31; Blockbuster: parent Viacom FY1998)",
+    "fate": "what happened to the 1998 legal entity",
+    "owner_change": "counted only when a quoted filing states control moved",
+    "layer": "entity = the company itself changed; business = a business or assets moved to another company"
+  },
+  "companies": [
+    {
+      "id": "us-apple",
+      "name": "Apple Inc.",
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "cohort": "thrived",
+      "fate": "alive",
+      "current_name": "Apple Inc.",
+      "owner_changes": 0,
+      "first_year": 1998,
+      "last_change_year": 2026,
+      "aka": [
+        "Apple Computer",
+        "Apple Computer, Inc."
+      ],
+      "events": [
+        {
+          "id": "us-apple-1998-baseline",
+          "date": "1998-09-25",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: iMac(1998년 8월 출시)으로 교육·소비자 시장 공략",
+            "en": "1998 baseline: iMac (introduced August 1998) for education and consumer markets"
+          },
+          "company_ids": [
+            "us-apple"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-320193-000104746998044981",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000104746998044981/0001047469-98-044981.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "Introduced in August 1998, iMac is targeted at the education and consumer markets.",
+              "quote_hash": "6a854eeb2dac0869ff115a463032aa1b4cce1277041658071d513cc5ba664d0d"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-apple-2007-rename",
+          "date": "2007-01-09",
+          "date_kind": "effective",
+          "type": "rename",
+          "title": {
+            "ko": "사명 변경: Apple Computer, Inc. → Apple Inc.",
+            "en": "Renamed Apple Computer, Inc. to Apple Inc."
+          },
+          "company_ids": [
+            "us-apple"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-320193-000110465907001648",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000110465907001648/a07-1512_18k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "to change the corporate name from \"Apple Computer, Inc.\" to \"Apple Inc.\"",
+              "quote_hash": "1e3d74b1a721846efc17b982934ecb8c06dc025516b25712380ba93718e761de"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-apple-2026-state",
+          "date": "2026-09-26",
+          "date_kind": "fiscal_year_end",
+          "type": "current_state",
+          "title": {
+            "ko": "2026 현재: 스마트폰·PC·태블릿·웨어러블과 서비스",
+            "en": "2026: smartphones, PCs, tablets, wearables and services"
+          },
+          "company_ids": [
+            "us-apple"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-320193-000032019326000026",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services.",
+              "quote_hash": "fddc312c82d685319c9a8ac5f91a01e1fed6d933f30b232fcf22c0969e02a214"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [],
+      "notes": []
+    },
+    {
+      "id": "us-microsoft",
+      "name": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "cohort": "thrived",
+      "fate": "alive",
+      "current_name": "Microsoft Corporation",
+      "owner_changes": 0,
+      "first_year": 1998,
+      "last_change_year": 2026,
+      "aka": [],
+      "events": [
+        {
+          "id": "us-microsoft-1998-baseline",
+          "date": "1998-06-30",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: PC·서버 운영체제 등 소프트웨어",
+            "en": "1998 baseline: operating systems and software for PCs and servers"
+          },
+          "company_ids": [
+            "us-microsoft"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-789019-000103221098001067",
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000103221098001067/0001032210-98-001067.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "Microsoft develops, manufactures, licenses, and supports a wide range of software products, including scalable operating systems for intelligent devices, personal computers (PCs) and servers",
+              "quote_hash": "b96c70878e23706481058ebd204d42975eaa7b1737b2482601d0f9b95475f932"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-microsoft-2026-state",
+          "date": "2026-06-30",
+          "date_kind": "fiscal_year_end",
+          "type": "current_state",
+          "title": {
+            "ko": "2026 현재: 디지털 기술·AI 회사",
+            "en": "2026: digital technology and AI company"
+          },
+          "company_ids": [
+            "us-microsoft"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-789019-000119312526323660",
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "Microsoft is a technology company committed to making digital technology and artificial intelligence (\"AI\") available broadly and doing so responsibly.",
+              "quote_hash": "bd575bbaff2da71212c72746a5c2225d00acecab65486e8176bf03aa10272fce"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [],
+      "notes": []
+    },
+    {
+      "id": "us-amazon",
+      "name": "Amazon.com, Inc.",
+      "ticker": "AMZN",
+      "cik": "0001018724",
+      "cohort": "thrived",
+      "fate": "alive",
+      "current_name": "Amazon.com, Inc.",
+      "owner_changes": 0,
+      "first_year": 1998,
+      "last_change_year": 2025,
+      "aka": [
+        "Amazon"
+      ],
+      "events": [
+        {
+          "id": "us-amazon-1998-baseline",
+          "date": "1998-12-31",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: 인터넷 1위 책·음악·비디오 판매점",
+            "en": "1998 baseline: the Internet's number one book, music and video retailer"
+          },
+          "company_ids": [
+            "us-amazon"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1018724-000089102099000375",
+              "url": "https://www.sec.gov/Archives/edgar/data/1018724/000089102099000375/0000891020-99-000375.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "the Internet's number one book, music and video retailer, opened its virtual doors on the Web in July 1995.",
+              "quote_hash": "a081f20f2777503a45ded04c47c9c3dfde9b079e063b405ccca0916ebacea888"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-amazon-2025-state",
+          "date": "2025-12-31",
+          "date_kind": "fiscal_year_end",
+          "type": "current_state",
+          "title": {
+            "ko": "최근 기준: 북미·해외·AWS 3개 부문",
+            "en": "Latest: North America, International and AWS segments"
+          },
+          "company_ids": [
+            "us-amazon"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1018724-000101872426000004",
+              "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "We have organized our operations into three segments: North America, International, and Amazon Web Services (\"AWS\").",
+              "quote_hash": "8b7f87cf086eadb6a9e6b8f7da9033e406a51a9a932d80b51448d2a748590ef6"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [],
+      "notes": []
+    },
+    {
+      "id": "us-berkshire",
+      "name": "Berkshire Hathaway Inc.",
+      "ticker": "BRK-B",
+      "cik": "0001067983",
+      "cohort": "thrived",
+      "fate": "alive",
+      "current_name": "Berkshire Hathaway Inc.",
+      "owner_changes": 0,
+      "first_year": 1998,
+      "last_change_year": 2025,
+      "aka": [
+        "Berkshire",
+        "Berkshire Hathaway",
+        "BRK-A"
+      ],
+      "events": [
+        {
+          "id": "us-berkshire-1998-genre",
+          "date": "1998-12-21",
+          "date_kind": "closing",
+          "type": "merger",
+          "title": {
+            "ko": "1998-12-21 General Re 합병, 새 지주회사 체제",
+            "en": "1998-12-21 General Re merger under a new holding company"
+          },
+          "company_ids": [
+            "us-berkshire"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1067983-000095015099000379",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095015099000379/0000950150-99-000379.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "General Re shareholders received merger consideration consisting of approximately 272,200 equivalent Class A shares.",
+              "quote_hash": "248539d4a9f3c2cab04cb6a601519be3c0cec3282b81ed45e201403d73df9ad0"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false,
+          "note": "EDGAR 회사 정보: CIK 0001067983의 옛 이름 NBH INC(1998-08-10~1999-01-05), 옛 Berkshire는 CIK 0000109694(현 OBH LLC). FY1998 10-K는 새 CIK로 제출."
+        },
+        {
+          "id": "us-berkshire-2025-state",
+          "date": "2025-12-31",
+          "date_kind": "fiscal_year_end",
+          "type": "current_state",
+          "title": {
+            "ko": "최근 기준: 다양한 사업 자회사를 거느린 지주회사",
+            "en": "Latest: holding company with diverse subsidiaries"
+          },
+          "company_ids": [
+            "us-berkshire"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1067983-000119312526083899",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "is a holding company owning subsidiaries engaged in numerous diverse business activities.",
+              "quote_hash": "5a00c7906c524a2387155e40f0eae2a063e4b292ca3bb49d0ce8bc3c54f888dc"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [],
+      "notes": []
+    },
+    {
+      "id": "us-walmart",
+      "name": "Walmart Inc.",
+      "ticker": "WMT",
+      "cik": "0000104169",
+      "cohort": "thrived",
+      "fate": "alive",
+      "current_name": "Walmart Inc.",
+      "owner_changes": 0,
+      "first_year": 1998,
+      "last_change_year": 2026,
+      "aka": [
+        "Wal-Mart",
+        "Wal-Mart Stores"
+      ],
+      "events": [
+        {
+          "id": "us-walmart-1998-baseline",
+          "date": "1999-01-31",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: 매출 기준 세계 최대 소매업체",
+            "en": "1998 baseline: world's largest retailer by revenue"
+          },
+          "company_ids": [
+            "us-walmart"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-104169-000010416999000002",
+              "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416999000002/0000104169-99-000002.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "is the world's largest retailer measured by total revenues.",
+              "quote_hash": "115689914f347da293ba200a52150e3278a3ac4343c9b196028fb34272ead120"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false,
+          "note": "Walmart 회계연도는 1월 31일에 끝난다. 1998년(달력)을 담은 것은 1999-01-31 결산 10-K다."
+        },
+        {
+          "id": "us-walmart-2018-rename",
+          "date": "2018-02-01",
+          "date_kind": "effective",
+          "type": "rename",
+          "title": {
+            "ko": "사명 변경: Wal-Mart Stores, Inc. → Walmart Inc.",
+            "en": "Renamed Wal-Mart Stores, Inc. to Walmart Inc."
+          },
+          "company_ids": [
+            "us-walmart"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-104169-000010416918000028",
+              "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416918000028/wmtform10-kx1312018.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On February 1, 2018, the legal name of our corporation became \"Walmart Inc.,\" changing from \"Wal-Mart Stores, Inc.\"",
+              "quote_hash": "d2f4657ca27e98c2f38729ddfd05a1c486f6c79d5d429c370d8cca7fcc726c51"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-walmart-2026-state",
+          "date": "2026-01-31",
+          "date_kind": "fiscal_year_end",
+          "type": "current_state",
+          "title": {
+            "ko": "2026 현재: 매장+온라인 옴니채널 소매",
+            "en": "2026: omnichannel retailer"
+          },
+          "company_ids": [
+            "us-walmart"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-104169-000010416926000055",
+              "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "is a people-led, technology-powered omnichannel retailer dedicated to helping people around the world save money and live better",
+              "quote_hash": "f4c47001839a1821d12954818ad01e694cff3eed1b8c083cc29afdac81a3b9bd"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [],
+      "notes": []
+    },
+    {
+      "id": "us-enron",
+      "name": "Enron Corp.",
+      "ticker": null,
+      "cik": "0001024401",
+      "cohort": "failed",
+      "fate": "liquidated",
+      "current_name": null,
+      "owner_changes": 1,
+      "first_year": 1998,
+      "last_change_year": 2004,
+      "aka": [
+        "Enron"
+      ],
+      "events": [
+        {
+          "id": "us-enron-1998-baseline",
+          "date": "1998-12-31",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: 천연가스·전력 통합 기업(휴스턴)",
+            "en": "1998 baseline: integrated natural gas and electricity company"
+          },
+          "company_ids": [
+            "us-enron"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1024401-000102440199000007",
+              "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440199000007/0001024401-99-000007.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "Enron Corp., an Oregon corporation, is an integrated natural gas and electricity company with headquarters in Houston, Texas.",
+              "quote_hash": "20e1e661ce5a333d121e514fd61062dacc964313bffec558e204df2077f4a4fe"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-enron-2001-ch11",
+          "date": "2001-12-02",
+          "date_kind": "applied",
+          "type": "chapter11",
+          "title": {
+            "ko": "Chapter 11 파산보호 신청",
+            "en": "Filed for Chapter 11"
+          },
+          "company_ids": [
+            "us-enron"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1024401-000102440101500046",
+              "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500046/ene8-k1214.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "On December 2, 2001, Enron Corp. (the \"Company\") and certain other subsidiaries of the Company (collectively, the \"Debtors\") each filed voluntary petitions for relief under chapter 11",
+              "quote_hash": "b78aa6ffed8dd0647f716bbf49da17719d07c13a099af20ebde81fe8afc081f4"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-enron-2004-crosscountry",
+          "date": "2004-11-17",
+          "date_kind": "closing",
+          "type": "asset_sale",
+          "title": {
+            "ko": "CrossCountry Energy 지분 100% 매각(CCE Holdings)",
+            "en": "Sold 100% of CrossCountry Energy to CCE Holdings"
+          },
+          "company_ids": [
+            "us-enron"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1024401-000095012904009127-a",
+              "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "On November 17, 2004, the Company and certain of its affiliates consummated the sale of 100% of the equity interests of CrossCountry Energy, LLC (\"CrossCountry\") to CCE Holdings, LLC",
+              "quote_hash": "c69c58cf59b28042dcaa08f6562a9efd3f9def6f9a8033012db21f219a62885b"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false
+        },
+        {
+          "id": "us-enron-2004-plan",
+          "date": "2004-11-17",
+          "date_kind": "effective",
+          "type": "plan_effective",
+          "title": {
+            "ko": "회생계획 발효: 기존 주식 전부 소각, 자산 청산",
+            "en": "Plan effective: all stock cancelled, assets liquidated"
+          },
+          "company_ids": [
+            "us-enron"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1024401-000095012904009127-b",
+              "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "On the Effective Date, all of the Company's outstanding stock was cancelled.",
+              "quote_hash": "7eeb3360fad62abf942812fe91f7c6a43e386e7d3ad35029a5e7dbd85379f4d9"
+            },
+            {
+              "doc_id": "sec-1024401-000095012904009127-c",
+              "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "the liquidation of substantially all of the Reorganized Debtors' material assets",
+              "quote_hash": "64c31a8d2f8be0da26bd194b7857eca44359200d1cae4785832dfce204f80456"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": true
+        }
+      ],
+      "gaps": [
+        "법인 최종 해산 시점의 1차 공시 미확인(2004년 계획 발효까지만 확인)"
+      ],
+      "notes": []
+    },
+    {
+      "id": "us-worldcom",
+      "name": "WorldCom, Inc.",
+      "ticker": null,
+      "cik": "0000723527",
+      "cohort": "failed",
+      "fate": "merged",
+      "current_name": "MCI, LLC (Verizon)",
+      "owner_changes": 1,
+      "first_year": 1998,
+      "last_change_year": 2006,
+      "aka": [
+        "WorldCom",
+        "MCI WorldCom",
+        "MCI"
+      ],
+      "events": [
+        {
+          "id": "us-worldcom-1998-mci",
+          "date": "1998-09-14",
+          "date_kind": "closing",
+          "type": "merger",
+          "title": {
+            "ko": "1998-09-14 MCI 인수(약 400억 달러), MCI WorldCom 출범",
+            "en": "1998-09-14 acquired MCI for about $40 billion"
+          },
+          "company_ids": [
+            "us-worldcom"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-723527-000095013499002242",
+              "url": "https://www.sec.gov/Archives/edgar/data/723527/000095013499002242/0000950134-99-002242.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "On September 14, 1998, the Company acquired MCI Communications Corporation (\"MCI\"), for approximately $40 billion",
+              "quote_hash": "d6bb7d467f85e4cb1ea5390842c0a7529c2b1b1fca6b93f195cbb9cf32119cae"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-worldcom-2002-ch11",
+          "date": "2002-07-21",
+          "date_kind": "applied",
+          "type": "chapter11",
+          "title": {
+            "ko": "Chapter 11 파산보호 신청",
+            "en": "Filed for Chapter 11"
+          },
+          "company_ids": [
+            "us-worldcom"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-723527-000090951802000544",
+              "url": "https://www.sec.gov/Archives/edgar/data/723527/000090951802000544/mv7-22_8k.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "On July 21, 2002, WorldCom, Inc. (the \"Company\") and certain of its direct and indirect U.S. subsidiaries (collectively, the \"Debtors\") filed voluntary petitions for relief under chapter 11",
+              "quote_hash": "9b88cab1480e7e5fdca001026ccb636d46e4636e9a005771f422d0e7d05e948f"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-worldcom-2004-emerge",
+          "date": "2004-04-20",
+          "date_kind": "effective",
+          "type": "emergence",
+          "title": {
+            "ko": "MCI, Inc.로 Chapter 11 졸업",
+            "en": "Emerged from Chapter 11 as MCI, Inc."
+          },
+          "company_ids": [
+            "us-worldcom"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-723527-000095010304000550",
+              "url": "https://www.sec.gov/Archives/edgar/data/723527/000095010304000550/apr2004_mci8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On April 20, 2004, MCI, Inc. (the \"Company\") issued a press release announcing its emergence from Chapter 11 bankruptcy protection.",
+              "quote_hash": "e5a86ced92a7b0a0301349a8562746ce4ea97eae082f8fece6c952337665e302"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-worldcom-2006-verizon",
+          "date": "2006-01-06",
+          "date_kind": "closing",
+          "type": "merger",
+          "title": {
+            "ko": "Verizon에 흡수 합병(MCI, LLC)",
+            "en": "Merged into Verizon (MCI, LLC)"
+          },
+          "company_ids": [
+            "us-worldcom"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-732712-000119312506005591",
+              "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312506005591/d8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On January 6, 2006, Verizon Communications Inc. (the \"Company\") completed the merger (the \"Merger\") of MCI, Inc. (\"MCI\") with and into Eli Acquisition, LLC (\"Merger Sub\")",
+              "quote_hash": "64e7fa086a1a30661106b85756b66921cdeb3fd67482381d598619d3c09b630e"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": true
+        }
+      ],
+      "gaps": [
+        "2004년 졸업 때 지분이 채권자에게 넘어갔는지는 이번에 연 공시에서 확인하지 못함(손바뀜으로 세지 않음)"
+      ],
+      "notes": []
+    },
+    {
+      "id": "us-lehman",
+      "name": "Lehman Brothers Holdings Inc.",
+      "ticker": null,
+      "cik": "0000806085",
+      "cohort": "failed",
+      "fate": "liquidated",
+      "current_name": "Lehman Brothers Holdings Inc. Plan Trust",
+      "owner_changes": 0,
+      "first_year": 1998,
+      "last_change_year": 2012,
+      "aka": [
+        "Lehman",
+        "Lehman Brothers"
+      ],
+      "events": [
+        {
+          "id": "us-lehman-1998-baseline",
+          "date": "1998-11-30",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: 세계적 투자은행",
+            "en": "1998 baseline: leading global investment bank"
+          },
+          "company_ids": [
+            "us-lehman"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-806085-000104746999007702",
+              "url": "https://www.sec.gov/Archives/edgar/data/806085/000104746999007702/0001047469-99-007702.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "The Company is one of the leading global investment banks serving institutional, corporate, government and high-net-worth individual clients and customers.",
+              "quote_hash": "7e6d3f224f9405a955e10eafacbddb282a9dd5439fc69c38ec4b6cd17f7179ee"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-lehman-2008-ch11",
+          "date": "2008-09-15",
+          "date_kind": "applied",
+          "type": "chapter11",
+          "title": {
+            "ko": "Chapter 11 파산보호 신청",
+            "en": "Filed for Chapter 11"
+          },
+          "company_ids": [
+            "us-lehman"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-806085-000110465908059632",
+              "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059632/a08-22764_48k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On September 15, 2008, Lehman Brothers Holdings Inc. (the \"Registrant\") filed a voluntary petition for relief under Chapter 11 of Title 11 of the United States Code",
+              "quote_hash": "d995880e59c0f08f6f509779bcd7c731080388f35eb8798909e799b08f4e118f"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-lehman-2008-barclays",
+          "date": "2008-09-16",
+          "date_kind": "contract",
+          "type": "asset_sale",
+          "title": {
+            "ko": "북미 사업 자산을 Barclays에 매각(15.4억 달러 계약)",
+            "en": "Agreed to sell assets to Barclays for $1.54 billion"
+          },
+          "company_ids": [
+            "us-lehman"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-806085-000110465908059841",
+              "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059841/a08-22764_58k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "entered into an Asset Purchase Agreement (the \"Original Agreement\") with Barclays Capital Inc. (\"Barclays\"), under which Lehman has agreed to sell to Barclays for $1,540,000,000",
+              "quote_hash": "4f4ac2e2945fbd8ef69a31236fdcbaee8a3259aec48e23a8e94f1ec3c269a28f"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false
+        },
+        {
+          "id": "us-lehman-2012-plan",
+          "date": "2012-03-06",
+          "date_kind": "effective",
+          "type": "plan_effective",
+          "title": {
+            "ko": "청산 계획 발효, 청산 신탁(Plan Trust) 설립",
+            "en": "Plan effective; liquidating Plan Trust"
+          },
+          "company_ids": [
+            "us-lehman"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-806085-000090951812000100-a",
+              "url": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "Each of the foregoing conditions to the effectiveness of the Plan was satisfied and the Effective Date occurred on March 6, 2012.",
+              "quote_hash": "93eaf09145f6218b030edf2123fe888a515ad170c8388c367aa4492154f3e31b"
+            },
+            {
+              "doc_id": "sec-806085-000090951812000100-b",
+              "url": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "The Plan Trust is intended to qualify as a \"liquidating trust\" for federal income tax purposes.",
+              "quote_hash": "bdda6b84219ee31830a44cf243e146e1ca2db8fa4b2446f00714dd2305254a4c"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [],
+      "notes": []
+    },
+    {
+      "id": "us-blockbuster",
+      "name": "Blockbuster Inc.",
+      "ticker": null,
+      "cik": "0001085734",
+      "cohort": "failed",
+      "fate": "liquidated",
+      "current_name": null,
+      "owner_changes": 2,
+      "first_year": 1998,
+      "last_change_year": 2011,
+      "aka": [
+        "Blockbuster",
+        "BLOCKBUSTER VIDEO"
+      ],
+      "events": [
+        {
+          "id": "us-blockbuster-1998-viacom",
+          "date": "1998-12-31",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: Viacom 소유(Viacom의 비디오 부문)",
+            "en": "1998 baseline: owned by Viacom (its Video segment)"
+          },
+          "company_ids": [
+            "us-blockbuster"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-813828-000100547799001528",
+              "url": "https://www.sec.gov/Archives/edgar/data/813828/000100547799001528/0001005477-99-001528.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "Through the Video segment, the Company operates and franchises BLOCKBUSTER VIDEO(R) stores worldwide.",
+              "quote_hash": "545e2cc5fde230da4753d536e1a9a036d5883f44bc7a1b35f045fbc6ddd0edb5"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": true,
+          "note": "Blockbuster는 1999년 상장이라 1998년 단독 10-K가 없다. 1998년 기준은 모회사 Viacom의 FY1998 10-K405다(결정 2026-11-23). Viacom 소유를 손바뀜 1회로 센다."
+        },
+        {
+          "id": "us-blockbuster-2004-splitoff",
+          "date": "2004-10-06",
+          "date_kind": "announced",
+          "type": "split_off",
+          "title": {
+            "ko": "Viacom이 교환공모로 지배지분 처분, 독립",
+            "en": "Viacom disposed of its controlling interest (exchange offer)"
+          },
+          "company_ids": [
+            "us-blockbuster"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1085734-000119312504168524",
+              "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312504168524/d8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "As a result of such exchange offer, Viacom is disposing of its controlling interest in Blockbuster.",
+              "quote_hash": "f27f49d4e1969a8e2ed94365d75a26a9707b307bb9e6b101f8e150281aa8c8b1"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": true
+        },
+        {
+          "id": "us-blockbuster-2010-ch11",
+          "date": "2010-09-23",
+          "date_kind": "applied",
+          "type": "chapter11",
+          "title": {
+            "ko": "Chapter 11 파산보호 신청",
+            "en": "Filed for Chapter 11"
+          },
+          "company_ids": [
+            "us-blockbuster"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1085734-000119312510215765",
+              "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312510215765/d8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "and together with the Company, the \"Debtors\") filed voluntary petitions for relief (the \"Bankruptcy Filing\") under chapter 11 of title 11 of the United States Bankruptcy Code",
+              "quote_hash": "58ab1e4e33c070394a4d4e0b92974f3347a415b86d6fac6ed49f2e73336adf44"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-blockbuster-2011-dish",
+          "date": "2011-04-26",
+          "date_kind": "closing",
+          "type": "asset_sale",
+          "title": {
+            "ko": "사업 자산을 DISH에 매각",
+            "en": "Sold its assets to DISH"
+          },
+          "company_ids": [
+            "us-blockbuster"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1085734-000119312511186981-a",
+              "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On April 26, 2011 (the \"Closing Date\"), the Asset Sale closed, whereupon, pursuant to the transactions contemplated by the DISH Agreement, DISH acquired all of the rights, title and interests",
+              "quote_hash": "935f07c18ed34ad242a5c7316be459db5e345c4fd3f3a36427a248d1063e7d72"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false
+        },
+        {
+          "id": "us-blockbuster-2011-windup",
+          "date": "2011-07-13",
+          "date_kind": "reported",
+          "type": "liquidation",
+          "title": {
+            "ko": "남은 법인 정리(청산 중)",
+            "en": "Winding up the remaining company"
+          },
+          "company_ids": [
+            "us-blockbuster"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1085734-000119312511186981-b",
+              "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "We are currently winding up the Company's business and distributing the proceeds of the Asset Sale to our creditors.",
+              "quote_hash": "9076e43a82f2148a21bf64393d738c407ad7e612f84554439a7b046bf7a6c01c"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [
+        "청산 완료 시점의 1차 공시 미확인(2011년 정리 중까지만 확인)"
+      ],
+      "notes": []
+    },
+    {
+      "id": "us-kodak",
+      "name": "Eastman Kodak Company",
+      "ticker": "KODK",
+      "cik": "0000031235",
+      "cohort": "failed",
+      "fate": "alive",
+      "current_name": "Eastman Kodak Company",
+      "owner_changes": 1,
+      "first_year": 1998,
+      "last_change_year": 2025,
+      "aka": [
+        "Kodak"
+      ],
+      "events": [
+        {
+          "id": "us-kodak-1998-baseline",
+          "date": "1998-12-31",
+          "date_kind": "fiscal_year_end",
+          "type": "baseline",
+          "title": {
+            "ko": "1998 기준: 소비자·전문가·의료 이미징 제품",
+            "en": "1998 baseline: consumer, professional and health imaging"
+          },
+          "company_ids": [
+            "us-kodak"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-31235-000003123599000001",
+              "url": "https://www.sec.gov/Archives/edgar/data/31235/000003123599000001/0000031235-99-000001.txt",
+              "retrieved_at": "2026-11-23",
+              "quote": "is engaged primarily in developing, manufacturing and marketing consumer, professional, health and other imaging products.",
+              "quote_hash": "e8f84e0dadd5ccfad1cfc36753f2da26f8cb736d27e806dd05456d423a6fdbd3"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-kodak-2012-ch11",
+          "date": "2012-01-19",
+          "date_kind": "applied",
+          "type": "chapter11",
+          "title": {
+            "ko": "Chapter 11 파산보호 신청",
+            "en": "Filed for Chapter 11"
+          },
+          "company_ids": [
+            "us-kodak"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-31235-000119312512016443",
+              "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312512016443/d285282d8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On January 19, 2012, Eastman Kodak Company (the \"Company\") and its U.S. subsidiaries (the \"Filing Subsidiaries,\" and together with the Company, the \"Debtors\") filed voluntary petitions for relief",
+              "quote_hash": "88b70a0d0737f8f16a274d6a99b55d73744cb6b4e6f54a67301960dfb064d6e5"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        },
+        {
+          "id": "us-kodak-2013-emerge",
+          "date": "2013-09-03",
+          "date_kind": "effective",
+          "type": "emergence",
+          "title": {
+            "ko": "Chapter 11 졸업: 기존 주식 소각(법인은 존속)",
+            "en": "Emerged; old common stock cancelled (entity survives)"
+          },
+          "company_ids": [
+            "us-kodak"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-31235-000119312513355259-a",
+              "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On September 3, 2013, the Plan became effective pursuant to its terms and the Debtors emerged from their chapter 11 cases.",
+              "quote_hash": "427bd3e49eaa0b79819c4d0ac18d801e880b08f555a9ea521c373bf77bfb9ebd"
+            },
+            {
+              "doc_id": "sec-31235-000119312513355259-b",
+              "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "Upon the effectiveness of the Plan, all previously issued and outstanding shares of the Company's common stock were cancelled",
+              "quote_hash": "528f8af2094c13db8af16ddfbc8a148d52c981bba5823461bd8d139460cfcab6"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": true
+        },
+        {
+          "id": "us-kodak-2013-kpp",
+          "date": "2013-09-03",
+          "date_kind": "closing",
+          "type": "asset_sale",
+          "title": {
+            "ko": "개인 이미징·문서 이미징 사업을 KPP(영국 연금)에 매각",
+            "en": "Sold Personalized and Document Imaging to KPP"
+          },
+          "company_ids": [
+            "us-kodak"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-31235-000119312513361762",
+              "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513361762/d595566d8k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "the Company consummated the sale of substantially all its assets constituting the Company's Personalized Imaging and Document Imaging businesses",
+              "quote_hash": "43aef9f3db10a272bcf7b502e8ae20732237ef5e5c77963c6f66d97605927be5"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false
+        },
+        {
+          "id": "us-kodak-2025-state",
+          "date": "2025-12-31",
+          "date_kind": "fiscal_year_end",
+          "type": "current_state",
+          "title": {
+            "ko": "최근 기준: 상업 인쇄·첨단 소재 제조",
+            "en": "Latest: commercial print and advanced materials"
+          },
+          "company_ids": [
+            "us-kodak"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-31235-000119312526104214",
+              "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312526104214/kodk-20251231.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "Kodak is a global manufacturer focused on commercial print and advanced materials and chemicals.",
+              "quote_hash": "7b2f37387c3099d7a2b218cfb4f98caa0708dd4dea707715a236e96b853588a0"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "entity",
+          "owner_change": false
+        }
+      ],
+      "gaps": [],
+      "notes": []
+    }
+  ],
+  "sources": [
+    {
+      "doc_id": "sec-320193-000104746998044981",
+      "title": "Form 10-K405, fiscal year ended 1998-09-25",
+      "publisher": "Apple Computer, Inc.",
+      "byline": null,
+      "published_at": "1998-12-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000104746998044981/0001047469-98-044981.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Introduced in August 1998, iMac is targeted at the education and consumer markets.",
+      "quote_hash": "6a854eeb2dac0869ff115a463032aa1b4cce1277041658071d513cc5ba664d0d",
+      "source_hash": "c7b317b28511f55d86ecfa1ef5ceed6d8852acbefa0037b43891f684d0b626b9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0001047469-98-044981",
+      "document": null,
+      "form": "10-K405",
+      "filed": "1998-12-23",
+      "period": "1998-09-25"
+    },
+    {
+      "doc_id": "sec-320193-000110465907001648",
+      "title": "Form 8-K, 2007-01-10 (name change)",
+      "publisher": "Apple Inc.",
+      "byline": null,
+      "published_at": "2007-01-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000110465907001648/a07-1512_18k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "to change the corporate name from \"Apple Computer, Inc.\" to \"Apple Inc.\"",
+      "quote_hash": "1e3d74b1a721846efc17b982934ecb8c06dc025516b25712380ba93718e761de",
+      "source_hash": "fd429ef095424d2b231a6baca966b76896467eebc9e00b0bd70d40206389a399",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0001104659-07-001648",
+      "document": "a07-1512_18k.htm",
+      "form": "8-K",
+      "filed": "2007-01-10",
+      "period": "2007-01-09"
+    },
+    {
+      "doc_id": "sec-320193-000032019326000026",
+      "title": "Form 10-K, fiscal year ended 2026-09-26",
+      "publisher": "Apple Inc.",
+      "byline": null,
+      "published_at": "2026-11-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services.",
+      "quote_hash": "fddc312c82d685319c9a8ac5f91a01e1fed6d933f30b232fcf22c0969e02a214",
+      "source_hash": "a01cf138895bdaa85a04e68aee9f49f9e6972c048e4242af6730380eb05b9942",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0000320193-26-000026",
+      "document": "aapl-20260926.htm",
+      "form": "10-K",
+      "filed": "2026-11-03",
+      "period": "2026-09-26"
+    },
+    {
+      "doc_id": "sec-789019-000103221098001067",
+      "title": "Form 10-K, fiscal year ended 1998-06-30",
+      "publisher": "Microsoft Corporation",
+      "byline": null,
+      "published_at": "1998-09-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000103221098001067/0001032210-98-001067.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Microsoft develops, manufactures, licenses, and supports a wide range of software products, including scalable operating systems for intelligent devices, personal computers (PCs) and servers",
+      "quote_hash": "b96c70878e23706481058ebd204d42975eaa7b1737b2482601d0f9b95475f932",
+      "source_hash": "cb8cb352880ef2c6b593f4d2a181818e7a1c7c315f214ab9a45e4e22481af3fd",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000789019",
+      "accession": "0001032210-98-001067",
+      "document": null,
+      "form": "10-K",
+      "filed": "1998-09-25",
+      "period": "1998-06-30"
+    },
+    {
+      "doc_id": "sec-789019-000119312526323660",
+      "title": "Form 10-K, fiscal year ended 2026-06-30",
+      "publisher": "Microsoft Corporation",
+      "byline": null,
+      "published_at": "2026-07-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Microsoft is a technology company committed to making digital technology and artificial intelligence (\"AI\") available broadly and doing so responsibly.",
+      "quote_hash": "bd575bbaff2da71212c72746a5c2225d00acecab65486e8176bf03aa10272fce",
+      "source_hash": "587add7176f4f38877015232e122981ac188e9258873c7004c8b3d652ca11728",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000789019",
+      "accession": "0001193125-26-323660",
+      "document": "msft-20260630.htm",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "period": "2026-06-30"
+    },
+    {
+      "doc_id": "sec-1018724-000089102099000375",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Amazon.com, Inc.",
+      "byline": null,
+      "published_at": "1999-03-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000089102099000375/0000891020-99-000375.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "the Internet's number one book, music and video retailer, opened its virtual doors on the Web in July 1995.",
+      "quote_hash": "a081f20f2777503a45ded04c47c9c3dfde9b079e063b405ccca0916ebacea888",
+      "source_hash": "4040c8f4bda857a3b158e9992190b6afca094b9f787a539e58f89810db60b724",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001018724",
+      "accession": "0000891020-99-000375",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-05",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1018724-000101872426000004",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Amazon.com, Inc.",
+      "byline": null,
+      "published_at": "2026-02-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "We have organized our operations into three segments: North America, International, and Amazon Web Services (\"AWS\").",
+      "quote_hash": "8b7f87cf086eadb6a9e6b8f7da9033e406a51a9a932d80b51448d2a748590ef6",
+      "source_hash": "e9558d2080b3156a8465f054d5de4e3d61a35a32444988334329c85a4cdd661c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001018724",
+      "accession": "0001018724-26-000004",
+      "document": "amzn-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-02-06",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-1067983-000095015099000379",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Berkshire Hathaway Inc.",
+      "byline": null,
+      "published_at": "1999-03-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095015099000379/0000950150-99-000379.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "General Re shareholders received merger consideration consisting of approximately 272,200 equivalent Class A shares.",
+      "quote_hash": "248539d4a9f3c2cab04cb6a601519be3c0cec3282b81ed45e201403d73df9ad0",
+      "source_hash": "7d6f33ea61274fa2db432c4e0dfcdeb97d4cfed53111af092c8a1db349d050f9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001067983",
+      "accession": "0000950150-99-000379",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-30",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1067983-000119312526083899",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Berkshire Hathaway Inc.",
+      "byline": null,
+      "published_at": "2026-03-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "is a holding company owning subsidiaries engaged in numerous diverse business activities.",
+      "quote_hash": "5a00c7906c524a2387155e40f0eae2a063e4b292ca3bb49d0ce8bc3c54f888dc",
+      "source_hash": "59b4bb708272560678c0bea8005c9ef223a8343fbff0d1943a07a470b327d809",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001067983",
+      "accession": "0001193125-26-083899",
+      "document": "brka-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-03-02",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416999000002",
+      "title": "Form 10-K, fiscal year ended 1999-01-31 (calendar 1998)",
+      "publisher": "Wal-Mart Stores, Inc.",
+      "byline": null,
+      "published_at": "1999-04-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416999000002/0000104169-99-000002.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "is the world's largest retailer measured by total revenues.",
+      "quote_hash": "115689914f347da293ba200a52150e3278a3ac4343c9b196028fb34272ead120",
+      "source_hash": "b5bfe4c71762308da4853073d60f2690388c038a7ca78a0892d4efdbcbbf61be",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-99-000002",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-04-19",
+      "period": "1999-01-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416918000028",
+      "title": "Form 10-K, fiscal year ended 2018-01-31",
+      "publisher": "Walmart Inc.",
+      "byline": null,
+      "published_at": "2018-03-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416918000028/wmtform10-kx1312018.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On February 1, 2018, the legal name of our corporation became \"Walmart Inc.,\" changing from \"Wal-Mart Stores, Inc.\"",
+      "quote_hash": "d2f4657ca27e98c2f38729ddfd05a1c486f6c79d5d429c370d8cca7fcc726c51",
+      "source_hash": "2600dcd00015f84e82eac6d5d6134e3f78913d0872755a6318ade2d2b93b53e3",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-18-000028",
+      "document": "wmtform10-kx1312018.htm",
+      "form": "10-K",
+      "filed": "2018-03-30",
+      "period": "2018-01-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416926000055",
+      "title": "Form 10-K, fiscal year ended 2026-01-31",
+      "publisher": "Walmart Inc.",
+      "byline": null,
+      "published_at": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "is a people-led, technology-powered omnichannel retailer dedicated to helping people around the world save money and live better",
+      "quote_hash": "f4c47001839a1821d12954818ad01e694cff3eed1b8c083cc29afdac81a3b9bd",
+      "source_hash": "4da8dbd74e8adc2f74b6c611b7e073800c9409673db17205b111390445816f6b",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-26-000055",
+      "document": "wmt-20260131.htm",
+      "form": "10-K",
+      "filed": "2026-03-13",
+      "period": "2026-01-31"
+    },
+    {
+      "doc_id": "sec-1024401-000102440199000007",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "1999-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440199000007/0001024401-99-000007.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Enron Corp., an Oregon corporation, is an integrated natural gas and electricity company with headquarters in Houston, Texas.",
+      "quote_hash": "20e1e661ce5a333d121e514fd61062dacc964313bffec558e204df2077f4a4fe",
+      "source_hash": "3f9f461587b0a6831ca97dc354f39e01fe4c6f06a502c13a9c9856ab64058376",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0001024401-99-000007",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-31",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1024401-000102440101500046",
+      "title": "Form 8-K, event 2001-12-02 (Chapter 11)",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "2001-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500046/ene8-k1214.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On December 2, 2001, Enron Corp. (the \"Company\") and certain other subsidiaries of the Company (collectively, the \"Debtors\") each filed voluntary petitions for relief under chapter 11",
+      "quote_hash": "b78aa6ffed8dd0647f716bbf49da17719d07c13a099af20ebde81fe8afc081f4",
+      "source_hash": "cc068ed77bf9a45bbba46fb7b409ad97915c0913cb912d92d80ccdbe2f574526",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0001024401-01-500046",
+      "document": "ene8-k1214.txt",
+      "form": "8-K",
+      "filed": "2001-12-17",
+      "period": "2001-12-02"
+    },
+    {
+      "doc_id": "sec-1024401-000095012904009127-a",
+      "title": "Form 8-K, event 2004-11-17 (plan effective, CrossCountry sale)",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "2004-11-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On November 17, 2004, the Company and certain of its affiliates consummated the sale of 100% of the equity interests of CrossCountry Energy, LLC (\"CrossCountry\") to CCE Holdings, LLC",
+      "quote_hash": "c69c58cf59b28042dcaa08f6562a9efd3f9def6f9a8033012db21f219a62885b",
+      "source_hash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0000950129-04-009127",
+      "document": "h20315e8vk.txt",
+      "form": "8-K",
+      "filed": "2004-11-18",
+      "period": "2004-11-17"
+    },
+    {
+      "doc_id": "sec-1024401-000095012904009127-b",
+      "title": "Form 8-K, event 2004-11-17 (stock cancelled)",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "2004-11-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On the Effective Date, all of the Company's outstanding stock was cancelled.",
+      "quote_hash": "7eeb3360fad62abf942812fe91f7c6a43e386e7d3ad35029a5e7dbd85379f4d9",
+      "source_hash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0000950129-04-009127",
+      "document": "h20315e8vk.txt",
+      "form": "8-K",
+      "filed": "2004-11-18",
+      "period": "2004-11-17"
+    },
+    {
+      "doc_id": "sec-1024401-000095012904009127-c",
+      "title": "Form 8-K, event 2004-11-17 (liquidation of assets)",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "2004-11-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "the liquidation of substantially all of the Reorganized Debtors' material assets",
+      "quote_hash": "64c31a8d2f8be0da26bd194b7857eca44359200d1cae4785832dfce204f80456",
+      "source_hash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0000950129-04-009127",
+      "document": "h20315e8vk.txt",
+      "form": "8-K",
+      "filed": "2004-11-18",
+      "period": "2004-11-17"
+    },
+    {
+      "doc_id": "sec-723527-000095013499002242",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "MCI WorldCom, Inc.",
+      "byline": null,
+      "published_at": "1999-03-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000095013499002242/0000950134-99-002242.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On September 14, 1998, the Company acquired MCI Communications Corporation (\"MCI\"), for approximately $40 billion",
+      "quote_hash": "d6bb7d467f85e4cb1ea5390842c0a7529c2b1b1fca6b93f195cbb9cf32119cae",
+      "source_hash": "ca3ce9bfb1c069f7cb68cb39cbd31aed9a169a3ee585f1ffeea6b373b60f4a16",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0000950134-99-002242",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-30",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-723527-000090951802000544",
+      "title": "Form 8-K, event 2002-07-21 (Chapter 11)",
+      "publisher": "WorldCom, Inc.",
+      "byline": null,
+      "published_at": "2002-07-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000090951802000544/mv7-22_8k.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On July 21, 2002, WorldCom, Inc. (the \"Company\") and certain of its direct and indirect U.S. subsidiaries (collectively, the \"Debtors\") filed voluntary petitions for relief under chapter 11",
+      "quote_hash": "9b88cab1480e7e5fdca001026ccb636d46e4636e9a005771f422d0e7d05e948f",
+      "source_hash": "1ad2b936ad505453ffd5106403f5cd92b0189524f9ed1c7bc96b295c84471967",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0000909518-02-000544",
+      "document": "mv7-22_8k.txt",
+      "form": "8-K",
+      "filed": "2002-07-22",
+      "period": "2002-07-21"
+    },
+    {
+      "doc_id": "sec-723527-000095010304000550",
+      "title": "Form 8-K, 2004-04-20 (emergence)",
+      "publisher": "MCI, Inc.",
+      "byline": null,
+      "published_at": "2004-04-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000095010304000550/apr2004_mci8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On April 20, 2004, MCI, Inc. (the \"Company\") issued a press release announcing its emergence from Chapter 11 bankruptcy protection.",
+      "quote_hash": "e5a86ced92a7b0a0301349a8562746ce4ea97eae082f8fece6c952337665e302",
+      "source_hash": "c40bd2add67d8098921750389459ae8701acaf26a5b79e27b526a6802808f960",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0000950103-04-000550",
+      "document": "apr2004_mci8k.htm",
+      "form": "8-K",
+      "filed": "2004-04-20",
+      "period": "2004-04-20"
+    },
+    {
+      "doc_id": "sec-732712-000119312506005591",
+      "title": "Form 8-K (Verizon), event 2006-01-06 (MCI merger completed)",
+      "publisher": "Verizon Communications Inc.",
+      "byline": null,
+      "published_at": "2006-01-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312506005591/d8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On January 6, 2006, Verizon Communications Inc. (the \"Company\") completed the merger (the \"Merger\") of MCI, Inc. (\"MCI\") with and into Eli Acquisition, LLC (\"Merger Sub\")",
+      "quote_hash": "64e7fa086a1a30661106b85756b66921cdeb3fd67482381d598619d3c09b630e",
+      "source_hash": "88c654c9a8eefe186fd8eabf517b95d363813729381281cfa4ba55b56641d3fe",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000732712",
+      "accession": "0001193125-06-005591",
+      "document": "d8k.htm",
+      "form": "8-K",
+      "filed": "2006-01-12",
+      "period": "2006-01-06"
+    },
+    {
+      "doc_id": "sec-806085-000104746999007702",
+      "title": "Form 10-K405, fiscal year ended 1998-11-30",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "1999-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000104746999007702/0001047469-99-007702.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "The Company is one of the leading global investment banks serving institutional, corporate, government and high-net-worth individual clients and customers.",
+      "quote_hash": "7e6d3f224f9405a955e10eafacbddb282a9dd5439fc69c38ec4b6cd17f7179ee",
+      "source_hash": "03a57462c950bf1657f79352f4b4a9cc8a6352a706c855c3de6cba31891722b6",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0001047469-99-007702",
+      "document": null,
+      "form": "10-K405",
+      "filed": "1999-02-26",
+      "period": "1998-11-30"
+    },
+    {
+      "doc_id": "sec-806085-000110465908059632",
+      "title": "Form 8-K, event 2008-09-15 (Chapter 11)",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "2008-09-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059632/a08-22764_48k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On September 15, 2008, Lehman Brothers Holdings Inc. (the \"Registrant\") filed a voluntary petition for relief under Chapter 11 of Title 11 of the United States Code",
+      "quote_hash": "d995880e59c0f08f6f509779bcd7c731080388f35eb8798909e799b08f4e118f",
+      "source_hash": "315a5f57e8cd3a7d8d1d9547daae0277db7eac2387d87483dbd5f33849faed16",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0001104659-08-059632",
+      "document": "a08-22764_48k.htm",
+      "form": "8-K",
+      "filed": "2008-09-19",
+      "period": "2008-09-15"
+    },
+    {
+      "doc_id": "sec-806085-000110465908059841",
+      "title": "Form 8-K, event 2008-09-16 (Barclays asset purchase)",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "2008-09-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059841/a08-22764_58k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "entered into an Asset Purchase Agreement (the \"Original Agreement\") with Barclays Capital Inc. (\"Barclays\"), under which Lehman has agreed to sell to Barclays for $1,540,000,000",
+      "quote_hash": "4f4ac2e2945fbd8ef69a31236fdcbaee8a3259aec48e23a8e94f1ec3c269a28f",
+      "source_hash": "4e954107e1741c42bab23548c4d386b1dc8a427893a953f9d143ecfb2ec01293",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0001104659-08-059841",
+      "document": "a08-22764_58k.htm",
+      "form": "8-K",
+      "filed": "2008-09-22",
+      "period": "2008-09-16"
+    },
+    {
+      "doc_id": "sec-806085-000090951812000100-a",
+      "title": "Form 8-K, event 2012-03-06 (plan effective)",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "2012-03-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Each of the foregoing conditions to the effectiveness of the Plan was satisfied and the Effective Date occurred on March 6, 2012.",
+      "quote_hash": "93eaf09145f6218b030edf2123fe888a515ad170c8388c367aa4492154f3e31b",
+      "source_hash": "14fde0acc34797e6419f6eedc8e352e600ac4a1147afb18155ed21cd9fdae615",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0000909518-12-000100",
+      "document": "mm03-1212_8k.htm",
+      "form": "8-K",
+      "filed": "2012-03-12",
+      "period": "2012-03-06"
+    },
+    {
+      "doc_id": "sec-806085-000090951812000100-b",
+      "title": "Form 8-K, event 2012-03-06 (liquidating trust)",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "2012-03-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "The Plan Trust is intended to qualify as a \"liquidating trust\" for federal income tax purposes.",
+      "quote_hash": "bdda6b84219ee31830a44cf243e146e1ca2db8fa4b2446f00714dd2305254a4c",
+      "source_hash": "14fde0acc34797e6419f6eedc8e352e600ac4a1147afb18155ed21cd9fdae615",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0000909518-12-000100",
+      "document": "mm03-1212_8k.htm",
+      "form": "8-K",
+      "filed": "2012-03-12",
+      "period": "2012-03-06"
+    },
+    {
+      "doc_id": "sec-813828-000100547799001528",
+      "title": "Form 10-K405 (Viacom), fiscal year ended 1998-12-31",
+      "publisher": "Viacom Inc.",
+      "byline": null,
+      "published_at": "1999-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/813828/000100547799001528/0001005477-99-001528.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Through the Video segment, the Company operates and franchises BLOCKBUSTER VIDEO(R) stores worldwide.",
+      "quote_hash": "545e2cc5fde230da4753d536e1a9a036d5883f44bc7a1b35f045fbc6ddd0edb5",
+      "source_hash": "1199e8a668f9fb8305bc9ca05b23f10e19f5afefca7244fa115691d1c4e7ecc4",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000813828",
+      "accession": "0001005477-99-001528",
+      "document": null,
+      "form": "10-K405",
+      "filed": "1999-03-31",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1085734-000119312504168524",
+      "title": "Form 8-K, event 2004-10-06 (Viacom split-off)",
+      "publisher": "Blockbuster Inc.",
+      "byline": null,
+      "published_at": "2004-10-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312504168524/d8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As a result of such exchange offer, Viacom is disposing of its controlling interest in Blockbuster.",
+      "quote_hash": "f27f49d4e1969a8e2ed94365d75a26a9707b307bb9e6b101f8e150281aa8c8b1",
+      "source_hash": "9c82c898802545c6969c73fa4eea29d48285efd20abb749b9f93a817d72cdd17",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001085734",
+      "accession": "0001193125-04-168524",
+      "document": "d8k.htm",
+      "form": "8-K",
+      "filed": "2004-10-08",
+      "period": "2004-10-06"
+    },
+    {
+      "doc_id": "sec-1085734-000119312510215765",
+      "title": "Form 8-K, event 2010-09-23 (Chapter 11)",
+      "publisher": "Blockbuster Inc.",
+      "byline": null,
+      "published_at": "2010-09-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312510215765/d8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "and together with the Company, the \"Debtors\") filed voluntary petitions for relief (the \"Bankruptcy Filing\") under chapter 11 of title 11 of the United States Bankruptcy Code",
+      "quote_hash": "58ab1e4e33c070394a4d4e0b92974f3347a415b86d6fac6ed49f2e73336adf44",
+      "source_hash": "581dee0f4ce507c100524133747eb2f3e1e26e90b2ababfcf9f9c8fd92ee4c41",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001085734",
+      "accession": "0001193125-10-215765",
+      "document": "d8k.htm",
+      "form": "8-K",
+      "filed": "2010-09-24",
+      "period": "2010-09-23"
+    },
+    {
+      "doc_id": "sec-1085734-000119312511186981-a",
+      "title": "Form 10-K, fiscal year ended 2011-01-02 (DISH asset sale)",
+      "publisher": "Blockbuster Inc.",
+      "byline": null,
+      "published_at": "2011-07-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On April 26, 2011 (the \"Closing Date\"), the Asset Sale closed, whereupon, pursuant to the transactions contemplated by the DISH Agreement, DISH acquired all of the rights, title and interests",
+      "quote_hash": "935f07c18ed34ad242a5c7316be459db5e345c4fd3f3a36427a248d1063e7d72",
+      "source_hash": "abf635f3ff3455218cdd7d158f3c591a434028770edd2a012e25f18b74e2f42c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001085734",
+      "accession": "0001193125-11-186981",
+      "document": "d10k.htm",
+      "form": "10-K",
+      "filed": "2011-07-13",
+      "period": "2011-01-02"
+    },
+    {
+      "doc_id": "sec-1085734-000119312511186981-b",
+      "title": "Form 10-K, fiscal year ended 2011-01-02 (winding up)",
+      "publisher": "Blockbuster Inc.",
+      "byline": null,
+      "published_at": "2011-07-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "We are currently winding up the Company's business and distributing the proceeds of the Asset Sale to our creditors.",
+      "quote_hash": "9076e43a82f2148a21bf64393d738c407ad7e612f84554439a7b046bf7a6c01c",
+      "source_hash": "abf635f3ff3455218cdd7d158f3c591a434028770edd2a012e25f18b74e2f42c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001085734",
+      "accession": "0001193125-11-186981",
+      "document": "d10k.htm",
+      "form": "10-K",
+      "filed": "2011-07-13",
+      "period": "2011-01-02"
+    },
+    {
+      "doc_id": "sec-31235-000003123599000001",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "1999-03-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000003123599000001/0000031235-99-000001.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "is engaged primarily in developing, manufacturing and marketing consumer, professional, health and other imaging products.",
+      "quote_hash": "e8f84e0dadd5ccfad1cfc36753f2da26f8cb736d27e806dd05456d423a6fdbd3",
+      "source_hash": "bbcb5925c77947e5a2439d4d437afa5a24a067a3c8f05f053055ea9bfb1e3054",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0000031235-99-000001",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-10",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-31235-000119312512016443",
+      "title": "Form 8-K, event 2012-01-19 (Chapter 11)",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "2012-01-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312512016443/d285282d8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On January 19, 2012, Eastman Kodak Company (the \"Company\") and its U.S. subsidiaries (the \"Filing Subsidiaries,\" and together with the Company, the \"Debtors\") filed voluntary petitions for relief",
+      "quote_hash": "88b70a0d0737f8f16a274d6a99b55d73744cb6b4e6f54a67301960dfb064d6e5",
+      "source_hash": "1b57616fe61b589d0372c5d86b29ebe6edec308a1d2d7ae6ffabf28dfa58d557",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0001193125-12-016443",
+      "document": "d285282d8k.htm",
+      "form": "8-K",
+      "filed": "2012-01-19",
+      "period": "2012-01-19"
+    },
+    {
+      "doc_id": "sec-31235-000119312513355259-a",
+      "title": "Form 8-K, event 2013-09-03 (emergence)",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "2013-09-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On September 3, 2013, the Plan became effective pursuant to its terms and the Debtors emerged from their chapter 11 cases.",
+      "quote_hash": "427bd3e49eaa0b79819c4d0ac18d801e880b08f555a9ea521c373bf77bfb9ebd",
+      "source_hash": "52ded886022d180c3109957ff741671824febc9ba8bc075398cf1ce0ec16b637",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0001193125-13-355259",
+      "document": "d592194d8k.htm",
+      "form": "8-K",
+      "filed": "2013-09-03",
+      "period": "2013-09-03"
+    },
+    {
+      "doc_id": "sec-31235-000119312513355259-b",
+      "title": "Form 8-K, event 2013-09-03 (stock cancelled)",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "2013-09-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Upon the effectiveness of the Plan, all previously issued and outstanding shares of the Company's common stock were cancelled",
+      "quote_hash": "528f8af2094c13db8af16ddfbc8a148d52c981bba5823461bd8d139460cfcab6",
+      "source_hash": "52ded886022d180c3109957ff741671824febc9ba8bc075398cf1ce0ec16b637",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0001193125-13-355259",
+      "document": "d592194d8k.htm",
+      "form": "8-K",
+      "filed": "2013-09-03",
+      "period": "2013-09-03"
+    },
+    {
+      "doc_id": "sec-31235-000119312513361762",
+      "title": "Form 8-K, event 2013-09-03 (Personalized/Document Imaging sale)",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "2013-09-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513361762/d595566d8k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "the Company consummated the sale of substantially all its assets constituting the Company's Personalized Imaging and Document Imaging businesses",
+      "quote_hash": "43aef9f3db10a272bcf7b502e8ae20732237ef5e5c77963c6f66d97605927be5",
+      "source_hash": "e17b358f8a5b703f60e5f19a1af59553366e1626638503224df36d75ac087fc2",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0001193125-13-361762",
+      "document": "d595566d8k.htm",
+      "form": "8-K",
+      "filed": "2013-09-10",
+      "period": "2013-09-03"
+    },
+    {
+      "doc_id": "sec-31235-000119312526104214",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "2026-03-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312526104214/kodk-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Kodak is a global manufacturer focused on commercial print and advanced materials and chemicals.",
+      "quote_hash": "7b2f37387c3099d7a2b218cfb4f98caa0708dd4dea707715a236e96b853588a0",
+      "source_hash": "a965b02f986d05effa057996d997acfa03fb9786e8829f1a27cfc7a69ba318be",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0001193125-26-104214",
+      "document": "kodk-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-03-12",
+      "period": "2025-12-31"
+    }
+  ]
 }
