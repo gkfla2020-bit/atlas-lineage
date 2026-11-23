@@ -178,7 +178,9 @@ export class TerminalSession {
   private closePager(): void {
     this.flushAll();
     this.pager = null;
-    this.grid.newline();
+    // 쪽 안내 줄을 지우고 그 자리에 프롬프트를 낸다(전각 반쪽이 남지 않게 줄 전체를 지운다).
+    this.grid.carriageReturn();
+    this.grid.clearToEol();
     this.prompt();
     if (this.fast) this.flushAll();
   }
