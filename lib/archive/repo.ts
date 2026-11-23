@@ -49,6 +49,10 @@ export interface ArchiveRepo {
   /** "대우 계열사 수" 주장을 확인할 때 본 출처 */
   countClaimSources(): SourceDoc[];
   gapsFor(affiliateId: string): ArchiveGap[];
+  /** 대시보드 합계용: 모든 사건(공개 + 미국 + 비공개) */
+  allEvents(): ArchiveEvent[];
+  /** 대시보드 합계용: 모든 출처 문서 */
+  allSources(): SourceDoc[];
 }
 
 /** 회사 이름 비교용 정규화: NFC, 소문자, 법인 표기·괄호 꼬리표·공백·구두점 제거. */
@@ -246,6 +250,8 @@ export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | 
       return [...new Set(ids)].map((id) => sources.get(id)).filter((s): s is SourceDoc => !!s);
     },
     gapsFor: (id) => gapsByAff.get(id) ?? [],
+    allEvents: () => allEvents,
+    allSources: () => [...sources.values()],
   };
 }
 

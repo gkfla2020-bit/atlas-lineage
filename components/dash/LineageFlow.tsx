@@ -1,0 +1,158 @@
+'use client';
+/**
+ * 2026 지식 그래프(React Flow). 배치·경로는 lib/graph/build.ts가 정하고, 여기서는 그리기만 한다.
+ * - 확대·이동·미니맵·컨트롤. 노드를 누르면 그 회사의 계보 경로만 밝게, 나머지는 회색으로(글자는 흐리게 하지 않음).
+ * - 실선 = [법인] 사건, 점선 = [사업] 사건, 노란 점선 = 근거 미확인.
+ */
+import { memo, useEffect, useMemo } from 'react';
+import {
+  Background,
+  BackgroundVariant,
+  Controls,
+  Handle,
+  MiniMap,
+  Position,
+  ReactFlow,
+  ViewportPortal,
+  useReactFlow,
+  type Edge,
+  type Node,
+  type NodeProps,
+} from '@xyflow/react';
+import type { Lang } from '@/lib/types';
+import { PX_YEAR, X0, YEAR0, YEAR_END, pathFor, type GNode, type Graph } from '@/lib/graph/build';
+
+export interface LinData extends Record<string, unknown> {
+  label: string;
+  kind: GNode['kind'];
+  country: GNode['country'];
+  fate?: string;
+  dim: boolean;
+  sel: boolean;
+  onPath: boolean;
+}
+
+const LinNode = memo(function LinNode({ data }: NodeProps<Node<LinData>>) {
+  const cls = ['ln', `ln-${data.kind}`, `ln-${data.country}`, data.fate ? `fate-${data.fate}` : '', data.dim ? 'dim' : '', data.sel ? 'sel' : '', data.onPath ? 'on' : ''].join(' ');
+  return (
+    <div className={cls} title={data.label}>
+      <Handle type="target" position={Position.Left} className="ln-h" isConnectable={false} />
+      {(data.kind === 'company' || data.kind === 'outcome' || data.kind === 'branch') && <span className="ln-dot" aria-hidden />}
+      <span className="ln-label">{data.label}</span>
+      <Handle type="source" position={Position.Right} className="ln-h" isConnectable={false} />
+    </div>
+  );
+});
+
+const nodeTypes = { lin: LinNode };
+
+interface Props {
+  graph: Graph;
+  lang: Lang;
+  selected: string | null;
+  onSelect: (nodeId: string | null) => void;
+  year: number;
+  fitKey: string;
+}
+
+/** 고른 회사가 있으면 그 계보 경로에 맞춰 읽을 수 있는 크기로 확대하고, 없으면 전체를 보인다. */
+function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null }) {
+  const rf = useReactFlow();
+  const focusKey = focus ? focus.join('|') : '';
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      if (focus && focus.length) rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.18, duration: 450, minZoom: 0.55, maxZoom: 1.15 });
+      else rf.fitView({ padding: 0.06, duration: 350 });
+    }, 40);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fitKey, focusKey, rf]);
+  return null;
+}
+
+export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey }: Props) {
+  const ko = lang === 'ko';
+  const path = useMemo(() => (selected ? pathFor(graph, selected) : null), [graph, selected]);
+
+  const nodes: Node<LinData>[] = useMemo(
+    () =>
+      graph.nodes.map((n) => ({
+        id: n.id,
+        type: 'lin',
+        position: { x: n.x, y: n.y },
+        draggable: false,
+        connectable: false,
+        ariaLabel: ko ? n.label.ko : n.label.en,
+        data: {
+          label: ko ? n.label.ko : n.label.en,
+          kind: n.kind,
+          country: n.country,
+          fate: n.fate,
+          dim: !!path && !path.nodes.has(n.id),
+          sel: n.id === selected,
+          onPath: !!path && path.nodes.has(n.id),
+        },
+      })),
+    [graph, path, selected, ko],
+  );
+
+  const edges: Edge[] = useMemo(
+    () =>
+      graph.edges.map((e) => {
+        const on = !!path && path.edges.has(e.id);
+        return {
+          id: e.id,
+          source: e.source,
+          target: e.target,
+          type: 'smoothstep',
+          animated: on,
+          className: ['le', `le-${e.layer}`, e.verified ? '' : 'le-unv', on ? 'le-on' : '', path && !on ? 'le-dim' : ''].join(' '),
+          label: on ? `${e.date.slice(0, 7)} ${ko ? e.label.ko : e.label.en}` : undefined,
+          labelClassName: 'le-label',
+          labelBgClassName: 'le-label-bg',
+          labelBgPadding: [4, 2] as [number, number],
+          focusable: false,
+        };
+      }),
+    [graph, path, ko],
+  );
+
+  const ticks = useMemo(() => {
+    const t: number[] = [];
+    for (let y = YEAR0; y <= YEAR_END; y += 2) t.push(y);
+    return t;
+  }, []);
+  const maxY = Math.max(0, ...graph.nodes.map((n) => n.y)) + 60;
+
+  return (
+    <ReactFlow
+      nodes={nodes}
+      edges={edges}
+      nodeTypes={nodeTypes}
+      fitView
+      fitViewOptions={{ padding: 0.06 }}
+      minZoom={0.15}
+      maxZoom={2.5}
+      nodesDraggable={false}
+      nodesConnectable={false}
+      elementsSelectable
+      onNodeClick={(_, n) => onSelect(n.id)}
+      onPaneClick={() => onSelect(null)}
+      proOptions={{ hideAttribution: true }}
+      colorMode="dark"
+    >
+      <FitOnChange fitKey={fitKey} focus={path ? [...path.nodes].filter((id) => !id.startsWith('g:')) : null} />
+      <ViewportPortal>
+        {ticks.map((y) => (
+          <div key={y} className={`yr-tick ${y <= year ? 'past' : ''}`} style={{ transform: `translate(${X0 + (y - YEAR0) * PX_YEAR}px, -44px)` }}>
+            {y}
+          </div>
+        ))}
+        <div className="yr-now" style={{ transform: `translate(${X0 + (year - YEAR0 + 0.999) * PX_YEAR}px, -50px)`, height: maxY + 60 }} aria-hidden />
+      </ViewportPortal>
+      <Background variant={BackgroundVariant.Dots} gap={26} size={1} color="#1c2a44" />
+      <MiniMap pannable zoomable className="dash-minimap" style={{ width: 168, height: 104 }} nodeColor={(n) => ((n.data as LinData).onPath ? '#3ee8ff' : (n.data as LinData).country === 'US' ? '#4d7cff' : '#7b8bb0')} maskColor="rgba(10,17,32,.55)" bgColor="#0b1427" nodeStrokeWidth={6} nodeBorderRadius={4} />
+      <Controls showInteractive={false} position="bottom-left" />
+    </ReactFlow>
+  );
+}

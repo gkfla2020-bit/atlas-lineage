@@ -1,0 +1,200 @@
+'use client';
+/**
+ * 오른쪽 인스펙터: 요약(손바뀜·햇수·결과·근거 사료) → [법인]/[사업] 사건 → 1차 사료 카드.
+ * 숫자는 터미널 WHOIS와 같은 함수(lib/graph/inspector.ts → companySummary)에서 온다.
+ */
+import { useEffect, useRef, useState } from 'react';
+import type { Lang } from '@/lib/types';
+import type { SourceDoc } from '@/lib/archive/archive-types';
+import type { Inspection } from '@/lib/graph/inspector';
+import ArchivistPanel from '../ArchivistPanel';
+
+type Tab = 'evidence' | 'archivist' | 'gaps';
+
+interface Props {
+  lang: Lang;
+  data: Inspection | null;
+  gapsAll: { id: string; text: string; country: 'KR' | 'US' }[];
+  privateUnverified: number;
+  onFilm: (eventId: string) => void;
+}
+
+const L = (x: { en: string; ko: string }, lang: Lang) => (lang === 'ko' ? x.ko : x.en);
+
+function status(s: SourceDoc, ko: boolean) {
+  if (s.access !== 'opened') return { cls: 'st-unv', text: ko ? `미확인 · ${s.access === 'no_url' ? 'URL 없음' : '열지 못함'}` : `unverified · ${s.access === 'no_url' ? 'no URL' : 'not opened'}` };
+  if (!s.verified) return { cls: 'st-unv', text: ko ? '미확인' : 'unverified' };
+  return { cls: 'st-ok', text: ko ? '열람 확인·검수 전' : 'opened · not yet reviewed' };
+}
+
+function SourceCard({ s, lang, focus }: { s: SourceDoc; lang: Lang; focus: boolean }) {
+  const ko = lang === 'ko';
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (focus) ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [focus]);
+  const st = status(s, ko);
+  const sec = s as SourceDoc & { form?: string; accession?: string; period?: string };
+  return (
+    <article ref={ref} className={`src-card ${focus ? 'focus' : ''}`} id={`src-${s.doc_id}`}>
+      <header>
+        <span className="src-id">{s.doc_id}</span>
+        <span className={`src-st ${st.cls}`}>{st.text}</span>
+      </header>
+      <h4>{s.title}</h4>
+      <dl>
+        <dt>{ko ? '발행' : 'Publisher'}</dt>
+        <dd>{[s.publisher, s.byline].filter(Boolean).join(' · ')}</dd>
+        <dt>{ko ? '발행일' : 'Published'}</dt>
+        <dd className="num">{s.published_at}{sec.form ? ` · Form ${sec.form}` : ''}</dd>
+        <dt>{ko ? '열람일' : 'Retrieved'}</dt>
+        <dd className="num">{s.retrieved_at ?? (ko ? '미기록' : 'not recorded')}</dd>
+        {s.url && (
+          <>
+            <dt>URL</dt>
+            <dd>
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.url.replace(/^https?:\/\//, '')}
+              </a>
+            </dd>
+          </>
+        )}
+      </dl>
+      {s.quote ? <blockquote>“{s.quote}”</blockquote> : <p className="src-noq">{ko ? '발췌 없음' : 'No excerpt'}</p>}
+      <footer className="num">
+        {s.quote_hash && <span title={s.quote_hash}>{ko ? '발췌' : 'quote'} sha256 {s.quote_hash.slice(0, 10)}…</span>}
+        <span title={s.source_hash ?? ''}>{ko ? '원문' : 'page'} {s.source_hash ? `sha256 ${s.source_hash.slice(0, 10)}…` : ko ? '수집 승인 대기' : 'pending approval'}</span>
+      </footer>
+    </article>
+  );
+}
+
+export default function InspectorPanel({ lang, data, gapsAll, privateUnverified, onFilm }: Props) {
+  const ko = lang === 'ko';
+  const [tab, setTab] = useState<Tab>('evidence');
+  const [focusDoc, setFocusDoc] = useState<string | null>(null);
+  useEffect(() => setFocusDoc(null), [data?.key]);
+
+  return (
+    <aside className="insp" aria-label={ko ? '근거 인스펙터' : 'Evidence inspector'}>
+      <div className="insp-tabs" role="tablist">
+        {(['evidence', 'archivist', 'gaps'] as Tab[]).map((t) => (
+          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
+            {t === 'evidence' ? (ko ? '근거' : 'Evidence') : t === 'archivist' ? (ko ? '아키비스트' : 'Archivist') : `${ko ? '미확인' : 'Gaps'} ${gapsAll.length + privateUnverified}`}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'evidence' &&
+        (data ? (
+          <div className="insp-body">
+            <div className="insp-head">
+              <span className={`insp-flag ${data.country}`}>{data.country}</span>
+              <div>
+                <h3>{L(data.name, lang)}</h3>
+                <p>{L(data.tag, lang)}</p>
+              </div>
+            </div>
+            <div className="insp-kpis">
+              <div>
+                <b className="num">{data.summary.ownerChanges}</b>
+                <span>{ko ? '손바뀜' : 'owner changes'}</span>
+              </div>
+              <div>
+                <b className="num">{data.summary.years ?? '—'}</b>
+                <span>{ko ? `햇수${data.summary.lastChangeYear ? ` (→${data.summary.lastChangeYear})` : ''}` : `years${data.summary.lastChangeYear ? ` (→${data.summary.lastChangeYear})` : ''}`}</span>
+              </div>
+              <div className={`fate-${data.summary.fate}`}>
+                <b>{L(data.fate, lang)}</b>
+                <span>{ko ? '결과(1998 법인)' : 'fate (1998 entity)'}</span>
+              </div>
+              <div>
+                <b className="num">{data.summary.evidenceDocs.length}</b>
+                <span>{ko ? '근거 사료' : 'sources'}</span>
+              </div>
+            </div>
+            <p className="insp-now">
+              <span>2026</span> {L(data.now, lang)} · {ko ? '사건' : 'events'} {ko ? '법인' : 'entity'} {data.summary.layers.entity} / {ko ? '사업' : 'business'} {data.summary.layers.business}
+            </p>
+            {data.links.length > 0 && (
+              <p className="insp-links">
+                {data.links.map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </p>
+            )}
+
+            <h5>{ko ? '사건' : 'Events'}</h5>
+            <ol className="insp-events">
+              {data.events.map((e) => (
+                <li key={e.id} className={`${e.layer} ${e.verified ? '' : 'unv'}`}>
+                  <span className="num ev-date">{e.date}</span>
+                  <span className={`pill pill-${e.layer}`}>{e.layer === 'entity' ? (ko ? '법인' : 'ENTITY') : ko ? '사업' : 'BUSINESS'}</span>
+                  {e.ownerChange && <span className="pill pill-owner">{ko ? '손바뀜' : 'owner'}</span>}
+                  {e.origin === 'private' && <span className="pill pill-priv">{ko ? '리서치·로컬' : 'research·local'}</span>}
+                  <span className="ev-title">{L(e.title, lang)}</span>
+                  <span className="ev-docs">
+                    {e.docs.map((d) => (
+                      <button key={d} className="doc-chip" onClick={() => setFocusDoc(d)}>
+                        {d}
+                      </button>
+                    ))}
+                    {!e.verified && <em>{ko ? '미확인' : 'unverified'}</em>}
+                    {e.publicEventId && (
+                      <button className="doc-chip film" onClick={() => onFilm(e.publicEventId!)}>
+                        {ko ? '마이크로필름' : 'microfilm'}
+                      </button>
+                    )}
+                  </span>
+                  {e.note && <span className="ev-note">{e.note}</span>}
+                </li>
+              ))}
+            </ol>
+            {data.gaps.length > 0 && (
+              <>
+                <h5>{ko ? '빈칸(근거 부재)' : 'Gaps (no evidence)'}</h5>
+                <ul className="insp-gaps">
+                  {data.gaps.map((g) => (
+                    <li key={g}>{g}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <h5>
+              {ko ? '1차 사료' : 'Primary sources'} <span className="num">{data.sources.length}</span>
+            </h5>
+            <div className="src-list">
+              {data.sources.map((s) => (
+                <SourceCard key={s.doc_id} s={s} lang={lang} focus={focusDoc === s.doc_id} />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="insp-empty">
+            <p>{ko ? '그래프에서 회사나 노드를 누르면 계보 경로와 근거가 여기에 나옵니다.' : 'Click a company or node in the graph to light up its lineage and see the evidence here.'}</p>
+          </div>
+        ))}
+
+      {tab === 'archivist' && (
+        <div className="insp-body insp-arch">
+          <ArchivistPanel lang={lang} onFilm={onFilm} />
+        </div>
+      )}
+
+      {tab === 'gaps' && (
+        <div className="insp-body">
+          <ul className="insp-gaps all">
+            {gapsAll.map((g) => (
+              <li key={g.id}>
+                <span className={`insp-flag ${g.country}`}>{g.country}</span> {g.text}
+              </li>
+            ))}
+            {privateUnverified > 0 && <li>{ko ? `비공개 리서치 미확인 사건 ${privateUnverified}건 (로컬 전용, 근거 출처를 열지 못함)` : `${privateUnverified} private research events unverified (local only)`}</li>}
+          </ul>
+        </div>
+      )}
+    </aside>
+  );
+}

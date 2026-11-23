@@ -9,7 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
-import type { PrivateArchive } from '@/lib/archive/archive-types';
+import { fetchPrivateArchive } from '@/lib/archive/client-private';
 import { createRepo } from '@/lib/archive/repo';
 import { daewoo } from '@/lib/archive/load';
 import { todayKst } from '@/lib/lineage/dates';
@@ -47,14 +47,6 @@ const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEn
 
 const CHIPS = ['GO MAIN', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
 
-async function fetchPrivate(): Promise<PrivateArchive | null> {
-  try {
-    const r = await fetch('/api/private-archive', { cache: 'no-store' });
-    return r.ok ? ((await r.json()) as PrivateArchive) : null;
-  } catch {
-    return null;
-  }
-}
 
 export default function Terminal1998(props: Props) {
   const { lang, crt, phosphor, filmOpen, visible } = props;
@@ -267,7 +259,7 @@ export default function Terminal1998(props: Props) {
           res();
         };
       });
-    const priv = fetchPrivate();
+    const priv = fetchPrivateArchive();
     layout();
     (async () => {
       for (const h of HANDSHAKE) {

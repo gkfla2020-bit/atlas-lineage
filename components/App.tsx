@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
-import ModernAtlas from './ModernAtlas';
+import Dashboard2026 from './Dashboard2026';
 import Microfilm from './Microfilm';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
@@ -64,7 +64,7 @@ export default function App() {
             onFilm={openFilm}
           />
         </div>
-        {shown === 'modern' && <ModernAtlas lang={lang} onFilm={openFilm} />}
+        {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} />}
       </main>
       {film && (
         <Microfilm
