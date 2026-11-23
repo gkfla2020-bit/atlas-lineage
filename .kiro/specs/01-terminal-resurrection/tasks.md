@@ -30,3 +30,21 @@
 - [ ] 7. Demo check
   - [ ] 7.1 Run `npm run bbs` and connect with Windows OpenSSH; record the transcript in `docs/DEMO.md`
   - [ ] 7.2 (Needs approval) Decide whether and where to expose the SSH port publicly for judges
+
+## Step 1 (2026-11-23) — grid engine and main commands
+
+- [x] S1. Source-site access check (robots.txt, terms; no article bodies fetched) — `docs/source-access-check.md`
+- [x] S2. Merge the handoff mockup history into this repository (local commits only, no push)
+- [x] S3. Private-research leak guard: `scripts/check-no-private.mjs`, hook `guard-private-research.json`, local pre-commit — _S4_
+- [x] S4. CP949 width (`lib/text/cp949.ts`) — _S1.2_
+- [x] S5. 80×25 grid with 500-line scrollback (`lib/terminal/grid.ts`) — _S1.1, S1.3, S1.4_
+- [x] S6. ANSI → cell attributes (`lib/terminal/ansi.ts`)
+- [x] S7. Command parser (`lib/terminal/parser.ts`), property test: never throws
+- [x] S8. `sources[]`/`verified` on every event (`scripts/migrate-sources.ts`), validator (`scripts/validate-data.ts`), private import (`tools/import-research.ts`) — _S3_
+- [x] S9. Archive repo: public + local-only private (`lib/archive/repo.ts`)
+- [x] S10–S13. TRACE / WHOIS / LINEAGE / SOURCE / TO 2026 / HELP (`lib/terminal/commands.ts`) — _S2_
+- [x] S14. Canvas renderer, xterm.js removed (`components/Terminal1998.tsx`, `lib/terminal/render.ts`) — _S1.5_
+- [x] S15. Response-time test (`tests/terminal/perf.test.ts`) — _S2.7_
+- [x] S16. Private snapshot tests, snapshots stored outside the repo (`vitest.private.config.ts`)
+- [ ] Step 2. Content review of research events; industry and breakup columns for the 37 rows
+- [ ] Step 3. 2026 graph view and the 4-second grid-to-graph transition

@@ -103,3 +103,45 @@ string followed by `[en]`.
 8.1 WHEN the user sets `BAUD <rate>` THE SYSTEM SHALL pace output at roughly rate/10
 characters per second; `BAUD OFF` (the default) SHALL disable pacing.
 8.2 WHEN Ctrl-C is pressed during paced output THE SYSTEM SHALL flush the rest immediately.
+
+## Step 1 addendum (2026-11-23): the grid engine and the six main commands
+
+These requirements supersede the mockup command list where they conflict.
+
+### Requirement S1: A real character grid
+1. THE engine SHALL keep a fixed 80×25 cell grid; each cell holds one glyph, foreground and
+   background colour (8 colours), inverse and underline.
+2. THE engine SHALL measure width by CP949 (KS C 5601 completion form): ASCII = 1 cell, a
+   CP949 two-byte glyph = 2 cells. Conjoining jamo and anything CP949 cannot encode SHALL be
+   shown as `?`. Text SHALL be NFC-normalised first.
+3. WHEN a wide glyph would start in the last column, THE engine SHALL leave that cell blank
+   and write the glyph on the next row.
+4. THE engine SHALL keep at most 500 scrollback lines, dropping the oldest first.
+5. THE web screen SHALL draw this grid itself (canvas); no third-party terminal emulator.
+
+### Requirement S2: Main commands on real data
+1. `TRACE 37` and `TRACE 41` SHALL print the same 37-company list (KFTC designation of
+   1998-04-15, posted 04-16). `TRACE 41` SHALL add that "41" is the December 1998
+   restructuring-report figure and that no company list for it has been verified.
+2. `TRACE <any other number>` SHALL print `미수록` and the sources that were checked.
+3. `WHOIS <company>` SHALL print the 2026 state and at least one evidence document ID, or
+   `미확인` with the gap ID.
+4. `LINEAGE <company>` SHALL print the merge/split tree 1998 → 2026.
+5. `SOURCE <doc id>` SHALL print title, publisher, date, URL, retrieval date, page hash
+   (`수집 승인 대기` until re-collection is approved), excerpt ≤ 200 characters and its sha256.
+6. `TO 2026` SHALL request the 2026 view (effect only in Step 1; the graph is Step 3).
+7. Every lookup SHALL finish within 300 ms with no loading indicator.
+
+### Requirement S3: Evidence labels
+1. Every event SHALL carry `sources[]` (≥ 1) and `verified`. `verified: true` means a
+   source page was opened; it is shown as `열람 확인·검수 전` until content review exists.
+   `verified: false` is shown as `미확인`.
+2. Counts SHALL be reported as measured, never adjusted to a target.
+
+### Requirement S4: Private research stays private
+1. Research material and anything derived from it SHALL live only outside the repository
+   and be read through `ATLAS_PRIVATE_DIR` on the local machine.
+2. `npm run check:private` (hook and pre-commit) SHALL fail when a research record ID, the
+   private folder name or a `.docx` file is in the repository.
+3. The production build SHALL NOT contain private data; `/api/private-archive` answers only
+   in development and only to localhost.

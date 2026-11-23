@@ -54,3 +54,27 @@ shipped without it.
 Only the copyright line was edited: `Copyright (c) 2026 Seoul Economic Daily` (set on
 2026-11-20 on the product owner's side). The LICENSE copyright holder must be confirmed by
 the user one final time before the public repository is created.
+
+## 2026-11-23 — Step 1: the terminal engine
+
+- Merged the 2026-11-20 handoff mockup history into this repository (merge commit; the four
+  handoff commits are preserved). Local commits only; nothing was pushed.
+- LICENSE: the handoff file says `Seoul Economic Daily`; the copy first committed to GitHub
+  named an individual. The handoff text is kept for now. **The holder still needs a decision.**
+- Replaced xterm.js with our own 80×25 grid drawn on canvas. Width follows CP949: ASCII 1
+  cell, CP949 two-byte glyph 2 cells, anything else `?`. Node's `euc-kr` decoder is strict
+  EUC-KR (it cannot decode the UHC extension, e.g. 똠), so the table adds the 11,172 modern
+  Hangul syllables by range and decodes only the KS X 1001 area.
+- Main commands: HELP, TRACE 37/41, WHOIS, LINEAGE, SOURCE, TO 2026. Mockup commands remain
+  as auxiliary commands. `TRACE <n>` now means "a group with n affiliates"; the old company
+  number moved to `LINEAGE #n`.
+- Roster basis: KFTC designation of 1998-04-15 (posted 04-16), 37 companies. "41" is kept
+  only as a note and a gap (`gap-roster-41`). Row numbers follow the research record and have
+  not been checked against the order of the KFTC posting.
+- Private research data: imported to a folder outside the repo. Measured counts (A5 module
+  excluded as outside the Daewoo lineage): 135 events, 130 with an opened source,
+  5 unverified, **0 content-reviewed**. 158 sources, 55 with an excerpt ≤ 200 characters.
+- Source-site robots/terms check: `docs/source-access-check.md`. Page hashes stay
+  `수집 승인 대기` until re-collection is approved.
+- Modem dial scene shortened to under one second (400 ms + 250 ms) and any key skips it, so
+  it does not read as a loading indicator.
