@@ -21,6 +21,7 @@ export function loadPrivateArchive(dir: string | null = privateDir()): PrivateAr
       events: f('events.json'),
       sources: f('sources.json'),
       report: f('import-report.json'),
+      reviews: existsSync(join(dir, 'data', 'reviews.json')) ? (f('reviews.json').reviews ?? []) : [],
     };
   } catch {
     return null;

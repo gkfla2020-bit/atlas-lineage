@@ -653,3 +653,6 @@ a { color: inherit; }
 .lf.far .ln-dot { width: calc(7px * var(--kz)); height: calc(7px * var(--kz)); }
 .lf.far .yr-tick { font-size: calc(11px * var(--kz)); }
 .lf.far .le-label { font-size: calc(10.5px * var(--kz)); }
+.pill-rv-approve { background: rgba(61,255,168,.12); color: #3dffa8; border: 1px solid rgba(61,255,168,.4); }
+.pill-rv-fix { background: rgba(255,209,102,.12); color: #ffd166; border: 1px solid rgba(255,209,102,.4); }
+.pill-rv-reject { background: rgba(255,107,136,.12); color: #ff9db1; border: 1px solid rgba(255,107,136,.4); }

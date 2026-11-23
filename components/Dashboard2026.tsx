@@ -91,6 +91,7 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
       us: repo.companiesIn('US').length,
       events: events.length,
       unverified: events.filter((e) => !e.verified).length,
+      reviewed: events.filter((e) => e.review?.verdict === 'approve').length,
       opened: sources.filter((s) => s.access === 'opened' && s.verified).length,
       sources: sources.length,
       priv: repo.privateConnected,
@@ -142,7 +143,7 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
             {kpi.opened}
             <small>/{kpi.sources}</small>
           </b>
-          <span className="kpi-s">{ko ? '내용 검수 0건' : 'content-reviewed 0'}</span>
+          <span className="kpi-s">{ko ? `내용 검수 완료 ${kpi.reviewed}건` : `content-reviewed ${kpi.reviewed}`}</span>
         </div>
         <div className="kpi-card warn">
           <span className="kpi-k">{ko ? '빈칸(근거 부재)' : 'Gaps (no evidence)'}</span>

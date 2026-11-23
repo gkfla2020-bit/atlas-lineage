@@ -42,6 +42,16 @@ export interface SourceDoc {
   kind?: string | null;
 }
 
+/** 사람 검수 기록(비공개 폴더 reviews.json). 만든 사람이 아닌 팀원이 남긴다. */
+export type Verdict = 'approve' | 'fix' | 'reject';
+export interface Review {
+  event_id: string;
+  verdict: Verdict;
+  reviewer: string;
+  reviewed_at: string;
+  note: string | null;
+}
+
 export interface ArchiveEvent {
   id: string;
   date: string;
@@ -54,6 +64,8 @@ export interface ArchiveEvent {
   verified: boolean;
   same_as: string[];
   origin: 'public' | 'private';
+  /** 가장 최근 검수(있을 때만). 화면에 검수 완료·수정 필요·기각으로 보인다. */
+  review?: { verdict: Verdict; reviewed_at: string };
 }
 
 export interface RosterRow {
@@ -113,4 +125,6 @@ export interface PrivateArchive {
   events: ArchiveEvent[];
   sources: SourceDoc[];
   report: ImportReport;
+  /** 사람 검수 기록. 없으면 빈 배열 */
+  reviews?: Review[];
 }

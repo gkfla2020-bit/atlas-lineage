@@ -19,6 +19,9 @@ export const LABEL = {
   notListed: { en: 'NOT IN ARCHIVE', ko: '미수록' },
   pendingHash: { en: 'pending collection approval', ko: '수집 승인 대기' },
   noQuote: { en: 'no excerpt', ko: '발췌 없음' },
+  approve: { en: 'reviewed', ko: '검수 완료' },
+  fix: { en: 'review: needs fix', ko: '검수: 수정 필요' },
+  reject: { en: 'review: rejected', ko: '검수: 기각' },
 };
 /** 항목 라벨 폭 */
 const LW = 12;
@@ -69,6 +72,13 @@ const STATUS_2026: Record<string, Localized> = {
 function verifiedLabel(v: boolean, lang: Lang, short = false) {
   return v ? lb(short ? 'openedShort' : 'opened', lang) : lb('unverified', lang);
 }
+
+/** 사건 표시: 사람 검수가 있으면 그 결과, 없으면 열람 여부. */
+export function eventLabel(e: Pick<ArchiveEvent, 'verified' | 'review'>, lang: Lang, short = false) {
+  if (e.review) return lb(e.review.verdict, lang);
+  return verifiedLabel(e.verified, lang, short);
+}
+const eventOk = (e: Pick<ArchiveEvent, 'verified' | 'review'>) => (e.review ? e.review.verdict === 'approve' : e.verified);
 
 function companyName(c: Company, lang: Lang) {
   return lang === 'en' && c.name_en ? c.name_en : c.name_ko;
@@ -302,7 +312,7 @@ function lineageGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: La
     out.push(...wrapTree(pre, cont, `${padEndToWidth(e.date, 10)} ${layerTag(e.layer, lang)} ${label}${own}`, cols));
     out.push(...wrapTree(cont + '  ', cont + '  ', lang === 'en' && e.title.en ? e.title.en : e.title.ko, cols));
     const ids = [...new Set(e.sources.map((s) => s.doc_id))].join(', ');
-    out.push(...wrapTree(cont + '  ', cont + '  ', `[${ids}] ${verifiedLabel(e.verified, lang, true)}`, cols, e.verified ? A.d : A.hi));
+    out.push(...wrapTree(cont + '  ', cont + '  ', `[${ids}] ${eventLabel(e, lang, true)}`, cols, eventOk(e) ? A.d : A.hi));
     if (e.note) out.push(...wrapTree(cont + '  ', cont + '  ', e.note, cols, A.hi));
   });
   for (const gap of g.gaps) out.push(...para(`${t(lang, 'GAP', '빈칸')}: ${gap}`, cols, '  ', A.hi));
@@ -385,8 +395,8 @@ function researchLines(evs: ArchiveEvent[], pre: string, lang: Lang, cols: numbe
     const kind = e.date_kind && e.date_kind !== 'unknown' ? `(${e.date_kind})` : '';
     out.push(...wrapTree(`${pre}${last ? '`-- ' : '+-- '}`, `${pre}${last ? '    ' : '|   '}`, `${padEndToWidth(e.date, 10)} ${layerTag(researchLayer(e.type), lang)} ${label}${kind} ${lang === 'en' && e.title.en ? e.title.en : e.title.ko}`, cols));
     const ids = [...new Set(e.sources.map((s) => s.doc_id))].join(', ');
-    const tag = verifiedLabel(e.verified, lang, true);
-    out.push(...wrapTree(`${pre}${last ? '    ' : '|   '}  `, `${pre}${last ? '    ' : '|   '}  `, `[${ids}] ${tag}`, cols, e.verified ? A.d : A.hi));
+    const tag = eventLabel(e, lang, true);
+    out.push(...wrapTree(`${pre}${last ? '    ' : '|   '}  `, `${pre}${last ? '    ' : '|   '}  `, `[${ids}] ${tag}`, cols, eventOk(e) ? A.d : A.hi));
   });
   return out;
 }
@@ -405,7 +415,7 @@ function companyTree(c: Company, repo: ArchiveRepo, pre: string, lang: Lang, col
         const date = (tr.dateQualifier === 'by' ? '<=' : '') + tr.date;
         const ls = wrapTree(p, cont, `${padEndToWidth(date, 10)} ${layerTag(TRANSITION_LAYER[tr.type], lang)} ${L(TRANSITION_LABEL[tr.type], lang)}${to}`, cols);
         const ids = ev ? [...new Set(ev.sources.map((s) => s.doc_id))].join(', ') : '';
-        ls.push(...wrapTree(cont + '  ', cont + '  ', ev ? `[${ids}] ${verifiedLabel(ev.verified, lang, true)}` : lb('unverified', lang), cols, ev?.verified ? A.d : A.hi));
+        ls.push(...wrapTree(cont + '  ', cont + '  ', ev ? `[${ids}] ${eventLabel(ev, lang, true)}` : lb('unverified', lang), cols, ev && eventOk(ev) ? A.d : A.hi));
         return ls;
       },
     });

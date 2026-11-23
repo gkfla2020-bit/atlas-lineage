@@ -5,7 +5,7 @@
  * 시작할 때 색인을 한 번 만든다. 조회는 Map 조회 또는 회사 수(≤ 100) 만큼의 선형 탐색이다.
  */
 import type { Affiliate, ArchiveGap, LineageGroup } from '@/lib/types';
-import type { ArchiveEvent, PrivateArchive, Roster, RosterRow, SourceDoc } from './archive-types';
+import type { ArchiveEvent, PrivateArchive, Review, Roster, RosterRow, SourceDoc } from './archive-types';
 import { daewoo, publisherLabel } from './load';
 import { usCorpus, type GlobalCompany, type GlobalCorpus } from './global';
 
@@ -124,7 +124,16 @@ export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | 
   const pubEvents = publicEvents(group);
   const pubEventById = new Map(pubEvents.map((e) => [e.id, e]));
   const usEvents = corpus.companies.flatMap((c) => c.events);
-  const allEvents = [...pubEvents, ...usEvents, ...(priv?.events ?? [])];
+  // 검수 기록: 사건마다 가장 최근 것 하나(날짜순 마지막)
+  const latest = new Map<string, { verdict: Review['verdict']; reviewed_at: string }>();
+  for (const r of [...(priv?.reviews ?? [])].sort((x, y) => x.reviewed_at.localeCompare(y.reviewed_at))) latest.set(r.event_id, { verdict: r.verdict, reviewed_at: r.reviewed_at });
+  const withReview = (e: ArchiveEvent): ArchiveEvent => (latest.has(e.id) ? { ...e, review: latest.get(e.id)! } : e);
+  const privEvents = (priv?.events ?? []).map(withReview);
+  for (let i = 0; i < pubEvents.length; i++) {
+    pubEvents[i] = withReview(pubEvents[i]!);
+    pubEventById.set(pubEvents[i]!.id, pubEvents[i]!);
+  }
+  const allEvents = [...pubEvents, ...usEvents.map(withReview), ...privEvents];
   const cited = new Map<string, number>();
   for (const e of allEvents) {
     for (const id of new Set(e.sources.map((s) => s.doc_id))) cited.set(id, (cited.get(id) ?? 0) + 1);
@@ -226,7 +235,7 @@ export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | 
     eventsFor(c) {
       if (c.global) return c.global.events;
       const ids = new Set([c.key, ...(c.roster ? [c.roster.id] : [])]);
-      return (priv?.events ?? []).filter((e) => e.company_ids.some((id) => ids.has(id)));
+      return privEvents.filter((e) => e.company_ids.some((id) => ids.has(id)));
     },
     publicEvent: (id) => pubEventById.get(id) ?? null,
     source(docIdRaw) {

@@ -177,6 +177,18 @@ if (process.argv[1] && /validate-data/.test(process.argv[1])) {
     const diff = [p.events - t.total, p.verified - t.verified, p.unverified - t.unverified];
     console.log(`private target ${t.total}/${t.verified}/${t.unverified} vs actual ${p.events}/${p.verified}/${p.unverified} (diff ${diff.join('/')})`);
     if (pr.issues.length) failed = true;
+    const rf = join(dir, 'data', 'reviews.json');
+    if (existsSync(rf)) {
+      const reviews = (JSON.parse(readFileSync(rf, 'utf8')).reviews ?? []) as Obj[];
+      const known = new Set<string>([
+        ...a.events.map((e: Obj) => String(e.id)),
+        ...((group.events as Obj[]) ?? []).map((e) => String(e.id)),
+        ...(existsSync(gfile) ? (JSON.parse(readFileSync(gfile, 'utf8')).companies as Obj[]).flatMap((c) => (c.events as Obj[]).map((e) => String(e.id))) : []),
+      ]);
+      const bad = reviews.filter((r) => !known.has(String(r.event_id)) || !['approve', 'fix', 'reject'].includes(String(r.verdict)) || !String(r.reviewer ?? '').trim()).length;
+      console.log(`reviews: ${reviews.length} recorded, ${new Set(reviews.map((r) => r.event_id)).size} events, invalid ${bad}`);
+      if (bad) failed = true;
+    } else console.log('reviews: none recorded yet');
   } else {
     console.log('private: not connected (ATLAS_PRIVATE_DIR unset or empty)');
   }

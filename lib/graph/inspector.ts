@@ -22,6 +22,8 @@ export interface InspectorEvent {
   origin: 'public' | 'private' | 'sec';
   /** 대우 공개 사건이면 마이크로필름으로 열 수 있다 */
   publicEventId: string | null;
+  /** 사람 검수 결과(있을 때) */
+  review: 'approve' | 'fix' | 'reject' | null;
 }
 
 export interface Inspection {
@@ -76,6 +78,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
         note: e.note ?? null,
         origin: 'sec',
         publicEventId: null,
+        review: e.review?.verdict ?? null,
       });
     }
     gaps.push(...g.gaps);
@@ -99,6 +102,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
         note: null,
         origin: 'public',
         publicEventId: t.eventId,
+        review: ev?.review?.verdict ?? null,
       });
     }
     for (const g of repo.gapsFor(a.id)) gaps.push(`${g.id}: ${g.subject.ko}`);
@@ -118,6 +122,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
         note: null,
         origin: 'private',
         publicEventId: null,
+        review: e.review?.verdict ?? null,
       });
     }
   }

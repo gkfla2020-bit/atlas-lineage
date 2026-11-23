@@ -25,7 +25,8 @@
     "check:private": "node scripts/check-no-private.mjs",
     "test:private": "vitest run --config vitest.private.config.ts",
     "import:research": "tsx tools/import-research.ts",
-    "migrate:sources": "tsx scripts/migrate-sources.ts"
+    "migrate:sources": "tsx scripts/migrate-sources.ts",
+    "review": "tsx tools/review.ts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",

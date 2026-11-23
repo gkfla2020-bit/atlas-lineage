@@ -134,6 +134,11 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
                   <span className={`pill pill-${e.layer}`}>{e.layer === 'entity' ? (ko ? '법인' : 'ENTITY') : ko ? '사업' : 'BUSINESS'}</span>
                   {e.ownerChange && <span className="pill pill-owner">{ko ? '손바뀜' : 'owner'}</span>}
                   {e.origin === 'private' && <span className="pill pill-priv">{ko ? '리서치·로컬' : 'research·local'}</span>}
+                  {e.review && (
+                    <span className={`pill pill-rv-${e.review}`}>
+                      {e.review === 'approve' ? (ko ? '검수 완료' : 'reviewed') : e.review === 'fix' ? (ko ? '수정 필요' : 'needs fix') : ko ? '기각' : 'rejected'}
+                    </span>
+                  )}
                   <span className="ev-title">{L(e.title, lang)}</span>
                   <span className="ev-docs">
                     {e.docs.map((d) => (
