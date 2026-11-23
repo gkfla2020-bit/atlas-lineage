@@ -81,7 +81,7 @@ outlet's excerpt: such a citation carries our sentence and the research source r
     verdicts are in. Until then, check mode only
   - _Requirements: 4.6, 7.1–7.7_
 - [ ] 8. Public-file guard and hook targets
-  - [ ] 8.1 `scripts/check-public-files.mjs` (`npm run check:public`), with fixture tests
+  - [x] 8.1 `scripts/check-public-files.mjs` (`npm run check:public`), with fixture tests
   - [ ] 8.2 `scripts/check-gitignore.mjs` and `scripts/hooks/guard-gitignore.mjs` (reads the
     write tool's input on STDIN and exits 2 when the resulting `.gitignore` would hide `/.kiro`)
   - [ ] 8.3 In Kiro opened at `atlas-lineage/`, fire each of the seven hook entries once and log
