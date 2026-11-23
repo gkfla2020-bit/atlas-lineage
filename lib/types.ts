@@ -44,11 +44,15 @@ export interface SourceRecord {
 /** A claim's reference to a source, as stored in the group file. */
 export interface Citation {
   source: string;
-  /** Verbatim text from the body, at most 30 words. Not allowed for wire stories. */
+  /**
+   * Verbatim text from the body, at most 200 Korean characters or 30 English words. Only for
+   * Seoul Economic Daily articles and official records; never for any other outlet's article
+   * (wire stories included).
+   */
   excerpt?: string;
-  /** Our own one-line summary; required instead of an excerpt for wire stories. */
+  /** Our own sentence; required instead of an excerpt for another outlet's article. */
   wireSummary?: Localized;
-  /** Editor's correction shown next to the citation; the excerpt itself stays verbatim. */
+  /** Editor's correction shown next to the citation. */
   editorNote?: Localized;
 }
 

@@ -11,7 +11,7 @@ export interface ArchivistSentence {
   eventNo: number;
   eventId: string;
   source: SourceArticle;
-  /** Editor's correction on the cited article (the excerpt itself stays verbatim). */
+  /** Editor's correction on the cited article. */
   editorNote: string | null;
   /**
    * When the cited article is corrected, the sentence's date rests on these records instead.

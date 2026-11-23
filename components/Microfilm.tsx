@@ -84,9 +84,9 @@ export default function Microfilm({ eventId, sourceIndex, lang, retro, onSource,
                 </blockquote>
               ) : (
                 <div className="paper-pending">
-                  <strong>{ko ? '발췌 확인 중' : 'Excerpt being verified'}</strong>
+                  <strong>{ko ? '아카이브 요약' : 'Archive summary'}</strong>
                   {s.wireSummary && <p>{L(s.wireSummary, lang)}</p>}
-                  <small>{ko ? '아카이브 요약이며 기사 원문이 아닙니다.' : 'Archive summary, not article text.'}</small>
+                  <small>{ko ? '우리가 쓴 문장이며 기사 원문이 아닙니다. 원문은 아래 링크에서 확인하세요.' : 'Our own sentence, not article text. Read the original at the link below.'}</small>
                 </div>
               )}
               {s.editorNote && (
