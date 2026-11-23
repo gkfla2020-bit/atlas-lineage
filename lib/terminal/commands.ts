@@ -6,7 +6,8 @@ import type { Lang, Localized } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
 import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
-import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, researchLayer, summarizeAffiliate, summarizeResearch, type CompanySummary, type Layer } from '@/lib/archive/summary';
+import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, researchLayer, summarizeAffiliate, summarizeGlobal, summarizeResearch, type CompanySummary, type Layer } from '@/lib/archive/summary';
+import type { GlobalCompany, GlobalEvent } from '@/lib/archive/global';
 import { A, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
 
 const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
@@ -42,6 +43,13 @@ const RESEARCH_TYPE: Record<string, Localized> = {
   sale: { en: 'sold', ko: '매각' },
   split: { en: 'split', ko: '분할' },
   merger: { en: 'merged', ko: '합병' },
+  baseline: { en: '1998 baseline', ko: '1998 기준' },
+  current_state: { en: 'latest state', ko: '최근 상태' },
+  chapter11: { en: 'Chapter 11', ko: 'Chapter 11 신청' },
+  emergence: { en: 'emerged', ko: 'Chapter 11 졸업' },
+  asset_sale: { en: 'asset sale', ko: '자산 매각' },
+  plan_effective: { en: 'plan effective', ko: '계획 발효' },
+  split_off: { en: 'split-off', ko: '분리 독립' },
   rename: { en: 'renamed', ko: '사명 변경' },
   liquidation: { en: 'liquidation', ko: '청산' },
   court_receivership: { en: 'court receivership', ko: '법정관리' },
@@ -197,6 +205,7 @@ function sourceList(list: SourceDoc[], lang: Lang, cols: number): string[] {
 }
 
 export function companySummary(c: Company, repo: ArchiveRepo): CompanySummary {
+  if (c.global) return summarizeGlobal(c.global);
   if (c.affiliate) return summarizeAffiliate(c.affiliate, repo.eventsFor(c), repo.children(c).length);
   const r = c.roster;
   return summarizeResearch(repo.eventsFor(c), r?.status_2026 ?? null, r?.status_sources ?? [], r?.membership_sources ?? []);
@@ -214,7 +223,7 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
     s.now.state === 'exists'
       ? t(lang, `entity exists${nowName ? `: ${nowName}` : ''}`, `법인 존속${nowName ? `: ${nowName}` : ''}`)
       : s.now.state === 'gone'
-        ? t(lang, 'no entity', '법인 없음')
+        ? t(lang, `no entity${nowName ? ` · now: ${nowName}` : ''}`, `법인 없음${nowName ? ` · 지금: ${nowName}` : ''}`)
         : t(lang, `entity ${un}`, `법인 ${un}`);
   const kids = repo.children(c).length;
   const line1 = t(
@@ -253,12 +262,62 @@ function notFound(q: string, repo: ArchiveRepo, cmd: string, lang: Lang, cols: n
   return out;
 }
 
+const COHORT = { thrived: { en: 'US · thrived', ko: '미국 · 흥한 기업' }, failed: { en: 'US · failed / dissolved', ko: '미국 · 망한·해체 기업' } };
+
+function edgarUrl(cik: string) {
+  return `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}`;
+}
+
+function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
+  const out = [...header(`WHOIS :: ${g.name}${g.ticker ? ` (${g.ticker})` : ''}`, cols), ...summaryBlock(c, repo, lang, cols)];
+  const base = g.events[0];
+  // 1998년 이름 = 1998 기준 공시를 낸 회사 이름. 모회사 공시면 '모회사 소유'로 적는다(Blockbuster → Viacom).
+  const baseDoc = base ? (repo.source(base.sources[0]?.doc_id ?? '') as (SourceDoc & { cik?: string }) | null) : null;
+  const name1998 = !baseDoc ? g.name : baseDoc.cik === g.cik ? baseDoc.publisher : t(lang, `${g.name} (owned by ${baseDoc.publisher})`, `${g.name} (${baseDoc.publisher} 소유)`);
+  out.push(...field('1998', `${name1998} · ${L(COHORT[g.cohort], lang)}`, cols));
+  if (base) out.push(...field('', lang === 'en' && base.title.en ? base.title.en : base.title.ko, cols, LW, A.d));
+  const fate = L(FATE_LABEL[g.fate], lang);
+  out.push(...field('2026', g.current_name ? `${g.current_name} (${fate})` : `${fate}`, cols, LW, A.b));
+  const docs = [...new Set(g.events.flatMap((e) => e.sources.map((s) => s.doc_id)))];
+  out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(g.events.every((e) => e.verified), lang), cols));
+  out.push(...field('SEC CIK', g.cik, cols));
+  out.push(...field('EDGAR', edgarUrl(g.cik), cols));
+  out.push(...field(t(lang, 'EVIDENCE', '근거'), docs.slice(0, 3).join(', ') + (docs.length > 3 ? t(lang, ` +${docs.length - 3} more`, ` 외 ${docs.length - 3}건`) : ''), cols));
+  for (const gap of g.gaps) out.push(...field(t(lang, 'GAP', '빈칸'), gap, cols, LW, A.hi));
+  out.push('');
+  out.push(...para(t(lang, 'SOURCE <id> opens a filing panel. Quotes were matched to the SEC originals.', 'SOURCE <문서ID>로 공시 패널 보기. 발췌는 SEC 원문과 대조함'), cols, '  '));
+  return out;
+}
+
+function lineageGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
+  const out = [...header(`LINEAGE :: ${g.name}  1998 -> 2026`, cols), ...summaryBlock(c, repo, lang, cols)];
+  out.push(`  ${A.b(g.name)} ${A.d(`(${L(COHORT[g.cohort], lang)})`)}`);
+  const evs: GlobalEvent[] = [...g.events].sort((x, y) => x.date.localeCompare(y.date));
+  evs.forEach((e, i) => {
+    const last = i === evs.length - 1;
+    const pre = `  ${last ? '`-- ' : '+-- '}`;
+    const cont = `  ${last ? '    ' : '|   '}`;
+    const label = RESEARCH_TYPE[e.type] ? L(RESEARCH_TYPE[e.type], lang) : e.type;
+    const own = e.owner_change ? t(lang, ' *owner change', ' *손바뀜') : '';
+    out.push(...wrapTree(pre, cont, `${padEndToWidth(e.date, 10)} ${layerTag(e.layer, lang)} ${label}${own}`, cols));
+    out.push(...wrapTree(cont + '  ', cont + '  ', lang === 'en' && e.title.en ? e.title.en : e.title.ko, cols));
+    const ids = [...new Set(e.sources.map((s) => s.doc_id))].join(', ');
+    out.push(...wrapTree(cont + '  ', cont + '  ', `[${ids}] ${verifiedLabel(e.verified, lang, true)}`, cols, e.verified ? A.d : A.hi));
+    if (e.note) out.push(...wrapTree(cont + '  ', cont + '  ', e.note, cols, A.hi));
+  });
+  for (const gap of g.gaps) out.push(...para(`${t(lang, 'GAP', '빈칸')}: ${gap}`, cols, '  ', A.hi));
+  out.push('');
+  out.push(...para(t(lang, '[ENTITY] the 1998 company itself changed. [BUSINESS] a business moved to another company. *owner change = a quoted filing states control moved.', '[법인] 1998년 회사 자체가 바뀜  [사업] 사업이 다른 회사로 감  *손바뀜 = 인용한 공시가 지배권 이동을 밝힘'), cols, '  '));
+  return out;
+}
+
 export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
   if (!q.trim()) return para(t(lang, 'Usage: WHOIS <company>   e.g. WHOIS 대우조선해양 · WHOIS #6', '사용법: WHOIS <회사명>   예: WHOIS 대우조선해양 · WHOIS #6'), cols, ' ');
   const f = repo.findCompany(q);
   if (!f.match && f.candidates.length > 1) return [...header(`WHOIS :: ${truncateToWidth(q, 30)}`, cols), ...candidatesOut(f.candidates, 'WHOIS', lang, cols)];
   if (!f.match) return notFound(q, repo, 'WHOIS', lang, cols);
   const c = f.match;
+  if (c.global) return whoisGlobal(c, c.global, repo, lang, cols);
   const out = [...header(`WHOIS :: ${companyName(c, lang)}`, cols), ...summaryBlock(c, repo, lang, cols)];
   const names = [c.name_ko, c.name_en].filter(Boolean).join(' / ');
   out.push(...field('1998', names, cols));
@@ -391,6 +450,7 @@ export function lineage(q: string, repo: ArchiveRepo, lang: Lang, cols: number):
     return notFound(q, repo, 'LINEAGE', lang, cols);
   }
   const c = f.match;
+  if (c.global) return lineageGlobal(c, c.global, repo, lang, cols);
   const out = [...header(`LINEAGE :: ${companyName(c, lang)}  1998 -> 2026`, cols), ...summaryBlock(c, repo, lang, cols)];
   out.push(`  ${A.b(companyName(c, lang))} ${A.d('(1998)')}`);
   const pub = companyTree(c, repo, '  ', lang, cols, 0);
@@ -431,9 +491,18 @@ export function sourcePanel(docId: string, repo: ArchiveRepo, lang: Lang, cols: 
   out.push(...field(t(lang, 'PUBLISHED', '발행일'), s.published_at + (s.doc_id.startsWith('sed-') ? t(lang, ' (input, KST)', ' (입력, KST)') : ''), cols));
   out.push(...field('URL', s.url ?? t(lang, 'no URL', 'URL 없음'), cols));
   const basis =
-    s.retrieved_basis === 'source-ledger' ? t(lang, 'basis: source ledger', '근거: 출처 대장') : s.retrieved_basis === 'open-check' ? t(lang, 'basis: open-check log', '근거: 열람 확인 기록') : '';
+    s.retrieved_basis === 'source-ledger'
+      ? t(lang, 'basis: source ledger', '근거: 출처 대장')
+      : s.retrieved_basis === 'open-check'
+        ? t(lang, 'basis: open-check log', '근거: 열람 확인 기록')
+        : s.retrieved_basis === 'sec-fetch'
+          ? t(lang, 'basis: fetched from SEC, quote matched', '근거: SEC에서 받아 발췌 대조')
+          : '';
   out.push(...field(t(lang, 'RETRIEVED', '열람일'), s.retrieved_at ? `${s.retrieved_at}  (${basis})` : lb('unverified', lang), cols));
-  out.push(...field(t(lang, 'PAGE HASH', '원문 해시'), s.source_hash ?? lb('pendingHash', lang), cols));
+  const sec = s as SourceDoc & { form?: string; accession?: string; cik?: string; period?: string };
+  if (sec.form) out.push(...field('SEC', `Form ${sec.form} · CIK ${sec.cik} · ${sec.accession} · ${t(lang, 'period', '기간')} ${sec.period}`, cols));
+  out.push(...field(t(lang, 'PAGE HASH', '원문 해시'), s.source_hash ? `sha256 ${s.source_hash.slice(0, 12)}…` : lb('pendingHash', lang), cols));
+  if (s.source_hash) out.push(`  ${' '.repeat(LW)}${A.d(s.source_hash)}`);
   const st =
     s.access === 'opened'
       ? verifiedLabel(s.verified, lang)

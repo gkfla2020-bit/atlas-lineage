@@ -13,6 +13,11 @@ export const PERF_COMMANDS = [
   'SOURCE sed-10099961',
   'SOURCE no-such-id',
   'TO 2026',
+  'GO MAIN',
+  'GO US',
+  'WHOIS AAPL',
+  'LINEAGE Lehman',
+  'SOURCE sec-1024401-000102440101500046',
 ];
 
 export function measure(repo: ArchiveRepo, commands = PERF_COMMANDS, runs = 100) {

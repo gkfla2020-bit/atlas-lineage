@@ -29,8 +29,8 @@ export interface SourceDoc {
   url: string | null;
   lang: 'ko' | 'en';
   retrieved_at: string | null;
-  /** 열람일 근거: 출처 대장(인계 세션) / 열람 확인 기록 / 없음 */
-  retrieved_basis: 'source-ledger' | 'open-check' | 'none';
+  /** 열람일 근거: 출처 대장(인계 세션) / 열람 확인 기록 / SEC에서 받아 발췌 대조 / 없음 */
+  retrieved_basis: 'source-ledger' | 'open-check' | 'sec-fetch' | 'none';
   access: AccessState;
   /** 열지 못했을 때의 짧은 사유 */
   access_note: string | null;

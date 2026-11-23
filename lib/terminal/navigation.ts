@@ -4,7 +4,6 @@
  */
 import type { Lang } from '@/lib/types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
-import { usCorpus } from '@/lib/archive/global';
 import { FATE_LABEL, type Fate } from '@/lib/archive/summary';
 import { A, header, padEndToWidth, para, t, truncateToWidth } from './format';
 import { companySummary } from './commands';
@@ -49,14 +48,14 @@ export function mainMenu(lang: Lang, cols: number): NavOut {
 export const companyRef = (c: Company) => (c.no !== null ? `#${c.no}` : c.name_ko);
 
 export function companyMenu(cmd: 'WHOIS' | 'LINEAGE', repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
-  const list = repo.companies();
+  const list = repo.companiesIn('KR');
   const lines = [...header(t(lang, `${cmd} :: PICK A COMPANY (${list.length})`, `${cmd} :: 회사 고르기 (${list.length}곳)`), cols)];
   list.forEach((c, i) => {
     const name = truncateToWidth(lang === 'en' && c.name_en ? c.name_en : c.name_ko, 32);
     const src = c.affiliate ? t(lang, 'lineage', '계보') : t(lang, '1998 list', '1998 명단');
     lines.push(`  ${A.b(String(i + 1).padStart(2, '0'))}. ${padEndToWidth(name, 34)}${A.d(src)}`);
   });
-  lines.push(...para(t(lang, `Type a number to run ${cmd}.`, `번호를 누르면 ${cmd}`), cols, '  ', A.hi));
+  lines.push(...para(t(lang, `Type a number to run ${cmd}. US companies: GO US.`, `번호를 누르면 ${cmd}. 미국 회사는 GO US`), cols, '  ', A.hi));
   return { lines, menu: list.map((c) => `${cmd} ${companyRef(c)}`) };
 }
 
@@ -70,40 +69,85 @@ export function sourceMenu(repo: ArchiveRepo, lang: Lang, cols: number): NavOut 
   return { lines, menu: docs.map((s) => `SOURCE ${s.id}`) };
 }
 
-/** 한국(대우) 쪽 결과 분포. 기록으로 계산한다. */
+export interface SideStats {
+  total: number;
+  fates: Record<Fate, number>;
+  /** 손바뀜 평균(기록된 값만) */
+  avgOwner: number | null;
+  /** 1998부터 마지막 기록 사건까지 평균 햇수 */
+  avgYears: number | null;
+  /** 사건 층 합계 */
+  entity: number;
+  business: number;
+}
+
+/** 한 나라 회사들의 결과 분포·평균. 모두 기록(요약 함수)으로 계산한다. */
+export function sideStats(repo: ArchiveRepo, country: 'KR' | 'US', filter?: (c: Company) => boolean): SideStats {
+  const list = repo.companiesIn(country).filter((c) => (filter ? filter(c) : true));
+  const fates: Record<Fate, number> = { alive: 0, merged: 0, sold: 0, liquidated: 0, unknown: 0 };
+  let owner = 0;
+  let years = 0;
+  let yearsN = 0;
+  let entity = 0;
+  let business = 0;
+  for (const c of list) {
+    const s = companySummary(c, repo);
+    fates[s.fate]++;
+    owner += s.ownerChanges;
+    if (s.years !== null) {
+      years += s.years;
+      yearsN++;
+    }
+    entity += s.layers.entity;
+    business += s.layers.business;
+  }
+  const r1 = (x: number) => Math.round(x * 10) / 10;
+  return { total: list.length, fates, avgOwner: list.length ? r1(owner / list.length) : null, avgYears: yearsN ? r1(years / yearsN) : null, entity, business };
+}
+
+/** 대우 쪽 결과 분포(하위 호환). */
 export function daewooFates(repo: ArchiveRepo): Record<Fate, number> {
-  const out: Record<Fate, number> = { alive: 0, merged: 0, sold: 0, liquidated: 0, unknown: 0 };
-  for (const c of repo.companies()) out[companySummary(c, repo).fate]++;
-  return out;
+  return sideStats(repo, 'KR').fates;
 }
 
 export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
   const lines = [...header(t(lang, 'KOREA vs US :: RESTRUCTURING AND SURVIVAL', '한국 vs 미국 :: 구조조정과 생존'), cols)];
-  const f = daewooFates(repo);
-  const total = repo.companies().length;
   const order: Fate[] = ['alive', 'merged', 'sold', 'liquidated', 'unknown'];
-  lines.push(...para(t(lang, `KOREA · Daewoo Group (${total} companies on record)`, `한국 · 대우그룹 (기록된 회사 ${total}곳)`), cols, '  ', A.b));
-  lines.push(...para(order.map((k) => `${L2(FATE_LABEL[k], lang)} ${f[k]}`).join('  ·  '), cols, '    '));
-  lines.push('');
-  const us = usCorpus;
-  lines.push(...para(t(lang, `US · comparison corpus (${us.companies.length}/${us.target.thrived + us.target.failed})`, `미국 · 비교 코퍼스 (${us.companies.length}/${us.target.thrived + us.target.failed}곳)`), cols, '  ', A.b));
-  if (us.companies.length === 0) {
-    lines.push(...para(t(lang, 'PENDING APPROVAL', '수집 승인 대기'), cols, '    ', A.hi));
-    lines.push(...para(L2(us.status_note, lang), cols, '    '));
+  const kr = sideStats(repo, 'KR', (c) => c.affiliate !== null);
+  const us = sideStats(repo, 'US');
+  const row = (label: string, s: SideStats) => [
+    ...para(label, cols, '  ', A.b),
+    ...para(order.map((k) => `${L2(FATE_LABEL[k], lang)} ${s.fates[k]}`).join(' · '), cols, '    '),
+    ...para(
+      t(
+        lang,
+        `avg owner changes ${s.avgOwner ?? '-'} · avg years to last record ${s.avgYears ?? '-'} · events entity ${s.entity} / business ${s.business}`,
+        `평균 손바뀜 ${s.avgOwner ?? '-'}회 · 마지막 기록까지 평균 ${s.avgYears ?? '-'}년 · 사건 법인 ${s.entity} / 사업 ${s.business}`,
+      ),
+      cols,
+      '    ',
+      A.d,
+    ),
+  ];
+  lines.push(...row(t(lang, `KOREA · Daewoo Group, ${kr.total} companies with a lineage record`, `한국 · 대우그룹 계보 기록 ${kr.total}곳`), kr));
+  lines.push(...row(t(lang, `US · SEC EDGAR comparison, ${us.total} companies`, `미국 · SEC EDGAR 비교군 ${us.total}곳`), us));
+  if (us.total === 0) {
+    lines.push(...para(L2(repo.corpus.status_note, lang), cols, '    ', A.hi));
     return { lines };
   }
   const menu: string[] = [];
+  lines.push(A.u(`    ${padEndToWidth(t(lang, 'NO COMPANY', '번호 회사'), 32)}${padEndToWidth(t(lang, 'FATE', '결과'), 12)}${padEndToWidth(t(lang, 'OWNER', '손바뀜'), 8)}${padEndToWidth(t(lang, 'YEARS', '햇수'), 7)}${t(lang, 'SRC', '사료')}`));
   for (const cohort of ['thrived', 'failed'] as const) {
-    const list = us.companies.filter((c) => c.cohort === cohort);
-    lines.push(...para(cohort === 'thrived' ? t(lang, 'Thrived', '흥한 기업') : t(lang, 'Failed / dissolved', '망한·해체 기업'), cols, '    ', A.u));
-    for (const c of list) {
-      menu.push(`WHOIS ${c.name}`);
-      const span = c.first_year !== null && c.last_change_year !== null ? `${c.last_change_year - c.first_year}y` : L2(FATE_LABEL.unknown, lang);
+    lines.push(...para(cohort === 'thrived' ? t(lang, 'Thrived', '흥한 기업') : t(lang, 'Failed / dissolved (Chapter 11)', '망한·해체 기업 (Chapter 11)'), cols, '  ', A.hi));
+    for (const c of repo.companiesIn('US').filter((x) => x.global?.cohort === cohort)) {
+      const s = companySummary(c, repo);
+      menu.push(`WHOIS ${c.global!.ticker ?? c.name_ko}`);
       lines.push(
-        `    ${A.b(String(menu.length).padStart(2, '0'))}. ${padEndToWidth(truncateToWidth(c.name, 26), 28)}${padEndToWidth(L2(FATE_LABEL[c.fate], lang), 10)}${padEndToWidth(c.owner_changes === null ? '-' : String(c.owner_changes), 4)}${padEndToWidth(span, 8)}${c.events.reduce((n, e) => n + e.sources.length, 0)}`,
+        `    ${A.b(String(menu.length).padStart(2, '0'))} ${padEndToWidth(truncateToWidth(c.name_ko, 28), 29)}${padEndToWidth(L2(FATE_LABEL[s.fate], lang), 12)}${padEndToWidth(String(s.ownerChanges), 8)}${padEndToWidth(s.years === null ? '-' : String(s.years), 7)}${s.evidenceDocs.length}`,
       );
     }
   }
+  lines.push(...para(t(lang, 'Type a number for WHOIS. Fate = what happened to the 1998 legal entity.', '번호를 누르면 WHOIS. 결과 = 1998년 법인에 일어난 일'), cols, '  ', A.hi));
   return { lines, menu };
 }
 

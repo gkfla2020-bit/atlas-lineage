@@ -7,6 +7,7 @@
 import type { Affiliate, ArchiveGap, LineageGroup } from '@/lib/types';
 import type { ArchiveEvent, PrivateArchive, Roster, RosterRow, SourceDoc } from './archive-types';
 import { daewoo, publisherLabel } from './load';
+import { usCorpus, type GlobalCompany, type GlobalCorpus } from './global';
 
 export interface Company {
   /** 공개 회사 ID 또는 명단 행 ID */
@@ -18,6 +19,9 @@ export interface Company {
   names: string[];
   affiliate: Affiliate | null;
   roster: RosterRow | null;
+  /** 미국 비교군 회사(SEC 공시) */
+  global: GlobalCompany | null;
+  country: 'KR' | 'US';
 }
 
 export interface FindResult {
@@ -29,7 +33,11 @@ export interface ArchiveRepo {
   readonly privateConnected: boolean;
   readonly group: LineageGroup;
   roster(): Roster | null;
+  /** 모든 회사(한국 + 미국) */
   companies(): Company[];
+  /** 나라별 회사 */
+  companiesIn(country: 'KR' | 'US'): Company[];
+  readonly corpus: GlobalCorpus;
   findCompany(q: string): FindResult;
   similarCompanies(q: string): Company[];
   children(c: Company): Company[];
@@ -102,15 +110,17 @@ function publicEvents(g: LineageGroup): ArchiveEvent[] {
 
 export const PUBLIC_COUNT_DOC = 'sed-12499840';
 
-export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | null = null): ArchiveRepo {
+export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | null = null, corpus: GlobalCorpus = usCorpus): ArchiveRepo {
   const sources = new Map<string, SourceDoc>();
   for (const s of publicSources(group)) sources.set(s.doc_id, s);
+  for (const s of corpus.sources) if (!sources.has(s.doc_id)) sources.set(s.doc_id, s);
   for (const s of priv?.sources ?? []) if (!sources.has(s.doc_id)) sources.set(s.doc_id, s);
   const lowerIds = new Map([...sources.keys()].map((k) => [k.toLowerCase(), k]));
 
   const pubEvents = publicEvents(group);
   const pubEventById = new Map(pubEvents.map((e) => [e.id, e]));
-  const allEvents = [...pubEvents, ...(priv?.events ?? [])];
+  const usEvents = corpus.companies.flatMap((c) => c.events);
+  const allEvents = [...pubEvents, ...usEvents, ...(priv?.events ?? [])];
   const cited = new Map<string, number>();
   for (const e of allEvents) {
     for (const id of new Set(e.sources.map((s) => s.doc_id))) cited.set(id, (cited.get(id) ?? 0) + 1);
@@ -124,6 +134,8 @@ export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | 
     names: [a.name.ko, a.name.en, ...(a.aliases.ko ?? []), ...(a.aliases.en ?? [])],
     affiliate: a,
     roster: null,
+    global: null,
+    country: 'KR' as const,
   }));
   const byKey = new Map(companies.map((c) => [c.key, c]));
   for (const row of priv?.roster.rows ?? []) {
@@ -141,6 +153,23 @@ export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | 
       names: [row.name_ko, ...(row.name_en ? [row.name_en] : [])],
       affiliate: null,
       roster: row,
+      global: null,
+      country: 'KR',
+    };
+    companies.push(c);
+    byKey.set(c.key, c);
+  }
+  for (const g of corpus.companies) {
+    const c: Company = {
+      key: g.id,
+      no: null,
+      name_ko: g.name,
+      name_en: g.name,
+      names: [g.name, ...(g.ticker ? [g.ticker] : []), g.cik, String(Number(g.cik)), ...g.aka],
+      affiliate: null,
+      roster: null,
+      global: g,
+      country: 'US',
     };
     companies.push(c);
     byKey.set(c.key, c);
@@ -185,10 +214,13 @@ export function createRepo(group: LineageGroup = daewoo, priv: PrivateArchive | 
     group,
     roster: () => priv?.roster ?? null,
     companies: () => companies,
+    companiesIn: (country) => companies.filter((c) => c.country === country),
+    corpus,
     findCompany,
     similarCompanies,
     children: (c) => companies.filter((x) => x.affiliate && c.affiliate && x.affiliate.parentId === c.affiliate.id),
     eventsFor(c) {
+      if (c.global) return c.global.events;
       const ids = new Set([c.key, ...(c.roster ? [c.roster.id] : [])]);
       return (priv?.events ?? []).filter((e) => e.company_ids.some((id) => ids.has(id)));
     },

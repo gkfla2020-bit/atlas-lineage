@@ -1,0 +1,112 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`US companies in the terminal > GO US compares both sides from the records and numbers the 10 companies 1`] = `
+"ATLAS> GO US
+ 한국 vs 미국 :: 구조조정과 생존
+  한국 · 대우그룹 계보 기록 18곳
+    생존 0 · 합병 1 · 매각 10 · 청산 2 · 미확인 5
+    평균 손바뀜 1.6회 · 마지막 기록까지 평균 11.9년 · 사건 법인 57 / 사업 10
+  미국 · SEC EDGAR 비교군 10곳
+    생존 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0
+    평균 손바뀜 0.5회 · 마지막 기록까지 평균 20.6년 · 사건 법인 30 / 사업 4
+    번호 회사                       결과        손바뀜  햇수   사료
+  흥한 기업
+    01 Apple Inc.                   생존        0       28     3
+    02 Microsoft Corporation        생존        0       28     2
+    03 Amazon.com, Inc.             생존        0       27     2
+    04 Berkshire Hathaway Inc.      생존        0       27     2
+    05 Walmart Inc.                 생존        0       28     3
+  망한·해체 기업 (Chapter 11)
+    06 Enron Corp.                  청산        1       6      5
+    07 WorldCom, Inc.               합병        1       8      4
+    08 Lehman Brothers Holdings I… 청산        0       14     5
+    09 Blockbuster Inc.             청산        2       13     5
+    10 Eastman Kodak Company        생존        1       27     6
+  번호를 누르면 WHOIS. 결과 = 1998년 법인에 일어난 일
+ATLAS>
+
+"
+`;
+
+exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence with owner change, entity survives 1`] = `
+"ATLAS> LINEAGE Kodak
+ LINEAGE :: Eastman Kodak Company  1998 -> 2026
+   SUMMARY  owner changes 1 | 27y (1998-2025) | fate survived | sources
+   SUMMARY  6
+         2026 entity exists: Eastman Kodak Company | events: entity 4 ·
+         business 1
+  Eastman Kodak Company (US · failed / dissolved)
+  +-- 1998-12-31 [ENTITY] 1998 baseline
+  |     1998 baseline: consumer, professional and health imaging
+  |     [sec-31235-000003123599000001] opened·unreviewed
+  +-- 2012-01-19 [ENTITY] Chapter 11
+  |     Filed for Chapter 11
+  |     [sec-31235-000119312512016443] opened·unreviewed
+  +-- 2013-09-03 [ENTITY] emerged *owner change
+  |     Emerged; old common stock cancelled (entity survives)
+  |     [sec-31235-000119312513355259-a, sec-31235-000119312513355259-b]
+  |     opened·unreviewed
+  +-- 2013-09-03 [BUSINESS] asset sale
+  |     Sold Personalized and Document Imaging to KPP
+  |     [sec-31235-000119312513361762] opened·unreviewed
+  \`-- 2025-12-31 [ENTITY] latest state
+        Latest: commercial print and advanced materials
+        [sec-31235-000119312526104214] opened·unreviewed
+
+ -- 1/2  [N]ext  [P]rev  [Q]uit --"
+`;
+
+exports[`US companies in the terminal > LINEAGE Lehman separates [사업] asset sale from [법인] liquidation 1`] = `
+"ATLAS> LINEAGE Lehman
+ LINEAGE :: Lehman Brothers Holdings Inc.  1998 -> 2026
+   요약  손바뀜 0회 | 14년 (1998-2012) | 결과 청산 | 근거 사료 5건
+         2026 법인 없음 · 지금: Lehman Brothers Holdings Inc. Plan Trust |
+         사건: 법인 3 · 사업 1
+  Lehman Brothers Holdings Inc. (미국 · 망한·해체 기업)
+  +-- 1998-11-30 [법인] 1998 기준
+  |     1998 기준: 세계적 투자은행
+  |     [sec-806085-000104746999007702] 열람·검수 전
+  +-- 2008-09-15 [법인] Chapter 11 신청
+  |     Chapter 11 파산보호 신청
+  |     [sec-806085-000110465908059632] 열람·검수 전
+  +-- 2008-09-16 [사업] 자산 매각
+  |     북미 사업 자산을 Barclays에 매각(15.4억 달러 계약)
+  |     [sec-806085-000110465908059841] 열람·검수 전
+  \`-- 2012-03-06 [법인] 계획 발효
+        청산 계획 발효, 청산 신탁(Plan Trust) 설립
+        [sec-806085-000090951812000100-a, sec-806085-000090951812000100-b]
+        열람·검수 전
+
+  [법인] 1998년 회사 자체가 바뀜 [사업] 사업이 다른 회사로 감 *손바뀜 = 인용한
+  공시가 지배권 이동을 밝힘
+  1.지금 어디에 2.주메뉴
+ATLAS>"
+`;
+
+exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary, CIK, evidence 1`] = `
+"ATLAS> WHOIS Apple
+ WHOIS :: Apple Inc. (AAPL)
+   요약  손바뀜 0회 | 28년 (1998-2026) | 결과 생존 | 근거 사료 3건
+         2026 법인 존속: Apple Inc. | 사건: 법인 3 · 사업 0
+  1998        Apple Computer, Inc. · 미국 · 흥한 기업
+              1998 기준: iMac(1998년 8월 출시)으로 교육·소비자 시장 공략
+  2026        Apple Inc. (생존)
+  상태        열람 확인·검수 전
+  SEC CIK     0000320193
+  EDGAR       https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=00
+              00320193
+  근거        sec-320193-000104746998044981, sec-320193-000110465907001648,
+              sec-320193-000032019326000026
+
+  SOURCE <문서ID>로 공시 패널 보기. 발췌는 SEC 원문과 대조함
+  1.계보 보기 2.첫 근거 사료 3.주메뉴
+ATLAS>
+
+
+
+
+
+
+
+"
+`;
