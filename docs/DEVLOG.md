@@ -78,3 +78,15 @@ the user one final time before the public repository is created.
   `수집 승인 대기` until re-collection is approved.
 - Modem dial scene shortened to under one second (400 ms + 250 ms) and any key skips it, so
   it does not read as a loading indicator.
+
+## 2026-11-23 — first push (prototype)
+
+- Pushed on the user's instruction. Handoff commit authors are kept as they are: commit
+  history is the evidence for each member's role (team guidance of 2026-11-23).
+- LICENSE copyright line set back to `Halim Jung`, the holder already public on GitHub, so the
+  push does not change it. The final holder is still open (Kiroween requires the entrant to
+  own the submission).
+- Hook scripts added so the committed hooks run: `scripts/check-gitignore.mjs`,
+  `scripts/hooks/guard-gitignore.mjs` (blocks a `.gitignore` edit that would hide `/.kiro`),
+  `scripts/check-i18n.ts` (en/ko parity of every localized field). The MCP server script in
+  `.kiro/settings/mcp.json` (`scripts/mcp/lineage-mcp.ts`) is not written yet.

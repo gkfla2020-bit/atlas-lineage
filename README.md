@@ -7,8 +7,11 @@ lineage graph whose year slider moves from 1998 to today. Every fact links to a 
 Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026 entry
 (Resurrection category). Version 1 covers the Daewoo Group only.
 
-**Status (2026-11-20): clickable mockup.** The product owner reviews it before deciding on
-the full build. See [docs/mockup/README.md](docs/mockup/README.md).
+**Status (2026-11-23): prototype.** Step 1 is done: a real 80×25 character-grid terminal
+(CP949 widths, 500-line scrollback, drawn on canvas) answering `HELP`, `TRACE 37`,
+`WHOIS`, `LINEAGE`, `SOURCE` and `TO 2026` from the archive data. The 2026 graph view is
+still the earlier mockup (Step 3). See [docs/DEVLOG.md](docs/DEVLOG.md) and
+[docs/mockup/README.md](docs/mockup/README.md).
 
 ## Run it locally
 
