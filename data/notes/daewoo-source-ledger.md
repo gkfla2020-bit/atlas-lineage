@@ -147,7 +147,7 @@ Winia Daewoo (2019) · Orion Electric (2005).
 
 ## Open items for the next session
 1. Hooks and steering were **not** seen to run in this Kiro Crew session: its workspace root is
-   `C:\Users\seung\.kiro\crew\workspace`, and saving `data/groups/daewoo.json` produced no hook
+   the parent folder of this repository, and saving `data/groups/daewoo.json` produced no hook
    output. Check them in a Kiro session opened at `atlas-lineage/`, and only then describe them
    in the Devpost text. The hook and MCP commands point to scripts that do not exist yet
    (`scripts/validate-data.ts`, `check-i18n.ts`, `check-gitignore.mjs`,
@@ -156,7 +156,7 @@ Winia Daewoo (2019) · Orion Electric (2005).
    with `scripts/research/fetch-articles.ts` (full texts cached in git-ignored `.cache/`).
 3. The three Yonhap stories in daewoo.json (`sed-10162736`, `sed-10444915`, `sed-10472690`)
    carry our own `wireSummary` sentence and no excerpt (decision of 2026-11-23 08:55); their
-   verbatim excerpts are in the private research folder
-   (`_internal/archive-outlet-excerpts-20261123.json`). They still wait for a person to
-   confirm Yonhap's BigKinds listing before they count as accepted sources under rule 1.
+   verbatim excerpts are in the private research folder outside this repository. They still
+   wait for a person to confirm Yonhap's BigKinds listing before they count as accepted
+   sources under rule 1.
 4. 21 gaps are listed in daewoo.json `gaps`; the search hints there are for people, not facts.

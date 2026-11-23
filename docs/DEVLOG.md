@@ -124,6 +124,11 @@ shipped without it.
 - **Repository:** `seunghow/atlas-lineage` on GitHub. The product owner adds the remote and
   pushes.
 
+## 2026-11-24: product owner statement
+
+- **Kiro Crew:** the commits in this repository were made in Kiro Crew work windows (the
+  product owner's statement, 2026-11-24).
+
 ## License text provenance
 `LICENSE` body copied from the SPDX License List data repository
 (`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched

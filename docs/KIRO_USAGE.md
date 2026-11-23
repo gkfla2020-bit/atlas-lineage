@@ -95,8 +95,12 @@ errors in code, because the code has no tests and no error log of its own.
 
 The repository has one trace. The ledger's open items say the hooks and steering were not
 seen to run in the Kiro Crew session in which that note was written, and that they should be
-checked in a Kiro session opened at the repository root. No commit message, DEVLOG line or
-other document mentions Kiro Crew, so this page says no more.
+checked in a Kiro session opened at the repository root.
+
+The product owner states that the commits in this repository were made in Kiro Crew work
+windows (`docs/DEVLOG.md`, 2026-11-24). That is the product owner's statement; the repository
+does not show how any file was written. No commit message mentions Kiro Crew, so this page
+says no more.
 
 ## 7. How decisions are logged
 

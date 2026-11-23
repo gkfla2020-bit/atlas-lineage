@@ -10,6 +10,10 @@ official record), shown in a microfilm-style viewer. It is a Kiroween 2026 entry
 
 **Submitted by Seoul Economic Daily (Organization).**
 
+**Pre-existing work:** ATLAS (https://en.sedaily.com/atlas) is Seoul Economic Daily's English
+service and existed before the contest. This repository uses only its group IDs
+(`data/verification/atlas-groups.json`) and links to its group pages, and contains no ATLAS code.
+
 **Status (2026-11-20): clickable mockup.** The product owner reviews it before deciding on
 the full build. See [docs/mockup/README.md](docs/mockup/README.md).
 
