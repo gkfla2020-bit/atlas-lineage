@@ -8,7 +8,7 @@ exports[`US companies in the terminal > GO US compares both sides from the recor
     평균 손바뀜 1.6회 · 마지막 기록까지 평균 11.9년 · 사건 법인 57 / 사업 10
   미국 · SEC EDGAR 비교군 10곳
     생존 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0
-    평균 손바뀜 0.5회 · 마지막 기록까지 평균 20.6년 · 사건 법인 30 / 사업 4
+    평균 손바뀜 0.6회 · 마지막 기록까지 평균 20.6년 · 사건 법인 30 / 사업 4
     번호 회사                       결과        손바뀜  햇수   사료
   흥한 기업
     01 Apple Inc.                   생존        0       28     3
@@ -18,9 +18,9 @@ exports[`US companies in the terminal > GO US compares both sides from the recor
     05 Walmart Inc.                 생존        0       28     3
   망한·해체 기업 (Chapter 11)
     06 Enron Corp.                  청산        1       6      5
-    07 WorldCom, Inc.               합병        1       8      4
+    07 WorldCom, Inc.               합병        2       8      6
     08 Lehman Brothers Holdings I… 청산        0       14     5
-    09 Blockbuster Inc.             청산        2       13     5
+    09 Blockbuster Inc.             청산        2       13     6
     10 Eastman Kodak Company        생존        1       27     6
   번호를 누르면 WHOIS. 결과 = 1998년 법인에 일어난 일
 ATLAS>
