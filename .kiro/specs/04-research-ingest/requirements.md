@@ -1,7 +1,9 @@
 # Requirements: 04 Research Ingest
 
 **Status:** approved by the product owner on 2026-11-23, after that day's decisions 1–5;
-amended the same day with decisions 6–7 (listed at the end).
+amended the same day with decisions 6–7 (listed at the end); amended on 2026-11-23 for the
+08:55 decision (other outlets' citations carry no excerpt; requirements 5.8, 5.9, 7.7, 12.6
+and decisions 4, 7, 8); awaiting the product owner's re-approval.
 
 ## Introduction
 On 2026-11-22 a deep-research run delivered Daewoo lineage findings as JSON Lines in an
@@ -150,14 +152,18 @@ an existing event THE SYSTEM SHALL add its verified sources to that event's `cro
 5.7 WHERE the mapping table links a row to an existing gap THE SYSTEM SHALL add only the
 search terms written in the mapping table to that gap, never claim text.
 5.8 THE SYSTEM SHALL keep a citation excerpt written to `data/groups/` within its archive
-limit: another outlet's article, title and excerpt together within 200 code points; a Seoul
-Economic Daily article or an official record, 200 code points in Korean or 30 words in
-English. Code SHALL NOT shorten an excerpt; an over-limit excerpt waits
+limit: a Seoul Economic Daily article or an official record, 200 code points in Korean or
+30 words in English. Code SHALL NOT shorten an excerpt; an over-limit excerpt waits
 (`EXCERPT_TOO_LONG_FOR_ARCHIVE`) for an editor to choose a verbatim part in the mapping
-table, which the ingest SHALL check is a substring of the verified excerpt.
+table, which the ingest SHALL check is a substring of the verified excerpt. THE SYSTEM
+SHALL NOT write an excerpt on a citation of another outlet's article (a wire story carried
+on sedaily.com counts as the wire service's); the verbatim excerpt stays in the private
+research folder.
 5.9 THE SYSTEM SHALL NOT translate another outlet's excerpt. Each citation of another outlet
-SHALL carry our own summary in English and Korean from the mapping table, shown on English
-screens with the publisher, date, original title and link (`TEXT_MISSING` until written).
+SHALL carry no excerpt and SHALL carry our own sentence in English and Korean from the
+human-checked mapping table, with the research source row id as the link to the private
+excerpt, shown on every screen with the publisher, date, original title and link
+(`TEXT_MISSING` until written). The sentence states no more than the private excerpt says.
 5.10 WHERE a written fact's supporting excerpt is longer than 125 code points THE SYSTEM SHALL
 flag it "re-open before demo" in the load report, and the demo path SHALL use it only after
 a person's re-check is recorded.
@@ -197,9 +203,10 @@ ledger's table format, and SHALL never change the hand-written sections.
 SHALL stop and report it.
 7.6 WHEN a write run completes THE SYSTEM SHALL append one line to `docs/DEVLOG.md`: date,
 counts loaded and excluded, affected IDs, report path.
-7.7 WHILE the product owner has not recorded that the rights to publish other outlets'
-excerpts in the public repository are confirmed THE SYSTEM SHALL refuse a write that adds
-another outlet's excerpt (`OUTLET_EXCERPT_RIGHTS`); such rows stay in check mode.
+7.7 THE SYSTEM SHALL write another outlet's citation without an excerpt: our sentence from
+the human-checked mapping table plus the research source row id as the link. IF a write
+would add another outlet's excerpt THEN THE SYSTEM SHALL refuse it (`OUTLET_EXCERPT_PUBLIC`).
+The BigKinds terms check is not a condition for the write (decision 8).
 
 ## Requirement 8: Load report and worklists
 8.1 THE SYSTEM SHALL print a summary in check mode and, in write mode, save the report to
@@ -264,9 +271,9 @@ outlet's confirmation never adds a loaded row or a fact (monotonicity).
 12.5 *For any* source, changing only its URL's domain (or moving it to a Naver or Daum copy)
 never changes its class; changing the writing outlet can.
 12.6 Boundaries: input excerpts of exactly 200 (news) and 300 (official) code points are
-accepted and 201 and 301 rejected; archive limits accept 200 code points (title + excerpt for
-other outlets; excerpt for Seoul Economic Daily and official records in Korean) and 30 English
-words, and reject 201 and 31.
+accepted and 201 and 301 rejected; archive limits accept 200 code points (excerpt for Seoul
+Economic Daily and official records in Korean) and 30 English words, and reject 201 and 31.
+An excerpt on another outlet's citation is always rejected.
 12.7 Check mode leaves every file unchanged, and the same input gives byte-identical output.
 
 ## Decisions (2026-11-23, product owner)
@@ -277,17 +284,22 @@ words, and reject 201 and 31.
    DART, courts and Official Gazette. Everything else: date cross-checks and search hints.
 3. **Verification:** only "일치" counts. Excerpts over 125 characters are re-opened by a person
    before demo use.
-4. **Excerpt limits:** other outlets, title and body within 200 characters, never translated;
-   Seoul Economic Daily and official records, 200 characters in Korean or 30 words in English.
-   Read here as title and excerpt together (the stricter reading); no current row differs
-   between the two readings.
+4. **Excerpt limits:** Seoul Economic Daily and official records, 200 characters in Korean
+   or 30 words in English. (The earlier 200-character limit for other outlets is superseded
+   by decision 8.)
 5. **Recount:** see "Measured input". The outlet confirmation table and the BigKinds search
    list are kept outside the repository.
 6. **Official records:** disclosures, public notices, judgments and resolutions that KRX KIND
    or a government agency publishes as required by law are accepted; press releases and
    promotional material of companies and public institutions are not (5.4). The confirmation
    table records each source; the product owner can correct it.
-7. **Other outlets' excerpts:** written only after the product owner confirms the rights for
-   the public repository; until then check mode only (7.7).
+7. **Other outlets' excerpts:** (superseded by decision 8) written only after the product
+   owner confirms the rights for the public repository.
+8. **Other outlets' citations carry no excerpt (2026-11-23 08:55, amended; awaiting
+   re-approval):** the public repository and screens show publisher, date, title, link and
+   our own sentence. The verbatim excerpt (title and excerpt within 200 characters) stays in
+   the private research folder, linked by research source row id. The BigKinds terms check
+   is no longer a condition for writing (5.8, 5.9, 7.7). Old git history keeps the excerpts
+   it already holds.
 
 A5 stays excluded until the team decides.

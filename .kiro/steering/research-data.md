@@ -42,9 +42,10 @@ article, an article by an outlet a person confirmed as listed in BigKinds, or an
 record) and a passing `verify:sources` record. Other sources that pass the gate may only
 become `crossChecks` or gap search hints.
 
-Another outlet's excerpt is never written to the repository until the product owner
-confirms the rights to publish it in the public repository. Until then such rows stay in
-check mode.
+Another outlet's excerpt is never written to the repository (decision of 2026-11-23 08:55,
+replacing the earlier rights gate). Such a citation is written without an excerpt: our own
+sentence from the human-checked mapping table, plus the research source row id as the link
+to the private excerpt. The BigKinds terms check is not a condition for writing it.
 
 ## 3. Source classes
 - Classify a source by the outlet or body that wrote it (the `publisher` field), never by
@@ -76,9 +77,9 @@ check mode.
   and 300 for official documents (`official_*`, `court`), counted in Unicode code points.
   Longer rows are rejected, not trimmed.
 - In `data/groups/` the archive limits of `journalism-grounding.md` rule 1 apply: other
-  outlets, title and excerpt together within 200 characters and never translated; Seoul
-  Economic Daily and official records, 200 characters in Korean or 30 words in English.
-  Code never shortens an excerpt to fit; an editor picks a verbatim part.
+  outlets carry no excerpt (our own sentence only; the excerpt stays in the private research
+  folder); Seoul Economic Daily and official records, 200 characters in Korean or 30 words
+  in English. Code never shortens an excerpt to fit; an editor picks a verbatim part.
 - Excerpts over 125 characters were matched by a tool's judgment. A person opens the
   original again before such a source is used in the demo.
 

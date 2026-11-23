@@ -30,23 +30,39 @@ encyclopedias, company pages and press releases, memory) is used only for date c
 claim.
 
 - A source record is: `title`, `publisher`, `publishedAt` (YYYY-MM-DD, KST), `url` (https),
-  `excerpt` (verbatim, copied from the body, within the limits below), `lang`, and `kind`
-  (`contemporary` = written at the time of the event, `retrospective` = written later).
-- Excerpt limits:
-  - Other outlets' articles: the title and the body excerpt together stay within 200
-    characters. Never translate them. English screens show our own summary together with
-    the original's publisher, date, title and link.
+  `lang`, and `kind` (`contemporary` = written at the time of the event, `retrospective` =
+  written later). A Seoul Economic Daily article or an official record also carries
+  `excerpt` (verbatim, copied from the body, within the limits below). An article by any
+  other outlet carries no `excerpt`; its citation carries our own fact sentence instead
+  (`wireSummary` in the data, in English and Korean). A wire story carried on sedaily.com
+  (`"wire"` set in the data) is the wire service's article, so it follows the other-outlet
+  rule.
+- Excerpt limits (amended 2026-11-23 08:55, replacing the 200-character other-outlet rule):
+  - Other outlets' articles: no excerpt in the public repository or on any screen. Public
+    surfaces show publisher, date, title, link and our own sentence. The verbatim excerpt
+    used for the match check (title and excerpt together within 200 characters, never
+    translated) stays only in the private research folder, linked to the public record by
+    row id (for deep-research rows, the research source row id, for example `A3-SRC-0001`).
+    Titles may appear. Old git history keeps the excerpts it already holds.
   - Seoul Economic Daily articles and official records: at most 200 characters in Korean or
     30 words in English.
   - Characters are Unicode code points. Words are separated by spaces.
-- A claim is supported only when its excerpt says it. Do not combine two articles into a
-  conclusion neither of them states.
+  - The BigKinds terms check is no longer a condition for writing an other-outlet
+    citation to the repository. Outlet listing under the rules above still decides whether
+    the outlet may support a claim.
+- A claim is supported only when the excerpt says it. For a Seoul Economic Daily article or
+  an official record that is the public excerpt; for another outlet it is the private
+  excerpt, and our sentence states no more than that excerpt does. Do not combine two
+  articles into a conclusion neither of them states.
 
 ## 2. Verify before writing
 - Open the source and confirm the title, the publication date and that the excerpt appears
   verbatim in the body. A source counts as verified only when the excerpt is found verbatim
   on the page ("일치"). A page that merely opens ("열림") is not enough, and neither is a
   researcher's own `verified_opened` flag.
+- An other-outlet citation is verified against the private copy of its excerpt (a
+  configured research path). Only the result ("일치" or not) is public: it is written to
+  `data/verification/`, never the excerpt text.
 - Excerpts longer than 125 characters were matched by a tool's judgment, not by a literal
   comparison. A person opens the original again before such a source is used in the demo.
 - `npm run verify:sources` does the check mechanically and writes

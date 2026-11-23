@@ -26,7 +26,7 @@ interface SourceArticle {
   title: string;                                 // verbatim headline
   publishedAt: string;                           // YYYY-MM-DD, KST
   url: string;                                   // https; accepted source (journalism-grounding rule 1)
-  excerpt: string;                               // verbatim; limit by source (journalism-grounding rule 1)
+  excerpt?: string;                              // verbatim; Seoul Economic Daily and official records only (journalism-grounding rule 1); never for other outlets
   // ➕ publisher, source class and our summary for other outlets: see spec 04 design
   lang: 'en' | 'ko';                             // ➕
   kind: 'contemporary' | 'retrospective';        // ➕
@@ -84,7 +84,7 @@ interface TimelineEvent {
   dateNote?: string;                             // ➕ how the date was read from the source
   type: string;                                  // breakup, big-deal, court-ruling, acquisition, …
   title: Localized;
-  summary: Localized;                            // ➕ our sentences; each backed by an excerpt
+  summary: Localized;                            // ➕ our sentences; each backed by an excerpt (private copy for other outlets)
   policyContext: Localized | null;               // localized (directive had plain text)
   affiliateIds: string[];                        // ➕
   sourceArticle: SourceArticle;
@@ -172,9 +172,12 @@ finds, self-succession is always reported, and `traceLineage` terminates within
 **Property 3 (directive PBT 3): every event is sourced.**
 *For any* generated event, the validator accepts it if and only if `sourceArticle` is an
 accepted source (journalism-grounding rule 1) with an https URL, `sourceArticle.publishedAt`
-is a valid non-empty date, and the excerpt is non-empty and within its limit (other outlets:
-title + excerpt ≤ 200 characters; Seoul Economic Daily and official records: ≤ 200
-characters in Korean or ≤ 30 words in English). Changing only the URL's domain never changes
+is a valid non-empty date, and, for a Seoul Economic Daily article or an official record, the
+excerpt is non-empty and within its limit (≤ 200 characters in Korean or ≤ 30 words in
+English). For another outlet's article the citation has no excerpt (an excerpt is an error)
+and carries our sentence in English and Korean (amended 2026-11-23 08:55; the private copy of
+the excerpt is read by `verify:sources` through a configured research path and only the
+result is written). Changing only the URL's domain never changes
 the verdict. Every event in the shipped Daewoo file passes and has a passing verification
 record.
 **Validates: Requirements 4.1–4.5**

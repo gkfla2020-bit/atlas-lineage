@@ -1,7 +1,9 @@
 # Design: 04 Research Ingest
 
 **Status:** approved by the product owner on 2026-11-23, with that day's later decisions on
-official records and other outlets' excerpts folded in.
+official records and other outlets' excerpts folded in; amended on 2026-11-23 for the 08:55
+decision (other outlets' citations carry no excerpt; the `rights` gate is removed); awaiting
+the product owner's re-approval.
 
 Requirements: `requirements.md` (approved 2026-11-23). Rules: `.kiro/steering/research-data.md`
 and `journalism-grounding.md` rule 1.
@@ -118,7 +120,9 @@ confirmation table.
    `verified_opened` is reported but never decides.
 2. Repository check: every cited URL needs a passing record in
    `data/verification/sources.json` (spec 02 `verify:sources`: title, date and verbatim
-   excerpt). Bot screens are not bypassed; such a page passes only with a person's record.
+   excerpt). For another outlet's citation the excerpt is read from the private research
+   copy through a configured path, and only the result is written, never the excerpt text.
+   Bot screens are not bypassed; such a page passes only with a person's record.
 3. Person's re-check: `data/verification/human-checks.json` holds
    `{ url, excerptSha256, checkedAt, result: "match" | "mismatch" }` and no names. It is
    required for demo use of an excerpt over 125 code points (5.10) and for pages the script
@@ -189,15 +193,16 @@ A person writes or confirms it; the ingest only reads it.
     "confirmedAt": "YYYY-MM-DD"
   }],
   "crossChecks": [{ "exchangeId": "<SRC id>", "eventId": "<archive event id>" }],
-  "gapHints": [{ "gapId": "<archive gap id>", "terms": ["<search term>"] }],
-  "rights": { "outletExcerpts": null }
+  "gapHints": [{ "gapId": "<archive gap id>", "terms": ["<search term>"] }]
 }
 ```
-- `rights.outletExcerpts`: `null` until the product owner confirms the rights to publish other
-  outlets' excerpts in the public repository; then the confirmation date (`YYYY-MM-DD`).
-  Only the date is stored, never the terms or their source (7.7).
-- `citations[].excerpt`: optional verbatim part an editor chose (5.8), checked as a substring
-  of the verified excerpt. `citations[].summary`: required for `outlet` citations (5.9).
+- There is no `rights` field: the gate of 2026-11-22 is removed (decision 7, 7.7).
+- `citations[].source`: the research source row id. For an `outlet` citation it is the link
+  to the private excerpt, and `excerpt` MUST be `null` (`OUTLET_EXCERPT_PUBLIC` otherwise).
+- `citations[].excerpt`: for Seoul Economic Daily and official sources only, an optional
+  verbatim part an editor chose (5.8), checked as a substring of the verified excerpt.
+- `citations[].summary`: required for `outlet` citations (5.9): our own sentence in English
+  and Korean, human-checked, stating no more than the private excerpt says.
 - Rows describing the same fact in two modules (for example A3R-EVT-0009 and A2R-EVT-0004)
   map to one archive record that lists both IDs.
 - Unmatched entities and events appear in the report with same-name candidates (6.2).
@@ -220,8 +225,8 @@ person confirms Yonhap's listing. This spec changes no data.
 
 ## Write mode
 Preconditions, fail closed: research dir found; verdicts found (D1); outlet registry present
-when an `outlet` citation is planned; `rights.outletExcerpts` set when an `outlet` excerpt is
-planned (`OUTLET_EXCERPT_RIGHTS`, 7.7); every planned fact confirmed in the mapping table;
+when an `outlet` citation is planned; no `outlet` citation carries an excerpt
+(`OUTLET_EXCERPT_PUBLIC`, 7.7); every planned fact confirmed in the mapping table;
 `daewoo.json` passes the validator before the run; the generated ledger block is unchanged.
 1. Build the new group object in memory. Add events, transitions, sources, citations,
    cross-checks and gap hints; never edit a record without `research` provenance.
@@ -269,7 +274,8 @@ A last task opens Kiro at `atlas-lineage/`, fires each entry once and logs the o
 - **P4 monotonicity** (12.4): removing evidence never adds a loaded row or a fact.
 - **P5 domain invariance** (12.5): the class follows the writing outlet, not the URL.
 - **P6 limit boundaries** (12.6): 200 / 201 and 300 / 301 at input; 200 / 201 code points and
-  30 / 31 words in the archive.
+  30 / 31 words in the archive for Seoul Economic Daily and official excerpts; any excerpt on
+  another outlet's citation is rejected.
 - **P7 check mode is pure and deterministic** (12.7).
 
 ## Testing
@@ -300,4 +306,6 @@ A last task opens Kiro at `atlas-lineage/`, fires each entry once and logs the o
    per row in the confirmation table; company-site copies and press releases are not. On
    2026-11-23: 9 KRX KIND filings `인정`, 9 other official sources `불인정`. No accepted
    filing has a verified excerpt yet, so the preview's 가 count is unchanged.
-7. Other outlets' excerpts are written only after `rights.outletExcerpts` is set (7.7).
+7. Other outlets' citations are written without an excerpt (amended 2026-11-23 08:55,
+   awaiting re-approval; replaces the `rights.outletExcerpts` gate): our sentence from the
+   mapping table plus the research source row id as the link to the private excerpt (7.7).

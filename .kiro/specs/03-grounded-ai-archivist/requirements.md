@@ -18,8 +18,8 @@ recorded in the archive." (en) or "아카이브에 기록되지 않은 정보입
 yet and SHALL NOT state the unverified claim.
 1.5 THE SYSTEM SHALL answer in the active language (English or Korean first; Japanese and
 Chinese later) and SHALL keep article titles and excerpts in their original language. It
-SHALL NOT translate another outlet's excerpt; an English answer cites it with our summary,
-the publisher, date, original title and link.
+SHALL NOT quote or translate another outlet's article: a citation of it carries our own
+sentence, the publisher, date, original title and link, and no excerpt.
 
 ## Requirement 2: Grounded compiler (default mode)
 2.1 THE SYSTEM SHALL compose answers from fact templates attached to events, transitions and

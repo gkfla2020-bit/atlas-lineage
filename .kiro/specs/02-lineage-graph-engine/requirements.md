@@ -42,16 +42,20 @@ under that rule: a disclosure, notice, judgment or resolution that KRX KIND or a
 agency publishes as required by law), whose URL is not `https`, or whose `publishedAt` is
 empty or not a valid `YYYY-MM-DD` date. For articles, acceptance follows the outlet that
 wrote the article, never the URL's domain.
-4.2 THE SYSTEM SHALL reject an empty excerpt and an excerpt over its limit: for another
-outlet's article, title and excerpt together over 200 characters; for a Seoul Economic Daily
-article or an official record, over 200 characters (Korean) or 30 words (English).
-Characters are Unicode code points.
+4.2 THE SYSTEM SHALL reject an empty excerpt and an excerpt over its limit for a Seoul Economic
+Daily article or an official record (over 200 characters in Korean or 30 words in English).
+For another outlet's article (a wire story carried on sedaily.com counts as the wire
+service's) THE SYSTEM SHALL treat an `excerpt` as an error, SHALL require our own sentence
+(`wireSummary`, English and Korean) instead, and SHALL NOT require a non-empty excerpt
+(decision of 2026-11-23 08:55). Characters are Unicode code points.
 4.3 THE SYSTEM SHALL require every successor and every transition to resolve to at least one
 source (directly or through its event).
 4.4 IF an affiliate has no verified successor or no membership evidence THEN THE SYSTEM SHALL
 require a matching entry in `gaps`.
 4.5 THE SYSTEM SHALL fail the test run when a cited URL has no passing record in
-`data/verification/sources.json`.
+`data/verification/sources.json`. `verify:sources` SHALL check another outlet's citation
+against the private excerpt copy through a configured research path, and SHALL write only
+the result to `data/verification/`, never the excerpt text.
 
 ## Requirement 5: Year snapshot (F2)
 **User story:** As an analyst, I want to drag a year slider, so that I see who owned each
@@ -70,9 +74,10 @@ second with a visible Pause control, and SHALL not auto-play WHILE reduced motio
 
 ## Requirement 6: Microfilm viewer (F3)
 6.1 WHEN the user opens a timeline event THE SYSTEM SHALL show the date, our localized title
-and summary, the policy or legislative context, the verbatim excerpt, the source's publisher,
-title and publication date, and a link to the original. For another outlet's article the
-English view SHALL show our summary instead of a translation of the excerpt.
+and summary, the policy or legislative context, the verbatim excerpt (Seoul Economic Daily
+and official records only), the source's publisher, title and publication date, and a link
+to the original. For another outlet's article every view SHALL show our own sentence in
+place of an excerpt, with no empty excerpt box or empty quotation.
 6.2 WHEN the source is retrospective THE SYSTEM SHALL say so and state that the
 contemporary clipping is an archive gap.
 6.3 THE SYSTEM SHALL close the viewer on Esc and return focus to the element that opened it.

@@ -1,9 +1,12 @@
 # Tasks: 04 Research Ingest
 
+**Status:** amended on 2026-11-23 for the 08:55 decision (other outlets' citations carry no
+excerpt); awaiting the product owner's re-approval.
+
 Design: `design.md` (approved 2026-11-23). Order: 1 → 5 make check mode complete; 8 can run at
 any time; 6 and 7 matter once cross-review verdicts and the mapping table exist. No task
-writes research rows to `data/` before verdicts arrive (D1 = A), or another outlet's excerpt
-before the product owner confirms the rights (7.7).
+writes research rows to `data/` before verdicts arrive (D1 = A), and no task writes another
+outlet's excerpt: such a citation carries our sentence and the research source row id (7.7).
 
 - [ ] 1. Exchange rows
   - [ ] 1.1 `lib/ingest/exchange.ts`: row types; required fields, ID format, enums, dates and
@@ -57,8 +60,8 @@ before the product owner confirms the rights (7.7).
   - [ ] 6.1 `lib/types.ts`: the optional additions in the design; `lib/archive/load.ts`
     defaults (`publisher`, `sourceClass`, `summary` read from `wireSummary`); the current
     `daewoo.json` still loads unchanged
-  - [ ] 6.2 `data/ingest/daewoo-map.json`: schema and an empty file (`rights.outletExcerpts`
-    is `null`)
+  - [ ] 6.2 `data/ingest/daewoo-map.json`: schema and an empty file (no `rights` field; an
+    `outlet` citation's `excerpt` is `null`)
   - [ ] 6.3 `lib/ingest/map.ts`: entities only through the mapping table (same-name candidates
     reported), events with date kinds, confirmed relations with continuity, conflicts kept,
     cross-checks, gap hints, provenance IDs, `TEXT_MISSING`, archive excerpt limits and
@@ -68,15 +71,14 @@ before the product owner confirms the rights (7.7).
   - _Requirements: 5.6–5.11, 6.1–6.9, 9.1–9.2, 12.1, 12.2, 12.6_
 - [ ] 7. Write mode (fail closed)
   - [ ] 7.1 Preconditions: verdicts present (`NO_VERDICTS`), registry present,
-    `rights.outletExcerpts` set for any outlet excerpt (`OUTLET_EXCERPT_RIGHTS`), facts
+    no excerpt on any outlet citation (`OUTLET_EXCERPT_PUBLIC`), facts
     confirmed in the mapping table, validator passes before and after, ledger block hash
   - [ ] 7.2 Writes: `daewoo.json`, the ledger's generated block,
     `data/verification/research-load-report.json`, one `docs/DEVLOG.md` line; each file
     written to a temporary name and renamed
   - [ ] 7.3 Tests for every refusal code, with fixtures that use made-up companies
   - [ ] 7.4 Checkpoint with the product owner: before the first `--write`, confirm that the
-    verdicts are in; before the first write that adds another outlet's excerpt, ask whether
-    the rights for the public GitHub repository are confirmed. Until then, check mode only
+    verdicts are in. Until then, check mode only
   - _Requirements: 4.6, 7.1–7.7_
 - [ ] 8. Public-file guard and hook targets
   - [ ] 8.1 `scripts/check-public-files.mjs` (`npm run check:public`), with fixture tests
