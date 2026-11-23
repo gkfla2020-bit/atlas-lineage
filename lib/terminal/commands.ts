@@ -6,6 +6,7 @@ import type { Lang, Localized } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
 import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
+import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, researchLayer, summarizeAffiliate, summarizeResearch, type CompanySummary, type Layer } from '@/lib/archive/summary';
 import { A, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
 
 const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
@@ -194,6 +195,43 @@ function sourceList(list: SourceDoc[], lang: Lang, cols: number): string[] {
   return out;
 }
 
+export function companySummary(c: Company, repo: ArchiveRepo): CompanySummary {
+  if (c.affiliate) return summarizeAffiliate(c.affiliate, repo.eventsFor(c), repo.children(c).length);
+  const r = c.roster;
+  return summarizeResearch(repo.eventsFor(c), r?.status_2026 ?? null, r?.status_sources ?? [], r?.membership_sources ?? []);
+}
+
+export const layerTag = (l: Layer, lang: Lang) => `[${L(LAYER_LABEL[l], lang)}]`;
+
+/** WHOIS·LINEAGE 맨 위 요약 두 줄. 기록에 없는 값은 '미확인'. */
+export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
+  const s = companySummary(c, repo);
+  const un = lb('unverified', lang);
+  const span = s.years === null ? un : t(lang, `${s.years}y (1998-${s.lastChangeYear})`, `${s.years}년 (1998-${s.lastChangeYear})`);
+  const nowName = s.now.name ? L(s.now.name, lang) : null;
+  const now =
+    s.now.state === 'exists'
+      ? t(lang, `entity exists${nowName ? `: ${nowName}` : ''}`, `법인 존속${nowName ? `: ${nowName}` : ''}`)
+      : s.now.state === 'gone'
+        ? t(lang, 'no entity', '법인 없음')
+        : t(lang, `entity ${un}`, `법인 ${un}`);
+  const kids = repo.children(c).length;
+  const line1 = t(
+    lang,
+    `owner changes ${s.ownerChanges} | ${span} | fate ${L(FATE_LABEL[s.fate], lang)} | sources ${s.evidenceDocs.length}`,
+    `손바뀜 ${s.ownerChanges}회 | ${span} | 결과 ${L(FATE_LABEL[s.fate], lang)} | 근거 사료 ${s.evidenceDocs.length}건`,
+  );
+  const line2 = t(
+    lang,
+    `2026 ${now} | events: entity ${s.layers.entity} · business ${s.layers.business}${kids ? ` | business carried on in ${kids} branch(es)` : ''}`,
+    `2026 ${now} | 사건: 법인 ${s.layers.entity} · 사업 ${s.layers.business}${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
+  );
+  return [
+    ...para(line1, cols, `  ${A.r(t(lang, ' SUMMARY ', ' 요약 '))} `),
+    ...para(line2, cols, '         ', A.d),
+  ];
+}
+
 // ---------------------------------------------------------------- WHOIS
 
 function candidatesOut(list: Company[], cmd: string, lang: Lang, cols: number): string[] {
@@ -220,7 +258,7 @@ export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): s
   if (!f.match && f.candidates.length > 1) return [...header(`WHOIS :: ${truncateToWidth(q, 30)}`, cols), ...candidatesOut(f.candidates, 'WHOIS', lang, cols)];
   if (!f.match) return notFound(q, repo, 'WHOIS', lang, cols);
   const c = f.match;
-  const out = [...header(`WHOIS :: ${companyName(c, lang)}`, cols)];
+  const out = [...header(`WHOIS :: ${companyName(c, lang)}`, cols), ...summaryBlock(c, repo, lang, cols)];
   const names = [c.name_ko, c.name_en].filter(Boolean).join(' / ');
   out.push(...field('1998', names, cols));
   const docs: string[] = [];
@@ -285,7 +323,7 @@ function researchLines(evs: ArchiveEvent[], pre: string, lang: Lang, cols: numbe
     const last = i === sorted.length - 1;
     const label = RESEARCH_TYPE[e.type] ? L(RESEARCH_TYPE[e.type], lang) : e.type;
     const kind = e.date_kind && e.date_kind !== 'unknown' ? `(${e.date_kind})` : '';
-    out.push(...wrapTree(`${pre}${last ? '`-- ' : '+-- '}`, `${pre}${last ? '    ' : '|   '}`, `${padEndToWidth(e.date, 10)} ${label}${kind} ${lang === 'en' && e.title.en ? e.title.en : e.title.ko}`, cols));
+    out.push(...wrapTree(`${pre}${last ? '`-- ' : '+-- '}`, `${pre}${last ? '    ' : '|   '}`, `${padEndToWidth(e.date, 10)} ${layerTag(researchLayer(e.type), lang)} ${label}${kind} ${lang === 'en' && e.title.en ? e.title.en : e.title.ko}`, cols));
     const ids = [...new Set(e.sources.map((s) => s.doc_id))].join(', ');
     const tag = verifiedLabel(e.verified, lang, true);
     out.push(...wrapTree(`${pre}${last ? '    ' : '|   '}  `, `${pre}${last ? '    ' : '|   '}  `, `[${ids}] ${tag}`, cols, e.verified ? A.d : A.hi));
@@ -305,7 +343,7 @@ function companyTree(c: Company, repo: ArchiveRepo, pre: string, lang: Lang, col
         const ev = repo.publicEvent(tr.eventId);
         const to = tr.to ? ` -> ${L(tr.to.name, lang)}` : tr.newName ? ` -> ${L(tr.newName, lang)}` : '';
         const date = (tr.dateQualifier === 'by' ? '<=' : '') + tr.date;
-        const ls = wrapTree(p, cont, `${padEndToWidth(date, 10)} ${L(TRANSITION_LABEL[tr.type], lang)}${to}`, cols);
+        const ls = wrapTree(p, cont, `${padEndToWidth(date, 10)} ${layerTag(TRANSITION_LAYER[tr.type], lang)} ${L(TRANSITION_LABEL[tr.type], lang)}${to}`, cols);
         const ids = ev ? [...new Set(ev.sources.map((s) => s.doc_id))].join(', ') : '';
         ls.push(...wrapTree(cont + '  ', cont + '  ', ev ? `[${ids}] ${verifiedLabel(ev.verified, lang, true)}` : lb('unverified', lang), cols, ev?.verified ? A.d : A.hi));
         return ls;
@@ -318,7 +356,7 @@ function companyTree(c: Company, repo: ArchiveRepo, pre: string, lang: Lang, col
     items.push({
       date: split?.date ?? '9999',
       lines: (p, cont) => [
-        ...wrapTree(p, cont, `${t(lang, 'branch', '갈래')} :: ${companyName(k, lang)}`, cols, A.b),
+        ...wrapTree(p, cont, `${layerTag('business', lang)} ${t(lang, 'branch', '갈래')} :: ${companyName(k, lang)}`, cols, A.b),
         ...companyTree(k, repo, cont, lang, cols, depth + 1),
       ],
     });
@@ -352,7 +390,7 @@ export function lineage(q: string, repo: ArchiveRepo, lang: Lang, cols: number):
     return notFound(q, repo, 'LINEAGE', lang, cols);
   }
   const c = f.match;
-  const out = [...header(`LINEAGE :: ${companyName(c, lang)}  1998 -> 2026`, cols)];
+  const out = [...header(`LINEAGE :: ${companyName(c, lang)}  1998 -> 2026`, cols), ...summaryBlock(c, repo, lang, cols)];
   out.push(`  ${A.b(companyName(c, lang))} ${A.d('(1998)')}`);
   const pub = companyTree(c, repo, '  ', lang, cols, 0);
   out.push(...pub);
@@ -368,7 +406,7 @@ export function lineage(q: string, repo: ArchiveRepo, lang: Lang, cols: number):
     for (const g of gaps) out.push(...para(`${g.id}: ${L(g.subject, lang)}`, cols, '    '));
   }
   out.push('');
-  out.push(...para(t(lang, '<= date: the source states the situation as of that date.  SOURCE <id> for evidence.', '<=날짜: 그 날짜 기준으로 확인된 상태.  근거: SOURCE <문서ID>'), cols, '  '));
+  out.push(...para(t(lang, '[ENTITY] the company itself changed (shares, merger, name, workout, liquidation). [BUSINESS] a business moved to another company (split, swap). <= date: state as of that date. SOURCE <id> for evidence.', '[법인] 회사 자체가 바뀜(지분·합병·사명·워크아웃·청산)  [사업] 사업부가 다른 회사로 옮겨 감(분할·맞교환)  <=날짜: 그 날짜 기준 상태  근거: SOURCE <문서ID>'), cols, '  '));
   return out;
 }
 

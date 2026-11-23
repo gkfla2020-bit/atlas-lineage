@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "country": "US",
+  "status": "pending-approval",
+  "status_note": {
+    "en": "Collection from SEC EDGAR (primary filings) has not been approved yet. No company is listed until its filings are opened and quoted.",
+    "ko": "SEC EDGAR(1차 공시) 수집 승인 전입니다. 공시를 열어 인용하기 전에는 회사를 싣지 않습니다."
+  },
+  "target": { "thrived": 5, "failed": 5 },
+  "companies": [],
+  "sources": []
+}

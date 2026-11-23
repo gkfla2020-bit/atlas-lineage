@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { publicRepo, run } from './helpers';
 
 describe('TRACE <count>', () => {
-  it('TRACE 37: 37 rows, basis line, unverified cells, scrolls past one screen', () => {
+  it('TRACE 37: 37 rows, basis line, unverified cells, split into [N]/[P] pages', () => {
     const r = run('TRACE 37');
     expect(r.transcript).toContain('기준: 공정위 1998-04-15 대규모기업집단 지정(04-16 게시), 대우 37개사');
     expect(r.result.text.match(/^ {2}\d{2} {3}/gm)).toHaveLength(37);
     expect(r.result.text).toContain('미확인');
-    expect(r.session.grid.scrollbackLength).toBeGreaterThan(0);
+    expect(r.result.pages).toBeGreaterThan(1);
+    expect(r.screen).toContain('[N]다음');
     expect(r.transcript).toMatchSnapshot();
   });
 

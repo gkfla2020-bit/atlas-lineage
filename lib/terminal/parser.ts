@@ -1,6 +1,7 @@
 /**
  * 명령 해석기. 입력 한 줄 → Command. 어떤 입력에도 예외를 내지 않는다.
  * 메인 명령: HELP, TRACE, WHOIS, LINEAGE, SOURCE, TO 2026.
+ * PC통신 탐색: GO <코드|번호>, 번호만 입력(번호 선택 메뉴), N/P/Q(쪽 넘기기), SPEED 2400|FAST.
  * 보조 명령(목업에서 이어 온 것): LIST, EVENT, READ, ASK, GAPS, LANG, COLOR, CRT, CLS, MODERN, BYE.
  */
 
@@ -16,6 +17,10 @@ export type Command =
   | { kind: 'LINEAGE'; q: string }
   | { kind: 'SOURCE'; docId: string }
   | { kind: 'TO'; year: number | null; raw: string }
+  | { kind: 'GO'; target: string }
+  | { kind: 'NUMBER'; n: number }
+  | { kind: 'PAGE'; dir: 'next' | 'prev' | 'quit' }
+  | { kind: 'SPEED'; fast: boolean | null }
   | { kind: 'LIST' }
   | { kind: 'EVENT'; year: number | null }
   | { kind: 'READ'; arg: string }
@@ -29,8 +34,8 @@ export type Command =
   | { kind: 'BYE' }
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
-export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'LANG', 'COLOR', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'SPEED', 'LANG', 'COLOR', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -45,6 +50,11 @@ const ALIASES: Record<string, string> = {
   CLEAR: 'CLS',
   EXIT: 'MODERN',
   QUIT: 'BYE',
+  이동: 'GO',
+  메뉴: 'MENU',
+  MENU: 'MENU',
+  TOP: 'MENU',
+  속도: 'SPEED',
 };
 
 /** 제어문자를 공백으로 바꾸고, 500자로 자르고, 앞뒤 공백을 지운다. */
@@ -73,6 +83,11 @@ function intArg(s: string): number | null {
 export function parse(line: string): Command {
   const raw = normalizeInput(line);
   if (!raw) return { kind: 'EMPTY' };
+  if (/^\d{1,4}$/.test(raw)) return { kind: 'NUMBER', n: Number(raw) };
+  if (/^[npq]$/i.test(raw) || raw === '다음' || raw === '이전') {
+    const k = raw.toLowerCase();
+    return { kind: 'PAGE', dir: k === 'n' || raw === '다음' ? 'next' : k === 'p' || raw === '이전' ? 'prev' : 'quit' };
+  }
   const [head = '', ...rest] = raw.split(/\s+/);
   const arg = rest.join(' ');
   const up = head.toUpperCase();
@@ -97,6 +112,12 @@ export function parse(line: string): Command {
       const y = rest.length === 1 ? intArg(rest[0]!) : null;
       return { kind: 'TO', year: y, raw: arg };
     }
+    case 'GO':
+      return { kind: 'GO', target: arg.toUpperCase() || 'MAIN' };
+    case 'MENU':
+      return { kind: 'GO', target: 'MAIN' };
+    case 'SPEED':
+      return { kind: 'SPEED', fast: /^f|^빠/i.test(arg) ? true : /^(2400|slow|느)/i.test(arg) ? false : null };
     case 'LIST':
       return { kind: 'LIST' };
     case 'EVENT':

@@ -1,61 +1,242 @@
 /**
- * 터미널 세션 = 80×25 그리드 + 입력 줄 편집 + 명령 기록. DOM이 없다.
- * 웹 화면(components/Terminal1998.tsx), 스냅샷 테스트, 이후 SSH/telnet이 같은 세션을 쓴다.
- * 명령은 동기로 실행되고 결과는 바로 그리드에 쓰인다. 기다리는 표시(스피너)는 없다.
+ * 터미널 세션 = 80×25 그리드 + 입력 줄 편집 + 명령 기록 + 출력 대기열 + 쪽 넘기기 + 번호 선택.
+ * DOM이 없다. 웹 화면, 스냅샷 테스트, 이후 SSH/telnet이 같은 세션을 쓴다.
+ *
+ * - 명령 해석·실행은 동기로 바로 끝난다(조회 300ms 기준). 결과 글자는 대기열에 들어간다.
+ * - 2400bps 모드: 화면이 pump()로 초당 240자(8N1 = 글자당 10비트)씩 꺼내 쓴다.
+ *   FAST 모드거나 아무 키나 누르면 남은 글자를 한 번에 쓴다. 스피너는 없다.
+ * - 한 화면(내용 23줄)을 넘는 출력은 쪽으로 나눈다. [N]다음 [P]이전 [Q]그만.
+ * - 목록을 낸 명령 뒤에는 번호만 입력해 그 항목을 실행할 수 있다.
  */
 import type { Lang } from '@/lib/types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
 import { sanitizeForGrid } from '@/lib/text/cp949';
 import { displayWidth } from '@/lib/text/width';
-import { COLS, Grid } from './grid';
-import { writeAnsi, writeLines, stripAnsi } from './ansi';
-import { banner, runCommand, type Effect } from './engine';
+import { COLS, Grid, ROWS } from './grid';
+import { AnsiWriter, isVisibleToken, stripAnsi, tokenize } from './ansi';
+import { runCommand, welcome, type Effect } from './engine';
+import { parse } from './parser';
 
 export const PROMPT = 'ATLAS> ';
-/** 입력은 프롬프트 뒤 한 줄 안에서만 편집한다(줄을 넘기면 지우는 백스페이스가 끊긴다). */
+/** 입력은 프롬프트 뒤 한 줄 안에서만 편집한다. */
 export const INPUT_MAX_WIDTH = COLS - PROMPT.length - 1;
+/** 한 쪽에 들어가는 내용 줄 수: 25줄 중 명령 줄 1, 쪽 안내 1을 뺀다. */
+export const PAGE_LINES = ROWS - 2;
+export const BPS = 2400;
+/** 8N1 직렬 전송: 글자당 10비트 */
+export const CPS = BPS / 10;
+
+/** 접속 장면. wait는 2400bps 모드에서 다음 줄 전까지 기다리는 시간(ms). */
+export const HANDSHAKE: { text: string; wait: number }[] = [
+  { text: 'ATZ', wait: 260 },
+  { text: 'OK', wait: 200 },
+  { text: 'ATDT 1998', wait: 700 },
+  { text: 'CONNECT 2400', wait: 350 },
+];
 
 export interface SessionOptions {
   lang?: Lang;
   repo?: ArchiveRepo;
   now?: () => number;
+  fast?: boolean;
 }
 
 export interface SubmitResult {
   command: string;
+  /** 번호 선택으로 실제 실행한 명령(번호가 아니면 command와 같다) */
+  ran: string;
   effects: Effect[];
-  /** 해석 + 실행 + 그리드 반영에 걸린 시간(ms) */
+  /** 해석 + 실행 + 대기열 채우기에 걸린 시간(ms). 첫 글자는 이 시간 뒤 바로 나온다. */
   ms: number;
-  /** 이번 출력의 보이는 글자(화면 읽기 프로그램용) */
+  /** 이번 출력 전체의 보이는 글자(화면 읽기 프로그램용, 쪽 나눔 전) */
   text: string;
+  pages: number;
+}
+
+interface Pager {
+  pages: string[][];
+  index: number;
 }
 
 export class TerminalSession {
   readonly grid = new Grid();
   lang: Lang;
   repo: ArchiveRepo | undefined;
+  fast: boolean;
   input = '';
   history: string[] = [];
+  menu: string[] | null = null;
+  pager: Pager | null = null;
   private histIdx = -1;
   private now: () => number;
+  private queue: string[] = [];
+  private head = 0;
+  private writer: AnsiWriter;
 
   constructor(opts: SessionOptions = {}) {
     this.lang = opts.lang ?? 'en';
     this.repo = opts.repo;
     this.now = opts.now ?? Date.now;
+    this.fast = opts.fast ?? false;
+    this.writer = new AnsiWriter(this.grid);
   }
 
+  // ---------------------------------------------------------------- 출력 대기열
+
+  /** 아직 화면에 쓰지 않은 글자가 있는가 */
+  get busy(): boolean {
+    return this.head < this.queue.length;
+  }
+
+  private enqueue(text: string): void {
+    for (const tok of tokenize(text)) this.queue.push(tok);
+  }
+
+  private enqueueLines(lines: string[]): void {
+    for (const l of lines) this.enqueue(`${l}\x1b[0m\n`);
+  }
+
+  /** 보이는 글자를 최대 n개 쓴다. 남은 것이 있으면 true. */
+  pump(n: number): boolean {
+    let left = Math.max(0, Math.floor(n));
+    while (this.head < this.queue.length) {
+      const tok = this.queue[this.head]!;
+      if (isVisibleToken(tok)) {
+        if (left === 0) break;
+        left--;
+      }
+      this.writer.feed(tok);
+      this.head++;
+    }
+    if (this.head >= this.queue.length) {
+      this.queue = [];
+      this.head = 0;
+      return false;
+    }
+    return true;
+  }
+
+  /** 남은 글자를 모두 쓴다(SKIP). */
+  flushAll(): void {
+    this.pump(Number.MAX_SAFE_INTEGER);
+  }
+
+  /** 2400bps 모드에서 남은 글자를 다 쓰는 데 걸리는 시간(ms). */
+  pendingMs(): number {
+    let n = 0;
+    for (let i = this.head; i < this.queue.length; i++) if (isVisibleToken(this.queue[i]!)) n++;
+    return (n / CPS) * 1000;
+  }
+
+  setFast(fast: boolean): void {
+    this.fast = fast;
+    if (fast) this.flushAll();
+  }
+
+  // ---------------------------------------------------------------- 화면 흐름
+
   boot(today: string): void {
-    writeLines(this.grid, banner(this.lang, COLS, today, this.repo));
+    const w = welcome(this.lang, COLS, today, this.repo);
+    this.menu = w.menu ?? null;
+    this.enqueueLines(w.lines);
     this.prompt();
+    if (this.fast) this.flushAll();
   }
 
   prompt(): void {
-    writeAnsi(this.grid, `\x1b[1m${PROMPT}\x1b[22m`);
+    this.enqueue(`\x1b[1m${PROMPT}\x1b[22m`);
   }
 
-  /** 글자를 입력 줄에 더한다. 한 줄 폭을 넘는 부분은 받지 않는다. */
+  private pagerPrompt(): void {
+    const p = this.pager!;
+    const ko = this.lang === 'ko';
+    const last = p.index === p.pages.length - 1;
+    const pos = `${p.index + 1}/${p.pages.length}`;
+    const keys = last
+      ? ko
+        ? '끝  [P]이전  [Q]닫기'
+        : 'END  [P]rev  [Q]uit'
+      : ko
+        ? '[N]다음  [P]이전  [Q]그만'
+        : '[N]ext  [P]rev  [Q]uit';
+    this.enqueue(`\x1b[7m -- ${pos}  ${keys} -- \x1b[27m`);
+  }
+
+  private showPage(i: number, erasePrompt: boolean): void {
+    const p = this.pager!;
+    p.index = Math.max(0, Math.min(p.pages.length - 1, i));
+    if (erasePrompt) {
+      this.flushAll();
+      this.grid.carriageReturn();
+      this.grid.clearToEol();
+    }
+    this.enqueueLines(p.pages[p.index]!);
+    this.pagerPrompt();
+    if (this.fast) this.flushAll();
+  }
+
+  private closePager(): void {
+    this.flushAll();
+    this.pager = null;
+    this.grid.newline();
+    this.prompt();
+    if (this.fast) this.flushAll();
+  }
+
+  private show(lines: string[]): number {
+    if (lines.length <= PAGE_LINES) {
+      this.pager = null;
+      this.enqueueLines(lines);
+      this.prompt();
+      return 1;
+    }
+    const pages: string[][] = [];
+    for (let i = 0; i < lines.length; i += PAGE_LINES) pages.push(lines.slice(i, i + PAGE_LINES));
+    this.pager = { pages, index: 0 };
+    this.showPage(0, false);
+    return pages.length;
+  }
+
+  /**
+   * 한 키 입력. 쪽 넘기기 중이면 N/P/Q/Enter/Space를 여기서 처리하고 true를 돌려준다.
+   * 그 밖의 글자는 쪽 넘기기를 닫고 새 입력 줄에 넣는다.
+   */
+  key(k: string): boolean {
+    if (this.busy) {
+      this.flushAll();
+      return true;
+    }
+    if (!this.pager) return false;
+    const p = this.pager;
+    const last = p.index === p.pages.length - 1;
+    const low = k.length === 1 ? k.toLowerCase() : k;
+    if (low === 'n' || low === ' ' || low === 'Enter' || low === 'PageDown') {
+      if (last) this.closePager();
+      else this.showPage(p.index + 1, true);
+      return true;
+    }
+    if (low === 'p' || low === 'PageUp') {
+      if (p.index > 0) this.showPage(p.index - 1, true);
+      return true;
+    }
+    if (low === 'q' || low === 'Escape') {
+      this.closePager();
+      return true;
+    }
+    if (k.length === 1) {
+      this.closePager();
+      this.type(k);
+      return true;
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------- 입력 줄
+
+  /** 글자를 입력 줄에 더한다. 아직 나오는 중인 출력이 있으면 먼저 다 쓴다. */
   type(text: string): void {
+    if (this.busy) this.flushAll();
+    if (this.pager) this.closePager();
     const clean = sanitizeForGrid(text).replace(/[\r\n\b]/g, '');
     let add = '';
     for (const ch of clean) {
@@ -68,6 +249,7 @@ export class TerminalSession {
   }
 
   backspace(): void {
+    if (this.busy) return this.flushAll();
     const chars = Array.from(this.input);
     if (!chars.length) return;
     chars.pop();
@@ -99,9 +281,14 @@ export class TerminalSession {
     this.replaceInput(h[this.histIdx]!);
   }
 
-  /** 지금 입력 줄을 실행한다. */
+  /** 지금 입력 줄을 실행한다. 결과는 대기열에 들어가고, FAST면 바로 쓰인다. */
   submit(): SubmitResult {
     const t0 = performance.now();
+    if (this.busy) this.flushAll();
+    if (this.pager) {
+      this.flushAll();
+      this.pager = null;
+    }
     const command = this.input;
     this.input = '';
     this.histIdx = -1;
@@ -110,21 +297,32 @@ export class TerminalSession {
       if (this.history.length > 100) this.history.shift();
     }
     this.grid.newline();
-    const out = runCommand(command, { lang: this.lang, cols: COLS, repo: this.repo, now: this.now });
+    const parsed = parse(command);
+    let ran = command;
+    if (parsed.kind === 'NUMBER' && this.menu && this.menu[parsed.n - 1]) ran = this.menu[parsed.n - 1]!;
+    const out = runCommand(ran, { lang: this.lang, cols: COLS, repo: this.repo, now: this.now });
     for (const e of out.effects) {
       if (e.type === 'clear') this.grid.clear();
       if (e.type === 'lang') this.lang = e.lang;
+      if (e.type === 'speed') this.fast = e.fast ?? !this.fast;
     }
-    writeLines(this.grid, out.lines);
-    this.prompt();
+    // 목록이 아닌 출력은 앞 목록을 그대로 둔다(번호 선택이 이어지게). 새 목록이 오면 바꾼다.
+    if (out.menu) this.menu = out.menu;
+    else if (parsed.kind !== 'NUMBER' && parsed.kind !== 'EMPTY' && parsed.kind !== 'PAGE') this.menu = null;
+    const pages = this.show(out.lines);
     const ms = performance.now() - t0;
-    return { command, effects: out.effects, ms, text: out.lines.map(stripAnsi).join('\n') };
+    if (this.fast) this.flushAll();
+    return { command, ran, effects: out.effects, ms, text: out.lines.map(stripAnsi).join('\n'), pages };
   }
 
-  /** 입력 + 실행(테스트·빠른 명령 버튼용). */
+  /** 입력 + 실행 + 출력 모두 쓰기(테스트·빠른 명령 버튼용). */
   run(line: string): SubmitResult {
+    if (this.busy) this.flushAll();
+    if (this.pager) this.closePager();
     this.replaceInput('');
     this.type(line);
-    return this.submit();
+    const r = this.submit();
+    this.flushAll();
+    return r;
   }
 }

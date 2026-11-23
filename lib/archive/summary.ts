@@ -1,0 +1,129 @@
+/**
+ * 회사 한 곳의 계보 요약: 손바뀜 횟수, 소요 햇수, 현재 상태, 근거 사료 건수,
+ * 그리고 사건마다 법인(껍데기)인지 사업(알맹이)인지 구분.
+ * 터미널(WHOIS·LINEAGE)과 2026 화면이 같은 함수를 쓴다. 기록에 없는 값은 null/unknown이다.
+ *
+ * 구분 규칙(유형으로 정한다. 사건마다 사람이 판단한 값이 아니다):
+ * - 법인: 회사 그 자체가 바뀜. 지분 인수·합병·사명 변경·워크아웃·부도·청산·계열 분리
+ * - 사업: 사업부·자산이 다른 회사로 옮겨 감. 분할·빅딜(사업 맞교환)·상표
+ */
+import type { Affiliate, Localized, TransitionType } from '@/lib/types';
+import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
+import type { ArchiveEvent } from './archive-types';
+import { yearOf } from '@/lib/lineage/dates';
+
+export type Layer = 'entity' | 'business';
+
+export const TRANSITION_LAYER: Record<TransitionType, Layer> = {
+  'acquired-by-group': 'entity',
+  'creditor-support': 'entity',
+  'creditor-control': 'entity',
+  workout: 'entity',
+  'workout-exit': 'entity',
+  'big-deal': 'business',
+  acquired: 'entity',
+  merged: 'entity',
+  renamed: 'entity',
+  split: 'business',
+  separated: 'entity',
+  default: 'entity',
+  liquidation: 'entity',
+};
+
+const BUSINESS_RESEARCH_TYPES = new Set(['split', 'trademark', 'asset_sale', 'business_transfer', 'spin_off']);
+export const researchLayer = (type: string): Layer => (BUSINESS_RESEARCH_TYPES.has(type) ? 'business' : 'entity');
+const OWNERSHIP_RESEARCH_TYPES = new Set(['acquisition', 'sale', 'merger']);
+
+export const LAYER_LABEL: Record<Layer, Localized> = {
+  entity: { en: 'ENTITY', ko: '법인' },
+  business: { en: 'BUSINESS', ko: '사업' },
+};
+
+/** 대우그룹 지배가 끝난 방식. 사용자 지정 4분류 + 미확인. */
+export type Fate = 'alive' | 'merged' | 'sold' | 'liquidated' | 'unknown';
+export const FATE_LABEL: Record<Fate, Localized> = {
+  alive: { en: 'survived', ko: '생존' },
+  merged: { en: 'merged', ko: '합병' },
+  sold: { en: 'sold', ko: '매각' },
+  liquidated: { en: 'liquidated', ko: '청산' },
+  unknown: { en: 'unverified', ko: '미확인' },
+};
+
+export interface CompanySummary {
+  /** 지배 주체가 바뀐 횟수(기록된 이전만, 같은 주체로의 재지원은 세지 않음) */
+  ownerChanges: number;
+  owners: string[];
+  /** 마지막으로 기록된 변화의 해. 없으면 null */
+  lastChangeYear: number | null;
+  /** 1998부터 마지막 변화까지 햇수 */
+  years: number | null;
+  fate: Fate;
+  /** 2026년 지금 법인이 있는가 */
+  now: { state: 'exists' | 'gone' | 'unknown'; name: Localized | null; asOf: string | null };
+  evidenceDocs: string[];
+  layers: Record<Layer, number>;
+}
+
+const START = 1998;
+
+function yearsFrom(last: number | null) {
+  return last === null ? null : Math.max(0, last - START);
+}
+
+export function summarizeAffiliate(a: Affiliate, extra: ArchiveEvent[] = [], childCount = 0): CompanySummary {
+  const trs = [...a.transitions].sort((x, y) => x.date.localeCompare(y.date));
+  let owner = '대우그룹';
+  const owners = [owner];
+  let changes = 0;
+  for (const t of trs) {
+    if (!OWNERSHIP_TRANSITIONS.has(t.type) || !t.to) continue;
+    const next = t.to.name.ko;
+    if (next !== owner) {
+      changes++;
+      owner = next;
+      owners.push(next);
+    }
+  }
+  const lastYear = trs.length ? yearOf(trs[trs.length - 1]!.date) : null;
+  const liquidated = trs.some((t) => t.type === 'liquidation');
+  let fate: Fate = 'unknown';
+  if (a.status === 'liquidated' || (a.status === 'split' && liquidated)) fate = 'liquidated';
+  else if (a.status === 'merged') fate = 'merged';
+  else if (a.status === 'acquired') fate = 'sold';
+  else if ((a.status === 'renamed' || a.status === 'separated') && a.successor?.current) fate = 'alive';
+  const s = a.successor;
+  const now: CompanySummary['now'] = s
+    ? { state: s.current ? 'exists' : 'unknown', name: s.name, asOf: s.asOf }
+    : liquidated
+      ? { state: 'gone', name: null, asOf: trs.find((t) => t.type === 'liquidation')?.date ?? null }
+      : { state: 'unknown', name: null, asOf: null };
+  const docs = new Set<string>();
+  for (const c of a.membershipEvidence) docs.add(c.id);
+  for (const e of s?.evidence ?? []) docs.add(e.id);
+  const layers: Record<Layer, number> = { entity: 0, business: 0 };
+  for (const t of trs) layers[TRANSITION_LAYER[t.type]]++;
+  if (childCount > 0 && !trs.some((t) => t.type === 'split')) layers.business++;
+  for (const e of extra) {
+    layers[researchLayer(e.type)]++;
+    for (const r of e.sources) docs.add(r.doc_id);
+  }
+  return { ownerChanges: changes, owners, lastChangeYear: lastYear, years: yearsFrom(lastYear), fate, now, evidenceDocs: [...docs], layers };
+}
+
+/** 공개 계보가 없는 명단 회사(비공개 리서치 사건만 있는 경우). */
+export function summarizeResearch(events: ArchiveEvent[], status2026: string | null, statusDocs: string[], memberDocs: string[]): CompanySummary {
+  const sorted = [...events].sort((x, y) => x.date.localeCompare(y.date));
+  const changes = sorted.filter((e) => OWNERSHIP_RESEARCH_TYPES.has(e.type)).length;
+  const lastYear = sorted.length ? yearOf(sorted[sorted.length - 1]!.date) : null;
+  const fate: Fate =
+    status2026 === 'active' ? 'alive' : status2026 === 'merged_away' ? 'merged' : status2026 === 'bankrupt' || status2026 === 'liquidated' ? 'liquidated' : 'unknown';
+  const docs = new Set<string>([...memberDocs, ...statusDocs]);
+  const layers: Record<Layer, number> = { entity: 0, business: 0 };
+  for (const e of sorted) {
+    layers[researchLayer(e.type)]++;
+    for (const r of e.sources) docs.add(r.doc_id);
+  }
+  const now: CompanySummary['now'] =
+    fate === 'alive' ? { state: 'exists', name: null, asOf: null } : fate === 'liquidated' || fate === 'merged' ? { state: 'gone', name: null, asOf: null } : { state: 'unknown', name: null, asOf: null };
+  return { ownerChanges: changes, owners: [], lastChangeYear: lastYear, years: yearsFrom(lastYear), fate, now, evidenceDocs: [...docs], layers };
+}

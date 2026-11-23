@@ -1,7 +1,7 @@
 /**
- * Mockup command engine. Input: one command line. Output: ANSI lines + UI effects.
- * Isomorphic (no DOM), so the later SSH/telnet adapters can reuse it (spec 01, D1).
- * Mockup scope: HELP, LIST, TRACE, EVENT, READ, ASK, GAPS, LANG, COLOR, CRT, CLS, MODERN, BYE.
+ * Command engine. Input: one command line. Output: ANSI lines, UI effects and, for lists,
+ * a numbered menu (number -> command). Isomorphic (no DOM), so web, tests and the later
+ * SSH/telnet adapters share it (spec 01, D1).
  */
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
@@ -12,7 +12,8 @@ import { yearOf } from '@/lib/lineage/dates';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { A, header, para, rule, t } from './format';
 import { parse } from './parser';
-import { help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
+import { companySummary, help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
+import { companyRef, goTarget, mainMenu } from './navigation';
 
 export { A };
 
@@ -23,7 +24,8 @@ export type Effect =
   | { type: 'color'; theme: 'amber' | 'green' }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
-  | { type: 'bye' };
+  | { type: 'bye' }
+  | { type: 'speed'; fast: boolean | null };
 
 export interface EngineContext {
   lang: Lang;
@@ -37,6 +39,8 @@ export interface EngineContext {
 export interface EngineOutput {
   lines: string[];
   effects: Effect[];
+  /** 번호 선택: menu[i]는 번호 i+1을 눌렀을 때 실행할 명령 */
+  menu?: string[];
 }
 
 const T = {
@@ -45,50 +49,22 @@ const T = {
 
 export function banner(lang: Lang, cols: number, today: string, repo: ArchiveRepo = PublicRepo): string[] {
   const roster = repo.roster();
-  const privLine = roster
-    ? t(lang, `PRIVATE ARCHIVE CONNECTED (local only): ${roster.rows.length} AFFILIATES (KFTC 1998-04-15)`, `비공개 아카이브 연결됨(로컬 전용): 계열사 ${roster.rows.length}곳 (공정위 1998-04-15)`)
-    : t(lang, 'PUBLIC DATA ONLY: company-by-company 1998 roster not connected', '공개 데이터만: 1998 회사별 명단 미연결');
   const art = [
     '    _  _____ _        _    ____  ',
     '   / \\|_   _| |      / \\  / ___| ',
     '  / _ \\ | | | |     / _ \\ \\___ \\ ',
     ' / ___ \\| | | |___ / ___ \\ ___) |',
-    '/_/   \\_\\_| |_____/_/   \\_\\____/ ',
+    '/_/   \\_\\_| |_____/_/   \\_\\____/   L I N E A G E',
   ];
+  const counts = roster
+    ? t(lang, `${roster.rows.length} AFFILIATES (KFTC 1998-04-15) · PRIVATE ARCHIVE CONNECTED (LOCAL ONLY)`, `계열사 ${roster.rows.length}곳(공정위 1998-04-15) · 비공개 아카이브 연결됨(로컬 전용)`)
+    : t(lang, `${daewoo.affiliates.length} COMPANY RECORDS · ${daewoo.events.length} EVENTS · ${daewoo.sources.length} SOURCES (PUBLIC DATA)`, `회사 기록 ${daewoo.affiliates.length}곳 · 사건 ${daewoo.events.length}건 · 사료 ${daewoo.sources.length}건 (공개 데이터)`);
   return [
     ...art.map((l) => A.hi(A.b(l))),
-    A.b('   L I N E A G E   ::   1 9 9 8   T E R M I N A L'),
-    '',
     rule(cols, '='),
-    ...para(
-      t(
-        lang,
-        'SEOUL ECONOMIC DAILY ARCHIVE BBS  ::  DAEWOO GROUP (1967-2000) AND WHERE ITS COMPANIES WENT',
-        '서울경제 아카이브 BBS  ::  대우그룹(1967-2000)과 옛 계열사들의 행방',
-      ),
-      cols,
-      ' ',
-    ),
-    ...para(
-      t(
-        lang,
-        `GUEST LOGIN OK   SYSTEM DATE ${today}   ${daewoo.sources.length} ARTICLES  ${daewoo.affiliates.length} COMPANIES  ${daewoo.events.length} EVENTS  ${daewoo.gaps.length} GAPS`,
-        `손님 접속 확인   시스템 날짜 ${today}   기사 ${daewoo.sources.length}건  기업 ${daewoo.affiliates.length}곳  사건 ${daewoo.events.length}건  미확인 ${daewoo.gaps.length}건`,
-      ),
-      cols,
-      ' ',
-      A.d,
-    ),
-    ...para(privLine, cols, ' '),
+    ...para(t(lang, `SEOUL ECONOMIC DAILY ARCHIVE BBS · DAEWOO GROUP 1967-2000 · GUEST · ${today}`, `서울경제 아카이브 BBS · 대우그룹 1967-2000 · 손님 · ${today}`), cols, ' '),
+    ...para(counts, cols, ' ', A.d),
     rule(cols, '='),
-    '',
-    ...para(
-      t(lang, 'Type HELP and press Enter.  Try:  TRACE 37   WHOIS 대우조선해양   LINEAGE 대우중공업   SOURCE sed-10099961   TO 2026',
-        'HELP 입력 후 Enter.  예:  TRACE 37   WHOIS 대우조선해양   LINEAGE 대우중공업   SOURCE sed-10099961   TO 2026'),
-      cols,
-      ' ',
-    ),
-    '',
   ];
 }
 
@@ -231,11 +207,11 @@ function gaps(lang: Lang, cols: number): string[] {
 }
 
 
-export function runCommand(line: string, ctx: EngineContext): EngineOutput {
+export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineOutput {
   const effects: Effect[] = [];
   const { lang, cols } = ctx;
   const repo = ctx.repo ?? PublicRepo;
-  const out = (lines: string[]): EngineOutput => ({ lines, effects });
+  const out = (lines: string[], menu?: string[]): EngineOutput => (menu ? { lines, effects, menu } : { lines, effects });
   try {
     const c = parse(line);
     switch (c.kind) {
@@ -243,14 +219,32 @@ export function runCommand(line: string, ctx: EngineContext): EngineOutput {
         return out([]);
       case 'HELP':
         return out(mainHelp(lang, cols));
-      case 'TRACE':
+      case 'TRACE': {
         if (c.target === 'group') return out(traceGroup(lang, cols));
-        if (c.target === 'count') return out(traceCount(c.n, c.raw, repo, lang, cols));
-        return out(traceCount(null, c.raw, repo, lang, cols));
+        const n = c.target === 'count' ? c.n : null;
+        const lines = traceCount(n, c.raw, repo, lang, cols);
+        const roster = repo.roster();
+        const rowRef = (id: string, name: string) => {
+          const m = repo.findCompany(id).match;
+          return m ? companyRef(m) : name;
+        };
+        const menu = (n === 37 || n === 41) && roster ? roster.rows.map((r) => `WHOIS ${rowRef(r.affiliate_id ?? r.id, r.name_ko)}`) : undefined;
+        if (menu) lines.push(...para(t(lang, 'Type a row number to open WHOIS for that company.', '순번을 누르면 그 회사 WHOIS'), cols, '  ', A.hi));
+        return out(lines, menu);
+      }
       case 'WHOIS':
-        return out(whois(c.q, repo, lang, cols));
-      case 'LINEAGE':
-        return out(lineage(c.q, repo, lang, cols));
+      case 'LINEAGE': {
+        const lines = c.kind === 'WHOIS' ? whois(c.q, repo, lang, cols) : lineage(c.q, repo, lang, cols);
+        const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
+        if (!f.match && f.candidates.length > 1) return out(lines, f.candidates.map((x) => `${c.kind} ${companyRef(x)}`));
+        if (!f.match) return out(lines);
+        const other = c.kind === 'WHOIS' ? 'LINEAGE' : 'WHOIS';
+        const firstDoc = c.kind === 'WHOIS' ? companySummary(f.match, repo).evidenceDocs[0] : undefined;
+        const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), 'GO MAIN'];
+        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), t(lang, 'main menu', '주메뉴')];
+        lines.push(...para(labels.map((l, i) => `${i + 1}.${l}`).join('  '), cols, '  ', A.hi));
+        return out(lines, menu);
+      }
       case 'SOURCE':
         return out(sourcePanel(c.docId, repo, lang, cols));
       case 'TO': {
@@ -258,6 +252,18 @@ export function runCommand(line: string, ctx: EngineContext): EngineOutput {
         if (r.go) effects.push({ type: 'mode', mode: 'modern', year: 2026, requestedAt: (ctx.now ?? Date.now)() });
         return out(r.lines);
       }
+      case 'GO': {
+        const g = goTarget(c.target, repo, lang, cols);
+        if ('run' in g) return depth < 2 ? runCommand(g.run, ctx, depth + 1) : out([]);
+        return out(g.lines, g.menu);
+      }
+      case 'NUMBER':
+        return out(para(t(lang, `${c.n}: no numbered list on screen. GO MAIN opens the menu.`, `${c.n}: 고를 목록이 없습니다. GO MAIN으로 주메뉴를 여세요.`), cols, ' '));
+      case 'PAGE':
+        return out(para(t(lang, 'No more pages.', '넘길 쪽이 없습니다.'), cols, ' '));
+      case 'SPEED':
+        effects.push({ type: 'speed', fast: c.fast });
+        return out([c.fast === null ? t(lang, ' SPEED: toggled', ' 속도: 전환') : c.fast ? t(lang, ' SPEED: FAST', ' 속도: 빠르게(FAST)') : ' SPEED: 2400 BPS']);
       case 'LIST':
         return out(list(lang, cols));
       case 'EVENT':
@@ -282,7 +288,7 @@ export function runCommand(line: string, ctx: EngineContext): EngineOutput {
         effects.push({ type: 'clear' });
         return out([]);
       case 'MODERN':
-        effects.push({ type: 'mode', mode: 'modern' });
+        effects.push({ type: 'mode', mode: 'modern', year: 2026, requestedAt: (ctx.now ?? Date.now)() });
         return out([t(lang, ' Switching to the 2026 view.', ' 2026 화면으로 전환합니다.')]);
       case 'BYE':
         effects.push({ type: 'bye' });
@@ -290,7 +296,7 @@ export function runCommand(line: string, ctx: EngineContext): EngineOutput {
       case 'UNKNOWN':
         return out(
           para(
-            `?${L(T.unknown, lang)}: ${truncateToWidth(c.raw, 20)}${c.suggest ? t(lang, `  Did you mean ${c.suggest}?`, `  ${c.suggest}을(를) 찾으셨나요?`) : ''}  HELP`,
+            `?${L(T.unknown, lang)}: ${truncateToWidth(c.raw, 20)}${c.suggest ? t(lang, `  Did you mean ${c.suggest}?`, `  ${c.suggest}을(를) 찾으셨나요?`) : ''}  HELP · GO MAIN`,
             cols,
             ' ',
           ),
@@ -299,4 +305,10 @@ export function runCommand(line: string, ctx: EngineContext): EngineOutput {
   } catch (err) {
     return out([` ?SYSTEM ERROR ${String((err as Error)?.message ?? err).slice(0, 40)}`]);
   }
+}
+
+/** 접속 직후 보여 줄 화면: 배너 + 주메뉴. */
+export function welcome(lang: Lang, cols: number, today: string, repo: ArchiveRepo = PublicRepo): EngineOutput {
+  const m = mainMenu(lang, cols);
+  return { lines: [...banner(lang, cols, today, repo), ...m.lines], effects: [], menu: m.menu };
 }
