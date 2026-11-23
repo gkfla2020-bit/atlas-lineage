@@ -6,6 +6,8 @@ import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
 import Dashboard2026 from './Dashboard2026';
 import Microfilm from './Microfilm';
+import MorphOverlay from './MorphOverlay';
+import type { GridSnapshot } from './Terminal1998';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
 const Terminal1998 = dynamic(() => import('./Terminal1998'), { ssr: false });
@@ -18,6 +20,7 @@ export default function App() {
   const [crt, setCrt] = useState(true);
   const [phosphor, setPhosphor] = useState<'amber' | 'green'>('amber');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
+  const [morph, setMorph] = useState<GridSnapshot | null>(null);
 
   const switchMode = useCallback(
     (m: Mode) => {
@@ -28,6 +31,17 @@ export default function App() {
       window.setTimeout(() => setSwitching(false), 760);
     },
     [mode],
+  );
+
+  /** TO 2026: 대시보드를 바로 그리고, 그 위에서 1998 글자가 노드로 모이는 막을 띄운다. */
+  const toModern = useCallback(
+    (snap?: GridSnapshot) => {
+      if (!snap || mode === 'modern') return switchMode('modern');
+      setMode('modern');
+      setShown('modern');
+      setMorph(snap);
+    },
+    [mode, switchMode],
   );
 
   useEffect(() => {
@@ -60,12 +74,13 @@ export default function App() {
             onLang={setLang}
             onCrt={setCrt}
             onPhosphor={setPhosphor}
-            onModern={() => switchMode('modern')}
+            onModern={toModern}
             onFilm={openFilm}
           />
         </div>
         {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} />}
       </main>
+      {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}
       {film && (
         <Microfilm
           eventId={film.eventId}
