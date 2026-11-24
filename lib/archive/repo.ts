@@ -4,8 +4,8 @@
  * 시작할 때 색인을 한 번 만든다. 조회는 Map 조회 또는 회사 수(≤ 100) 만큼의 선형 탐색이다.
  */
 import type { Affiliate, ArchiveGap, LineageGroup } from '@/lib/types';
-import type { ArchiveEvent, SourceDoc } from './archive-types';
-import { daewoo, publisherLabel } from './load';
+import type { ArchiveEvent, SourceDoc, VerificationRecord } from './archive-types';
+import { citationsOf, daewoo, publisherLabel } from './load';
 
 export interface Company {
   /** 공개 회사 ID */
@@ -66,52 +66,29 @@ function publicSources(g: LineageGroup): SourceDoc[] {
     published_at: s.publishedAt,
     url: s.url,
     lang: s.lang,
-    retrieved_at: s.retrieved_at ?? null,
-    retrieved_basis: s.retrieved_at ? 'source-ledger' : 'none',
-    access: 'opened',
-    access_note: null,
-    quote: s.quote ?? null,
-    quote_hash: s.quote_hash ?? null,
-    source_hash: null,
-    verified: true,
     kind: s.wire === 'yonhap' ? 'wire' : null,
   }));
 }
 
-function publicEvents(g: LineageGroup): ArchiveEvent[] {
-  return g.events.map((e) => {
-    const refs =
-      e.sources ??
-      [e.sourceArticle, ...e.additionalSources].map((s) => ({
-        doc_id: s.id,
-        url: s.url,
-        retrieved_at: s.retrieved_at ?? null,
-        quote: s.excerpt,
-        quote_hash: null,
-      }));
-    return {
-      id: e.id,
-      date: e.date,
-      date_kind: null,
-      type: e.type,
-      title: { ko: e.title.ko, en: e.title.en },
-      company_ids: e.affiliateIds,
-      sources: refs,
-      verified: e.verified ?? refs.length > 0,
-      same_as: [],
-      origin: 'public' as const,
-    };
-  });
+function publicEvents(g: LineageGroup, records: readonly VerificationRecord[]): ArchiveEvent[] {
+  return g.events.map((e) => ({
+    id: e.id,
+    date: e.date,
+    type: e.type,
+    title: { ko: e.title.ko, en: e.title.en },
+    company_ids: e.affiliateIds,
+    sources: citationsOf(e, records),
+  }));
 }
 
 export const PUBLIC_COUNT_DOC = 'sed-12499840';
 
-export function createRepo(group: LineageGroup = daewoo): ArchiveRepo {
+export function createRepo(group: LineageGroup = daewoo, records: readonly VerificationRecord[] = []): ArchiveRepo {
   const sources = new Map<string, SourceDoc>();
   for (const s of publicSources(group)) sources.set(s.doc_id, s);
   const lowerIds = new Map([...sources.keys()].map((k) => [k.toLowerCase(), k]));
 
-  const pubEvents = publicEvents(group);
+  const pubEvents = publicEvents(group, records);
   const pubEventById = new Map(pubEvents.map((e) => [e.id, e]));
   const allEvents = pubEvents;
   const cited = new Map<string, number>();
