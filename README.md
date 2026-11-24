@@ -28,7 +28,8 @@ npm run dev
 
 Open http://127.0.0.1:3998 (the dev server binds to loopback only). Node 20.9 or later.
 
-`npm run typecheck` checks the types. No automated tests exist yet.
+`npm run typecheck` checks the types. `npm test` runs the 32 tests in `tests/`, which cover the
+public-file guard; the terminal and BBS tests come with the spec 05 port.
 
 ## Folder structure
 

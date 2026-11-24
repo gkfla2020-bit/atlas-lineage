@@ -137,6 +137,37 @@ shipped without it.
   (15) at task 10.1. Also confirmed: the 2400 bps start supersedes spec 01 requirement 8 and
   the `BAUD` command; the dashboard, graph and morph go to a later spec (10). Task 0.4 ticked.
 
+## 2026-11-24: spec 05 port, step 0
+
+- **Baseline run:** at HEAD `84393e6`, 2026-11-24 08:53 to 08:55 KST, Node v22.17.1, npm
+  11.4.2, made in a separate Kiro Crew work window, not the one that wrote the tests. Nothing
+  was fixed or installed first. `npm test`: exit 0, 1 test file and 32 tests passed, 19.47 s.
+  `npm run check:public` without `ATLAS_RESEARCH_DIR`: exit 0, 84 files checked, ok (private
+  list skipped). With `ATLAS_RESEARCH_DIR` set: exit 0, 84 files checked, ok; the private
+  pattern list did not exist at that moment, so it was skipped. `npm run typecheck`: exit 0.
+  `npm run validate:data`: exit 1, `scripts/validate-data.ts` does not exist yet (expected
+  until the port).
+- **Hook observation (spec 04 requirement 11.2, the two `public-file-guard` entries only):**
+  2026-11-24 about 08:57 KST, in a Kiro Crew dashboard session whose workspace root was the
+  repository root. A throwaway `*.jsonl` file at the repository root was created and then
+  changed with the file-writing tool. PostFileCreate: did not fire, no hook output reached the
+  session. PostFileSave: did not fire, no hook output reached the session. The same command
+  run by hand (`npm run --silent check:public`) exited 1 and listed the probe file, so the
+  command works. Kiro's documentation lists the file triggers for the IDE and CLI V3, and the
+  Kiro Crew documentation says its file triggers never fire, so the entries are expected to
+  fire in the IDE or CLI, not in a Crew session. That is an inference; it has not been tried
+  there. The probe was deleted and the working tree stayed clean.
+- **Correction:** open question 14 (the teammate's consent) is awaiting confirmation, not
+  confirmed as the approval entry above says. The teammate's reply will be recorded here;
+  nothing is pushed before then.
+- **Open question 10:** answered by the product owner (2026-11-24): default accepted. The
+  dashboard, graph and morph are ported in the next spec (spec 07; spec 06 stays
+  deployment), started as soon as this spec's port is done, target 2026-11-28.
+- **Small fixes:** spec 05 `design.md` and `tasks.md` no longer call their sibling files
+  drafts; `README.md` and `docs/KIRO_USAGE.md` now say that `tests/` exists (32 tests in one
+  file, the public-file guard's); spec 04 requirement 10.1 says the check also reads file
+  contents. Task 0.5 added to spec 05 (record the teammate's consent and affiliation).
+
 ## License text provenance
 `LICENSE` body copied from the SPDX License List data repository
 (`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched

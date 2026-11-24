@@ -85,7 +85,7 @@ twice with both approaches, so the table compares different areas, not a control
 | Clickable mockup: terminal, graph, microfilm viewer, demo archivist | Conversational, outside the task list | `55b3613` and `702f80f` (2026-11-20 10:35 and 10:55); file names differ from the specs (`lib/terminal/engine.ts`, not `parser.ts` and `commands.ts`; `components/Terminal1998.tsx`, not `WebTerminal.tsx`; `lib/mock/`, not `lib/archivist/`); `docs/mockup/README.md` calls it "Not the full build" | Per `README.md` and `docs/mockup/README.md`: terminal commands, graph with year slider, viewer and demo archivist. SSH, telnet, live AI and tests are absent. |
 | Source-rule change of 2026-11-23 | Steering and specs first, then data and screens | Section 3, five commits | One rule change reached rules, specs, data, screens and the log in a fixed order. |
 | Research ingest | Spec only, through approval | `23637b5` to `0e05547` | Approved requirements, design and tasks. No code yet. |
-| Tests | Specified, not written | Designs of specs 01 to 04 list correctness properties; no `tests/` folder exists; `README.md`: "No automated tests exist yet" | Do not exist. |
+| Tests | Specified; the public-file guard's are written | Designs of specs 01 to 04 list correctness properties; `tests/` holds 32 tests of the public-file guard (run 2026-11-24, all passed); the terminal and BBS tests come with the spec 05 port | Exist for the guard only. |
 
 What the table supports: the rules and the data followed specs and steering, and the
 mockup did not follow the task lists. It does not show which approach produced fewer
@@ -114,7 +114,8 @@ requires one DEVLOG line for every load decision and every change to the first-l
 
 - All 110 spec tasks are unticked. Files that exist for spec 01 and 02 are listed in
   section 2. Spec 03 has none.
-- No automated tests. `npm run typecheck` exists; a run is not recorded.
+- `tests/` holds 32 tests of the public-file guard; `npm test` and `npm run typecheck` passed
+  on 2026-11-24 (`docs/DEVLOG.md`). The terminal and BBS tests come with the spec 05 port.
 - No hook has been seen to run, and the scripts they call are not written.
 - No SSH or telnet server and no live AI archivist (`README.md`, "Not included yet").
 - `scripts/verify-sources.ts` and `scripts/validate-data.ts` are not written, so no

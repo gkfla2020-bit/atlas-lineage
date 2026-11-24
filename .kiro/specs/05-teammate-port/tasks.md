@@ -2,7 +2,7 @@
 
 **Status:** Approved by the product owner on 2026-11-24; port not started.
 
-Design: `design.md` (draft). Order: 0 → 6 can run once the spec is approved; 7 waits for the
+Design: `design.md` (approved 2026-11-24). Order: 0 → 6 can run once the spec is approved; 7 waits for the
 answer to open question 1; 8 follows 6; 9 needs a verification run or a person; 10 needs its
 own approval; 11 comes last. No task fetches, merges or cherry-picks from the teammate
 repository, no task pushes or deploys, and no task edits the source clone.
@@ -24,6 +24,7 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
     `check:public` lacks to its private list outside the repository (never into a file here)
   - [x] 0.4 Checkpoint with the product owner: approval of this spec and answers to open
     questions 1 to 16, or acceptance of the defaults
+  - [ ] 0.5 Record the teammate's consent and affiliation (their KakaoTalk reply) in `docs/DEVLOG.md`; nothing is pushed before then
   - _Requirements: 1.1–1.4, 2.1–2.3, 4.5, 15.3_
 - [ ] 1. Text and grid layer
   - [ ] 1.1 **Port** `lib/text/cp949.ts`, `lib/terminal/grid.ts`, `ansi.ts`, `format.ts`,

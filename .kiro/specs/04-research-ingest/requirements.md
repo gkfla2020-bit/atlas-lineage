@@ -237,7 +237,10 @@ results (`*_검수*.md`); run logs and prompts (`RUN_LOG_*`, `RUN_PROMPT_*`); `*
 research guide and bundle notes (`00_설계_및_실행가이드.md`, `00_읽어주세요.md`,
 `ASIDE_명령.md`, `전달_안내.md`); the worklists (`빅카인즈_*.md`); anything under an
 `_internal/` folder; `*.jsonl` outside `tests/fixtures/`; `docs/HANDOFF_*.md`; `.env` files
-other than `.env.example`.
+other than `.env.example`. The check also reads file contents and lists each file and line that
+holds a local drive path, a home-folder path, a private `_internal/` file name or e-mail-shaped
+text, and, when `ATLAS_RESEARCH_DIR` is set, each match of the private pattern list kept outside
+the repository. It never prints the matched text.
 10.2 WHEN the agent creates or saves a matching file THE SYSTEM SHALL run the check through the
 `public-file-guard` hooks and pass the warning to the agent.
 10.3 THE SYSTEM SHALL NOT edit `.gitignore` to fix a finding and SHALL NOT hide `/.kiro`.

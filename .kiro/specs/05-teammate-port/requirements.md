@@ -473,7 +473,7 @@ Each has the recommended default; none blocks drafting. Tasks marked "needs answ
 10. **Dashboard, graph and morph** (`components/Dashboard2026.tsx`, `components/dash/`,
     `components/MorphOverlay.tsx`, `lib/graph/`, spec 01 and 02 Step 2 additions). *Default:*
     not in this spec; one later spec after 05, with spec 06 reserved for deployment.
-    Answer (2026-11-24): default accepted; the dashboard, graph and morph go to a later spec.
+    Answer (2026-11-24, product owner): default accepted. The dashboard, graph and morph are ported in the next spec (spec 07; spec 06 stays deployment), started as soon as this spec's port is done, target 2026-11-28.
 11. **MCP packages.** The SDK adds 92 packages. *Default:* accept the SDK and `zod`, pin
     exactly, and auto-approve `run_terminal_command` (read-only, public data). Alternative: a
     hand-written stdio server with no dependency.
@@ -490,7 +490,7 @@ Each has the recommended default; none blocks drafting. Tasks marked "needs answ
 14. **Teammate's consent.** Both repositories carry the MIT licence with the same holder.
     *Default:* the product owner confirms that the teammate agrees to the copies being
     committed here under this repository's licence.
-    Answer (2026-11-24): the product owner confirms the teammate's consent.
+    Answer (2026-11-24, corrected the same day): awaiting confirmation. The port proceeds with local commits; the teammate's reply (KakaoTalk) on consent and affiliation is recorded in `docs/DEVLOG.md` before anything is pushed.
 15. **`meta.editor` text.** *Default:* approve task 10: remove "with Aside review" from
     `meta.editor` and the mentions of Aside in the source ledger.
     Answer (2026-11-24): default accepted; the new `meta.editor` text is confirmed at task 10.1.
