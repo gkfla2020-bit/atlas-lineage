@@ -1,6 +1,8 @@
 /**
- * 터미널 조회용 데이터 형식. 공개 데이터(data/groups/daewoo.json)와
- * 저장소 밖 비공개 데이터(<ATLAS_PRIVATE_DIR>/data/*.json)가 같은 형식으로 들어온다.
+ * 터미널 조회용 데이터 형식. 공개 데이터(data/groups/daewoo.json)만 다룬다.
+ *
+ * Adapted in this repository (spec 05, task 2.2): only the public types stay; the private
+ * archive, roster and review types and the importer report are removed.
  *
  * 규칙(steering: journalism-grounding):
  * - 모든 사건은 sources[] 1개 이상, verified 필드를 갖는다. false는 화면에 `미확인`.
@@ -42,89 +44,16 @@ export interface SourceDoc {
   kind?: string | null;
 }
 
-/** 사람 검수 기록(비공개 폴더 reviews.json). 만든 사람이 아닌 팀원이 남긴다. */
-export type Verdict = 'approve' | 'fix' | 'reject';
-export interface Review {
-  event_id: string;
-  verdict: Verdict;
-  reviewer: string;
-  reviewed_at: string;
-  note: string | null;
-}
-
 export interface ArchiveEvent {
   id: string;
   date: string;
   date_kind: string | null;
   type: string;
   title: { ko: string; en?: string | null };
-  /** 공개 회사 ID(daewoo.json affiliates) 또는 명단 행 ID */
+  /** 공개 회사 ID(daewoo.json affiliates) */
   company_ids: string[];
   sources: SourceRef[];
   verified: boolean;
   same_as: string[];
-  origin: 'public' | 'private';
-  /** 가장 최근 검수(있을 때만). 화면에 검수 완료·수정 필요·기각으로 보인다. */
-  review?: { verdict: Verdict; reviewed_at: string };
-}
-
-export interface RosterRow {
-  /** 명단 안의 순번(1부터) */
-  order: number;
-  id: string;
-  name_ko: string;
-  name_en: string | null;
-  affiliate_id: string | null;
-  industry: string | null;
-  dissolution: string | null;
-  membership_sources: string[];
-  /** 명단 근거 출처 중 하나 이상을 열어 확인함 */
-  verified: boolean;
-  status_2026: string | null;
-  current_group_ko: string | null;
-  status_sources: string[];
-}
-
-export interface Roster {
-  basis: {
-    authority_ko: string;
-    authority_en: string;
-    designated: string;
-    posted: string;
-    count: number;
-    doc_ids: string[];
-    /** 순번이 무엇의 순서인지 */
-    order_note_ko: string;
-    order_note_en: string;
-  };
-  note41: { doc_ids: string[]; gap_id: string; text_ko: string; text_en: string };
-  rows: RosterRow[];
-}
-
-export interface ImportReport {
-  generated_at: string;
-  modules: string[];
-  excluded_modules: string[];
-  events_total: number;
-  events_verified: number;
-  events_unverified: number;
-  events_unverified_ids: string[];
-  events_excluded_low: number;
-  reviewed: number;
-  sources_total: number;
-  sources_with_quote: number;
-  quotes_rejected_over_200: number;
-  roster_rows: number;
-  roster_verified: number;
-  target: { total: number; verified: number; unverified: number };
-}
-
-/** 비공개 폴더의 JSON 네 개를 합친 것. */
-export interface PrivateArchive {
-  roster: Roster;
-  events: ArchiveEvent[];
-  sources: SourceDoc[];
-  report: ImportReport;
-  /** 사람 검수 기록. 없으면 빈 배열 */
-  reviews?: Review[];
+  origin: 'public';
 }

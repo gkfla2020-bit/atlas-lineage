@@ -9,7 +9,6 @@
  */
 import type { Affiliate, Localized, Transition, TransitionType } from '@/lib/types';
 import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
-import type { ArchiveEvent } from './archive-types';
 import type { GlobalCompany } from './global';
 import { yearOf } from '@/lib/lineage/dates';
 
@@ -30,10 +29,6 @@ export const TRANSITION_LAYER: Record<TransitionType, Layer> = {
   default: 'entity',
   liquidation: 'entity',
 };
-
-const BUSINESS_RESEARCH_TYPES = new Set(['split', 'trademark', 'asset_sale', 'business_transfer', 'spin_off']);
-export const researchLayer = (type: string): Layer => (BUSINESS_RESEARCH_TYPES.has(type) ? 'business' : 'entity');
-const OWNERSHIP_RESEARCH_TYPES = new Set(['acquisition', 'sale', 'merger']);
 
 export const LAYER_LABEL: Record<Layer, Localized> = {
   entity: { en: 'ENTITY', ko: '법인' },
@@ -85,10 +80,7 @@ export function affiliateSteps(a: Affiliate): { tr: Transition; ownerChange: boo
   });
 }
 
-/** 리서치 사건 중 손바뀜으로 세는 유형(인수·매각·합병). */
-export const isResearchOwnerChange = (type: string) => OWNERSHIP_RESEARCH_TYPES.has(type);
-
-export function summarizeAffiliate(a: Affiliate, extra: ArchiveEvent[] = [], childCount = 0): CompanySummary {
+export function summarizeAffiliate(a: Affiliate, childCount = 0): CompanySummary {
   const steps = affiliateSteps(a);
   const trs = steps.map((s) => s.tr);
   const owners = ['대우그룹', ...steps.filter((s) => s.ownerChange).map((s) => s.tr.to!.name.ko)];
@@ -112,29 +104,7 @@ export function summarizeAffiliate(a: Affiliate, extra: ArchiveEvent[] = [], chi
   const layers: Record<Layer, number> = { entity: 0, business: 0 };
   for (const t of trs) layers[TRANSITION_LAYER[t.type]]++;
   if (childCount > 0 && !trs.some((t) => t.type === 'split')) layers.business++;
-  for (const e of extra) {
-    layers[researchLayer(e.type)]++;
-    for (const r of e.sources) docs.add(r.doc_id);
-  }
   return { ownerChanges: changes, owners, lastChangeYear: lastYear, years: yearsFrom(lastYear), fate, now, evidenceDocs: [...docs], layers };
-}
-
-/** 공개 계보가 없는 명단 회사(비공개 리서치 사건만 있는 경우). */
-export function summarizeResearch(events: ArchiveEvent[], status2026: string | null, statusDocs: string[], memberDocs: string[]): CompanySummary {
-  const sorted = [...events].sort((x, y) => x.date.localeCompare(y.date));
-  const changes = sorted.filter((e) => isResearchOwnerChange(e.type)).length;
-  const lastYear = sorted.length ? yearOf(sorted[sorted.length - 1]!.date) : null;
-  const fate: Fate =
-    status2026 === 'active' ? 'alive' : status2026 === 'merged_away' ? 'merged' : status2026 === 'bankrupt' || status2026 === 'liquidated' ? 'liquidated' : 'unknown';
-  const docs = new Set<string>([...memberDocs, ...statusDocs]);
-  const layers: Record<Layer, number> = { entity: 0, business: 0 };
-  for (const e of sorted) {
-    layers[researchLayer(e.type)]++;
-    for (const r of e.sources) docs.add(r.doc_id);
-  }
-  const now: CompanySummary['now'] =
-    fate === 'alive' ? { state: 'exists', name: null, asOf: null } : fate === 'liquidated' || fate === 'merged' ? { state: 'gone', name: null, asOf: null } : { state: 'unknown', name: null, asOf: null };
-  return { ownerChanges: changes, owners: [], lastChangeYear: lastYear, years: yearsFrom(lastYear), fate, now, evidenceDocs: [...docs], layers };
 }
 
 /** 미국 비교군 회사(SEC 공시). 손바뀜은 공시가 지배권 이동을 밝힌 사건만, 햇수는 마지막 기록 사건까지. */
