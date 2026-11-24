@@ -3,13 +3,20 @@
  * columns; combining marks and zero-width characters take none. Every padding or wrapping
  * calculation in the terminal must use these helpers, never `string.length`
  * (steering: retro-ux-accessibility.md).
+ *
+ * Two rules live here. `charWidth` and everything built on it (`displayWidth`, pad, truncate,
+ * wrap) follow the Unicode ranges below, which is what xterm.js draws. `gridCharWidth` follows
+ * the CP949 rule of the 80x25 grid (lib/text/cp949.ts). They differ for characters such as
+ * U+00B7 and U+2026, which CP949 draws in two columns and xterm.js in one.
  */
+import { cp949Width } from './cp949';
 
 function isZeroWidth(cp: number): boolean {
   return (
     (cp >= 0x0300 && cp <= 0x036f) || // combining diacritics
     (cp >= 0x1160 && cp <= 0x11ff) || // Hangul Jamo medial vowels and finals (conjoining)
     (cp >= 0x200b && cp <= 0x200f) || // zero-width space, joiners, direction marks
+    cp === 0x2060 || // word joiner
     (cp >= 0x20d0 && cp <= 0x20ff) || // combining marks for symbols
     (cp >= 0xfe00 && cp <= 0xfe0f) || // variation selectors
     cp === 0xfeff
@@ -41,6 +48,20 @@ export function charWidth(ch: string): number {
   if (cp < 0x20 || (cp >= 0x7f && cp < 0xa0)) return 0; // control characters
   if (isZeroWidth(cp)) return 0;
   return isWide(cp) ? 2 : 1;
+}
+
+/**
+ * Width on the 1998 grid (CP949 rule): ASCII 1, CP949 two-byte glyph 2. A character CP949
+ * cannot encode is drawn as `?`, so it takes 1. Zero-width characters are dropped by
+ * `sanitizeForGrid` and take 0.
+ */
+export function gridCharWidth(ch: string): number {
+  const cp = ch.codePointAt(0);
+  if (cp === undefined) return 0;
+  if (cp < 0x20 || (cp >= 0x7f && cp < 0xa0)) return 0; // control characters
+  if (cp >= 0x200b && cp <= 0x200f) return 0;
+  if (cp === 0x2060 || cp === 0xfeff || (cp >= 0xfe00 && cp <= 0xfe0f)) return 0;
+  return cp949Width(ch) === 2 ? 2 : 1;
 }
 
 /** Display width of a string that contains no escape sequences. */
