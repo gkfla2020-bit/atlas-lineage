@@ -76,9 +76,11 @@ the order steering, specs, data, screens, log, approval:
 ## 4. Hooks
 
 Seven hook entries are defined in five files in `.kiro/hooks/`. None is confirmed to have
-run. The repository records no hook run, and `.kiro/specs/04-research-ingest/requirements.md`
-(requirement 11.2) says no hook is named in the submission text until it has been seen
-firing and the result is logged in `docs/DEVLOG.md`. No such log line exists.
+run. The repository records no hook run. Requirement 11.2 of
+`.kiro/specs/04-research-ingest/requirements.md` says: "Before the Devpost text names a hook,
+each hook entry in `.kiro/hooks` (seven entries in five files) SHALL be observed firing in a
+Kiro session opened at `atlas-lineage/`, with the outcome logged in `docs/DEVLOG.md`." No such
+log line exists. This page therefore lists the hooks only as defined, not as working.
 
 | File | Entry | Trigger | Command | Script in this branch | Status |
 |---|---|---|---|---|---|
@@ -178,8 +180,9 @@ not name an account for them.
 
 ### seunghow
 
-35 of the 38 commits in this branch are authored by `seunghow`, and `seunghow` is the
-committer of all 38 (checked with `git log` on the noreply addresses).
+Of the 38 commits up to `effe472`, 35 are authored by `seunghow` and 3 (the port commits) by
+`gkfla2020-bit`; `seunghow` committed all 38 (checked with `git log` on the noreply
+addresses). The handoff commits after `effe472` are authored and committed by `seunghow`.
 
 | Kind | Path | Commit | What the repository shows |
 |---|---|---|---|
@@ -193,15 +196,27 @@ committer of all 38 (checked with `git log` on the noreply addresses).
 | MCP settings | `.kiro/settings/mcp.json` | `e7b52cc` | Committed in `e7b52cc` |
 | Decisions | `docs/DEVLOG.md`, section "2026-11-23: product owner decisions" | `3b88ff1`, `1bc8737`, `31e28ae`, `0e05547` | Recorded in `docs/DEVLOG.md` in those commits; the 08:55 decision's other changes are in `346da03`, `4e42952`, `a214ae9` |
 | Decisions | `docs/DEVLOG.md`, sections "2026-11-24: product owner statement" and "spec 05 port" | `84393e6`, `6f54ac2`, `00e21b5`, `b2eb693`, `effe472` | Recorded in `docs/DEVLOG.md` in those commits |
+| Decisions | `docs/DEVLOG.md`, section "2026-11-24: handoff to the team" (priority change, review decisions, checks) | `d9d1ffa` and the commit after it | Recorded in `docs/DEVLOG.md` in `d9d1ffa`; the commit after it corrects the README and two pages and adds no decision line |
 | Data | `data/groups/daewoo.json`, `data/notes/daewoo-source-ledger.md`, `lib/lineage/dates.ts`, `lib/types.ts` | `ecc41d6` | Committed in `ecc41d6` |
 | Mockup | `components/`, `lib/terminal/engine.ts`, `lib/mock/`, `docs/mockup/` | `55b3613`, `702f80f` | Authored the commits that added them |
 | Public-file guard | `scripts/check-public-files.mjs`, `tests/check-public-files.test.ts` | `de03718` | Authored the commit that added them |
 | Port adaptations | `lib/archive/archive-types.ts`, `repo.ts`, `summary.ts`, `load.ts`; `tests/terminal/width.test.ts`; `tests/properties/citations.test.ts` | `3209492`, `9c5b7d5`, `0c446fd`, `21a1a3a`, `7b6c807` | Authored the commits that changed or added them |
-| Documents | `docs/KIRO_USAGE.md`, `README.md` | `e7cfe1b`, `91d2742`, `6f54ac2` | Authored the commits that added or changed them |
+| Documents | `docs/KIRO_USAGE.md`, `README.md`, `docs/HANDOFF.md` | `e7cfe1b`, `91d2742`, `6f54ac2`, `a454d9b` (README), `fc067a0` (KIRO_USAGE), `d9d1ffa` (HANDOFF), and the commit after it | Authored the commits that added or changed them |
 
-On the team repository's `main`, `seunghow` is the GitHub account returned as author of 4
-commits: `7ddeaab`, `421275c`, `518047c`, `01faeae`. They are the earlier versions of this
-branch's first four commits (`e7b52cc`, `ecc41d6`, `55b3613`, `702f80f`).
+On the team repository's `main`, the GitHub commits API returns `seunghow` as author and
+committer of four commits (checked on 2026-11-24 with `gh api`, and in `git log` the four share
+one author address). Paths are from `git show --stat` of each commit on `main`:
+
+| Commit on `main` | Author date | Folders and files it touched on `main` | GitHub shows |
+|---|---|---|---|
+| `7ddeaab` | 2026-11-20 | `.kiro/specs`, `.kiro/steering`, `.kiro/hooks`, `.kiro/settings`, `.gitattributes`, `.gitignore`, `LICENSE`, `docs/DEVLOG.md` (23 files) | `seunghow` as the author |
+| `421275c` | 2026-11-20 | `data/groups`, `data/notes`, `data/verification`, `lib/lineage`, `lib/sources`, `lib/text`, `lib/types.ts`, `scripts/research`, `.kiro/specs`, `docs/DEVLOG.md`, `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `vitest.config.ts`, `.gitignore`, `LICENSE` (19 files) | `seunghow` as the author |
+| `518047c` | 2026-11-20 | `app/`, `components/`, `docs/mockup/`, `lib/archive/load.ts`, `lib/mock/`, `lib/terminal/engine.ts`, `next.config.ts` (28 files) | `seunghow` as the author |
+| `01faeae` | 2026-11-20 | `app/`, `components/`, `data/groups/`, `docs/mockup/`, `lib/mock/`, `lib/terminal/`, `README.md` (25 files) | `seunghow` as the author |
+
+They are the earlier versions of this branch's first four commits (`e7b52cc`, `ecc41d6`,
+`55b3613`, `702f80f`): same subjects and same author dates (checked with `git log`), and no
+other commit on `main` has an earlier author date.
 
 ### gkfla2020-bit
 
@@ -232,9 +247,6 @@ copied from.
 
 ### Other accounts
 
-- `1282saa`: listed as a collaborator with push permission on the team repository by the
-  GitHub API (read on 2026-11-24). No commit on `main` and none in this branch. No
-  contribution is claimed.
 - Commits not linked to an account: none in this branch. On `main`, 2 commits (`68f3c80`,
   `dd4a4fb`) were committed through the GitHub web interface; the API returned
   `gkfla2020-bit` as their author.

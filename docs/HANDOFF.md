@@ -64,7 +64,7 @@ they are not re-read here).
       `layout.tsx`, `globals.css`. Note: the terminal, BBS and MCP files that exist only on
       `main` call archive functions in their old shape, which group 2 changed
       (`summarizeAffiliate(a, childCount)`, citations derived by `citationsOf`, no private or US
-      types). Taking both sides as they are will not typecheck. Either take `main`'s side of
+      types). Taking both sides as they are is expected not to typecheck (not tried). Either take `main`'s side of
       `lib/archive/` and `lib/types.ts` (which brings back the private-archive and US coupling that
       spec 05 removes), or keep this branch's side and finish spec 05 group 3 onward. The team
       decides.
@@ -89,6 +89,13 @@ they are not re-read here).
    push and is the repository owner's decision. The history of this branch holds material
    that earlier rules allowed and the current files no longer hold; the specifics are in a
    private note for the owner, not in this file.
+   Four commits on `main` carry a personal e-mail address as author: `01faeae`, `518047c`,
+   `421275c` and `7ddeaab`. The address holder confirmed on 2026-11-24 that it is their own
+   address. Whether it may be exposed is for the address holder and the team lead
+   (`gkfla2020-bit`) to decide. The other 27 commits of `main` (the 27 that the GitHub commits
+   API shows as authored by `gkfla2020-bit`, among them the merge `da71112`) carry a different
+   personal address as author; the same question applies to it. This branch holds no such
+   address: every author and committer address here is a GitHub noreply address.
 
 ## 1. What this branch is
 
@@ -97,7 +104,8 @@ they are not re-read here).
 - Every commit carries a GitHub noreply address for both author and committer. Port commits are
   authored by `gkfla2020-bit`; all other commits are authored by `seunghow`.
 - It has no common history with the team's `main` (`git merge-base` finds nothing). The first
-  commits here are rewritten copies of the four oldest commits of that `main`. How this branch
+  commits here are rewritten copies of the four oldest commits of that `main` (same subjects
+  and author dates; no other commit on `main` has an earlier author date). How this branch
   goes into `main` is the team's decision (the top of this page lists the steps the owner of
   the repository was asked to take).
 - On 2026-11-24 11:19 KST the product owner changed the plan: the spec 05 port stops after
@@ -108,8 +116,8 @@ they are not re-read here).
 
 ## 2. Commits
 
-41 commits in total: the 38 local commits that existed before this page, plus three handoff
-commits. Stages in order, with first and last SHA:
+42 commits at the pushed head: the 38 local commits up to `effe472`, plus the handoff commits
+after it (stage 9). Stages in order, with first and last SHA:
 
 | # | Stage | Commits | First .. last | What they hold |
 |---|---|---|---|---|
@@ -121,7 +129,7 @@ commits. Stages in order, with first and last SHA:
 | 6 | Port step 0 | 2 | `6f54ac2`, `00e21b5` | Baseline run, hook observation (the second landed after group 1) |
 | 7 | Port group 1: text and grid | 6 | `5f8869d` .. `b2eb693` | CP949 width, 80x25 grid, ANSI writer, parser; adapted tests and snapshots |
 | 8 | Port group 2: archive layer | 6 | `b4dd43d` .. `effe472` | Archive types, repository, summary, the derived citation view, property test P4 |
-| 9 | Handoff | 3 | the three commits after `effe472` | `README.md`; `docs/KIRO_USAGE.md`; this page, `docs/DEVLOG.md` lines and the spec 05 status lines |
+| 9 | Handoff | 4 | the handoff commits after `effe472` | `README.md` (`a454d9b`); `docs/KIRO_USAGE.md` (`fc067a0`); this page, `docs/DEVLOG.md` lines and the spec 05 status lines (`d9d1ffa`); and one commit after those that corrects the README, `docs/KIRO_USAGE.md` and this page |
 
 Port commits (authored by `gkfla2020-bit`): `5f8869d`, `463dafc`, `b4dd43d`. The adaptation and
 test commits that follow them carry this repository's identity.
@@ -165,7 +173,7 @@ specs 01 design and 03 design and tasks, 4 steering files (`multilingual-glossar
 `scripts/research/fetch-articles.ts`, `scripts/research/find-in-cache.ts`,
 `tests/terminal/cp949.test.ts`.
 
-These lists were read before this branch's three handoff commits. Those commits change
+These lists were read before this branch's handoff commits. Those commits change
 `README.md`, `docs/KIRO_USAGE.md`, `docs/DEVLOG.md`, the three spec 05 files and add
 `docs/HANDOFF.md`. `README.md` and `docs/DEVLOG.md` are already in the first list;
 `docs/HANDOFF.md` is a new file that exists only on this branch.
@@ -299,6 +307,10 @@ points and the nine-axis table exist, they are in material this repository does 
   no SSH or telnet server are fixed in task 11.2.
 - **Summary sentences.** A person compares the 15 Yonhap summary sentences in
   `data/groups/daewoo.json` with the private excerpts before the demo.
+- **MCP entry (spec 04 requirement 11.3).** If `scripts/mcp/lineage-mcp.ts` is not built by
+  2026-11-30, the `lineage-archive` entry is removed from `.kiro/settings/mcp.json` before
+  submission. The script exists only on `main` (spec 05 group 6), not on this branch. After the
+  merge the team either confirms that the server runs from the merged tree or removes the entry.
 - **`npm run validate:data`** exits 1 until group 6 adds `scripts/validate-data.ts`.
 
 ### 7.1 Hook check: steps for a teammate (not seunghow)
@@ -362,20 +374,26 @@ Rewritten history, not changed again for this push.
   `npm run check:public` passes with and without the private list.
 - No private research file, no `.env` file and no dated handoff note appears in any commit.
   Every author and committer address in this branch is a GitHub noreply address.
+- On `main`, four commits (`01faeae`, `518047c`, `421275c`, `7ddeaab`) carry a personal e-mail
+  address as author, which its holder confirmed on 2026-11-24 is their own; whether it may be
+  exposed is for the address holder and the team lead (`gkfla2020-bit`) to decide. The other 27
+  commits of `main` carry a different personal address (top block, item 6).
 
 ## 9. Checks at handoff
 
-Run on 2026-11-24 between 12:04 and 12:05 KST (Node v22.17.1, npm 11.4.2), on the final content
-of the three handoff commits. HEAD at that time was `effe472` (the 38 earlier commits); the
-`README.md` commit (`a454d9b`) and the `docs/KIRO_USAGE.md` commit (`fc067a0`) were then made,
-and the checks were repeated on the final HEAD with the same results before the push.
+Final run on the content of the pushed head, 2026-11-24 from 12:20 to 12:21 KST (Node v22.17.1,
+npm 11.4.2). It ran on a working tree that holds every file of the pushed head, taken just before
+the commit that holds this table; only this section differs. The commits before it are `effe472`
+(the 38 local commits) and the handoff commits `a454d9b`, `fc067a0` and `d9d1ffa`. The same
+checks, run on `d9d1ffa` and on the 38 commits' head, gave the same results.
 
 | Check | Result |
 |---|---|
-| `npm test` | exit 0; 7 test files, 103 tests passed (14.5 s) |
+| `npm test` | exit 0; 7 test files, 103 tests passed (16.6 s) |
 | `npm run typecheck` | exit 0 |
 | `npm run check:public`, public rules only (no private list) | exit 0; 101 files checked; "private list skipped" |
 | `npm run check:public`, with the private pattern list | exit 0; 101 files checked; 4 patterns used. This mode needs a list that is not in the repository: run by whoever holds the list. |
+| `git diff --check` | exit 0 |
 | `npm run validate:data` | exit 1, as expected: `scripts/validate-data.ts` does not exist on this branch (module not found). It arrives with spec 05 group 6, or from `main`. |
 
 Not run: `npm run build`, `npm run check:i18n` and `npm run check:gitignore` (their scripts are

@@ -15,11 +15,12 @@ service and existed before the contest. This repository uses only its group IDs
 (`data/verification/atlas-groups.json`) and links to its group pages, and contains no ATLAS code.
 
 The team's ATLAS working material from August and September 2026 (written before 2026-10-30)
-was compared with this repository on 2026-11-23 and 2026-11-24 (KST). The group data file,
-the source ledger, the data README and the development log were compared with every one of
-those files, and then all tracked text files of the repository (plus the README and this
-Kiro usage page, which were added during the check). Result: 0 strong matches and 0 weak
-matches. No URL, no article number and no English-edition article slug is shared. The files
+was compared with this repository on 2026-11-24 (KST). The group data file, the source
+ledger, the data README and the development log were compared with every one of those files,
+and then all tracked text files of the repository. While the check ran, a commit added
+`docs/KIRO_USAGE.md` and two README lines; those were compared separately with all the
+files of that material, with 0 matches. Result: 0 strong matches and 0 weak matches. No URL,
+no article number and no English-edition article slug is shared. The files
 cover other topics (a commercial-law amendment and capital-market policy, official statistics
 on circular shareholding, a few research notes on foreign investors and on other newsroom data
 services, and an audit of local folders) and name no Daewoo affiliate.
