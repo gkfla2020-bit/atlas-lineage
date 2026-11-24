@@ -99,6 +99,23 @@ export function validatePrivate(a: { events: Obj[]; sources: Obj[]; roster: Obj 
   return r;
 }
 
+/** 공시에 적힌 인원 글자('27,055', '2.1 million')를 숫자로. */
+export function headcountValue(text: string): number {
+  const m = /^([\d,.]+)( million)?$/.exec(text.trim());
+  if (!m) return NaN;
+  const n = Number(m[1]!.replace(/,/g, ''));
+  return m[2] ? Math.round(n * 1_000_000) : n;
+}
+
+/** 매출 단위. ''는 공시가 숫자를 끝까지 적은 경우('$137,634,000,000'). */
+export const REVENUE_UNIT: Record<string, number> = { '': 1, thousand: 1e3, million: 1e6, billion: 1e9 };
+
+/** 공시에 적힌 매출 글자('5,941' + 'million')를 달러 금액으로. */
+export function revenueValue(text: string, unit: string): number {
+  if (!/^[\d,]+(\.\d+)?$/.test(text.trim()) || !(unit in REVENUE_UNIT)) return NaN;
+  return Math.round(Number(text.replace(/,/g, '')) * REVENUE_UNIT[unit]!);
+}
+
 /**
  * 미국 비교 코퍼스(data/global/us-corpus.json) 검사.
  * 공통 규칙 + 회사마다 FY1998 기준 공시, 원문 해시(64자), 해체군은 Chapter 11 공시 또는 gap.
@@ -131,6 +148,33 @@ export function validateGlobal(c: Obj): { issues: Issue[]; stats: Stats & { comp
       if (e.layer !== 'entity' && e.layer !== 'business') r.issues.push({ rule: 'missing-layer', at: `${at}.${e.id}` });
       if (typeof e.owner_change !== 'boolean') r.issues.push({ rule: 'missing-owner_change', at: `${at}.${e.id}` });
     }
+    // 직원 수: 숫자는 인용 발췌에 그대로 있어야 하고, '약'이면 발췌에 approximately가, 기준일의 해도 발췌에 있어야 한다.
+    const prof = (co.profile as Obj | undefined) ?? {};
+    ((prof.employees as Obj[]) ?? []).forEach((h, j) => {
+      const hat = `${at}.profile.employees[${j}]`;
+      const doc = byId.get(String(h.doc_id));
+      const quote = String(doc?.quote ?? '');
+      if (!doc) r.issues.push({ rule: 'headcount-unknown-doc', at: hat });
+      if (!['fy1998', 'latest', 'last_annual'].includes(String(h.kind))) r.issues.push({ rule: 'headcount-bad-kind', at: hat });
+      if (typeof h.text !== 'string' || !quote.includes(h.text)) r.issues.push({ rule: 'headcount-not-in-quote', at: hat });
+      if (typeof h.n !== 'number' || h.n !== headcountValue(String(h.text))) r.issues.push({ rule: 'headcount-number-mismatch', at: hat });
+      if (h.approx === true && !/approximately|about/i.test(quote)) r.issues.push({ rule: 'headcount-approx-not-in-quote', at: hat });
+      if (!quote.includes(String(h.as_of ?? '').slice(0, 4))) r.issues.push({ rule: 'headcount-year-not-in-quote', at: hat });
+    });
+    // 매출: 숫자·단위·공시 용어·기준연도가 모두 발췌 하나 안에 있어야 한다. 반올림·단위 환산 없음.
+    ((prof.revenue as Obj[]) ?? []).forEach((v, j) => {
+      const vat = `${at}.profile.revenue[${j}]`;
+      const doc = byId.get(String(v.doc_id));
+      const quote = String(doc?.quote ?? '');
+      const unit = String(v.unit ?? '');
+      if (!doc) r.issues.push({ rule: 'revenue-unknown-doc', at: vat });
+      if (!['fy1998', 'latest', 'last_annual'].includes(String(v.kind))) r.issues.push({ rule: 'revenue-bad-kind', at: vat });
+      const unitOk = unit === '' || new RegExp(unit, 'i').test(quote);
+      if (typeof v.text !== 'string' || !quote.includes(v.text) || typeof v.term !== 'string' || !quote.includes(v.term) || !(unit in REVENUE_UNIT) || !unitOk)
+        r.issues.push({ rule: 'revenue-not-in-quote', at: vat });
+      if (typeof v.amount !== 'number' || v.amount !== revenueValue(String(v.text), unit)) r.issues.push({ rule: 'revenue-amount-mismatch', at: vat });
+      if (!quote.includes(String(v.as_of ?? '').slice(0, 4))) r.issues.push({ rule: 'revenue-year-not-in-quote', at: vat });
+    });
     const owners = evs.filter((e) => e.owner_change === true).length;
     if (co.owner_changes !== owners) r.issues.push({ rule: 'owner-count-mismatch', at });
     if (co.cohort === 'failed' && !evs.some((e) => e.type === 'chapter11') && !((co.gaps as string[]) ?? []).length) r.issues.push({ rule: 'failed-without-chapter11-or-gap', at });

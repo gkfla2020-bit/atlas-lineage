@@ -11,7 +11,9 @@ import {
   LAYER_LABEL,
   TRANSITION_LAYER,
   affiliateSteps,
+  headcountSummary,
   isResearchOwnerChange,
+  revenueSummary,
   researchLayer,
   summarizeAffiliate,
   summarizeGlobal,
@@ -20,7 +22,7 @@ import {
   type Layer,
 } from '@/lib/archive/summary';
 import type { GlobalCompany, GlobalEvent } from '@/lib/archive/global';
-import { A, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
+import { A, displayWidth, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
 
 const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
 
@@ -258,10 +260,13 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
     `2026 ${now} | events: entity ${s.layers.entity} · business ${s.layers.business}${kids ? ` | business carried on in ${kids} branch(es)` : ''}`,
     `2026 ${now} | 사건: 법인 ${s.layers.entity} · 사업 ${s.layers.business}${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
   );
-  return [
-    ...para(line1, cols, `  ${A.r(t(lang, ' SUMMARY ', ' 요약 '))} `),
-    ...para(line2, cols, '         ', A.d),
-  ];
+  // 머리표는 첫 줄에만. 둘째 줄부터와 2026 줄은 머리표 폭만큼 들여 쓴다(영어 'SUMMARY'가 길어도 맞게).
+  const tag = t(lang, ' SUMMARY ', ' 요약 ');
+  const indent = ' '.repeat(2 + displayWidth(tag) + 1);
+  const w = Math.max(12, cols - 1 - indent.length);
+  const l1 = wrapToWidth(line1, w).map((l, i) => (i === 0 ? `  ${A.r(tag)} ` : indent) + l);
+  const l2 = wrapToWidth(line2, w).map((l) => indent + A.d(l));
+  return [...l1, ...l2];
 }
 
 // ---------------------------------------------------------------- WHOIS
@@ -381,8 +386,8 @@ function flowLegend(lang: Lang, cols: number): string[] {
   return para(
     t(
       lang,
-      '[ENTITY] company changed · [BUSINESS] business moved · *owner change: control moved · untagged: source opened, not reviewed · sources per step: LINEAGE',
-      '[법인] 회사 자체 변화 · [사업] 사업이 다른 회사로 감 · *손바뀜: 지배 주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE',
+      '[ENTITY] company changed · [BUSINESS] business moved between companies · *owner change: control moved · untagged: source opened, not reviewed · sources per step: LINEAGE',
+      '[법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배 주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE',
     ),
     cols,
     '  ',
@@ -400,7 +405,18 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
   if (base) out.push(...field('', lang === 'en' && base.title.en ? base.title.en : base.title.ko, cols, LW, A.d));
   const fate = L(FATE_LABEL[g.fate], lang);
   out.push(...field('2026', g.current_name ? `${g.current_name} (${fate})` : `${fate}`, cols, LW, A.b));
-  const docs = [...new Set(g.events.flatMap((e) => e.sources.map((s) => s.doc_id)))];
+  // 회사 정보: 직원 수·매출(공시 그대로). 2026 인스펙터와 같은 글(lib/archive/summary.ts).
+  for (const [label, pl] of [
+    [t(lang, 'EMPLOYEES', '직원 수'), headcountSummary(g)],
+    [t(lang, 'REVENUE', '매출'), revenueSummary(g)],
+  ] as const) {
+    if (!pl) continue;
+    out.push(...field(label, L(pl.text, lang), cols, LW, pl.docs.length ? undefined : A.hi));
+    if (pl.docs.length) out.push(...field('', `[${pl.docs.join(', ')}]`, cols, LW, A.d));
+    for (const gp of pl.gaps) out.push(...field(t(lang, 'GAP', '빈칸'), L(gp, lang), cols, LW, A.hi));
+  }
+  // 근거 줄은 요약의 '근거 사료 N건'과 같은 목록(사건 근거 + 회사 정보 근거)
+  const docs = companySummary(c, repo).evidenceDocs;
   out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(g.events.every((e) => e.verified), lang), cols));
   out.push(...field('SEC CIK', g.cik, cols));
   out.push(...field('EDGAR', edgarUrl(g.cik), cols));
@@ -430,7 +446,7 @@ function lineageGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: La
   });
   for (const gap of g.gaps) out.push(...para(`${t(lang, 'GAP', '빈칸')}: ${gap}`, cols, '  ', A.hi));
   out.push('');
-  out.push(...para(t(lang, '[ENTITY] the 1998 company itself changed. [BUSINESS] a business moved to another company. *owner change = a quoted filing states control moved.', '[법인] 1998년 회사 자체가 바뀜  [사업] 사업이 다른 회사로 감  *손바뀜 = 인용한 공시가 지배권 이동을 밝힘'), cols, '  '));
+  out.push(...para(t(lang, '[ENTITY] the 1998 company itself changed. [BUSINESS] a business moved between companies (sold, or acquired by this company). *owner change = a quoted filing states control moved.', '[법인] 1998년 회사 자체가 바뀜  [사업] 사업이 회사 사이를 옮겨 감(매각, 또는 이 회사가 인수)  *손바뀜 = 인용한 공시가 지배권 이동을 밝힘'), cols, '  '));
   return out;
 }
 

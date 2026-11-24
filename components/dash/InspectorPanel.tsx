@@ -116,6 +116,18 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
             <p className="insp-now">
               <span>2026</span> {L(data.now, lang)} · {ko ? '사건' : 'events'} {ko ? '법인' : 'entity'} {data.summary.layers.entity} / {ko ? '사업' : 'business'} {data.summary.layers.business}
             </p>
+            {data.facts.map((f) => (
+              <p key={f.label.en} className="insp-now insp-fact">
+                <span>{L(f.label, lang)}</span> {L(f.value, lang)}
+                <span className="ev-docs">
+                  {f.docs.map((d) => (
+                    <button key={d} className="doc-chip" onClick={() => setFocusDoc(d)}>
+                      {d}
+                    </button>
+                  ))}
+                </span>
+              </p>
+            ))}
             {data.links.length > 0 && (
               <p className="insp-links">
                 {data.links.map((l) => (

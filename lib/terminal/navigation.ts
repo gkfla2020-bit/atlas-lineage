@@ -79,6 +79,10 @@ export interface SideStats {
   /** 사건 층 합계 */
   entity: number;
   business: number;
+  /** 사업 사건 중 나감(매각·분할) = business - 인수 */
+  businessOut: number;
+  /** 사업 사건 중 이 회사가 사 온 것. null = 수집하지 않음(대우) */
+  acquisitionsIn: number | null;
 }
 
 /** 한 나라 회사들의 결과 분포·평균. 모두 기록(요약 함수)으로 계산한다. */
@@ -90,6 +94,8 @@ export function sideStats(repo: ArchiveRepo, country: 'KR' | 'US', filter?: (c: 
   let yearsN = 0;
   let entity = 0;
   let business = 0;
+  let inbound = 0;
+  let inboundCollected = false;
   for (const c of list) {
     const s = companySummary(c, repo);
     fates[s.fate]++;
@@ -100,9 +106,22 @@ export function sideStats(repo: ArchiveRepo, country: 'KR' | 'US', filter?: (c: 
     }
     entity += s.layers.entity;
     business += s.layers.business;
+    if (s.acquisitionsIn !== null) {
+      inboundCollected = true;
+      inbound += s.acquisitionsIn;
+    }
   }
   const r1 = (x: number) => Math.round(x * 10) / 10;
-  return { total: list.length, fates, avgOwner: list.length ? r1(owner / list.length) : null, avgYears: yearsN ? r1(years / yearsN) : null, entity, business };
+  return {
+    total: list.length,
+    fates,
+    avgOwner: list.length ? r1(owner / list.length) : null,
+    avgYears: yearsN ? r1(years / yearsN) : null,
+    entity,
+    business,
+    businessOut: business - inbound,
+    acquisitionsIn: inboundCollected ? inbound : null,
+  };
 }
 
 /** 대우 쪽 결과 분포(하위 호환). */
@@ -121,8 +140,19 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
     ...para(
       t(
         lang,
-        `avg owner changes ${s.avgOwner ?? '-'} · avg years to last record ${s.avgYears ?? '-'} · events entity ${s.entity} / business ${s.business}`,
-        `평균 손바뀜 ${s.avgOwner ?? '-'}회 · 마지막 기록까지 평균 ${s.avgYears ?? '-'}년 · 사건 법인 ${s.entity} / 사업 ${s.business}`,
+        `avg owner changes ${s.avgOwner ?? '-'} · avg years to last record ${s.avgYears ?? '-'}`,
+        `평균 손바뀜 ${s.avgOwner ?? '-'}회 · 마지막 기록까지 평균 ${s.avgYears ?? '-'}년`,
+      ),
+      cols,
+      '    ',
+      A.d,
+    ),
+    // 사업 사건은 나감(매각·분할)과 인수(들어옴)를 나눠 센다. 대우 쪽 인수는 모으지 않아 0이 아니라 '수집 안 함'.
+    ...para(
+      t(
+        lang,
+        `events: entity ${s.entity} / business out ${s.businessOut} / acquired ${s.acquisitionsIn ?? 'not collected'}`,
+        `사건 법인 ${s.entity} / 사업 나감 ${s.businessOut} / 인수 ${s.acquisitionsIn ?? '수집 안 함'}`,
       ),
       cols,
       '    ',

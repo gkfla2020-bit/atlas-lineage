@@ -2,17 +2,46 @@ import { describe, expect, it } from 'vitest';
 import { stripAnsi } from '@/lib/terminal/ansi';
 import { displayWidth } from '@/lib/text/width';
 import { TerminalSession } from '@/lib/terminal/session';
+import { companySummary } from '@/lib/terminal/commands';
+import { sideStats } from '@/lib/terminal/navigation';
+import { INBOUND_TYPES, headcountSummary, profileDocs, revenueSummary } from '@/lib/archive/summary';
+import { inspect } from '@/lib/graph/inspector';
 import { fixtureRepo, run } from './helpers';
 
 const lines = (t: string) => stripAnsi(t).split('\n');
+const usCompanies = () => fixtureRepo.companiesIn('US');
+const ref = (c: ReturnType<typeof usCompanies>[number]) => c.global!.ticker ?? c.global!.name;
+/** WHOIS 한 줄 항목(예: '직원 수')과 그 아래 이어진 줄들 */
+function fieldBlock(text: string, label: string): string {
+  const ls = lines(text);
+  const i = ls.findIndex((l) => l.startsWith(`  ${label}`));
+  if (i < 0) return '';
+  const out = [ls[i]!];
+  for (let j = i + 1; j < ls.length && /^ {14}\S/.test(ls[j]!); j++) out.push(ls[j]!);
+  return out.join(' ').replace(/\s+/g, ' ').trim();
+}
 
 describe('US companies in the terminal', () => {
   it('WHOIS Apple: 1998 name as filed, summary, CIK, evidence', () => {
     const r = run('WHOIS Apple');
     expect(r.result.text).toContain('Apple Computer, Inc. · 미국 · 흥한 기업');
-    expect(lines(r.result.text)[1]).toMatch(/손바뀜 0회 \| 28년 \(1998-2026\) \| 결과 생존 \| 근거 사료 3건/);
+    // 근거 사료 건수는 숫자를 박아 두지 않고, 2026 인스펙터의 사료 목록 수와 같은지 본다.
+    const n = inspect(fixtureRepo, fixtureRepo.findCompany('Apple').match!.key)!.sources.length;
+    expect(lines(r.result.text)[1]).toMatch(new RegExp(`손바뀜 0회 \\| 28년 \\(1998-2026\\) \\| 결과 생존 \\| 근거 사료 ${n}건`));
     expect(r.result.text).toContain('0000320193');
     expect(r.screen).toMatchSnapshot();
+  });
+
+  it('evidence count = the inspector source list, for all 10 US companies', () => {
+    for (const c of fixtureRepo.companiesIn('US')) {
+      const docs = new Set(companySummary(c, fixtureRepo).evidenceDocs);
+      const ins = inspect(fixtureRepo, c.key)!;
+      expect(new Set(ins.sources.map((s) => s.doc_id)), c.key).toEqual(docs);
+      // 회사 정보(직원 수·매출) 근거도 들어 있다
+      for (const d of profileDocs(c.global!)) expect(docs.has(d), `${c.key} ${d}`).toBe(true);
+      const t = run(`WHOIS ${c.global!.ticker ?? c.global!.name}`).result.text;
+      expect(lines(t)[1], c.key).toContain(`근거 사료 ${docs.size}건`);
+    }
   });
 
   it('WHOIS AAPL (ticker) and WHOIS 320193 (CIK) reach the same company', () => {
@@ -79,5 +108,108 @@ describe('US companies in the terminal', () => {
   it('TRACE 37 and GO WHOIS stay Daewoo-only', () => {
     expect(run('GO WHOIS').result.text).not.toContain('Apple');
     expect(run('TRACE 37').result.text).not.toContain('Enron');
+  });
+});
+
+describe('US company facts in WHOIS (headcount, revenue, deals)', () => {
+  it('every US company: 직원 수 and 매출 lines with bracketed doc IDs, or 미확인 with a gap', () => {
+    for (const c of usCompanies()) {
+      const t = run(`WHOIS ${ref(c)}`).result.text;
+      for (const [label, pl] of [
+        ['직원 수', headcountSummary(c.global!)],
+        ['매출', revenueSummary(c.global!)],
+      ] as const) {
+        const block = fieldBlock(t, label);
+        expect(block, `${c.key} ${label}`).not.toBe('');
+        expect(pl, c.key).not.toBeNull();
+        if (pl!.docs.length) for (const d of pl!.docs) expect(block, `${c.key} ${d}`).toContain(d);
+        else expect(block, c.key).toContain('미확인');
+        if (block.includes('미확인')) expect(pl!.gaps.length, `${c.key} ${label}: 미확인 needs a gap`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('Amazon: employees approx. 2,100 -> approx. 1,576,000; Whole Foods in the flow', () => {
+    const t = run('WHOIS Amazon').result.text;
+    expect(fieldBlock(t, '직원 수')).toContain('1998-12-31 약 2,100명 -> 2025-12-31 약 1,576,000명');
+    expect(fieldBlock(t, '매출')).toContain('1998-12-31 609,996천 달러 (Net sales) -> 2025-12-31 716,924백만 달러 (Net Sales)');
+    expect(t).toMatch(/2017-08-28 +\[사업\] Whole Foods Market 인수/);
+  });
+
+  it('Walmart revenue as filed: the full figure, then billions, terms kept', () => {
+    const t = run('WHOIS Walmart', { lang: 'en' }).result.text;
+    expect(fieldBlock(t, 'REVENUE')).toContain('1999-01-31 $137,634,000,000 (net sales) -> 2026-01-31 $713.2 billion (total revenues)');
+  });
+
+  it('Blockbuster: 1998 미확인 with the reason; WorldCom: two groups joined by +', () => {
+    const b = run('WHOIS Blockbuster').result.text;
+    expect(fieldBlock(b, '직원 수')).toMatch(/^직원 수 1998 미확인 -> 2010-01-03 약 48,000명 · Chapter 11 전 마지막 연차보고서/);
+    expect(b).toContain('Blockbuster 몫이 따로 없음');
+    const w = fieldBlock(run('WHOIS WorldCom').result.text, '직원 수');
+    expect(w).toContain('약 61,800명 (WorldCom 그룹 · 정규·시간제) + 약 23,200명 (MCI 그룹 · 정규·시간제) · Chapter 11 전 마지막 연차보고서');
+  });
+
+  it('Berkshire revenue: 미확인 on both sides, with the table-header reason', () => {
+    const t = run('WHOIS Berkshire').result.text;
+    expect(fieldBlock(t, '매출')).toBe('매출 미확인');
+    expect(t).toContain('단위 머리말이 숫자와 멀어');
+  });
+
+  it('English WHOIS uses EMPLOYEES / REVENUE with the same documents', () => {
+    for (const c of usCompanies()) {
+      const en = run(`WHOIS ${ref(c)}`, { lang: 'en' }).result.text;
+      expect(fieldBlock(en, 'EMPLOYEES'), c.key).not.toBe('');
+      expect(fieldBlock(en, 'REVENUE'), c.key).not.toBe('');
+      for (const d of profileDocs(c.global!)) expect(en, `${c.key} ${d}`).toContain(d);
+    }
+  });
+
+  it('the SUMMARY / 요약 tag appears once per WHOIS (wrapped English lines did not repeat it)', () => {
+    for (const c of usCompanies()) {
+      for (const lang of ['ko', 'en'] as const) {
+        const t = run(`WHOIS ${ref(c)}`, { lang }).result.text;
+        const tag = lang === 'ko' ? ' 요약 ' : ' SUMMARY ';
+        expect(t.split(tag).length - 1, `${c.key} ${lang}`).toBe(1);
+      }
+    }
+  });
+
+  it('every WHOIS and LINEAGE line fits 80 columns, in both languages', () => {
+    for (const c of usCompanies()) {
+      for (const lang of ['ko', 'en'] as const) {
+        for (const cmd of ['WHOIS', 'LINEAGE']) {
+          for (const l of lines(run(`${cmd} ${ref(c)}`, { lang }).result.text)) expect(displayWidth(l), `${cmd} ${c.key} ${lang}: ${l}`).toBeLessThanOrEqual(80);
+        }
+      }
+    }
+  });
+
+  it('acquisitions show as [사업] in the flow and in LINEAGE with their filing IDs', () => {
+    for (const c of usCompanies()) {
+      const acq = c.global!.events.filter((e) => e.type === 'acquisition');
+      if (!acq.length) continue;
+      const w = run(`WHOIS ${ref(c)}`).result.text;
+      const lin = run(`LINEAGE ${ref(c)}`).result.text;
+      for (const e of acq) {
+        expect(w, e.id).toMatch(new RegExp(`${e.date} +\\[사업\\] `));
+        expect(lin, e.id).toMatch(new RegExp(`${e.date} +\\[사업\\] 인수`));
+        for (const s of e.sources) expect(lin.replace(/\s+/g, ''), `${e.id} ${s.doc_id}`).toContain(s.doc_id);
+      }
+    }
+  });
+
+  it('GO US splits business events into out (sale, split) and acquired (in); Korea acquisitions are not collected', () => {
+    const us = usCompanies();
+    const inbound = us.flatMap((c) => c.global!.events).filter((e) => e.layer === 'business' && INBOUND_TYPES.has(e.type)).length;
+    const business = us.flatMap((c) => c.global!.events).filter((e) => e.layer === 'business').length;
+    const s = sideStats(fixtureRepo, 'US');
+    expect(s.acquisitionsIn).toBe(inbound);
+    expect(s.businessOut).toBe(business - inbound);
+    const kr = sideStats(fixtureRepo, 'KR', (c) => c.affiliate !== null);
+    expect(kr.acquisitionsIn).toBeNull();
+    const t = run('GO US').result.text;
+    expect(t).toContain(`사업 나감 ${business - inbound} / 인수 ${inbound}`);
+    expect(t).toContain(`사업 나감 ${kr.businessOut} / 인수 수집 안 함`);
+    expect(run('GO US', { lang: 'en' }).result.text).toContain('acquired not collected');
   });
 });

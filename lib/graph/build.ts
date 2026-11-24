@@ -10,7 +10,7 @@
 import type { Localized, Transition } from '@/lib/types';
 import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
-import { FATE_LABEL, TRANSITION_LAYER, type Fate, type Layer } from '@/lib/archive/summary';
+import { FATE_LABEL, INBOUND_TYPES, TRANSITION_LAYER, type Fate, type Layer } from '@/lib/archive/summary';
 import type { GlobalEvent } from '@/lib/archive/global';
 import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
 import { yearOf } from '@/lib/lineage/dates';
@@ -85,6 +85,7 @@ const US_TYPE: Record<string, Localized> = {
   plan_effective: { en: 'plan effective', ko: '계획 발효' },
   split_off: { en: 'split-off', ko: '분리 독립' },
   liquidation: { en: 'winding up', ko: '청산 진행' },
+  acquisition: { en: 'acquired', ko: '인수' },
 };
 
 class Builder {
@@ -336,7 +337,8 @@ function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter:
           const t = b.node({
             id: `b:${c.key}:${e.id}`,
             kind: 'branch',
-            label: { en: e.counterparty ?? label.en, ko: e.counterparty ?? label.ko },
+            // 옮겨 간 사업 이름이 있으면 그것, 없으면 상대 회사(매각·인수 상대)
+            label: { en: e.subject ?? e.counterparty ?? label.en, ko: e.subject ?? e.counterparty ?? label.ko },
             country: 'US',
             companyKey: c.key,
             lane,
@@ -344,7 +346,10 @@ function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter:
             y: y + LANE_H * 0.42,
             year: yr,
           });
-          b.edge({ id: edgeId(cur.id, t.id), source: cur.id, target: t.id, type: e.type, layer: 'business', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key });
+          // 매각·분할은 회사 -> 갈래(사업이 나감), 이 회사가 한 인수는 갈래 -> 회사(사업이 들어옴)
+          const inbound = INBOUND_TYPES.has(e.type);
+          const [from, to] = inbound ? [t.id, cur.id] : [cur.id, t.id];
+          b.edge({ id: edgeId(from, to), source: from, target: to, type: e.type, layer: 'business', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key });
           continue;
         }
         const isLast = e === lastEntity;
@@ -423,6 +428,14 @@ export function pathFor(g: Graph, nodeId: string): { nodes: Set<string>; edges: 
   };
   walk(nodeId, inc, (e) => e.source, true);
   walk(nodeId, out, (e) => e.target, false);
+  // 회사 줄로 들어오는 인수 갈래도 함께 켠다(엣지 방향이 반대라 위 두 걸음으로는 닿지 않는다).
+  for (const n of [...nodes]) {
+    for (const e of inc.get(n) ?? []) {
+      if (e.layer !== 'business' || !INBOUND_TYPES.has(e.type) || edges.has(e.id)) continue;
+      edges.add(e.id);
+      nodes.add(e.source);
+    }
+  }
   return { nodes, edges };
 }
 

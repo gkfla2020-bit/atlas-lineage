@@ -116,7 +116,7 @@ exports[`WHOIS > English alias finds the same company 1`] = `
 "ATLAS> WHOIS DSME
  WHOIS :: Daewoo Shipbuilding & Marine Engineering (DSME)
    SUMMARY  owner changes 2 | 25y (1998-2023) | fate sold | sources 3
-         2026 entity exists: Hanwha Ocean | events: entity 4 · business 1
+            2026 entity exists: Hanwha Ocean | events: entity 4 · business 1
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        Hanwha Ocean / Hanwha Group
   AS OF       current (2026-10-05)
@@ -132,9 +132,9 @@ exports[`WHOIS > English alias finds the same company 1`] = `
   2015         [ENTITY] KDB support -> Korea Development Bank (KDB)
   2023-05-23   [ENTITY] Acquired -> Hanwha Group *owner change
   2026         Hanwha Ocean / Hanwha Group · current (2026-10-05)
-  [ENTITY] company changed · [BUSINESS] business moved · *owner change:
-  control moved · untagged: source opened, not reviewed · sources per step:
-  LINEAGE
+  [ENTITY] company changed · [BUSINESS] business moved between companies ·
+  *owner change: control moved · untagged: source opened, not reviewed ·
+  sources per step: LINEAGE
   1.lineage 2.first source 3.main menu
 ATLAS>
 "
@@ -215,8 +215,8 @@ exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence 
   2015         [법인] 산업은행 지원 -> 산업은행
   2023-05-23   [법인] 인수 -> 한화그룹 *손바뀜
   2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)
-  [법인] 회사 자체 변화 · [사업] 사업이 다른 회사로 감 · *손바뀜: 지배 주체
-  변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
+  [법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배
+  주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
   1.계보 보기 2.첫 근거 사료 3.주메뉴
 ATLAS>
 
@@ -243,8 +243,8 @@ exports[`WHOIS year-by-year flow > 대우조선해양: company info, then one li
   2015         [법인] 산업은행 지원 -> 산업은행
   2023-05-23   [법인] 인수 -> 한화그룹 *손바뀜
   2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)
-  [법인] 회사 자체 변화 · [사업] 사업이 다른 회사로 감 · *손바뀜: 지배 주체
-  변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
+  [법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배
+  주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
   1.계보 보기 2.첫 근거 사료 3.주메뉴
 ATLAS>
 

@@ -18,6 +18,44 @@ export interface GlobalEvent extends ArchiveEvent {
   note?: string;
   /** 상대 회사(인수·합병·매각 상대). 인용한 공시에 이름이 있는 것만 */
   counterparty?: string;
+  /** 옮겨 간 사업 이름(매각 상대가 공시에 없을 때 등). 인용한 공시에 이름이 있는 것만 */
+  subject?: string;
+}
+
+/** 공시에 적힌 직원 수. text는 발췌 그대로('27,055', '2.1 million'), n은 그 숫자. */
+export interface GlobalHeadcount {
+  /** fy1998 = 1998 기준 연차보고서, latest = 최근 연차보고서, last_annual = Chapter 11 전 마지막 연차보고서 */
+  kind: 'fy1998' | 'latest' | 'last_annual';
+  as_of: string;
+  n: number;
+  text: string;
+  approx: boolean;
+  /** 집계 범위(정규직·상근 환산·사업 그룹 등) */
+  note?: Localized;
+  doc_id: string;
+}
+
+/** 공시에 적힌 매출. text·unit·term은 발췌 그대로, amount는 달러 금액(text × unit). */
+export interface GlobalRevenue {
+  kind: 'fy1998' | 'latest' | 'last_annual';
+  /** 회계연도 끝 */
+  as_of: string;
+  amount: number;
+  text: string;
+  /** '' = 공시가 숫자를 끝까지 적음 */
+  unit: '' | 'thousand' | 'million' | 'billion';
+  /** 공시 용어 그대로(Net sales, Revenues, Operating Revenues ...). 회사끼리 뜻이 조금씩 달라 묶지 않는다 */
+  term: string;
+  approx: boolean;
+  note?: Localized;
+  doc_id: string;
+}
+
+export interface GlobalProfile {
+  employees: GlobalHeadcount[];
+  revenue?: GlobalRevenue[];
+  /** 공시에서 찾지 못한 항목(사람이 읽는 말). field = 어느 줄의 빈칸인지 */
+  gaps?: (Localized & { field: 'employees' | 'revenue' })[];
 }
 
 export interface GlobalSource extends SourceDoc {
@@ -46,6 +84,8 @@ export interface GlobalCompany {
   /** 근거가 없어 비워 둔 항목(사람이 읽는 말) */
   gaps: string[];
   notes: string[];
+  /** 회사 정보(직원 수 등). 값마다 인용한 공시가 있다 */
+  profile?: GlobalProfile;
 }
 
 export interface GlobalCorpus {

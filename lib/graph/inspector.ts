@@ -5,7 +5,7 @@
 import type { Lang, Localized } from '@/lib/types';
 import type { SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
-import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, researchLayer, type CompanySummary, type Layer } from '@/lib/archive/summary';
+import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, headcountSummary, researchLayer, revenueSummary, type CompanySummary, type Layer } from '@/lib/archive/summary';
 import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
 import { companySummary } from '@/lib/terminal/commands';
 
@@ -37,6 +37,8 @@ export interface Inspection {
   events: InspectorEvent[];
   sources: SourceDoc[];
   gaps: string[];
+  /** 회사 정보 한 줄씩(직원 수 등). 터미널 WHOIS와 같은 글 */
+  facts: { label: Localized; value: Localized; docs: string[] }[];
   links: { label: string; url: string }[];
 }
 
@@ -51,6 +53,7 @@ const US_TYPE: Record<string, Localized> = {
   plan_effective: { en: 'plan effective', ko: '계획 발효' },
   split_off: { en: 'split-off', ko: '분리 독립' },
   liquidation: { en: 'winding up', ko: '청산 진행' },
+  acquisition: { en: 'acquired', ko: '인수' },
 };
 
 export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
@@ -59,6 +62,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
   const summary = companySummary(c, repo);
   const events: InspectorEvent[] = [];
   const gaps: string[] = [];
+  const facts: Inspection['facts'] = [];
   const links: Inspection['links'] = [];
   let tag: Localized = { en: 'Korea · Daewoo Group 1998', ko: '한국 · 대우그룹 1998' };
 
@@ -82,6 +86,14 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
       });
     }
     gaps.push(...g.gaps);
+    for (const [label, pl] of [
+      [{ en: 'Employees', ko: '직원 수' }, headcountSummary(g)],
+      [{ en: 'Revenue', ko: '매출' }, revenueSummary(g)],
+    ] as const) {
+      if (!pl) continue;
+      facts.push({ label, value: pl.text, docs: pl.docs });
+      gaps.push(...pl.gaps.map((x) => x.ko));
+    }
     links.push({ label: `SEC EDGAR · CIK ${g.cik}`, url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${g.cik}` });
   }
   if (c.affiliate) {
@@ -127,7 +139,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
     }
   }
   events.sort((x, y) => x.date.replace('<=', '').localeCompare(y.date.replace('<=', '')));
-  const docIds = [...new Set([...summary.evidenceDocs, ...events.flatMap((e) => e.docs)])];
+  const docIds = [...new Set([...summary.evidenceDocs, ...events.flatMap((e) => e.docs), ...facts.flatMap((f) => f.docs)])];
   const sources = docIds.map((d) => repo.source(d)).filter((s): s is SourceDoc => !!s);
   const nowName = summary.now.name;
   const now: Localized =
@@ -147,6 +159,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
     events,
     sources,
     gaps,
+    facts,
     links,
   };
 }
