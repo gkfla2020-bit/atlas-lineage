@@ -6,7 +6,6 @@
 import type { Affiliate, ArchiveGap, LineageGroup } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from './archive-types';
 import { daewoo, publisherLabel } from './load';
-import { usCorpus, type GlobalCompany, type GlobalCorpus } from './global';
 
 export interface Company {
   /** 공개 회사 ID */
@@ -17,9 +16,8 @@ export interface Company {
   name_en: string | null;
   names: string[];
   affiliate: Affiliate | null;
-  /** 미국 비교군 회사(SEC 공시) */
-  global: GlobalCompany | null;
-  country: 'KR' | 'US';
+  /** shortcut: Korea only since the US corpus was cut (spec 05, task 2.3); kept because the ported menus pass 'KR'. */
+  country: 'KR';
 }
 
 export interface FindResult {
@@ -29,11 +27,10 @@ export interface FindResult {
 
 export interface ArchiveRepo {
   readonly group: LineageGroup;
-  /** 모든 회사(한국 + 미국) */
+  /** 모든 회사 */
   companies(): Company[];
   /** 나라별 회사 */
-  companiesIn(country: 'KR' | 'US'): Company[];
-  readonly corpus: GlobalCorpus;
+  companiesIn(country: 'KR'): Company[];
   findCompany(q: string): FindResult;
   similarCompanies(q: string): Company[];
   children(c: Company): Company[];
@@ -112,7 +109,6 @@ export const PUBLIC_COUNT_DOC = 'sed-12499840';
 export function createRepo(group: LineageGroup = daewoo): ArchiveRepo {
   const sources = new Map<string, SourceDoc>();
   for (const s of publicSources(group)) sources.set(s.doc_id, s);
-  for (const s of corpus.sources) if (!sources.has(s.doc_id)) sources.set(s.doc_id, s);
   const lowerIds = new Map([...sources.keys()].map((k) => [k.toLowerCase(), k]));
 
   const pubEvents = publicEvents(group);
@@ -130,25 +126,9 @@ export function createRepo(group: LineageGroup = daewoo): ArchiveRepo {
     name_en: a.name.en,
     names: [a.name.ko, a.name.en, ...(a.aliases.ko ?? []), ...(a.aliases.en ?? [])],
     affiliate: a,
-    global: null,
     country: 'KR' as const,
   }));
   const byKey = new Map(companies.map((c) => [c.key, c]));
-  for (const g of corpus.companies) {
-    const c: Company = {
-      key: g.id,
-      no: null,
-      name_ko: g.name,
-      name_en: g.name,
-      names: [g.name, ...(g.ticker ? [g.ticker] : []), g.cik, String(Number(g.cik)), ...g.aka],
-      affiliate: null,
-      roster: null,
-      global: g,
-      country: 'US',
-    };
-    companies.push(c);
-    byKey.set(c.key, c);
-  }
   const normIndex = companies.map((c) => ({ c, keys: [...new Set(c.names.map(normName))].filter(Boolean) }));
 
   function findCompany(qRaw: string): FindResult {
@@ -188,7 +168,6 @@ export function createRepo(group: LineageGroup = daewoo): ArchiveRepo {
     group,
     companies: () => companies,
     companiesIn: (country) => companies.filter((c) => c.country === country),
-    corpus,
     findCompany,
     similarCompanies,
     children: (c) => companies.filter((x) => x.affiliate && c.affiliate && x.affiliate.parentId === c.affiliate.id),

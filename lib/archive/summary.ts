@@ -9,7 +9,6 @@
  */
 import type { Affiliate, Localized, Transition, TransitionType } from '@/lib/types';
 import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
-import type { GlobalCompany } from './global';
 import { yearOf } from '@/lib/lineage/dates';
 
 export type Layer = 'entity' | 'business';
@@ -105,20 +104,4 @@ export function summarizeAffiliate(a: Affiliate, childCount = 0): CompanySummary
   for (const t of trs) layers[TRANSITION_LAYER[t.type]]++;
   if (childCount > 0 && !trs.some((t) => t.type === 'split')) layers.business++;
   return { ownerChanges: changes, owners, lastChangeYear: lastYear, years: yearsFrom(lastYear), fate, now, evidenceDocs: [...docs], layers };
-}
-
-/** 미국 비교군 회사(SEC 공시). 손바뀜은 공시가 지배권 이동을 밝힌 사건만, 햇수는 마지막 기록 사건까지. */
-export function summarizeGlobal(g: GlobalCompany): CompanySummary {
-  const evs = [...g.events].sort((x, y) => x.date.localeCompare(y.date));
-  const docs = new Set<string>();
-  const layers: Record<Layer, number> = { entity: 0, business: 0 };
-  for (const e of evs) {
-    layers[e.layer]++;
-    for (const r of e.sources) docs.add(r.doc_id);
-  }
-  const last = evs.length ? yearOf(evs[evs.length - 1]!.date) : null;
-  const name = g.current_name ? { en: g.current_name, ko: g.current_name } : null;
-  const now: CompanySummary['now'] =
-    g.fate === 'alive' ? { state: 'exists', name, asOf: evs[evs.length - 1]?.date ?? null } : g.fate === 'unknown' ? { state: 'unknown', name: null, asOf: null } : { state: 'gone', name, asOf: null };
-  return { ownerChanges: g.owner_changes, owners: [], lastChangeYear: last, years: yearsFrom(last), fate: g.fate, now, evidenceDocs: [...docs], layers };
 }
