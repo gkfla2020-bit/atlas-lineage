@@ -1,6 +1,6 @@
 # Tasks: 05 Teammate Port
 
-**Status:** Approved by the product owner on 2026-11-24; port not started.
+**Status:** approved on 2026-11-24; port paused after group 2 on 2026-11-24; see docs/HANDOFF.md
 
 Design: `design.md` (approved 2026-11-24). Order: 0 → 6 can run once the spec is approved; 7 waits for the
 answer to open question 1; 8 follows 6; 9 needs a verification run or a person; 10 needs its

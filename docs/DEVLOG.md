@@ -218,6 +218,34 @@ shipped without it.
   takes `(affiliate, childCount)`, and the event view has no `date_kind`, `same_as`, `origin`
   or `verified`.
 
+## 2026-11-24: handoff to the team
+
+- **Priority change and handoff branch (2026-11-24 11:19 KST, product owner):** the spec 05
+  port stops after group 2. The local work goes to the team repository as the new branch
+  `handoff/seunghow-1124`; the team's `main` is not touched. How the branch goes into `main`
+  (merge, replace or cherry-pick) is the team's decision; see `docs/HANDOFF.md`. The next work
+  goes to the teammates. The spec 05 status lines say so. Deadline for the merge and the switch
+  to public: 2026-12-04 14:00 PT (2026-12-05 07:00 KST).
+- **Review decisions approved on 2026-11-24:** (a) port `scripts/verify-sources.ts` (finding:
+  the script is not on the team's `main` either, so it has to be written); (b) the date of
+  `evt-2001-08-23-dsme-exit` gets day precision only if the primary print source is secured,
+  otherwise year precision; (c) turn the six turning points into events (the list was not
+  found in either repository); (d) replace the two Naver copies (the Dongbu main-contract and
+  KAMCO-closing sources) with the Seoul Economic Daily original, DART or another primary
+  source, which supersedes the port step 0 decision of 2026-11-24 to keep them; (e) put the
+  nine-axis mapping table into code (the table was not found in either repository). Owners:
+  merge and public switch `gkfla2020-bit`; hook check a teammate; the rest not assigned.
+- **Documents:** `README.md` now states the result of the check of the team's August and
+  September 2026 working material (0 strong and 0 weak matches, with the check's limits) and the
+  current test count; `docs/KIRO_USAGE.md` was rewritten to be true at this branch's head, with
+  a section "Team and roles" by GitHub account.
+- **Checks at handoff:** 2026-11-24 12:04 to 12:05 KST, Node v22.17.1, npm 11.4.2, HEAD
+  `effe472` plus the handoff changes. `npm test`: exit 0, 7 test files and 103 tests passed.
+  `npm run typecheck`: exit 0. `npm run check:public` without a private list: exit 0, 101 files
+  checked. With the private list: exit 0, 101 files, 4 patterns. `npm run validate:data`: exit
+  1, `scripts/validate-data.ts` does not exist on this branch (expected until group 6). The
+  full table is in `docs/HANDOFF.md`, section 9.
+
 ## License text provenance
 `LICENSE` body copied from the SPDX License List data repository
 (`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched

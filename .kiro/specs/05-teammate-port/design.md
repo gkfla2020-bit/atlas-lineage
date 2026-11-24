@@ -1,6 +1,6 @@
 # Design: 05 Teammate Port
 
-**Status:** Approved by the product owner on 2026-11-24; port not started.
+**Status:** approved on 2026-11-24; port paused after group 2 on 2026-11-24; see docs/HANDOFF.md
 
 Requirements: `requirements.md` (approved 2026-11-24). Rules: `.kiro/steering/journalism-grounding.md`,
 `research-data.md`, `product.md`, `tech.md`, `structure.md`. Open questions are listed at the end
