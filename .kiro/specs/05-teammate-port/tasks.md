@@ -27,12 +27,12 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
   - [ ] 0.5 Record the teammate's consent and affiliation (their KakaoTalk reply) in `docs/DEVLOG.md`; nothing is pushed before then
   - _Requirements: 1.1–1.4, 2.1–2.3, 4.5, 15.3_
 - [ ] 1. Text and grid layer
-  - [ ] 1.1 **Port** `lib/text/cp949.ts`, `lib/terminal/grid.ts`, `ansi.ts`, `format.ts`,
+  - [x] 1.1 **Port** `lib/text/cp949.ts`, `lib/terminal/grid.ts`, `ansi.ts`, `format.ts`,
     `parser.ts` and the tests `cp949`, `grid`, `ansi`, `parser` (no `.snap` file)
-  - [ ] 1.2 **Port** the merge of `lib/text/width.ts`: existing `displayWidth()` callers keep
+  - [x] 1.2 **Port** the merge of `lib/text/width.ts`: existing `displayWidth()` callers keep
     working; record each kept difference in the commit message
-  - [ ] 1.3 Adaptation: regenerate `grid` and `ansi` snapshots; read the diff before committing
-  - [ ] 1.4 Run `npm run typecheck`, `npm test`, `npm run check:public`; one DEVLOG line
+  - [x] 1.3 Adaptation: regenerate `grid` and `ansi` snapshots; read the diff before committing
+  - [x] 1.4 Run `npm run typecheck`, `npm test`, `npm run check:public`; one DEVLOG line
   - _Requirements: 3.1, 5.1, 5.3, 5.5, 14.1, 14.3_
 - [ ] 2. Archive layer and the US cut
   - [ ] 2.1 **Port** `lib/archive/archive-types.ts`, `repo.ts`, `summary.ts`
