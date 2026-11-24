@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { MAX_INPUT, normalizeInput, parse } from '@/lib/terminal/parser';
 import { runCommand } from '@/lib/terminal/engine';
-import { fixtureRepo } from './helpers';
 
 describe('command parser', () => {
   it.each([
@@ -39,7 +38,7 @@ describe('command parser', () => {
     fc.assert(
       fc.property(fc.string({ unit: 'binary', maxLength: 600 }), (s) => {
         parse(s);
-        const out = runCommand(s, { lang: 'ko', cols: 80, repo: fixtureRepo });
+        const out = runCommand(s, { lang: 'ko', cols: 80 });
         expect(out.lines.every((l) => !l.startsWith(' ?SYSTEM ERROR'))).toBe(true);
       }),
       { numRuns: 400 },

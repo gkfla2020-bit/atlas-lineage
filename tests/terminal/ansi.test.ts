@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Grid } from '@/lib/terminal/grid';
 import { writeAnsi, writeLines } from '@/lib/terminal/ansi';
 import { A } from '@/lib/terminal/format';
-import { help } from '@/lib/terminal/commands';
+import { runCommand } from '@/lib/terminal/engine';
 
 describe('ANSI to cell attributes', () => {
   it('maps inverse, underline, highlight and bold; strips links', () => {
@@ -26,7 +26,7 @@ describe('ANSI to cell attributes', () => {
   });
   it('snapshot: HELP attribute runs', () => {
     const g = new Grid();
-    writeLines(g, help('en', 80));
+    writeLines(g, runCommand('HELP', { lang: 'en', cols: 80 }).lines);
     expect(g.toAttrDump()).toMatchSnapshot();
   });
 });
