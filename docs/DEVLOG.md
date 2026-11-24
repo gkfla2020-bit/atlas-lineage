@@ -167,6 +167,17 @@ shipped without it.
   drafts; `README.md` and `docs/KIRO_USAGE.md` now say that `tests/` exists (32 tests in one
   file, the public-file guard's); spec 04 requirement 10.1 says the check also reads file
   contents. Task 0.5 added to spec 05 (record the teammate's consent and affiliation).
+- **Hook observation in Kiro CLI (spec 04 requirement 11.2, the two `public-file-guard`
+  entries only):** 2026-11-24 about 11:04 KST, Kiro CLI 3.1.0, Kiro CLI session at the
+  repository root (one non-interactive V3 run, workspace trusted for that launch only, only
+  the file-writing tool trusted). The agent created a throwaway `*.jsonl` file at the
+  repository root and then overwrote it; both writes completed. PostFileCreate: not observed
+  firing, the run's output holds no hook line and no `check:public` finding. PostFileSave:
+  not observed firing, same evidence. The same command run by hand with the probe present
+  exited 1 and listed it, so a firing would have shown. This does not show that the hooks
+  were loaded and silent, or not loaded at all: a non-interactive run may not print hook
+  output. Requirement 11.2 stays open, and the hooks are not named in the submission text.
+  The probe was deleted and the working tree stayed clean.
 
 ## 2026-11-24: spec 05 port, group 1 (text and grid)
 
