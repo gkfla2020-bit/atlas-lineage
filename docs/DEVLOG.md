@@ -196,6 +196,28 @@ shipped without it.
   files checked; `npm run validate:data` exit 1, `scripts/validate-data.ts` does not exist yet
   (expected until group 6, not created here).
 
+## 2026-11-24: spec 05 port, group 2 (archive layer)
+
+- **Group 2 (tasks 2.1 to 2.7), 2026-11-24 about 11:25 KST:** the archive types, repository and
+  summary files are ported, then cut. Only the public types stay (events, source documents);
+  the private archive, roster and review types, the importer report and the code that read them
+  are deleted. Every import of the US corpus, the US summary and the ticker and CIK lookup is
+  cut, and `git grep` finds no `data/global/` text outside the specs and docs. A company's
+  `country` stays as `'KR'` because the ported menus pass it (Requirement 8.5). The teammate's
+  source-document fields that meant "page opened" (`verified`, `access`, `retrieved_*`, the
+  stored quote and hashes) were not kept: `lib/archive/load.ts` gains `citationsOf()`, a derived
+  view of `sourceArticle` followed by `additionalSources` with no excerpt on a wire story, and
+  `verificationFor()`, which takes the verification records as an argument and says `matched`
+  only for an excerpt check of "일치". With no records every source is `none`. Property test P4
+  (`tests/properties/citations.test.ts`) passes and fails when the wire-story guard is removed.
+  `data/groups/daewoo.json` is byte-identical to before the group. Results: `npm run typecheck`
+  exit 0; `npm test` exit 0, 7 test files and 103 tests passed (97 before); `npm run
+  check:public` with the private list exit 0; `git diff --check` exit 0; `npm run validate:data`
+  exit 1, `scripts/validate-data.ts` does not exist yet (expected until group 6, not created
+  here). The terminal files of group 3 still have to read the new shapes: `summarizeAffiliate`
+  takes `(affiliate, childCount)`, and the event view has no `date_kind`, `same_as`, `origin`
+  or `verified`.
+
 ## License text provenance
 `LICENSE` body copied from the SPDX License List data repository
 (`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched

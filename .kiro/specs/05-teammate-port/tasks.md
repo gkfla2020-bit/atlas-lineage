@@ -35,18 +35,18 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
   - [x] 1.4 Run `npm run typecheck`, `npm test`, `npm run check:public`; one DEVLOG line
   - _Requirements: 3.1, 5.1, 5.3, 5.5, 14.1, 14.3_
 - [ ] 2. Archive layer and the US cut
-  - [ ] 2.1 **Port** `lib/archive/archive-types.ts`, `repo.ts`, `summary.ts`
-  - [ ] 2.2 Adaptation: keep only the public types in `archive-types.ts`; delete the private
+  - [x] 2.1 **Port** `lib/archive/archive-types.ts`, `repo.ts`, `summary.ts`
+  - [x] 2.2 Adaptation: keep only the public types in `archive-types.ts`; delete the private
     archive, roster and review types and the code that reads them
-  - [ ] 2.3 Adaptation: cut every `data/global/` import, the US summary and the ticker and CIK
+  - [x] 2.3 Adaptation: cut every `data/global/` import, the US summary and the ticker and CIK
     lookup (design, "The US paths"); confirm no import of `data/global/` remains
-  - [ ] 2.4 Adaptation: add `citationsOf()` to `lib/archive/load.ts` and read it where the
+  - [x] 2.4 Adaptation: add `citationsOf()` to `lib/archive/load.ts` and read it where the
     teammate read `event.sources`; add `verificationFor()` with records passed in
-  - [ ] 2.5 Write property test for **P4** (derived view equals `sourceArticle` plus
+  - [x] 2.5 Write property test for **P4** (derived view equals `sourceArticle` plus
     `additionalSources`; no excerpt on a wire story or another outlet's citation)
-  - [ ] 2.6 Check that `data/groups/daewoo.json` is byte-identical to its content before the
+  - [x] 2.6 Check that `data/groups/daewoo.json` is byte-identical to its content before the
     port (`git diff --exit-code -- data/groups/daewoo.json`)
-  - [ ] 2.7 Run the group checks; one DEVLOG line
+  - [x] 2.7 Run the group checks; one DEVLOG line
   - _Requirements: 3.1, 6.3, 6.4, 6.8, 6.9, 7.1–7.6, 8.1–8.5, 14.10, 17.1, 17.2_
 - [ ] 3. Terminal core and the 2400 bps terminal
   - [ ] 3.1 **Port** `lib/terminal/commands.ts`, `navigation.ts`, `session.ts`, `stream.ts`,
