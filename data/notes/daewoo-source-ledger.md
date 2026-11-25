@@ -49,7 +49,7 @@ references resolve, no excerpt over 200 characters).
 |---|---|---|---|
 | 09:08 | Aside | Period articles are openable at `www.sedaily.com/article/<id>`; the "retrospective sources first" premise was wrong | Yes: contemporary staff articles are now primary; design.md decision rewritten |
 | 09:17 | Aside | LICENSE holder = "Seoul Economic Daily" (user confirms before the public repo) | Yes |
-| 09:24 | Aside | DSME left the workout on **2001-08-23**; 10444915's "2002년 8월" is wrong | Yes: event dated 2001-08-23, editor's note on the citation, FSS + Yonhap cross-checks |
+| 09:24 | Aside | DSME left the workout on **2001-08-23**; 10444915's "2002년 8월" is wrong | Yes: event dated 2001-08-23, editor's note on the citation, FSS + Yonhap cross-checks; **2026-11-25: shown as the year 2001 only** (review item b of 2026-11-24: day precision needs a primary print source) |
 | 09:24 | Aside | Doosan Infracore rename/closing = 10435004, **2005-04-29** | Yes |
 | 09:32 | Aside | 10099961 is the primary source for the 1999-08-26 workout; 10444915 is a Yonhap story | Yes |
 | 09:32 | Aside | ID list 1–18 (see table) | Yes, all fetched and checked |
@@ -88,7 +88,7 @@ unless marked en (en.sedaily.com) or Naver.
 | Construction arm → Daewoo E&C (plan) | 2000-08-11 | 10148886 | SED 권구찬 (2000-08-11) | 확인 |
 | Daewoo Motor final default | 2000-11 | 10157013 · 10157061 | SED 이진우 · 김상연 (2000-11-08) | 확인 (10157084, 10157065 are Yonhap, unused) |
 | Daewoo Corp. split into three | 2000-12-27 | 10162736 | Yonhap via SED (2000-12-26) | 보조 as primary → gap |
-| DSME exits workout | 2001-08-23 | 10444915 (+ FSS 2001-09-05, Yonhap 2009-01-21 cross-checks) | Yonhap via SED | corrected; gap for a period SED article |
+| DSME exits workout | 2001 (day 2001-08-23 from cross-checks only) | 10444915 (+ FSS 2001-09-05, Yonhap 2009-01-21 cross-checks) | Yonhap via SED | corrected; year only since 2026-11-25; gap for a period SED article |
 | Daewoo Comprehensive Machinery exits | 2001-11 | 10444915 | Yonhap via SED | 보조 only → gap |
 | Daewoo Motor sold to GM ($1.2bn) | 2002-04-30 | 10256784 | SED, no byline (2002-12-26) | 확인 |
 | GM Daewoo launched | 2002-10-17 | 10472690 | Yonhap via SED (2005-10-16), date derived | gap (launch-day article) |

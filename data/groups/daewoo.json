@@ -1259,7 +1259,8 @@
         },
         {
           "id": "t-dsme-2001-exit",
-          "date": "2001-08-23",
+          "date": "2001",
+          "dateNote": "Year only; see the event evt-2001-08-23-dsme-exit.",
           "type": "workout-exit",
           "to": null,
           "eventId": "evt-2001-08-23-dsme-exit"
@@ -3204,7 +3205,8 @@
     },
     {
       "id": "evt-2001-08-23-dsme-exit",
-      "date": "2001-08-23",
+      "date": "2001",
+      "dateNote": "Year only (decision of 2026-11-24, review item b): the day 2001-08-23 comes from date cross-checks (FSS release of 2001-09-05, Yonhap timeline of 2009-01-21), which are not accepted sources, and no primary print source is secured. The event id keeps its old date. See gap-cont-dsme-exit-2001.",
       "type": "workout-exit",
       "affiliateIds": [
         "daewoo-shipbuilding"
@@ -3214,8 +3216,8 @@
         "ko": "대우조선, 대우 계열사 첫 워크아웃 졸업"
       },
       "summary": {
-        "en": "Daewoo Shipbuilding was the first former Daewoo affiliate to leave its workout, on 23 August 2001.",
-        "ko": "대우조선은 2001년 8월 23일 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다."
+        "en": "Daewoo Shipbuilding was the first former Daewoo affiliate to leave its workout, in 2001.",
+        "ko": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다."
       },
       "policyContext": null,
       "sourceArticle": {
@@ -5238,8 +5240,8 @@
         "ko": "대우조선 워크아웃 졸업 당시(2001년 8월) 서울경제 기사"
       },
       "why": {
-        "en": "The event is dated by non-SED cross-checks; a period SED clipping is wanted.",
-        "ko": "날짜는 비서울경제 교차 자료로 잡았다. 당시 서울경제 지면이 필요하다."
+        "en": "Only the year is shown: the day comes from non-SED date cross-checks. A period SED clipping or another primary print source would restore the day 2001-08-23.",
+        "ko": "연도만 표시한다. 날짜(일)는 비서울경제 교차 자료에서 왔다. 당시 서울경제 지면이나 다른 1차 인쇄 원문을 확보하면 2001-08-23로 되돌린다."
       },
       "searchHints": [
         "대우조선 워크아웃 졸업",

@@ -37,6 +37,15 @@ describe('data validation', () => {
     const r = rules(validatePublic(g));
     expect(r).toEqual(expect.arrayContaining(['no-sources', 'quote-hash-mismatch', 'quote-over-200', 'broken-doc-ref', 'string-too-long', 'missing-verified']));
   });
+  it('the DSME workout exit is year-only until a primary print source is secured (review item b)', () => {
+    const e = group.events.find((x: { id: string }) => x.id === 'evt-2001-08-23-dsme-exit');
+    expect(e.date).toBe('2001');
+    expect(e.dateNote).toContain('Year only');
+    expect(JSON.stringify(e.summary)).not.toMatch(/23 August|8월 23일/);
+    const t = group.affiliates.flatMap((a: { transitions: { eventId: string; date: string }[] }) => a.transitions).find((x: { eventId: string }) => x.eventId === e.id);
+    expect(t.date).toBe('2001');
+    expect(group.gaps.some((g: { id: string; eventId: string }) => g.id === 'gap-cont-dsme-exit-2001' && g.eventId === e.id)).toBe(true);
+  });
   it('a wire story carries no excerpt and needs our own sentence (2026-11-23 08:55 rule)', () => {
     const wire = new Set(group.sources.filter((s: { wire?: string }) => s.wire).map((s: { id: string }) => s.id));
     expect(wire.size).toBeGreaterThan(0);

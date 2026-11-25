@@ -101,7 +101,7 @@ exports[`LINEAGE > 대우중공업: split tree with child branches to 2026 1`] =
   |   |     [en-2026-10-05-kdb-stakes] 열람·검수 전
   |   +-- 2000 [사업] 분할 -> 대우조선공업
   |   |     [sed-10144107, sed-10139653] 열람·검수 전
-  |   +-- 2001-08-23 [법인] 워크아웃 졸업
+  |   +-- 2001 [법인] 워크아웃 졸업
   |   |     [sed-10444915] 열람·검수 전
   |   +-- 2015 [법인] 산업은행 지원 -> 산업은행
   |   |     [en-2026-10-05-kdb-stakes] 열람·검수 전
@@ -128,7 +128,7 @@ exports[`WHOIS > English alias finds the same company 1`] = `
   1999         [ENTITY] KDB support -> Korea Development Bank (KDB) *owner
                change
   2000         [BUSINESS] Split -> Daewoo Shipbuilding
-  2001-08-23   [ENTITY] Out of workout
+  2001         [ENTITY] Out of workout
   2015         [ENTITY] KDB support -> Korea Development Bank (KDB)
   2023-05-23   [ENTITY] Acquired -> Hanwha Group *owner change
   2026         Hanwha Ocean / Hanwha Group · current (2026-10-05)
@@ -211,7 +211,7 @@ exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence 
   연도별 흐름 1998 -> 2026
   1999         [법인] 산업은행 지원 -> 산업은행 *손바뀜
   2000         [사업] 분할 -> 대우조선공업
-  2001-08-23   [법인] 워크아웃 졸업
+  2001         [법인] 워크아웃 졸업
   2015         [법인] 산업은행 지원 -> 산업은행
   2023-05-23   [법인] 인수 -> 한화그룹 *손바뀜
   2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)
@@ -239,7 +239,7 @@ exports[`WHOIS year-by-year flow > 대우조선해양: company info, then one li
   연도별 흐름 1998 -> 2026
   1999         [법인] 산업은행 지원 -> 산업은행 *손바뀜
   2000         [사업] 분할 -> 대우조선공업
-  2001-08-23   [법인] 워크아웃 졸업
+  2001         [법인] 워크아웃 졸업
   2015         [법인] 산업은행 지원 -> 산업은행
   2023-05-23   [법인] 인수 -> 한화그룹 *손바뀜
   2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)

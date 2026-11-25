@@ -53,7 +53,8 @@ describe('WHOIS year-by-year flow', () => {
   it('대우조선해양: company info, then one line per year from 1999 to 2026', () => {
     const r = run('WHOIS 대우조선해양');
     const flow = flowLines(r.result.text);
-    expect(flow.map((l) => l.slice(2, 14).trim())).toEqual(['1999', '2000', '2001-08-23', '2015', '2023-05-23', '2026']);
+    // 워크아웃 졸업은 연도만(2026-11-24 검수 항목 b: 1차 인쇄 원문이 없으면 연도)
+    expect(flow.map((l) => l.slice(2, 14).trim())).toEqual(['1999', '2000', '2001', '2015', '2023-05-23', '2026']);
     expect(flow[4]).toContain('[법인] 인수 -> 한화그룹 *손바뀜');
     expect(flow[5]).toContain('한화오션 / 한화그룹 · 현재 (2026-10-05 기준)');
     // 회사 정보는 흐름보다 위에 그대로 있다
