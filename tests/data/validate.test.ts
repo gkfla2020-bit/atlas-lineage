@@ -8,6 +8,7 @@ import { FIXTURE } from '../fixtures/private-archive.fixture';
 
 const group = JSON.parse(readFileSync(resolve(__dirname, '../../data/groups/daewoo.json'), 'utf8'));
 const corpus = JSON.parse(readFileSync(resolve(__dirname, '../../data/global/us-corpus.json'), 'utf8'));
+const axes = JSON.parse(readFileSync(resolve(__dirname, '../../data/schema/event-types.json'), 'utf8'));
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 const rules = (r: { issues: { rule: string }[] }) => r.issues.map((i) => i.rule);
 
@@ -67,9 +68,15 @@ describe('data validation', () => {
     delete g.events[j].sourceArticle.wireSummary;
     expect(rules(validatePublic(g))).toEqual(expect.arrayContaining(['wire-excerpt', 'wire-without-our-sentence']));
   });
-  it('every event type sits in exactly one axis of the draft table (team review of 2026-11-24)', () => {
+  it('every event type sits in exactly one of the nine draft axes (team review of 2026-11-24, reply of 2026-11-25)', () => {
     expect(EVENT_AXES_STATUS).toBe('draft');
     expect(duplicateTypes()).toEqual([]);
+    expect(axes.axes.map((a: { id: string }) => a.id)).toEqual(['ownership', 'restructuring', 'split', 'liquidation', 'rename', 'merger', 'alliance', 'state', 'legal']);
+    expect(axes.groups).toHaveLength(6);
+    // 문영광 11/25 회신: rename·merger·alliance를 나누고, 내부 상태(state)와 외부 강제 결정(legal)을 나눈다.
+    expect([axisOf('daewoo', 'rename'), axisOf('daewoo', 'merger'), axisOf('daewoo', 'alliance')]).toEqual(['rename', 'merger', 'alliance']);
+    expect(['milestone', 'scandal', 'death'].map((t) => axisOf('daewoo', t))).toEqual(['state', 'state', 'state']);
+    expect(['court-ruling', 'approval', 'legislation'].map((t) => axisOf('daewoo', t))).toEqual(['legal', 'legal', 'legal']);
     const dw = [...new Set(group.events.map((e: { type: string }) => e.type))] as string[];
     const us = [...new Set(corpus.companies.flatMap((c: { events: { type: string }[] }) => c.events.map((e) => e.type)))] as string[];
     expect(dw.filter((t) => !axisOf('daewoo', t))).toEqual([]);

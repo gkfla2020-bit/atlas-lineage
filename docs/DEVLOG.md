@@ -463,3 +463,16 @@ the user one final time before the public repository is created.
   issues 0 (Daewoo 66, US 44, research 135/130/5); `check:private`, `check:i18n`,
   `check:gitignore` pass; `check:public` still reports the SEC contact address in three files
   (waiting for the team lead); `npm run build` passes.
+## 2026-11-25: nine axes from the reply of 문영광
+- 문영광 replied on 2026-11-25 to the open axis question: rename (a change of name only) and
+  merger (several companies combined) are separate axes, and alliance (the 1998 Daewoo–GM MOU)
+  comes out of the rename row; state (internal status: resignation, accounting fraud, delisting)
+  and legal (decisions imposed from outside: Supreme Court, FTC, National Assembly) are separate.
+  With these splits the six rows of the review become the nine axes the review asked for:
+  ownership, restructuring, split, liquidation, rename, merger, alliance, state, legal.
+- `data/schema/event-types.json` now holds the nine axes; each points to one of six display
+  groups, which are the review's six rows. The reply proposes that screens show the groups, not
+  all nine axes; screens still use neither until the axes are confirmed. Status stays "draft"
+  (final check by 우승호 open). The event data is unchanged: every type moved as a whole.
+- Left as it is (user, 2026-11-25): "1978 대우, 옥포조선소 인수" has the type `founding`, so it
+  falls in state, although its title describes an acquisition.

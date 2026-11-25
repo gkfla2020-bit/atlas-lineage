@@ -1,46 +1,72 @@
 {
   "status": "draft",
-  "basis": "Team review report of 2026-11-24 (문영광, checked by 우승호), slide 04: mapping draft from the event types of daewoo.json and us-corpus.json to top-level axes, each type kept as its subtype.",
+  "basis": "Team review report of 2026-11-24 (문영광, checked by 우승호), slide 04 mapping draft, with the reply of 문영광 of 2026-11-25 applied (문영광 11/25 회신 반영): rename and merger are separate axes, alliance is taken out of rename, state (internal status: resignation, accounting fraud, delisting) and legal (decisions imposed from outside: Supreme Court, FTC, National Assembly) are separate axes. Each event type is kept as its subtype.",
   "openQuestions": [
-    "The report calls for nine top-level axes, but its table has six rows, two of which name two axes each (rename · merger, state · legal). The rows are coded here as six axes, unchanged; nothing is split or added until a person confirms the axes.",
-    "Axes affect counts, colours and the legend only after they are confirmed (report, items waiting for a decision, no. 5). Until then the terminal and the web pages do not use them."
+    "Final check by 우승호 is still open, so the axes stay a draft.",
+    "Screens, counts, colours and the legend do not use the axes yet. The reply of 2026-11-25 proposes that screens show the six display groups below instead of all nine axes."
+  ],
+  "groups": [
+    { "id": "ownership", "name": { "en": "ownership", "ko": "소유" } },
+    { "id": "restructuring", "name": { "en": "restructuring", "ko": "구조조정" } },
+    { "id": "split", "name": { "en": "split", "ko": "분할" } },
+    { "id": "liquidation", "name": { "en": "liquidation", "ko": "청산" } },
+    { "id": "rename-merger", "name": { "en": "rename · merger", "ko": "사명·합병" } },
+    { "id": "state-legal", "name": { "en": "state · legal", "ko": "상태·법적" } }
   ],
   "axes": [
     {
       "id": "ownership",
-      "name": "ownership",
+      "group": "ownership",
       "daewoo": ["acquisition", "acquisition-decision", "sale", "sale-failed"],
       "us": ["asset_sale", "acquisition"]
     },
     {
       "id": "restructuring",
-      "name": "restructuring",
+      "group": "restructuring",
       "daewoo": ["workout", "workout-exit", "creditor-support", "creditor-control", "default", "self-rescue"],
       "us": ["chapter11", "plan_effective", "emergence"]
     },
     {
       "id": "split",
-      "name": "split",
+      "group": "split",
       "daewoo": ["split", "separation", "breakup", "big-deal"],
       "us": ["split_off"]
     },
     {
       "id": "liquidation",
-      "name": "liquidation",
+      "group": "liquidation",
       "daewoo": ["liquidation"],
       "us": ["liquidation"]
     },
     {
-      "id": "rename-merger",
-      "name": "rename · merger",
-      "daewoo": ["rename", "merger", "alliance"],
-      "us": ["rename", "merger"]
+      "id": "rename",
+      "group": "rename-merger",
+      "daewoo": ["rename"],
+      "us": ["rename"]
     },
     {
-      "id": "state-legal",
-      "name": "state · legal",
-      "daewoo": ["founding", "launch", "milestone", "status-report", "return", "court-ruling", "approval", "legislation", "scandal", "death"],
+      "id": "merger",
+      "group": "rename-merger",
+      "daewoo": ["merger"],
+      "us": ["merger"]
+    },
+    {
+      "id": "alliance",
+      "group": "rename-merger",
+      "daewoo": ["alliance"],
+      "us": []
+    },
+    {
+      "id": "state",
+      "group": "state-legal",
+      "daewoo": ["founding", "launch", "milestone", "status-report", "return", "scandal", "death"],
       "us": ["baseline", "current_state"]
+    },
+    {
+      "id": "legal",
+      "group": "state-legal",
+      "daewoo": ["court-ruling", "approval", "legislation"],
+      "us": []
     }
   ],
   "notInReport": [

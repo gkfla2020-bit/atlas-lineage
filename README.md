@@ -88,7 +88,7 @@ lib/lineage, lib/text, lib/sources, lib/types.ts   Shared helpers and data types
 server/bbs/          SSH and telnet servers on the same terminal session
 data/groups/         daewoo.json: 56 sources, 18 companies, 66 events, 21 gaps
 data/global/         us-corpus.json: 10 US companies from SEC EDGAR
-data/schema/         event-types.json: event type → top-level axis (draft, not used on screen)
+data/schema/         event-types.json: event type → 9 axes in 6 display groups (draft, not used on screen)
 data/notes/          daewoo-source-ledger.md: every article ID, corrections, open items
 data/verification/   atlas-groups.json: ATLAS group IDs read from en.sedaily.com (read-only)
 scripts/, tools/     Validator, guards, MCP server, SEC collector
