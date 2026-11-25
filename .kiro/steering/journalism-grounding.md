@@ -29,7 +29,8 @@ Accepted sources (decided by the product owner on 2026-11-23):
 Everything else (outlets not listed in BigKinds, foreign media, blogs, wikis,
 encyclopedias, company pages and press releases, memory) is used only for date cross-checks
 (`crossChecks`) and as search hints in a gap note. It is never cited as the source of a
-claim.
+claim. A cross-check note is our own sentence in English, never a quote of the record
+(`validate:data` rule `crosscheck-quote`, 2026-11-25).
 
 - A source record is: `title`, `publisher`, `publishedAt` (YYYY-MM-DD, KST), `url` (https),
   `lang`, and `kind` (`contemporary` = written at the time of the event, `retrospective` =

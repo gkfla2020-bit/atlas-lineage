@@ -57,6 +57,7 @@ references resolve, no excerpt over 200 characters; 66 events since 2026-11-25, 
 | own | Kiro | en.sedaily.com URLs for GM Korea (2026-01-01) and Doosan/SK Siltron (2025-12-17) answer 404 | Not cited |
 | own | Kiro | Two 2019 staff articles date the group's dissolution to April 2000; era.dissolved = 2000 | Yes |
 | 2026-11-25 | User (team review of 2026-11-24) | Enter the turning points of `gap-event-not-entered` | 4 of 6 entered from 10444915 with our own sentence (1993-03-22, 1998-12-08, 1999-06, 1999-11); 1992-10 GM split and 2023 FTC approval stay in the gap |
+| 2026-11-25 | User | The FSS cross-check note of the DSME exit quoted the release | Yes: replaced with our own sentence; `validate:data` fails on a quoted note (`crosscheck-quote`) |
 
 ## Article ledger
 Status: **확인** = fetched and quoted as primary · **보조** = fetched, secondary or unused ·

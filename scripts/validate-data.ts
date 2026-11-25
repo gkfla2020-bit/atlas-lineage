@@ -5,7 +5,7 @@
  *
  * 규칙: 사건마다 출처 1개 이상 · 필수 필드 · verified 불리언 · 발췌 200자 이하 ·
  * quote_hash = sha256(NFC(quote)) · doc_id 참조 · 600자 넘는 문자열 금지(원문 전문 방지) ·
- * 사건 유형은 상위 축 매핑표에 있어야 함.
+ * 사건 유형은 상위 축 매핑표에 있어야 함 · 날짜 교차확인 메모에 원문 인용 금지.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -99,6 +99,10 @@ export function validatePublic(group: Obj): { issues: Issue[]; stats: Stats } {
   ((group.events as Obj[]) ?? []).forEach((e, i) => {
     // 사건 유형은 상위 축 매핑표(data/schema/event-types.json, 초안)에 있어야 한다.
     if (typeof e.type === 'string' && !axisOf('daewoo', e.type)) r.issues.push({ rule: 'event-type-unmapped', at: `public.events[${i}]` });
+    // 날짜 교차확인(crossChecks)은 인정 출처가 아니다. 메모는 우리 문장(영어)만, 원문 인용 금지.
+    ((e.crossChecks as Obj[]) ?? []).forEach((c, j) => {
+      if (typeof c.note === 'string' && looksQuoted(c.note)) r.issues.push({ rule: 'crosscheck-quote', at: `public.events[${i}].crossChecks[${j}]` });
+    });
   });
   for (const t of duplicateTypes()) r.issues.push({ rule: 'event-type-in-two-axes', at: `schema.${t}` });
   walkStrings(group, 'public', r.issues);
@@ -134,6 +138,9 @@ export function headcountValue(text: string): number {
 /** 영어 발췌 한도(서울경제 기사·공식 기록, journalism-grounding 규칙 1). 단어 = 공백으로 나눈 조각. */
 export const ENGLISH_WORD_MAX = 30;
 export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+/** 메모에 원문을 옮겨 적은 흔적: 한글, 큰따옴표·꺾쇠 따옴표, 단어 경계의 작은따옴표(KDB's 같은 소유격은 제외). */
+export const looksQuoted = (s: string) => /[\uAC00-\uD7A3]|["“”‘’]|(^|\s)'|'(\s|[.,;:)]|$)/.test(s);
 
 /** 매출 단위. ''는 공시가 숫자를 끝까지 적은 경우('$137,634,000,000'). */
 export const REVENUE_UNIT: Record<string, number> = { '': 1, thousand: 1e3, million: 1e6, billion: 1e9 };

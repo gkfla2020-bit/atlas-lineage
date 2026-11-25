@@ -81,4 +81,12 @@ describe('data validation', () => {
     c.companies[0].events[0].type = 'not_in_the_table';
     expect(rules(validateGlobal(c))).toContain('event-type-unmapped');
   });
+  it('a cross-check note is our own sentence, never a quote of the record', () => {
+    const notes = group.events.flatMap((e: { crossChecks?: { note: string }[] }) => (e.crossChecks ?? []).map((c) => c.note));
+    expect(notes.length).toBeGreaterThan(0);
+    const g = clone(group);
+    const e = g.events.find((x: { crossChecks?: unknown[] }) => x.crossChecks?.length);
+    e.crossChecks[0].note = "'대우조선(2001. 8. 23 워크아웃 졸업) 포함'.";
+    expect(rules(validatePublic(g))).toContain('crosscheck-quote');
+  });
 });
