@@ -23,6 +23,8 @@ Accepted sources (decided by the product owner on 2026-11-23):
   not official records, and neither is a filing copied to a company's own website (the same
   filing on DART or KRX KIND is). Official sources other than the KFTC, DART, the courts and
   the Official Gazette count only after a person marks them accepted under this rule.
+  Accepted so far: **SEC EDGAR filings** (US comparison corpus; accepted by the team lead on
+  2026-11-25, rules in `us-corpus-sources.md`).
 
 Everything else (outlets not listed in BigKinds, foreign media, blogs, wikis,
 encyclopedias, company pages and press releases, memory) is used only for date cross-checks

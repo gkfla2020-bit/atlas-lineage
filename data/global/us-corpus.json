@@ -1216,8 +1216,8 @@
               "doc_id": "sec-723527-000119312504074088-a",
               "url": "https://www.sec.gov/Archives/edgar/data/723527/000119312504074088/d10k.htm",
               "retrieved_at": "2026-11-23",
-              "quote": "Pursuant to the Plan, all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
-              "quote_hash": "731ada631a717fbb43538b145740bb88ab99e6c28ff2be0ca42a6e4ab396c9aa"
+              "quote": "all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
+              "quote_hash": "a909a211bb52ad90009e4b5a2b3d8dc590f05f7f3c2229940a23da6e463cb16c"
             },
             {
               "doc_id": "sec-723527-000119312504074088-b",
@@ -1691,22 +1691,11 @@
           },
           {
             "field": "revenue",
-            "ko": "1998년 매출: Viacom 보고서에는 Blockbuster가 속한 비디오 부문 매출만 표로 있고, 단위 머리말이 숫자와 멀어 200자 발췌 하나에 같이 들어가지 않음",
-            "en": "1998 revenue: the Viacom report gives only its Video segment, in a table whose unit header is too far from the figure to fit one 200-character quote"
+            "ko": "매출(1998년·Chapter 11 전 마지막 연차보고서): 공시에는 표로만 있고, 숫자·단위·연도·용어가 30단어 이하 발췌 하나에 같이 들어가지 않음. 1998년은 Viacom 보고서에 비디오 부문 매출만 있음",
+            "en": "Revenue (1998 and the last annual report before Chapter 11): the filings give it only in tables where the figure, unit, year and term do not fit one quote of at most 30 words; for 1998 the Viacom report gives only its Video segment"
           }
         ],
-        "revenue": [
-          {
-            "kind": "last_annual",
-            "as_of": "2010-01-03",
-            "amount": 4062400000,
-            "text": "4,062.4",
-            "unit": "million",
-            "term": "Revenues",
-            "approx": false,
-            "doc_id": "sec-1085734-000119312510058339-rev"
-          }
-        ]
+        "revenue": []
       }
     },
     {
@@ -2815,8 +2804,8 @@
       "retrieved_basis": "sec-fetch",
       "access": "opened",
       "access_note": null,
-      "quote": "Pursuant to the Plan, all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
-      "quote_hash": "731ada631a717fbb43538b145740bb88ab99e6c28ff2be0ca42a6e4ab396c9aa",
+      "quote": "all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
+      "quote_hash": "a909a211bb52ad90009e4b5a2b3d8dc590f05f7f3c2229940a23da6e463cb16c",
       "source_hash": "61cfcc2fb4bc61de823b01779c0020e27e2da32bf06f981be13dccbed088abcf",
       "verified": true,
       "kind": "sec-filing",
@@ -3906,30 +3895,6 @@
       "form": "10-K",
       "filed": "2008-01-29",
       "period": "2007-11-30"
-    },
-    {
-      "doc_id": "sec-1085734-000119312510058339-rev",
-      "title": "Form 10-K, fiscal year ended 2010-01-03",
-      "publisher": "Blockbuster Inc.",
-      "byline": null,
-      "published_at": "2010-03-16",
-      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312510058339/d10k.htm",
-      "lang": "en",
-      "retrieved_at": "2026-11-23",
-      "retrieved_basis": "sec-fetch",
-      "access": "opened",
-      "access_note": null,
-      "quote": "Fiscal Year Ended January 3, 2010 (52 weeks) January 4, 2009 (52 weeks) January 6, 2008 (53 weeks) (In millions, except worldwide store data) Statement of Operations Data: Revenues $ 4,062.4",
-      "quote_hash": "44cad81ec3e26bfd9443b8357ff096a95d35c74b9d6b6c9e71e6fcf5279ed9e3",
-      "source_hash": "ca79524c2a2ddea5b0c0b063c567e0ba95e595db061c5681cd58426cfffacc76",
-      "verified": true,
-      "kind": "sec-filing",
-      "cik": "0001085734",
-      "accession": "0001193125-10-058339",
-      "document": "d10k.htm",
-      "form": "10-K",
-      "filed": "2010-03-16",
-      "period": "2010-01-03"
     },
     {
       "doc_id": "sec-31235-000003123599000001-rev",

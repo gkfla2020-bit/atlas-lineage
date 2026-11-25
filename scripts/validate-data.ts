@@ -80,10 +80,14 @@ export function validatePublic(group: Obj): { issues: Issue[]; stats: Stats } {
   // 타 매체 기사(통신사 전재 포함)는 발췌 없이 우리 문장만(2026-11-23 08:55 결정, 2026-11-25 병합 때 검사 추가).
   const wire = new Set(sources.filter((s) => s.wire).map((s) => String(s.id)));
   const citations = (e: Obj) => [e.sourceArticle, ...((e.additionalSources as unknown[]) ?? [])] as Obj[];
+  const english = new Set(sources.filter((s) => s.lang === 'en').map((s) => String(s.id)));
   ((group.events as Obj[]) ?? []).forEach((e, i) => {
     citations(e).forEach((c, j) => {
-      if (!c || !wire.has(String(c.source))) return;
+      if (!c) return;
       const at = `public.events[${i}].citations[${j}]`;
+      // 영어 발췌는 30단어 이하(journalism-grounding 규칙 1). 한국어 200자는 위 quote 검사가 본다.
+      if (typeof c.excerpt === 'string' && english.has(String(c.source)) && wordCount(c.excerpt) > ENGLISH_WORD_MAX) r.issues.push({ rule: 'quote-over-30-words', at });
+      if (!wire.has(String(c.source))) return;
       if (c.excerpt) r.issues.push({ rule: 'wire-excerpt', at });
       const ws = c.wireSummary as Obj | undefined;
       if (!ws || typeof ws.en !== 'string' || !ws.en || typeof ws.ko !== 'string' || !ws.ko) r.issues.push({ rule: 'wire-without-our-sentence', at });
@@ -120,6 +124,10 @@ export function headcountValue(text: string): number {
   return m[2] ? Math.round(n * 1_000_000) : n;
 }
 
+/** 영어 발췌 한도(서울경제 기사·공식 기록, journalism-grounding 규칙 1). 단어 = 공백으로 나눈 조각. */
+export const ENGLISH_WORD_MAX = 30;
+export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
 /** 매출 단위. ''는 공시가 숫자를 끝까지 적은 경우('$137,634,000,000'). */
 export const REVENUE_UNIT: Record<string, number> = { '': 1, thousand: 1e3, million: 1e6, billion: 1e9 };
 
@@ -142,6 +150,8 @@ export function validateGlobal(c: Obj): { issues: Issue[]; stats: Stats & { comp
   sources.forEach((x, i) => {
     const at = `global.sources[${i}]`;
     checkQuote(x.quote, x.quote_hash, at, r.issues);
+    // SEC 공시 = 공식 기록(2026-11-25 인정). 영어 발췌는 30단어 이하(journalism-grounding 규칙 1).
+    if (typeof x.quote === 'string' && wordCount(x.quote) > ENGLISH_WORD_MAX) r.issues.push({ rule: 'quote-over-30-words', at });
     if (!x.quote) r.issues.push({ rule: 'no-quote', at });
     if (typeof x.source_hash !== 'string' || !/^[0-9a-f]{64}$/.test(x.source_hash)) r.issues.push({ rule: 'missing-source-hash', at });
     if (typeof x.retrieved_at !== 'string') r.issues.push({ rule: 'missing-retrieved_at', at });

@@ -46,6 +46,14 @@ describe('data validation', () => {
     expect(t.date).toBe('2001');
     expect(group.gaps.some((g: { id: string; eventId: string }) => g.id === 'gap-cont-dsme-exit-2001' && g.eventId === e.id)).toBe(true);
   });
+  it('an English excerpt over 30 words fails (journalism-grounding rule 1)', () => {
+    const en = new Set(group.sources.filter((s: { lang: string }) => s.lang === 'en').map((s: { id: string }) => s.id));
+    const g = clone(group);
+    const e = g.events.find((x: { sourceArticle: { source: string; excerpt?: string } }) => en.has(x.sourceArticle.source) && x.sourceArticle.excerpt);
+    expect(e).toBeTruthy();
+    e.sourceArticle.excerpt = 'word '.repeat(31).trim();
+    expect(rules(validatePublic(g))).toContain('quote-over-30-words');
+  });
   it('a wire story carries no excerpt and needs our own sentence (2026-11-23 08:55 rule)', () => {
     const wire = new Set(group.sources.filter((s: { wire?: string }) => s.wire).map((s: { id: string }) => s.id));
     expect(wire.size).toBeGreaterThan(0);
