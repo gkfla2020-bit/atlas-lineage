@@ -435,3 +435,31 @@ the user one final time before the public repository is created.
   quotes and English Daewoo excerpts. US corpus: 44 events, 85 sources, 85/85 quotes found.
 - **Waiting.** Item c (six turning points) and item e (nine-axis mapping) wait for the team review
   report; item d (the two Naver copies) waits for the original article numbers.
+## 2026-11-25: team review items c and e, FSS note, commit e-mail
+- **Item c (turning points).** The team review report of 2026-11-24 (문영광, checked by 우승호)
+  lists six turning points in `gap-event-not-entered`. Four come from the Yonhap story
+  `sed-10444915` and are now events with our own sentence only (no excerpt): 1993-03-22 global
+  management, 1998-12-08 plan to cut 41 affiliates to 10, 1999-06 Samsung Motors big deal falls
+  through, 1999-11 Kim Woo-choong's resignation accepted. Their wording says no more than the
+  ledger rows; it has not been compared with the article text, which is not on this machine.
+  They are group-level and add no transitions, so ownership changes and fates are unchanged.
+  Two stay in the gap: the 1992-10 Daewoo–GM split needs a verbatim excerpt of the SED staff
+  article `10097618` that states the split (the excerpts we hold do not), and the 2023 FTC
+  approval needs the article the review cites, `sed-13657978` of 2023-04-27 (title and excerpt
+  not on hand). Daewoo events 62 → 66.
+- **Item e (axes).** `data/schema/event-types.json` codes the review's mapping table unchanged
+  (six axes, status "draft"). The review asks for nine axes but its table has six rows, two of
+  which name two axes each; no axis was split or added. US `acquisition`, added after the review,
+  sits in ownership and is flagged. `validate:data` fails on a type outside the table
+  (`event-type-unmapped`) or in two axes. Screens, counts, colours and the legend do not use the
+  axes until a person confirms them.
+- **FSS note.** The cross-check note on the FSS release quoted it; it is now our own sentence.
+  New rule `crosscheck-quote`.
+- **Commit e-mail.** The local commits after `a78df27` that carried a personal address were
+  rewritten to the GitHub noreply address with `git filter-branch --env-filter` (trees, messages
+  and merge parents unchanged; the handoff commits keep their hashes). Nothing pushed before has
+  changed.
+- **Checks:** typecheck exit 0; `npm test` 27 files, 295 tests; private tests 7; `validate:data`
+  issues 0 (Daewoo 66, US 44, research 135/130/5); `check:private`, `check:i18n`,
+  `check:gitignore` pass; `check:public` still reports the SEC contact address in three files
+  (waiting for the team lead); `npm run build` passes.
