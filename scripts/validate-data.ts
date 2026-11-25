@@ -4,11 +4,13 @@
  * 비공개 결과는 건수와 규칙 이름만 출력하고 내용·ID는 출력하지 않는다.
  *
  * 규칙: 사건마다 출처 1개 이상 · 필수 필드 · verified 불리언 · 발췌 200자 이하 ·
- * quote_hash = sha256(NFC(quote)) · doc_id 참조 · 600자 넘는 문자열 금지(원문 전문 방지).
+ * quote_hash = sha256(NFC(quote)) · doc_id 참조 · 600자 넘는 문자열 금지(원문 전문 방지) ·
+ * 사건 유형은 상위 축 매핑표에 있어야 함.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { axisOf, duplicateTypes } from '../lib/lineage/event-axes';
 
 export const QUOTE_MAX = 200;
 export const STRING_MAX = 600;
@@ -94,6 +96,11 @@ export function validatePublic(group: Obj): { issues: Issue[]; stats: Stats } {
     });
   });
   for (const s of sources) if (wire.has(String(s.id)) && s.quote) r.issues.push({ rule: 'wire-excerpt', at: `public.sources[${String(s.id)}]` });
+  ((group.events as Obj[]) ?? []).forEach((e, i) => {
+    // 사건 유형은 상위 축 매핑표(data/schema/event-types.json, 초안)에 있어야 한다.
+    if (typeof e.type === 'string' && !axisOf('daewoo', e.type)) r.issues.push({ rule: 'event-type-unmapped', at: `public.events[${i}]` });
+  });
+  for (const t of duplicateTypes()) r.issues.push({ rule: 'event-type-in-two-axes', at: `schema.${t}` });
   walkStrings(group, 'public', r.issues);
   r.stats.withQuote = sources.filter((s) => s.quote).length;
   return r;
@@ -168,6 +175,7 @@ export function validateGlobal(c: Obj): { issues: Issue[]; stats: Stats & { comp
     // FY1998: 결산일이 1998년. Walmart처럼 1월 결산이면 1999-01까지 1998년으로 본다.
     if (!base || !annual || !(period.startsWith('1998') || period.startsWith('1999-01'))) r.issues.push({ rule: 'no-fy1998-annual-report', at });
     for (const e of evs) {
+      if (typeof e.type === 'string' && !axisOf('us', e.type)) r.issues.push({ rule: 'event-type-unmapped', at: `${at}.${e.id}` });
       if (e.layer !== 'entity' && e.layer !== 'business') r.issues.push({ rule: 'missing-layer', at: `${at}.${e.id}` });
       if (typeof e.owner_change !== 'boolean') r.issues.push({ rule: 'missing-owner_change', at: `${at}.${e.id}` });
     }

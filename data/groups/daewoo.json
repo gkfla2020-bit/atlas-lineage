@@ -2489,6 +2489,39 @@
       "verified": true
     },
     {
+      "id": "evt-1993-03-22-global-management",
+      "date": "1993-03-22",
+      "type": "milestone",
+      "affiliateIds": [],
+      "title": {
+        "en": "Daewoo's 'global management'",
+        "ko": "대우 '세계경영'"
+      },
+      "summary": {
+        "en": "Daewoo's 'global management' is dated to 22 March 1993.",
+        "ko": "대우의 '세계경영'은 1993년 3월 22일로 기록돼 있다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "wireSummary": {
+          "en": "A Yonhap story carried by Seoul Economic Daily on 13 June 2005 dates Daewoo's 'global management' to 22 March 1993.",
+          "ko": "서울경제가 2005년 6월 13일 전재한 연합뉴스 기사는 대우 '세계경영'의 날짜를 1993년 3월 22일로 적었다."
+        }
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": null,
+          "quote_hash": null
+        }
+      ],
+      "verified": true
+    },
+    {
       "id": "evt-1998-02-gm-mou",
       "date": "1998-02",
       "type": "alliance",
@@ -2599,6 +2632,39 @@
       "verified": true
     },
     {
+      "id": "evt-1998-12-08-restructuring-plan",
+      "date": "1998-12-08",
+      "type": "self-rescue",
+      "affiliateIds": [],
+      "title": {
+        "en": "Plan to cut 41 affiliates to 10",
+        "ko": "계열사 41개를 10개로 줄이는 구조조정 계획"
+      },
+      "summary": {
+        "en": "Daewoo's restructuring plan of 8 December 1998 would cut its 41 affiliates to 10.",
+        "ko": "1998년 12월 8일 대우의 구조조정 계획은 41개 계열사를 10개로 줄이는 내용이었다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "wireSummary": {
+          "en": "A Yonhap story carried by Seoul Economic Daily on 13 June 2005 says a restructuring plan of 8 December 1998 would cut the 41 affiliates to 10.",
+          "ko": "서울경제가 2005년 6월 13일 전재한 연합뉴스 기사는 1998년 12월 8일 구조조정 계획이 41개 계열사를 10개로 줄이는 내용이었다고 전했다."
+        }
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": null,
+          "quote_hash": null
+        }
+      ],
+      "verified": true
+    },
+    {
       "id": "evt-1999-05-03-corp-sales",
       "date": "1999-05-03",
       "type": "self-rescue",
@@ -2638,6 +2704,39 @@
           "retrieved_at": "2026-11-20",
           "quote": "청주 백화점부지와 면목동, 군산, 광주의 하이퍼부지를 한국까르푸에 700억원에 매각했다고 밝혔다.",
           "quote_hash": "bf7c532954ec4f7546cfc9abd5a0a8e235469c600bb1b61657f687d489dcaa1c"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-1999-06-samsung-motors-deal-fails",
+      "date": "1999-06",
+      "type": "sale-failed",
+      "affiliateIds": [],
+      "title": {
+        "en": "Samsung Motors big deal falls through",
+        "ko": "삼성차 빅딜 무산"
+      },
+      "summary": {
+        "en": "The big deal involving Samsung Motors fell through in June 1999.",
+        "ko": "1999년 6월 삼성자동차 빅딜이 무산됐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "wireSummary": {
+          "en": "A Yonhap story carried by Seoul Economic Daily on 13 June 2005 says the big deal involving Samsung Motors fell through in June 1999.",
+          "ko": "서울경제가 2005년 6월 13일 전재한 연합뉴스 기사는 1999년 6월 삼성자동차 빅딜이 무산됐다고 전했다."
+        }
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": null,
+          "quote_hash": null
         }
       ],
       "verified": true
@@ -2924,6 +3023,39 @@
           "retrieved_at": "2026-11-20",
           "quote": "acquired its stake in Hanwha Ocean, formerly Daewoo Shipbuilding & Marine Engineering, through financial support during the 1999 breakup of the Daewoo Group and the 2015 accounting fraud scandal",
           "quote_hash": "11ab20a05f38f9c351fc24be245af0256d0cc072bea7a027e18209b55b2f983a"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-1999-11-kim-resignation",
+      "date": "1999-11",
+      "type": "milestone",
+      "affiliateIds": [],
+      "title": {
+        "en": "Kim Woo-choong's resignation accepted",
+        "ko": "김우중 회장 사표 수리"
+      },
+      "summary": {
+        "en": "Daewoo Group Chairman Kim Woo-choong's resignation was accepted in November 1999.",
+        "ko": "1999년 11월 김우중 대우그룹 회장의 사표가 수리됐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "wireSummary": {
+          "en": "A Yonhap story carried by Seoul Economic Daily on 13 June 2005 says Chairman Kim Woo-choong's resignation was accepted in November 1999.",
+          "ko": "서울경제가 2005년 6월 13일 전재한 연합뉴스 기사는 1999년 11월 김우중 회장의 사표가 수리됐다고 전했다."
+        }
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": null,
+          "quote_hash": null
         }
       ],
       "verified": true
@@ -5329,8 +5461,8 @@
         "ko": "2005년 연합뉴스 정리 기사(10444915)로만 뒷받침되는 분기점"
       },
       "why": {
-        "en": "1998 Ssangyong, 1999-09-06, 2000-04, 2001-11, 2002 (x3), 2003-12, 2004-10, 2005-04 Orion and the June 2005 status items need SED staff articles.",
-        "ko": "1998 쌍용차, 1999-09-06, 2000-04, 2001-11, 2002(3건), 2003-12, 2004-10, 2005-04 오리온, 2005년 6월 상태 항목은 서울경제 자체 기사가 필요하다."
+        "en": "1993-03-22 global management, 1998 Ssangyong, 1998-12-08 plan, 1999-06 Samsung Motors deal, 1999-09-06, 1999-11 Kim resignation, 2000-04, 2001-11, 2002 (x3), 2003-12, 2004-10, 2005-04 Orion and the June 2005 status items need SED staff articles.",
+        "ko": "1993-03-22 세계경영, 1998 쌍용차, 1998-12-08 구조조정 계획, 1999-06 삼성차 빅딜, 1999-09-06, 1999-11 김 회장 사표, 2000-04, 2001-11, 2002(3건), 2003-12, 2004-10, 2005-04 오리온, 2005년 6월 상태 항목은 서울경제 자체 기사가 필요하다."
       },
       "searchHints": [
         "site:sedaily.com + 분기점 키워드"
@@ -5346,10 +5478,13 @@
         "ko": "확인했으나 아직 이벤트로 넣지 않은 분기점"
       },
       "why": {
-        "en": "1992-10 Daewoo–GM split (10097618), 1993-03-22 'global management', 1998-12-08 plan, 1999-06 Samsung Motors talks, 1999-11 Kim's resignation (10444915), 2023 FTC approval (en 2026-04-28).",
-        "ko": "1992-10 대우·GM 결별(10097618), 1993-03-22 세계경영, 1998-12-08 구조조정 계획, 1999-06 삼성차 빅딜 무산, 1999-11 김 회장 사표 수리(10444915), 2023 공정위 승인(영문 2026-04-28)."
+        "en": "1992-10 Daewoo–GM split (10097618, an SED staff article: the event needs a verbatim excerpt that states the split, and none is on hand). 2023 FTC approval (the team review of 2026-11-24 cites sed-13657978 of 2023-04-27; it is not in our sources yet, so its title and excerpt are missing). The 1993-03-22, 1998-12-08, 1999-06 and 1999-11 turning points were entered on 2026-11-25 from 10444915 (Yonhap, our own sentence only).",
+        "ko": "1992-10 대우·GM 결별(10097618, 서울경제 기자 기사: 결별을 말하는 원문 발췌가 있어야 하는데 아직 없다). 2023 공정위 승인(2026-11-24 팀 검수 보고서가 sed-13657978, 2023-04-27 기사를 근거로 들지만 아직 출처 목록에 없어 제목·발췌가 없다). 1993-03-22 세계경영, 1998-12-08 구조조정 계획, 1999-06 삼성차 빅딜 무산, 1999-11 김 회장 사표 수리는 2026-11-25에 10444915(연합뉴스, 우리 문장만)로 넣었다."
       },
-      "searchHints": []
+      "searchHints": [
+        "대우 GM 결별 1992 합작 청산",
+        "sed-13657978 (2023-04-27) 공정위 한화 대우조선 승인"
+      ]
     }
   ],
   "meta": {

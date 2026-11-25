@@ -2,6 +2,9 @@
 
 - `groups/`: one JSON file per business group (the archive). Version 1 has `daewoo.json`.
 - `notes/`: the source ledger (every article ID, corrections, open items).
+- `schema/`: `event-types.json`, the draft mapping from event types to top-level axes
+  (team review of 2026-11-24). `validate:data` fails on a type that is not in it. Not used on
+  screen until a person confirms the axes.
 - `verification/`: outputs of the verification scripts.
 
 ## Rights

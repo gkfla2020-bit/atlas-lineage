@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { validatePrivate, validatePublic } from '@/scripts/validate-data';
+import { validateGlobal, validatePrivate, validatePublic } from '@/scripts/validate-data';
+import { axisOf, duplicateTypes, EVENT_AXES_STATUS } from '@/lib/lineage/event-axes';
 import { migrate } from '@/scripts/migrate-sources';
 import { FIXTURE } from '../fixtures/private-archive.fixture';
 
 const group = JSON.parse(readFileSync(resolve(__dirname, '../../data/groups/daewoo.json'), 'utf8'));
+const corpus = JSON.parse(readFileSync(resolve(__dirname, '../../data/global/us-corpus.json'), 'utf8'));
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 const rules = (r: { issues: { rule: string }[] }) => r.issues.map((i) => i.rule);
 
@@ -13,7 +15,7 @@ describe('data validation', () => {
   it('committed public data passes and every event has sources + verified', () => {
     const r = validatePublic(group);
     expect(r.issues).toEqual([]);
-    expect(r.stats.events).toBe(62);
+    expect(r.stats.events).toBe(66);
     expect(group.events.every((e: { sources: unknown[]; verified: unknown }) => e.sources.length > 0 && typeof e.verified === 'boolean')).toBe(true);
   });
 
@@ -64,5 +66,19 @@ describe('data validation', () => {
     const j = g.events.findIndex((e: { sourceArticle: { source: string } }, k: number) => k !== i && wire.has(e.sourceArticle.source));
     delete g.events[j].sourceArticle.wireSummary;
     expect(rules(validatePublic(g))).toEqual(expect.arrayContaining(['wire-excerpt', 'wire-without-our-sentence']));
+  });
+  it('every event type sits in exactly one axis of the draft table (team review of 2026-11-24)', () => {
+    expect(EVENT_AXES_STATUS).toBe('draft');
+    expect(duplicateTypes()).toEqual([]);
+    const dw = [...new Set(group.events.map((e: { type: string }) => e.type))] as string[];
+    const us = [...new Set(corpus.companies.flatMap((c: { events: { type: string }[] }) => c.events.map((e) => e.type)))] as string[];
+    expect(dw.filter((t) => !axisOf('daewoo', t))).toEqual([]);
+    expect(us.filter((t) => !axisOf('us', t))).toEqual([]);
+    const g = clone(group);
+    g.events[0].type = 'not-in-the-table';
+    expect(rules(validatePublic(g))).toContain('event-type-unmapped');
+    const c = clone(corpus);
+    c.companies[0].events[0].type = 'not_in_the_table';
+    expect(rules(validateGlobal(c))).toContain('event-type-unmapped');
   });
 });

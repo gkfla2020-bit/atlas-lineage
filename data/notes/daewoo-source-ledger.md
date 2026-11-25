@@ -2,8 +2,8 @@
 
 Read this first in a new session. It lists every article ID received or found in the first
 session, the corrections that changed the data, and what is still open. The data itself is
-`data/groups/daewoo.json` (56 sources, 18 affiliates, 62 events, 21 gaps, 146 citations, all
-references resolve, no excerpt over 200 characters).
+`data/groups/daewoo.json` (at handoff: 56 sources, 18 affiliates, 62 events, 21 gaps, 146 citations, all
+references resolve, no excerpt over 200 characters; 66 events since 2026-11-25, when four turning points were added).
 
 ## Source rules in force (latest first)
 1. **2026-11-23, user:** Accepted fact sources are Seoul Economic Daily articles, articles by
@@ -56,6 +56,7 @@ references resolve, no excerpt over 200 characters).
 | 09:59 | Aside | Hanwha Ocean launch 13680252; KG steps 13425247/13469849/13519714; Mirae closing 11366224; Daeyu 11808852; Dongbu via Naver | Yes |
 | own | Kiro | en.sedaily.com URLs for GM Korea (2026-01-01) and Doosan/SK Siltron (2025-12-17) answer 404 | Not cited |
 | own | Kiro | Two 2019 staff articles date the group's dissolution to April 2000; era.dissolved = 2000 | Yes |
+| 2026-11-25 | User (team review of 2026-11-24) | Enter the turning points of `gap-event-not-entered` | 4 of 6 entered from 10444915 with our own sentence (1993-03-22, 1998-12-08, 1999-06, 1999-11); 1992-10 GM split and 2023 FTC approval stay in the gap |
 
 ## Article ledger
 Status: **확인** = fetched and quoted as primary · **보조** = fetched, secondary or unused ·
@@ -68,19 +69,19 @@ unless marked en (en.sedaily.com) or Naver.
 | Saehan Motor stake bought | 1978-07 | 10097618 | SED 정승량 (1999-08-06) | 확인 |
 | Okpo shipyard / Daewoo Shipbuilding | 1978 | 12500837 | SED 박한신 (2019-12-10) | 확인 |
 | Renamed Daewoo Motor | 1983 | 10097618 | SED 정승량 | 확인 |
-| Daewoo–GM split | 1992-10 | 10097618 | SED 정승량 | 보조 (event not entered) |
-| "Global management" | 1993-03-22 | 10444915 | Yonhap via SED (2005-06-13) | 보조 (not entered) |
+| Daewoo–GM split | 1992-10 | 10097618 | SED 정승량 | 보조 (event not entered: no excerpt that states the split on hand) |
+| "Global management" | 1993-03-22 | 10444915 | Yonhap via SED (2005-06-13) | 보조 only → gap (entered 2026-11-25, our sentence only) |
 | Daewoo–GM alliance MOU | 1998-02 | 10097618 | SED 정승량 | 확인 |
 | Ssangyong Motor acquired | 1998 | 10444915 | Yonhap via SED | 보조 only → gap |
 | No. 2 group, 41 affiliates | 1998 | 12499840 | SED 양철민 (2019-12-10) | 확인 |
-| Plan 41 → 10 affiliates | 1998-12-08 | 10444915 | Yonhap via SED | 보조 (not entered) |
+| Plan 41 → 10 affiliates | 1998-12-08 | 10444915 | Yonhap via SED | 보조 only → gap (entered 2026-11-25, our sentence only) |
 | Daewoo Corp. self-rescue 263bn | 1999-05-03 | 10084258 | SED 김형기 (1999-05-03) | 확인 |
-| Samsung Motors big deal fails | 1999-06 | 10444915 | Yonhap via SED | 보조 (not entered) |
+| Samsung Motors big deal fails | 1999-06 | 10444915 | Yonhap via SED | 보조 only → gap (entered 2026-11-25, our sentence only, month only) |
 | Creditors' 4tn new support, collateral | 1999-07-19 | 10095095 | SED 김영기 (1999-07-19) | 확인 |
 | 12 affiliates into workout | 1999-08-26 | 10099961 | SED 김영기 (1999-08-27) | 확인; 10444915 보조 |
 | 10 affiliates under bank management | 1999-09-06 | 10444915 | Yonhap via SED | 보조 only → gap |
 | KAI launched | 1999-10-01 | 10104455 · 10097943 | SED 이훈 (1999-10-10) · 손동영 (1999-08-10) | 확인 · 보조 |
-| Kim's resignation accepted | 1999-11 | 10444915 | Yonhap via SED | 보조 (not entered) |
+| Kim's resignation accepted | 1999-11 | 10444915 | Yonhap via SED | 보조 only → gap (entered 2026-11-25, our sentence only, month only) |
 | KDB stake in DSME | 1999 | en 2026-10-05 | SED English edition | 확인 (retrospective) |
 | Group dissolved | 2000-04 | 12500036 · 12499840 | SED 박시진 · 양철민 (2019-12-10) | 확인 |
 | Ssangyong Motor separated | 2000-04 | 10444915 | Yonhap via SED | 보조 only → gap |
@@ -134,6 +135,7 @@ unless marked en (en.sedaily.com) or Naver.
 | Rehabilitation plan approved, KG owner | 2022-08-26 | 13469849 | SED 김창영 | 확인 |
 | Rehabilitation ends | 2022-11-11 | 13519714 · 13520125 | SED 최성욱 · 김기혁 | 확인 · 보조 |
 | Renamed KG Mobility | 2023-03-22 | 13624008 | SED 김기혁 | 확인 |
+| FTC approves Hanwha–DSME deal | 2023 (article dated 2023-04-27) | 13657978 (cited by the team review of 2026-11-24) | not in our sources yet | gap (title and excerpt needed) |
 | DSME rename planned | 2023-05-14 | 13670716 | SED 유창욱 | 보조 (unused) |
 | Hanwha completes takeover, Hanwha Ocean | 2023-05-23 | 13680252 | SED 박호현 (2023-05-24) | 확인 |
 | Standalone forfeiture law | 2026-08-20 | en 2026-09-06 | SED English edition | 확인 |

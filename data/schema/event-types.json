@@ -1,0 +1,54 @@
+{
+  "status": "draft",
+  "basis": "Team review report of 2026-11-24 (문영광, checked by 우승호), slide 04: mapping draft from the event types of daewoo.json and us-corpus.json to top-level axes, each type kept as its subtype.",
+  "openQuestions": [
+    "The report calls for nine top-level axes, but its table has six rows, two of which name two axes each (rename · merger, state · legal). The rows are coded here as six axes, unchanged; nothing is split or added until a person confirms the axes.",
+    "Axes affect counts, colours and the legend only after they are confirmed (report, items waiting for a decision, no. 5). Until then the terminal and the web pages do not use them."
+  ],
+  "axes": [
+    {
+      "id": "ownership",
+      "name": "ownership",
+      "daewoo": ["acquisition", "acquisition-decision", "sale", "sale-failed"],
+      "us": ["asset_sale", "acquisition"]
+    },
+    {
+      "id": "restructuring",
+      "name": "restructuring",
+      "daewoo": ["workout", "workout-exit", "creditor-support", "creditor-control", "default", "self-rescue"],
+      "us": ["chapter11", "plan_effective", "emergence"]
+    },
+    {
+      "id": "split",
+      "name": "split",
+      "daewoo": ["split", "separation", "breakup", "big-deal"],
+      "us": ["split_off"]
+    },
+    {
+      "id": "liquidation",
+      "name": "liquidation",
+      "daewoo": ["liquidation"],
+      "us": ["liquidation"]
+    },
+    {
+      "id": "rename-merger",
+      "name": "rename · merger",
+      "daewoo": ["rename", "merger", "alliance"],
+      "us": ["rename", "merger"]
+    },
+    {
+      "id": "state-legal",
+      "name": "state · legal",
+      "daewoo": ["founding", "launch", "milestone", "status-report", "return", "court-ruling", "approval", "legislation", "scandal", "death"],
+      "us": ["baseline", "current_state"]
+    }
+  ],
+  "notInReport": [
+    {
+      "set": "us",
+      "type": "acquisition",
+      "axis": "ownership",
+      "note": "Added to us-corpus.json on 2026-11-25, after the report. Placed with the Daewoo type of the same name; a person confirms it with the axes."
+    }
+  ]
+}
