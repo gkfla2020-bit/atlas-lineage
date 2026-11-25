@@ -37,4 +37,15 @@ describe('data validation', () => {
     const r = rules(validatePublic(g));
     expect(r).toEqual(expect.arrayContaining(['no-sources', 'quote-hash-mismatch', 'quote-over-200', 'broken-doc-ref', 'string-too-long', 'missing-verified']));
   });
+  it('a wire story carries no excerpt and needs our own sentence (2026-11-23 08:55 rule)', () => {
+    const wire = new Set(group.sources.filter((s: { wire?: string }) => s.wire).map((s: { id: string }) => s.id));
+    expect(wire.size).toBeGreaterThan(0);
+    const g = clone(group);
+    const i = g.events.findIndex((e: { sourceArticle: { source: string } }) => wire.has(e.sourceArticle.source));
+    expect(i).toBeGreaterThanOrEqual(0);
+    g.events[i].sourceArticle.excerpt = '통신사 기사 원문';
+    const j = g.events.findIndex((e: { sourceArticle: { source: string } }, k: number) => k !== i && wire.has(e.sourceArticle.source));
+    delete g.events[j].sourceArticle.wireSummary;
+    expect(rules(validatePublic(g))).toEqual(expect.arrayContaining(['wire-excerpt', 'wire-without-our-sentence']));
+  });
 });

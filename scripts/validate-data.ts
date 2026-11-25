@@ -77,6 +77,19 @@ export function validatePublic(group: Obj): { issues: Issue[]; stats: Stats } {
     if (typeof s.retrieved_at !== 'string') r.issues.push({ rule: 'missing-retrieved_at', at });
     checkQuote(s.quote, s.quote_hash, at, r.issues);
   });
+  // 타 매체 기사(통신사 전재 포함)는 발췌 없이 우리 문장만(2026-11-23 08:55 결정, 2026-11-25 병합 때 검사 추가).
+  const wire = new Set(sources.filter((s) => s.wire).map((s) => String(s.id)));
+  const citations = (e: Obj) => [e.sourceArticle, ...((e.additionalSources as unknown[]) ?? [])] as Obj[];
+  ((group.events as Obj[]) ?? []).forEach((e, i) => {
+    citations(e).forEach((c, j) => {
+      if (!c || !wire.has(String(c.source))) return;
+      const at = `public.events[${i}].citations[${j}]`;
+      if (c.excerpt) r.issues.push({ rule: 'wire-excerpt', at });
+      const ws = c.wireSummary as Obj | undefined;
+      if (!ws || typeof ws.en !== 'string' || !ws.en || typeof ws.ko !== 'string' || !ws.ko) r.issues.push({ rule: 'wire-without-our-sentence', at });
+    });
+  });
+  for (const s of sources) if (wire.has(String(s.id)) && s.quote) r.issues.push({ rule: 'wire-excerpt', at: `public.sources[${String(s.id)}]` });
   walkStrings(group, 'public', r.issues);
   r.stats.withQuote = sources.filter((s) => s.quote).length;
   return r;
