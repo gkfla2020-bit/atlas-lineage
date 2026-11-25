@@ -4,7 +4,7 @@ import { VtRenderer } from '@/lib/terminal/vt';
 import { KeyDecoder } from '@/lib/terminal/keys';
 import { TerminalSession } from '@/lib/terminal/session';
 import { TelnetFilter } from '@/server/bbs/telnet';
-import { fixtureRepo } from '../terminal/helpers';
+import { FIXED_TODAY, fixtureRepo } from '../terminal/helpers';
 import { VtScreen } from './vt-screen';
 import { unicodeWidth } from '@/lib/text/width';
 import type { Grid } from '@/lib/terminal/grid';
@@ -27,7 +27,7 @@ function parity(cmds: string[]) {
   const s = new TerminalSession({ repo: fixtureRepo, lang: 'ko', fast: true, now: () => 0 });
   const vt = new VtRenderer();
   const remote = new VtScreen();
-  s.boot('2026-11-23');
+  s.boot(FIXED_TODAY);
   remote.feed(vt.render(s.grid));
   expect(remote.text()).toBe(cellsText(s.grid));
   for (const c of cmds) {
@@ -52,7 +52,7 @@ describe('transport parity: the remote screen equals the web grid', () => {
   });
   it('unchanged screen sends nothing', () => {
     const s = new TerminalSession({ fast: true });
-    s.boot('2026-11-23');
+    s.boot(FIXED_TODAY);
     const vt = new VtRenderer();
     vt.render(s.grid);
     expect(vt.render(s.grid)).toBe('');
