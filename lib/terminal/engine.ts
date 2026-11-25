@@ -156,7 +156,7 @@ function read(arg: string, lang: Lang, cols: number, effects: Effect[]): string[
   out.push(...para(`${publisherLabel(s, lang)} · ${bylineLabel(s, lang)} · ${t(lang, 'input', '입력')} ${s.publishedAt}`, cols, '  ', A.d));
   out.push('');
   if (s.excerpt) out.push(...para(`"${s.excerpt}"`, cols, '    '));
-  else if (s.wireSummary) out.push(...para(t(lang, 'Excerpt being verified. Archive summary: ', '발췌 확인 중. 아카이브 요약: ') + L(s.wireSummary, lang), cols, '    ', A.d));
+  else if (s.wireSummary) out.push(...para(t(lang, 'Archive summary (our sentence, not article text): ', '아카이브 요약(우리가 쓴 문장, 기사 원문 아님): ') + L(s.wireSummary, lang), cols, '    ', A.d));
   if (s.editorNote) out.push(...para(L(s.editorNote, lang), cols, '    ', A.hi));
   out.push('');
   out.push(`  ${A.link(s.url)}`);

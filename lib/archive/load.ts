@@ -9,9 +9,11 @@ import type {
   RawLineageGroup,
   SourceArticle,
   SourceRecord,
+  TimelineEvent,
   Lang,
   Localized,
 } from '@/lib/types';
+import type { CitationView, EvidenceStatus, VerificationRecord } from './archive-types';
 import { earliestKey, parsePartialDate } from '@/lib/lineage/dates';
 
 const group = raw as unknown as RawLineageGroup;
@@ -69,6 +71,35 @@ function resolveGroup(g: RawLineageGroup): LineageGroup {
 
 export const daewoo: LineageGroup = resolveGroup(group);
 
+/**
+ * "matched" only when the verification record says the excerpt was found ("일치"); a record
+ * with any other result is "unmatched"; no record is "none". The records are passed in, so a
+ * missing data/verification/sources.json means no records and every source is "none".
+ */
+export function verificationFor(sourceId: string, records: readonly VerificationRecord[] = []): EvidenceStatus {
+  const r = records.find((x) => x.id === sourceId);
+  if (!r) return 'none';
+  return r.excerptCheck === '일치' ? 'matched' : 'unmatched';
+}
+
+/**
+ * The event's citations as a derived view: sourceArticle first, then additionalSources, in
+ * stored order. Nothing is stored in the data file for it.
+ * shortcut: reads this repository's shape only; revisit when a second group file exists.
+ */
+export function citationsOf(
+  e: Pick<TimelineEvent, 'sourceArticle' | 'additionalSources'>,
+  records: readonly VerificationRecord[] = [],
+): CitationView[] {
+  return [e.sourceArticle, ...e.additionalSources].map((s) => ({
+    doc_id: s.id,
+    url: s.url,
+    // A wire story is the wire service's article: never an excerpt, only our own sentence.
+    excerpt: s.wire ? null : s.excerpt,
+    wireSummary: s.wireSummary,
+    status: verificationFor(s.id, records),
+  }));
+}
 /** Events in chronological order; the 1-based index is the "event number" used everywhere. */
 export const events = [...daewoo.events].sort(
   (a, b) => earliestKey(parsePartialDate(a.date)!) - earliestKey(parsePartialDate(b.date)!),

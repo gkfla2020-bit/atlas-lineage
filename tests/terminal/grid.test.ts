@@ -62,7 +62,7 @@ describe('80×25 grid', () => {
 
   it('snapshot: mixed Korean/ASCII screen', () => {
     const g = new Grid();
-    g.write('ATLAS> TRACE 37\n대우그룹 계열사 37곳 :: 공정위 1998-04-15\n');
+    g.write('ATLAS> TRACE 37\n대우그룹 계열사 :: 한글 2칸 시험\n');
     expect(g.toText()).toMatchSnapshot();
   });
 });

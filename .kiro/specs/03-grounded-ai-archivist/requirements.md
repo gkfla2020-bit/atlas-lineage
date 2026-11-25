@@ -3,7 +3,7 @@
 ## Introduction
 The archivist answers natural-language questions ("Which group owns Daewoo's former shipyard
 today?") using only the verified archive. It must be impossible for it to state a fact
-without a Seoul Economic Daily citation. It runs in two modes: a deterministic grounded
+without a citation to an accepted source (`journalism-grounding.md` rule 1). It runs in two modes: a deterministic grounded
 compiler (default, no network) and an optional LLM (Amazon Bedrock) whose output must pass a
 citation guard before anyone sees it.
 
@@ -17,7 +17,9 @@ recorded in the archive." (en) or "아카이브에 기록되지 않은 정보입
 1.4 WHERE the question concerns an archive gap THE SYSTEM SHALL say the item is not verified
 yet and SHALL NOT state the unverified claim.
 1.5 THE SYSTEM SHALL answer in the active language (English or Korean first; Japanese and
-Chinese later) and SHALL keep article titles and excerpts in their original language.
+Chinese later) and SHALL keep article titles and excerpts in their original language. It
+SHALL NOT quote or translate another outlet's article: a citation of it carries our own
+sentence, the publisher, date, original title and link, and no excerpt.
 
 ## Requirement 2: Grounded compiler (default mode)
 2.1 THE SYSTEM SHALL compose answers from fact templates attached to events, transitions and

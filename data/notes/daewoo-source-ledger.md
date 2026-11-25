@@ -6,19 +6,43 @@ session, the corrections that changed the data, and what is still open. The data
 references resolve, no excerpt over 200 characters).
 
 ## Source rules in force (latest first)
-1. **2026-11-20 09:53, user:** Seoul Economic Daily is a BigKinds member, so excerpts of up to
-   200 characters from other outlets' stories (Yonhap included) may be quoted. Always show
-   publisher, reporter, input date and original link. Never invent anything not verified.
-   (This replaces the 09:32 rule that Yonhap stories carried no excerpt.)
-2. Primary source per turning point: a Seoul Economic Daily staff article when one exists;
+1. **2026-11-23, user:** Accepted fact sources are Seoul Economic Daily articles, articles by
+   news outlets listed in BigKinds, and official records of the KFTC, DART, the courts and the
+   Official Gazette. Listing is decided by the outlet that wrote the story (Naver/Daum copies
+   count as the original outlet, wire stories as the wire service) and confirmed by a person;
+   until then the outlet is "확인 필요". Later the same day the official records were widened
+   to disclosures, public notices, judgments and resolutions that the Korea Exchange
+   (KRX KIND) or a government agency publishes as required by law; press releases and
+   promotional material of companies and public institutions do not count. Everything else is for date cross-checks and search
+   hints only. A source counts as verified only when its excerpt is found verbatim on the
+   page; excerpts over 125 characters are re-opened by a person before demo use. Excerpts
+   (amended by the 2026-11-23 08:55 decision, see the next entry): Seoul Economic Daily and
+   official records, 200 characters in Korean or 30 words in English; other outlets, no
+   excerpt. Full text: `.kiro/steering/journalism-grounding.md` rule 1.
+1a. **2026-11-23 08:55, product owner:** an article by any outlet other than Seoul Economic
+   Daily appears in the repository and on screens without an excerpt: publisher, date,
+   title, link and our own sentence (`wireSummary`). A Yonhap story carried on sedaily.com
+   is Yonhap's article. The verbatim excerpt used for the match check stays in the private
+   research folder (title and excerpt within 200 characters), linked by record and source
+   id (research source row id for deep-research rows). The BigKinds terms check is no longer
+   a condition for writing. Old git history keeps the excerpts it already holds.
+2. **2026-11-20 09:53, user (superseded 2026-11-23 08:55 for other outlets):** excerpts from
+   other outlets' stories (Yonhap included) may be quoted. Always show publisher, reporter,
+   input date and original link. Never invent anything not verified. (This replaced the 09:32
+   rule that Yonhap stories carried no excerpt.)
+3. Primary source per turning point: a Seoul Economic Daily staff article when one exists;
    Yonhap stories carried on sedaily.com (`wire: "yonhap"`) are secondary unless nothing else exists.
-3. Publication date = the article page's input date (`article:published_time`, KST), not the
+   Under rule 1 these are Yonhap articles: they count once a person confirms Yonhap's listing.
+4. Publication date = the article page's input date (`article:published_time`, KST), not the
    date a search engine shows.
-4. Non-SED records (FSS, Yonhap's own site) are used only as date cross-checks (`crossChecks`).
-5. If no www.sedaily.com page exists, a Naver News copy of the same SED story (press code 011)
+5. Non-SED records (FSS, Yonhap's own site) are used only as date cross-checks (`crossChecks`).
+   Since rule 1, Yonhap's own site counts once Yonhap's listing is confirmed; the FSS is not
+   one of the four official sources and stays a cross-check.
+6. If no www.sedaily.com page exists, a Naver News copy of the same SED story (press code 011)
    may be cited and is labelled "Seoul Economic Daily via Naver News" (`via: "naver-news"`).
-6. Do not bypass the www.sedaily.com search page's human check. Find IDs with
+7. Do not bypass the www.sedaily.com search page's human check. Find IDs with
    Google `site:sedaily.com <keywords>` instead; `/NewsView/<code>` redirects to `/article/<id>`.
+   BigKinds is searched by a person only, never scraped.
 
 ## Corrections that changed the data
 | Time | From | Correction | Applied |
@@ -123,13 +147,16 @@ Winia Daewoo (2019) · Orion Electric (2005).
 
 ## Open items for the next session
 1. Hooks and steering were **not** seen to run in this Kiro Crew session: its workspace root is
-   `C:\Users\seung\.kiro\crew\workspace`, and saving `data/groups/daewoo.json` produced no hook
+   the parent folder of this repository, and saving `data/groups/daewoo.json` produced no hook
    output. Check them in a Kiro session opened at `atlas-lineage/`, and only then describe them
    in the Devpost text. The hook and MCP commands point to scripts that do not exist yet
    (`scripts/validate-data.ts`, `check-i18n.ts`, `check-gitignore.mjs`,
    `hooks/guard-gitignore.mjs`, `mcp/lineage-mcp.ts`).
 2. `npm run verify:sources` is not written yet; titles, dates and excerpts above were checked
    with `scripts/research/fetch-articles.ts` (full texts cached in git-ignored `.cache/`).
-3. With the 200-character rule, Yonhap excerpts may now replace the `wireSummary` lines that
-   remain in daewoo.json (Orion Electric successor, Daewoo Corp. split, GM Daewoo launch).
+3. The three Yonhap stories in daewoo.json (`sed-10162736`, `sed-10444915`, `sed-10472690`)
+   carry our own `wireSummary` sentence and no excerpt (decision of 2026-11-23 08:55); their
+   verbatim excerpts are in the private research folder outside this repository. They still
+   wait for a person to confirm Yonhap's BigKinds listing before they count as accepted
+   sources under rule 1.
 4. 21 gaps are listed in daewoo.json `gaps`; the search hints there are for people, not facts.

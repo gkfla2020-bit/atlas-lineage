@@ -29,6 +29,14 @@ describe('check-no-private', () => {
     expect(r.stderr).toContain('research-id');
     expect(r.stderr).not.toContain(fakeId); // 내용은 출력하지 않는다
   });
+  it('fails on conflict-row and UI-convention IDs too (types CON and UIC, found 2026-11-25)', () => {
+    for (const kind of ['CON', 'UIC']) {
+      const r = run(repo({ 'a.md': `row ${['A1', kind, '0001'].join('-')}` }));
+      expect(r.status, kind).toBe(1);
+    }
+    // 자리표시자(NNNN)는 실제 ID가 아니므로 통과한다
+    expect(run(repo({ 'a.md': `row ${['A1', 'CON', 'NNNN'].join('-')}` })).status).toBe(0);
+  });
   it('fails on the private folder name', () => {
     expect(run(repo({ 'n.md': `see ../${fakeDir}/data` })).status).toBe(1);
   });

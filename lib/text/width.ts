@@ -11,6 +11,7 @@ function isZeroWidth(cp: number): boolean {
     (cp >= 0x0300 && cp <= 0x036f) || // combining diacritics
     (cp >= 0x1160 && cp <= 0x11ff) || // Hangul Jamo medial vowels and finals (conjoining)
     (cp >= 0x200b && cp <= 0x200f) || // zero-width space, joiners, direction marks
+    cp === 0x2060 || // word joiner (from the 2026-11-24 handoff branch)
     (cp >= 0x20d0 && cp <= 0x20ff) || // combining marks for symbols
     (cp >= 0xfe00 && cp <= 0xfe0f) || // variation selectors
     cp === 0xfeff
