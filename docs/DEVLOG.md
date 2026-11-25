@@ -411,3 +411,27 @@ the user one final time before the public repository is created.
   research 135/130/5, reviewed 0); `check:private`, `check:i18n`, `check:gitignore` pass;
   `check:public` reports the contact address of the SEC User-Agent in three files (left for the
   pre-publication review).
+
+## 2026-11-25: approved review items applied (b, a, SEC)
+
+- **Item b (DSME workout exit).** No primary print source is secured for the day, so the event and
+  the transition show the year 2001 only. The day 2001-08-23 rests on date cross-checks (FSS,
+  Yonhap timeline), which are not accepted sources; it is kept in the date note, the ledger and
+  the gap `gap-cont-dsme-exit-2001`, which says what would restore it. The event id is unchanged.
+- **Item a (`npm run verify:sources`).** Written; it never uses the network. It reads saved article
+  copies (`.cache/articles/<id>.json`, the format of `scripts/research/fetch-articles.ts`, or a
+  folder outside the repository given with `--cache`), checks that each excerpt is in the body
+  verbatim (only whitespace collapsed and NFC applied), and compares title and input date. It
+  writes only results, never excerpt text, and only with `--write`. Other outlets' sources are
+  held back: their excerpts are not in the repository, so they need the private copy. On this
+  machine no copies exist yet: 52 sources wait, 3 are held back, 1 has no excerpt. The first real
+  run uses the copies from the handoff machine (requested), not a new download.
+- **SEC filings.** Accepted as official records under `journalism-grounding.md` rule 1 (team lead,
+  2026-11-25), so English quotes are limited to 30 words. Two quotes had 31. The WorldCom quote was
+  shortened to 28 words of the same sentence. For Blockbuster's last annual revenue no passage of
+  30 words or less holds the figure, its unit, the year and the term together, so it is now 미확인
+  with the reason (the nearest sentence, "$4.1 billion in revenues during fiscal 2009", is rounded
+  and names the fiscal year, not the year-end). New validator rule `quote-over-30-words` for SEC
+  quotes and English Daewoo excerpts. US corpus: 44 events, 85 sources, 85/85 quotes found.
+- **Waiting.** Item c (six turning points) and item e (nine-axis mapping) wait for the team review
+  report; item d (the two Naver copies) waits for the original article numbers.

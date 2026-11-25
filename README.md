@@ -47,7 +47,7 @@ merged** (see [docs/HANDOFF.md](docs/HANDOFF.md) and [docs/DEVLOG.md](docs/DEVLO
   the company information and a year-by-year flow 1998 → 2026, one line per step; LINEAGE shows
   the full tree with the source IDs of every step.
 - **Korea vs US.** Ten US companies (five that thrived, five that went through Chapter 11) traced
-  from SEC EDGAR primary filings: 44 events and 86 sources; all 86 quotes were found in the
+  from SEC EDGAR primary filings: 44 events and 85 sources; all 85 quotes were found in the
   filing text. US WHOIS adds headcount and revenue as filed and the major acquisitions and sales.
 - **2026 view.** `TO 2026` turns the terminal's glyphs into the nodes of a dark knowledge graph
   (zoom, pan, lineage-path highlight, evidence inspector, year slider) in about three seconds.

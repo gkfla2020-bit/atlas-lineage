@@ -17,8 +17,8 @@ export type EvidenceStatus = 'matched' | 'unmatched' | 'none';
 
 /**
  * One entry of data/verification/sources.json.
- * shortcut: the shape is assumed (id plus the excerpt-check result) until `verify:sources`
- * (spec 02 task 2.4) writes the first real file; fix it there if it differs.
+ * `scripts/verify-sources.ts` writes `{ schemaVersion, checkedAt, rule, records }`; each record has
+ * these two fields plus counts, title and date checks and the copy's body hash (2026-11-25).
  */
 export interface VerificationRecord {
   id: string;
