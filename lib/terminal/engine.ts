@@ -5,7 +5,7 @@
  */
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
-import { padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
+import { displayWidth, padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
 import { children, stateAt, TRANSITION_LABEL, YEAR_MAX } from '@/lib/mock/lineage-state';
 import { ask, PREPARED } from '@/lib/mock/archivist';
 import { yearOf } from '@/lib/lineage/dates';
@@ -111,16 +111,22 @@ function traceGroup(lang: Lang, cols: number): string[] {
   out.push('');
   out.push(`  ${A.hi(A.b(L(daewoo.name, lang).toUpperCase()))}`);
   const roots = affiliates.filter((a) => !a.parentId);
+  // 회사 이름과 지금 상태가 한 줄(80칸)에 안 들어가면 상태를 다음 줄로 넘기고 나무 선은 이어 그린다.
+  const treeLine = (head: string, cont: string, name: string, now: string, style: (s: string) => string) => {
+    if (displayWidth(head) + displayWidth(`${name}  ${now}`) <= cols - 1) return void out.push(`${head}${name}  ${style(now)}`);
+    out.push(head + name);
+    for (const l of wrapToWidth(now, Math.max(12, cols - 1 - displayWidth(cont)))) out.push(cont + style(l));
+  };
   roots.forEach((r, i) => {
     const lastRoot = i === roots.length - 1;
     const kids = children(r.id);
-    const head = `  ${lastRoot ? '`--' : '+--'} `;
-    const lineText = kids.length ? `${L(r.name, lang)}  ${A.d(nowLine(r, lang))}` : `${L(r.name, lang)}  ${r.successor ? A.b(nowLine(r, lang)) : A.d(nowLine(r, lang))}`;
-    out.push(head + lineText);
+    const bar = lastRoot ? ' ' : '|';
+    const style = kids.length || !r.successor ? A.d : A.b;
+    treeLine(`  ${lastRoot ? '`--' : '+--'} `, `  ${bar}   `, L(r.name, lang), nowLine(r, lang), style);
     kids.forEach((k, j) => {
       const lastKid = j === kids.length - 1;
       const pre = `  ${lastRoot ? '    ' : '|   '} ${lastKid ? '`--' : '+--'} `;
-      out.push(pre + `${L(k.name, lang)}  ${k.successor ? A.b(nowLine(k, lang)) : A.d(nowLine(k, lang))}`);
+      treeLine(pre, `  ${bar}    ${lastKid ? ' ' : '|'}   `, L(k.name, lang), nowLine(k, lang), k.successor ? A.b : A.d);
     });
   });
   out.push('');
@@ -138,7 +144,11 @@ function eventLines(year: number, lang: Lang, cols: number): string[] {
   }
   for (const e of list) {
     const no = eventNo.get(e.id)!;
-    out.push(`  ${A.b(`[#${String(no).padStart(2, '0')}]`)} ${A.b(padEndToWidth(e.date, 10))} ${e.key ? A.hi('*') : ' '} ${L(e.title, lang)}`);
+    const tag = `[#${String(no).padStart(2, '0')}]`;
+    const head = `  ${A.b(tag)} ${A.b(padEndToWidth(e.date, 10))} ${e.key ? A.hi('*') : ' '} `;
+    // 제목이 80칸을 넘으면 제목 첫 글자 칸에 맞춰 다음 줄로 넘긴다.
+    const cont = ' '.repeat(displayWidth(`  ${tag} ${padEndToWidth(e.date, 10)} * `));
+    wrapToWidth(L(e.title, lang), Math.max(12, cols - 1 - cont.length)).forEach((l, i) => out.push((i === 0 ? head : cont) + l));
     out.push(...para(L(e.summary, lang), cols, '                  '));
     out.push(...para(`${shortSource(e.sourceArticle, lang)}   READ ${no}`, cols, '                  ', A.d));
   }
