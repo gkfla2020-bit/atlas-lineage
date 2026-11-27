@@ -994,7 +994,7 @@ export default function TimemachineView(props: TimemachineViewProps) {
   const modal = state.modal;
 
   return (
-    <div className="tmw" role="group" aria-label={t(lang, '1998 타임머신 TUI', '1998 time machine TUI')}>
+    <div className="tmw" data-year={state.year} role="group" aria-label={t(lang, '1998 타임머신 TUI', '1998 time machine TUI')}>
       <YearBar state={state} lang={lang} onCommand={onCommand} />
       <ClockRow state={state} lang={lang} clock={clock} onCommand={onCommand} />
       <div className="tmw-main">
