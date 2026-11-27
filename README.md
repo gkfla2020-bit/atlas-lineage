@@ -20,6 +20,14 @@ Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026
   the full tree with the source IDs of every step.
 - **Korea vs US.** Ten US companies (five that thrived, five that went through Chapter 11) traced
   from SEC EDGAR primary filings. All 37 quotes were matched against the filing text.
+- **1998 time machine TUI.** `TUI 1998` (or the chip) opens a second 1998 screen: a six-step year
+  bar (`←`/`→`, clickable) from 1998 to 2026 with the year-linked clock and a survival counter, the
+  year's split structure with a `░▒▓█` water channel on the left, and a three-layer story on the
+  right (`[1]` what happened, `[2]` money, stakes and actors, `[3]` 2026 fallout and GAP reasons).
+  `[GAP]` rows open an audit modal with the reason and the collected source IDs. `P` prints the
+  archive report on a dot printer and saves it as `.txt`; `S` turns retro Web Audio cues on
+  (off by default); the CRT texture is 3.5 % scanlines with a 0.08 s afterglow on year changes.
+  1998–2000 use the period names, 2023–2026 the names in use today.
 - **2026 view.** `TO 2026` turns the terminal's glyphs into the nodes of a dark knowledge graph
   (zoom, pan, lineage-path highlight, evidence inspector, year slider) in about three seconds.
 

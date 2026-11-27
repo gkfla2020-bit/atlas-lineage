@@ -122,6 +122,20 @@ a { color: inherit; }
 @keyframes flicker { 0%, 97% { opacity: .9; } 98% { opacity: .75; } 99% { opacity: .95; } }
 @media (prefers-reduced-motion: reduce) { .scanlines { animation: none; } }
 .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 6; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,.55) 100%); }
+/* 1998 타임머신 TUI의 CRT 물리 질감: 3.5% 미세 스캔라인 + 전환 잔광 0.08초. */
+.tui-crt {
+  position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.035) 0 1px, rgba(0,0,0,0) 1px 3px);
+  mix-blend-mode: multiply;
+}
+.tui-afterglow {
+  position: absolute; inset: 0; pointer-events: none; z-index: 7;
+  background: radial-gradient(ellipse at 50% 12%, rgba(255,190,80,.32), rgba(255,190,80,0) 62%);
+  animation: tuiAfterglow .08s linear forwards;
+}
+.phosphor-green .tui-afterglow { background: radial-gradient(ellipse at 50% 12%, rgba(100,255,160,.28), rgba(100,255,160,0) 62%); }
+@keyframes tuiAfterglow { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tui-afterglow { animation: none; opacity: 0; } }
 .bezel-label { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: #8c8270; display: flex; align-items: center; gap: 8px; }
 .led { width: 7px; height: 7px; border-radius: 50%; background: #48ff6a; box-shadow: 0 0 8px #48ff6a; }
 
@@ -133,6 +147,14 @@ a { color: inherit; }
 .phosphor-green .st-cell.inv { background: #3dff8f; color: #02140a; }
 .st-cell.grow { flex: 1; border-right: 0; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
 .st-cell code { font-family: var(--mono); background: rgba(255,180,58,.12); padding: 1px 6px; }
+/* 2400bps 토글: 상태 막대의 다른 칸과 같은 크기·글꼴의 버튼. */
+.st-btn { font: inherit; background: transparent; color: inherit; border: 0; border-right: 1px solid #4a3410; cursor: pointer; text-align: left; }
+.st-btn:hover { background: #2a1c06; }
+.st-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+.phosphor-green .st-btn { border-right-color: #13502b; }
+.phosphor-green .st-btn:hover { background: #062a15; }
+.phosphor-green .st-btn:focus-visible { outline-color: #3dff8f; }
+.grid-host { cursor: pointer; }
 
 .chips { width: min(1180px, 100%); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chips-label { font-family: var(--mono); font-size: 12px; color: #8c7a58; margin-right: 4px; }

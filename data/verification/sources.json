@@ -1,0 +1,2376 @@
+{
+  "generatedAt": "2026-11-24T02:20:42.903Z",
+  "agent": "ATLAS-Lineage verifier (gkfla2020@gmail.com)",
+  "rules": "HTTP 200 · 기사는 제목·발행일(KST)·발췌 본문 존재·quote_hash=sha256(NFC(발췌)); 공시는 일시 표기와 본문 공시명; SEC 공시는 원문 바이트 sha256=source_hash, 발췌·quote_hash, filed=published_at",
+  "totals": {
+    "daewoo": {
+      "sources": 83,
+      "ok": 83,
+      "failed": 0
+    },
+    "us": {
+      "sources": 40,
+      "ok": 40,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "warnings": [
+    {
+      "corpus": "us",
+      "id": "sec-320193-000110465907001648",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-320193-000032019326000026",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-789019-000119312526323660",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1018724-000101872426000004",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1067983-000119312526083899",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-104169-000010416918000028",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-104169-000010416926000055",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000095010304000550",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-732712-000119312506005591",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000110465908059632",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000110465908059841",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000090951812000100-a",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000090951812000100-b",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312504168524",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312510215765",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312511186981-a",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312511186981-b",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312512016443",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312513355259-a",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312513355259-b",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312513361762",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312526104214",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000119312504074088-a",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000119312504074088-b",
+      "warning": [
+        "source-hash-changed"
+      ]
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312511186981-c",
+      "warning": [
+        "source-hash-changed"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "corpus": "daewoo",
+      "id": "sed-10084258",
+      "url": "https://www.sedaily.com/article/10084258",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10084258",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[대우] 올 재무개선 2,630억원",
+        "pageDate": "1999-05-03",
+        "bodyChars": "4696"
+      },
+      "checkedAt": "2026-11-24T02:18:16.000Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10095095",
+      "url": "https://www.sedaily.com/article/10095095",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10095095",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[대우 구조조정] 채권단, 대우에 4조 신규지원",
+        "pageDate": "1999-07-19",
+        "bodyChars": "4292"
+      },
+      "checkedAt": "2026-11-24T02:18:17.331Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10097618",
+      "url": "https://www.sedaily.com/article/10097618",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10097618",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[대우와 GM의 관계] 26년간 동거..결별..재결합",
+        "pageDate": "1999-08-06",
+        "bodyChars": "5310"
+      },
+      "checkedAt": "2026-11-24T02:18:18.620Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10097943",
+      "url": "https://www.sedaily.com/article/10097943",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10097943",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[항공통합법인 10월 출범] 항공우주산업 설립키로",
+        "pageDate": "1999-08-10",
+        "bodyChars": "5023"
+      },
+      "checkedAt": "2026-11-24T02:18:19.930Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10099961",
+      "url": "https://www.sedaily.com/article/10099961",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10099961",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[대우 워크아웃] 채권행사 3개월 유예",
+        "pageDate": "1999-08-27",
+        "bodyChars": "5163"
+      },
+      "checkedAt": "2026-11-24T02:18:21.212Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10104455",
+      "url": "https://www.sedaily.com/article/10104455",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10104455",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[임인택사장 인터뷰] \"항공우주 2010년 세계 10위 도약\"",
+        "pageDate": "1999-10-10",
+        "bodyChars": "5268"
+      },
+      "checkedAt": "2026-11-24T02:18:22.523Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10139653",
+      "url": "https://www.sedaily.com/article/10139653",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10139653",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우重, 재주총 확정 관심",
+        "pageDate": "2000-05-16",
+        "bodyChars": "4900"
+      },
+      "checkedAt": "2026-11-24T02:18:23.827Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10144107",
+      "url": "https://www.sedaily.com/article/10144107",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10144107",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우重 분할확정 8월 새법인 출범",
+        "pageDate": "2000-06-27",
+        "bodyChars": "4436"
+      },
+      "checkedAt": "2026-11-24T02:18:25.147Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10148886",
+      "url": "https://www.sedaily.com/article/10148886",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10148886",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우 건설부문, 대우건설(주)로 새출발",
+        "pageDate": "2000-08-11",
+        "bodyChars": "4627"
+      },
+      "checkedAt": "2026-11-24T02:18:26.533Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10157013",
+      "url": "https://www.sedaily.com/article/10157013",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10157013",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[대우車 최종부도] 금융권 6,000억 추가손실",
+        "pageDate": "2000-11-08",
+        "bodyChars": "6451"
+      },
+      "checkedAt": "2026-11-24T02:18:27.847Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10157061",
+      "url": "https://www.sedaily.com/article/10157061",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10157061",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[대우車 최종부도] \"협력사 지원 최선 다할것\"",
+        "pageDate": "2000-11-08",
+        "bodyChars": "5329"
+      },
+      "checkedAt": "2026-11-24T02:18:29.139Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10162736",
+      "url": "https://www.sedaily.com/article/10162736",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10162736",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "㈜대우 예정대로 27일 회사분할",
+        "pageDate": "2000-12-26",
+        "bodyChars": "5191"
+      },
+      "checkedAt": "2026-11-24T02:18:30.674Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10256784",
+      "url": "https://www.sedaily.com/article/10256784",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10256784",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[서울경제 선정] 2002년 국내 10대 경제뉴스",
+        "pageDate": "2002-12-26",
+        "bodyChars": "10787"
+      },
+      "checkedAt": "2026-11-24T02:18:31.981Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10435004",
+      "url": "https://www.sedaily.com/article/10435004",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10435004",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우종기 새이름‘두산인프라코어’",
+        "pageDate": "2005-04-29",
+        "bodyChars": "4865"
+      },
+      "checkedAt": "2026-11-24T02:18:33.290Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10444915",
+      "url": "https://www.sedaily.com/article/10444915",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10444915",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[김우중 귀국] 대우 계열사들의 그룹 해체 '前'과 '後'",
+        "pageDate": "2005-06-13",
+        "bodyChars": "11744"
+      },
+      "checkedAt": "2026-11-24T02:18:34.897Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10445219",
+      "url": "https://www.sedaily.com/article/10445219",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10445219",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "김우중 前회장 검찰자수",
+        "pageDate": "2005-06-14",
+        "bodyChars": "4083"
+      },
+      "checkedAt": "2026-11-24T02:18:36.404Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10472690",
+      "url": "https://www.sedaily.com/article/10472690",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10472690",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "GM대우 출범 3주년… 제2도약 준비",
+        "pageDate": "2005-10-16",
+        "bodyChars": "8419"
+      },
+      "checkedAt": "2026-11-24T02:18:37.707Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10561334",
+      "url": "https://www.sedaily.com/article/10561334",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10561334",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우건설 마침내 금호아시아나 품에",
+        "pageDate": "2006-11-15",
+        "bodyChars": "4798"
+      },
+      "checkedAt": "2026-11-24T02:18:39.007Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10806440",
+      "url": "https://www.sedaily.com/article/10806440",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10806440",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "産銀, 3조 들여 대우건설 단독인수",
+        "pageDate": "2010-08-04",
+        "bodyChars": "4885"
+      },
+      "checkedAt": "2026-11-24T02:18:41.222Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10811876",
+      "url": "https://www.sedaily.com/article/10811876",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10811876",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "포스코, 대우인터 3조3,700억에 인수",
+        "pageDate": "2010-08-26",
+        "bodyChars": "3902"
+      },
+      "checkedAt": "2026-11-24T02:18:42.533Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10812450",
+      "url": "https://www.sedaily.com/article/10812450",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10812450",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "포스코, 종합 자원·소재그룹으로 거듭난다",
+        "pageDate": "2010-08-30",
+        "bodyChars": "5975"
+      },
+      "checkedAt": "2026-11-24T02:18:43.858Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10827577",
+      "url": "https://www.sedaily.com/article/10827577",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10827577",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "포스코, 대우인터내셔널 계열사로 추가",
+        "pageDate": "2010-11-01",
+        "bodyChars": "3595"
+      },
+      "checkedAt": "2026-11-24T02:18:45.165Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10843236",
+      "url": "https://www.sedaily.com/article/10843236",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10843236",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우건설 유상증자… 산업銀, 1조 납입",
+        "pageDate": "2010-12-29",
+        "bodyChars": "4712"
+      },
+      "checkedAt": "2026-11-24T02:18:46.478Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10854376",
+      "url": "https://www.sedaily.com/article/10854376",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10854376",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "33년 대우車브랜드 역사속으로",
+        "pageDate": "2011-01-20",
+        "bodyChars": "5758"
+      },
+      "checkedAt": "2026-11-24T02:18:48.050Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-11499665",
+      "url": "https://www.sedaily.com/article/11499665",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/11499665",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "미래에셋대우 박현주호 출범...6조6,000억 초대형 IB로 재탄생",
+        "pageDate": "2016-12-29",
+        "bodyChars": "6139"
+      },
+      "checkedAt": "2026-11-24T02:18:49.587Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-12499840",
+      "url": "https://www.sedaily.com/article/12499840",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/12499840",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[김우중 대우 회장 별세]재계 곳곳에 남아있는 대우그룹의 흔적",
+        "pageDate": "2019-12-10",
+        "bodyChars": "7085"
+      },
+      "checkedAt": "2026-11-24T02:18:50.911Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-12500036",
+      "url": "https://www.sedaily.com/article/12500036",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/12500036",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[김우중 대우 회장 별세]대우그룹 해체 후 20년…옛 '대우' DNA 가진 계열사들 현황은",
+        "pageDate": "2019-12-10",
+        "bodyChars": "7850"
+      },
+      "checkedAt": "2026-11-24T02:18:52.237Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-12500623",
+      "url": "https://www.sedaily.com/article/12500623",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/12500623",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "김우중 추징금 18조 환수 못해…前대우 임원들이 부담해야",
+        "pageDate": "2019-12-10",
+        "bodyChars": "5665"
+      },
+      "checkedAt": "2026-11-24T02:18:53.628Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-12500837",
+      "url": "https://www.sedaily.com/article/12500837",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/12500837",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "미래에셋대우·대우조선…전통으로 명맥 잇는 옛 대우 계열사",
+        "pageDate": "2019-12-10",
+        "bodyChars": "6866"
+      },
+      "checkedAt": "2026-11-24T02:18:55.009Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-12976991",
+      "url": "https://www.sedaily.com/article/12976991",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/12976991",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "두산인프라 품은 현대重그룹…\"세계 탑티어 도약\"",
+        "pageDate": "2021-02-05",
+        "bodyChars": "5311"
+      },
+      "checkedAt": "2026-11-24T02:18:56.849Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13005053",
+      "url": "https://www.sedaily.com/article/13005053",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13005053",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "통합 5년 만에…미래에셋 '대우' 뗀다",
+        "pageDate": "2021-03-09",
+        "bodyChars": "6124"
+      },
+      "checkedAt": "2026-11-24T02:18:58.146Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13139989",
+      "url": "https://www.sedaily.com/article/13139989",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13139989",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "두산인프라코어, 현대중공업 품으로...공정위 인수 승인",
+        "pageDate": "2021-07-27",
+        "bodyChars": "4876"
+      },
+      "checkedAt": "2026-11-24T02:18:59.580Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13224617",
+      "url": "https://www.sedaily.com/article/13224617",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13224617",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대기업 계열사 석달새 52개 증가…카카오, 신규편입 14개로 최다",
+        "pageDate": "2021-11-03",
+        "bodyChars": "5731"
+      },
+      "checkedAt": "2026-11-24T02:19:01.576Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13624008",
+      "url": "https://www.sedaily.com/article/13624008",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13624008",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "쌍용차 35년만에 'KG 모빌리티'로…중고차·특장차도 진출",
+        "pageDate": "2023-03-22",
+        "bodyChars": "6082"
+      },
+      "checkedAt": "2026-11-24T02:19:03.304Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13670716",
+      "url": "https://www.sedaily.com/article/13670716",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13670716",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우조선해양마저 사명 바뀌지만…대우 '명맥' 끊기지 않는다",
+        "pageDate": "2023-05-14",
+        "bodyChars": "8185"
+      },
+      "checkedAt": "2026-11-24T02:19:04.602Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-04-28-ftc-hanwha-dsme",
+      "url": "https://en.sedaily.com/economy/2026/04/28/korea-ftc-extends-hanwha-daewoo-shipbuilding-merger",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/economy/2026/04/28/korea-ftc-extends-hanwha-daewoo-shipbuilding-merger",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "Korea FTC Extends Hanwha-Daewoo Shipbuilding Merger Remedies by Three Years",
+        "pageDate": "2026-04-28",
+        "bodyChars": "8114"
+      },
+      "checkedAt": "2026-11-24T02:19:05.662Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-10-05-kdb-stakes",
+      "url": "https://en.sedaily.com/finance/2026/10/05/budget-office-urges-kdb-to-speed-up-sale-of-hmm-stake",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/finance/2026/10/05/budget-office-urges-kdb-to-speed-up-sale-of-hmm-stake",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "Budget Office Urges KDB to Speed Up Sale of HMM Stake",
+        "pageDate": "2026-10-05",
+        "bodyChars": "7578"
+      },
+      "checkedAt": "2026-11-24T02:19:06.607Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-08-20-kai-ownership",
+      "url": "https://en.sedaily.com/opinion/2026/08/20/for-koreas-aerospace-industry-competitiveness-should-trump",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/opinion/2026/08/20/for-koreas-aerospace-industry-competitiveness-should-trump",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "For Korea's Aerospace Industry, Competitiveness Should Trump Ownership",
+        "pageDate": "2026-08-20",
+        "bodyChars": "11408"
+      },
+      "checkedAt": "2026-11-24T02:19:07.597Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-08-06-daewoo-enc-ceo",
+      "url": "https://en.sedaily.com/realestate/2026/08/06/daewoo-ec-president-kim-bo-hyun-resigns-lee-kang-seok",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/realestate/2026/08/06/daewoo-ec-president-kim-bo-hyun-resigns-lee-kang-seok",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "Daewoo E&C President Kim Bo-hyun Resigns; Lee Kang-seok Tapped as Successor",
+        "pageDate": "2026-08-06",
+        "bodyChars": "7499"
+      },
+      "checkedAt": "2026-11-24T02:19:08.519Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-04-01-mirae-brands",
+      "url": "https://en.sedaily.com/market/2026/04/01/mirae-asset-securities-ranks-13th-in-koreas-top-100-brands",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/market/2026/04/01/mirae-asset-securities-ranks-13th-in-koreas-top-100-brands",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "Mirae Asset Securities Ranks 13th in Korea's Top 100 Brands",
+        "pageDate": "2026-04-01",
+        "bodyChars": "7710"
+      },
+      "checkedAt": "2026-11-24T02:19:09.835Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-11-19-posco-intl",
+      "url": "https://en.sedaily.com/opinion/2026/11/19/korea-uses-twice-the-energy-of-britain-ex-oil-chief-says",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/opinion/2026/11/19/korea-uses-twice-the-energy-of-britain-ex-oil-chief-says",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "Korea Uses Up to Three Times the Energy of Britain, Ex-Oil Chief Says",
+        "pageDate": "2026-11-19",
+        "bodyChars": "10617"
+      },
+      "checkedAt": "2026-11-24T02:19:10.799Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-08-07-posco-holdings",
+      "url": "https://en.sedaily.com/business/2026/08/07/posco-holdings-raises-25-trillion-won-by-selling",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/business/2026/08/07/posco-holdings-raises-25-trillion-won-by-selling",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "POSCO Holdings Raises 2.5 Trillion Won by Selling International, DX Stakes",
+        "pageDate": "2026-08-07",
+        "bodyChars": "7932"
+      },
+      "checkedAt": "2026-11-24T02:19:11.775Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-09-06-daewoo-forfeiture",
+      "url": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "Korea to Launch Standalone Forfeiture as Daewoo Fines Go Uncollected",
+        "pageDate": "2026-09-06",
+        "bodyChars": "10541"
+      },
+      "checkedAt": "2026-11-24T02:19:12.787Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-09-30-dayyani",
+      "url": "https://en.sedaily.com/society/2026/09/30/korea-wins-second-dayyani-arbitration-blocking-770-billion",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/society/2026/09/30/korea-wins-second-dayyani-arbitration-blocking-770-billion",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "Korea Wins Second Dayyani Arbitration, Blocking 770 Billion Won Claim",
+        "pageDate": "2026-09-30",
+        "bodyChars": "11036"
+      },
+      "checkedAt": "2026-11-24T02:19:13.782Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-04-28-age-of-banks",
+      "url": "https://en.sedaily.com/finance/2026/04/28/the-age-of-banks-is-coming-again",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/finance/2026/04/28/the-age-of-banks-is-coming-again",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "The Age of Banks Is Coming Again",
+        "pageDate": "2026-04-28",
+        "bodyChars": "10743"
+      },
+      "checkedAt": "2026-11-24T02:19:14.773Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-11-18-hyundai-card",
+      "url": "https://en.sedaily.com/world/2026/11/18/jpmorgan-hyundai-card-test-ai-agents-settling-payments",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/world/2026/11/18/jpmorgan-hyundai-card-test-ai-agents-settling-payments",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "JPMorgan, Hyundai Card Test AI Agents Settling Payments Without Humans",
+        "pageDate": "2026-11-18",
+        "bodyChars": "9270"
+      },
+      "checkedAt": "2026-11-24T02:19:15.755Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-04-10-gm-korea",
+      "url": "https://en.sedaily.com/economy/2026/04/10/gm-korea-prepares-massive-dividend-to-us-parent-amid-exit",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/economy/2026/04/10/gm-korea-prepares-massive-dividend-to-us-parent-amid-exit",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "GM Korea to Pay Up to 3 Trillion Won Dividend to U.S. Parent Amid Exit Rumors",
+        "pageDate": "2026-04-10",
+        "bodyChars": "7207"
+      },
+      "checkedAt": "2026-11-24T02:19:16.795Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "en-2026-08-03-kg-mobility",
+      "url": "https://en.sedaily.com/economy/2026/08/03/chinas-chery-targets-korea-via-kg-mobility-with-108-billion",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://en.sedaily.com/economy/2026/08/03/chinas-chery-targets-korea-via-kg-mobility-with-108-billion",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "KG Mobility Draws 108 Billion Won Investment from China's Chery",
+        "pageDate": "2026-08-03",
+        "bodyChars": "10962"
+      },
+      "checkedAt": "2026-11-24T02:19:17.878Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-11366224",
+      "url": "https://www.sedaily.com/article/11366224",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/11366224",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "미래에셋, 대우證 인수 잔금 납부…통합 가속화",
+        "pageDate": "2016-04-07",
+        "bodyChars": "5121"
+      },
+      "checkedAt": "2026-11-24T02:19:19.723Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-11808852",
+      "url": "https://www.sedaily.com/article/11808852",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/11808852",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대유그룹, 동부대우전자 인수…국내 가전업계 3위 자리 차지, 라인업·영업망 보완으로 시너지 효과",
+        "pageDate": "2018-02-10",
+        "bodyChars": "4600"
+      },
+      "checkedAt": "2026-11-24T02:19:21.032Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13425247",
+      "url": "https://www.sedaily.com/article/13425247",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13425247",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[속보]법원, 쌍용차 최종인수예정자에 KG컨소시엄 선정",
+        "pageDate": "2022-06-28",
+        "bodyChars": "4366"
+      },
+      "checkedAt": "2026-11-24T02:19:22.378Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13469849",
+      "url": "https://www.sedaily.com/article/13469849",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13469849",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[속보]법원, 쌍용차 회생계획안 인가…쌍용차 KG그룹으로",
+        "pageDate": "2022-08-26",
+        "bodyChars": "4406"
+      },
+      "checkedAt": "2026-11-24T02:19:23.697Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13519714",
+      "url": "https://www.sedaily.com/article/13519714",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13519714",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[속보]쌍용자동차 19개월 만에 회생절차 종결",
+        "pageDate": "2022-11-11",
+        "bodyChars": "5185"
+      },
+      "checkedAt": "2026-11-24T02:19:25.105Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13680252",
+      "url": "https://www.sedaily.com/article/13680252",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13680252",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+        "pageDate": "2023-05-24",
+        "bodyChars": "9939"
+      },
+      "checkedAt": "2026-11-24T02:19:26.444Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13182381",
+      "url": "https://www.sedaily.com/article/13182381",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13182381",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "현대중공업그룹 건설기계3사 첫 ‘통합 채용’",
+        "pageDate": "2021-09-13",
+        "bodyChars": "5371"
+      },
+      "checkedAt": "2026-11-24T02:19:27.610Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13626911",
+      "url": "https://www.sedaily.com/article/13626911",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13626911",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "'두산' 떼고…HD현대인프라코어 새 출발",
+        "pageDate": "2023-03-27",
+        "bodyChars": "5063"
+      },
+      "checkedAt": "2026-11-24T02:19:28.924Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-14118369",
+      "url": "https://www.sedaily.com/article/14118369",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/14118369",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "'국내 최대' HD건설기계 내년 1월 탄생…\"5년 내 글로벌 톱10 도약\"",
+        "pageDate": "2025-09-16",
+        "bodyChars": "6555"
+      },
+      "checkedAt": "2026-11-24T02:19:30.246Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-20003383",
+      "url": "https://www.sedaily.com/article/20003383",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/20003383",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "“우리 결혼했어요” HD건설기계 통합 광고, 조회수 1억뷰 돌파",
+        "pageDate": "2026-02-02",
+        "bodyChars": "5251"
+      },
+      "checkedAt": "2026-11-24T02:19:31.473Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-notice-863816",
+      "url": "https://www.sedaily.com/market/domesticStock/stockNotice/863816",
+      "kind": "notice",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/market/domesticStock/stockNotice/863816",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageDate": "2026-11-10",
+        "bodyChars": "4110"
+      },
+      "checkedAt": "2026-11-24T02:19:32.815Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-12883104",
+      "url": "https://www.sedaily.com/article/12883104",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/12883104",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "1인 가구 겨냥한 위니아전자 전자레인지 신모델 2종 출시",
+        "pageDate": "2020-11-05",
+        "bodyChars": "4716"
+      },
+      "checkedAt": "2026-11-24T02:19:34.395Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13769465",
+      "url": "https://www.sedaily.com/article/13769465",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13769465",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "‘법정 관리’ 위니아전자 \"멕시코 공장 매각대금으로 체불임금 변제 계획\"",
+        "pageDate": "2023-09-26",
+        "bodyChars": "6065"
+      },
+      "checkedAt": "2026-11-24T02:19:35.699Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-14082627",
+      "url": "https://www.sedaily.com/article/14082627",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/14082627",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "위니아 파산에 금호타이어 화재까지…박병규 청장 \"복합 경제 위기 정부 지원 절실\"",
+        "pageDate": "2025-06-24",
+        "bodyChars": "6123"
+      },
+      "checkedAt": "2026-11-24T02:19:37.269Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10191284",
+      "url": "https://www.sedaily.com/article/10191284",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10191284",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "워크아웃 14社 처리 조기결정",
+        "pageDate": "2001-06-22",
+        "bodyChars": "4704"
+      },
+      "checkedAt": "2026-11-24T02:19:38.577Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10565880",
+      "url": "https://www.sedaily.com/article/10565880",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10565880",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "오리온PDP 중국에 팔렸다",
+        "pageDate": "2006-12-14",
+        "bodyChars": "4456"
+      },
+      "checkedAt": "2026-11-24T02:19:39.876Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10154148",
+      "url": "https://www.sedaily.com/article/10154148",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10154148",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "머큐리, 대우통신 정보통신부문 인수",
+        "pageDate": "2000-10-10",
+        "bodyChars": "4383"
+      },
+      "checkedAt": "2026-11-24T02:19:41.207Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10467620",
+      "url": "https://www.sedaily.com/article/10467620",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10467620",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우루컴즈, 본사·연구소 통합이전",
+        "pageDate": "2005-09-22",
+        "bodyChars": "4514"
+      },
+      "checkedAt": "2026-11-24T02:19:42.778Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10956212",
+      "url": "https://www.sedaily.com/article/10956212",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10956212",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "S&T대우, S&T모티브로 사명 변경",
+        "pageDate": "2012-03-09",
+        "bodyChars": "4519"
+      },
+      "checkedAt": "2026-11-24T02:19:44.138Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-20085591",
+      "url": "https://www.sedaily.com/article/20085591",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/20085591",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "SNT모티브, 자회사 SNT로보틱스 흡수합병 “로봇 사업 경쟁력 강화”",
+        "pageDate": "2026-09-01",
+        "bodyChars": "5029"
+      },
+      "checkedAt": "2026-11-24T02:19:45.476Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10996549",
+      "url": "https://www.sedaily.com/article/10996549",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10996549",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[CEO&Story] 김진호 대우산업개발 대표",
+        "pageDate": "2012-08-31",
+        "bodyChars": "15650"
+      },
+      "checkedAt": "2026-11-24T02:19:46.862Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13781837",
+      "url": "https://www.sedaily.com/article/13781837",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13781837",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "회생절차 대우산업개발, 양태정 변호사 대표 직무대행 선임",
+        "pageDate": "2023-10-25",
+        "bodyChars": "4763"
+      },
+      "checkedAt": "2026-11-24T02:19:48.238Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10715695",
+      "url": "https://www.sedaily.com/article/10715695",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10715695",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[DART Money] 대우캐피탈",
+        "pageDate": "2009-06-07",
+        "bodyChars": "6528"
+      },
+      "checkedAt": "2026-11-24T02:19:49.558Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-12866314",
+      "url": "https://www.sedaily.com/article/12866314",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/12866314",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[시그널] 우리금융, 이번엔 아주캐피탈 품나",
+        "pageDate": "2020-10-20",
+        "bodyChars": "7308"
+      },
+      "checkedAt": "2026-11-24T02:19:50.951Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13427847",
+      "url": "https://www.sedaily.com/article/13427847",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13427847",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "[단독] 김태훈 우리은행 본부장 '그룹 M&A 총괄' 맡는다",
+        "pageDate": "2022-07-01",
+        "bodyChars": "7001"
+      },
+      "checkedAt": "2026-11-24T02:19:52.321Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-20110409",
+      "url": "https://www.sedaily.com/article/20110409",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/20110409",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "지주계열 캐피털 순익 25% 감소",
+        "pageDate": "2026-11-04",
+        "bodyChars": "5008"
+      },
+      "checkedAt": "2026-11-24T02:19:53.772Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-11265481",
+      "url": "https://www.sedaily.com/article/11265481",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/11265481",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "성완종 전 회장 자살 소식에… 경남기업 하루 만에 48% 급락",
+        "pageDate": "2015-04-09",
+        "bodyChars": "4615"
+      },
+      "checkedAt": "2026-11-24T02:19:55.446Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-11358939",
+      "url": "https://www.sedaily.com/article/11358939",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/11358939",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "경남기업 M&A급물살...다음달 공고 나온다",
+        "pageDate": "2016-03-17",
+        "bodyChars": "4560"
+      },
+      "checkedAt": "2026-11-24T02:19:57.028Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-11621837",
+      "url": "https://www.sedaily.com/article/11621837",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/11621837",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "'삼라만상' 회사이름 처럼…'M&A 블랙홀' SM그룹",
+        "pageDate": "2017-06-23",
+        "bodyChars": "8209"
+      },
+      "checkedAt": "2026-11-24T02:19:58.358Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-20073648",
+      "url": "https://www.sedaily.com/article/20073648",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/20073648",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "SM그룹 경남기업, 노동청∙LH와 폭염 대응 현장 합동간담회",
+        "pageDate": "2026-07-30",
+        "bodyChars": "5507"
+      },
+      "checkedAt": "2026-11-24T02:19:59.753Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-10251557",
+      "url": "https://www.sedaily.com/article/10251557",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/10251557",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "파츠닉, 종합부품社로 변신",
+        "pageDate": "2002-10-29",
+        "bodyChars": "5038"
+      },
+      "checkedAt": "2026-11-24T02:20:01.079Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-11403528",
+      "url": "https://www.sedaily.com/article/11403528",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/11403528",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우부품, 10억원 규모 제3자 배정 유상증자 결정",
+        "pageDate": "2016-07-06",
+        "bodyChars": "4297"
+      },
+      "checkedAt": "2026-11-24T02:20:02.443Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-notice-831710",
+      "url": "https://www.sedaily.com/market/domesticStock/stockNotice/831710",
+      "kind": "notice",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/market/domesticStock/stockNotice/831710",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageDate": "2026-07-16",
+        "bodyChars": "4171"
+      },
+      "checkedAt": "2026-11-24T02:20:03.831Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13491045",
+      "url": "https://www.sedaily.com/article/13491045",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13491045",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "대우조선해양, 결국 한화에 팔린다…2조 유상증자",
+        "pageDate": "2022-09-26",
+        "bodyChars": "5960"
+      },
+      "checkedAt": "2026-11-24T02:20:05.199Z"
+    },
+    {
+      "corpus": "daewoo",
+      "id": "sed-13657978",
+      "url": "https://www.sedaily.com/article/13657978",
+      "kind": "article",
+      "status": 200,
+      "finalUrl": "https://www.sedaily.com/article/13657978",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "pageTitle": "한화, 대우조선 인수 '최종관문' 통과",
+        "pageDate": "2023-04-27",
+        "bodyChars": "6006"
+      },
+      "checkedAt": "2026-11-24T02:20:06.927Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-320193-000104746998044981",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000104746998044981/0001047469-98-044981.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/320193/000104746998044981/0001047469-98-044981.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "c7b317b28511f55d86ecfa1ef5ceed6d8852acbefa0037b43891f684d0b626b9",
+        "recordedSourceHash": "c7b317b28511f55d86ecfa1ef5ceed6d8852acbefa0037b43891f684d0b626b9",
+        "pageDate": "1998-12-23",
+        "title": "Form 10-K405, fiscal year ended 1998-09-25"
+      },
+      "checkedAt": "2026-11-24T02:20:07.740Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-320193-000110465907001648",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000110465907001648/a07-1512_18k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/320193/000110465907001648/a07-1512_18k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "5b819dfd6589719c0f54e80bbef17079001df06ef5d4e8b84fa4e454c48c10de",
+        "recordedSourceHash": "fd429ef095424d2b231a6baca966b76896467eebc9e00b0bd70d40206389a399",
+        "pageDate": "2007-01-10",
+        "title": "Form 8-K, 2007-01-10 (name change)"
+      },
+      "checkedAt": "2026-11-24T02:20:08.641Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-320193-000032019326000026",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "502cdd211c5335ef05b94f58e84bedb6cf5d58489c934feb92d77d194998cdbd",
+        "recordedSourceHash": "a01cf138895bdaa85a04e68aee9f49f9e6972c048e4242af6730380eb05b9942",
+        "pageDate": "2026-11-03",
+        "title": "Form 10-K, fiscal year ended 2026-09-26"
+      },
+      "checkedAt": "2026-11-24T02:20:09.828Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-789019-000103221098001067",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000103221098001067/0001032210-98-001067.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/789019/000103221098001067/0001032210-98-001067.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "cb8cb352880ef2c6b593f4d2a181818e7a1c7c315f214ab9a45e4e22481af3fd",
+        "recordedSourceHash": "cb8cb352880ef2c6b593f4d2a181818e7a1c7c315f214ab9a45e4e22481af3fd",
+        "pageDate": "1998-09-25",
+        "title": "Form 10-K, fiscal year ended 1998-06-30"
+      },
+      "checkedAt": "2026-11-24T02:20:10.607Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-789019-000119312526323660",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "e4289989cfa36551f347a28312cb21ac4ca272816e03c90c11b0673862dc0a0d",
+        "recordedSourceHash": "587add7176f4f38877015232e122981ac188e9258873c7004c8b3d652ca11728",
+        "pageDate": "2026-07-29",
+        "title": "Form 10-K, fiscal year ended 2026-06-30"
+      },
+      "checkedAt": "2026-11-24T02:20:11.646Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1018724-000089102099000375",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000089102099000375/0000891020-99-000375.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000089102099000375/0000891020-99-000375.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "4040c8f4bda857a3b158e9992190b6afca094b9f787a539e58f89810db60b724",
+        "recordedSourceHash": "4040c8f4bda857a3b158e9992190b6afca094b9f787a539e58f89810db60b724",
+        "pageDate": "1999-03-05",
+        "title": "Form 10-K, fiscal year ended 1998-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:12.443Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1018724-000101872426000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "65a8db25470273a376b9362a87dc227de57554280d8daa95eed79afabcf8e8c6",
+        "recordedSourceHash": "e9558d2080b3156a8465f054d5de4e3d61a35a32444988334329c85a4cdd661c",
+        "pageDate": "2026-02-06",
+        "title": "Form 10-K, fiscal year ended 2025-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:13.276Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1067983-000095015099000379",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095015099000379/0000950150-99-000379.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000095015099000379/0000950150-99-000379.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "7d6f33ea61274fa2db432c4e0dfcdeb97d4cfed53111af092c8a1db349d050f9",
+        "recordedSourceHash": "7d6f33ea61274fa2db432c4e0dfcdeb97d4cfed53111af092c8a1db349d050f9",
+        "pageDate": "1999-03-30",
+        "title": "Form 10-K, fiscal year ended 1998-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:14.015Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1067983-000119312526083899",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "b1b7d0a8e7f845ae38317c8f22b5b1527cd7c10dc6b1b8ce0ccd5f8feed2176b",
+        "recordedSourceHash": "59b4bb708272560678c0bea8005c9ef223a8343fbff0d1943a07a470b327d809",
+        "pageDate": "2026-03-02",
+        "title": "Form 10-K, fiscal year ended 2025-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:15.209Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-104169-000010416999000002",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416999000002/0000104169-99-000002.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416999000002/0000104169-99-000002.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "b5bfe4c71762308da4853073d60f2690388c038a7ca78a0892d4efdbcbbf61be",
+        "recordedSourceHash": "b5bfe4c71762308da4853073d60f2690388c038a7ca78a0892d4efdbcbbf61be",
+        "pageDate": "1999-04-19",
+        "title": "Form 10-K, fiscal year ended 1999-01-31 (calendar 1998)"
+      },
+      "checkedAt": "2026-11-24T02:20:15.943Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-104169-000010416918000028",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416918000028/wmtform10-kx1312018.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416918000028/wmtform10-kx1312018.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "588ed08fd2be2f67591269aabc6ba9671758ca3a01569718eb2a7135bcc369d5",
+        "recordedSourceHash": "2600dcd00015f84e82eac6d5d6134e3f78913d0872755a6318ade2d2b93b53e3",
+        "pageDate": "2018-03-30",
+        "title": "Form 10-K, fiscal year ended 2018-01-31"
+      },
+      "checkedAt": "2026-11-24T02:20:16.954Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-104169-000010416926000055",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "86c1c8c9c5db82a92dae058e3681f930e2ae0cff816ceb43098111746cea175e",
+        "recordedSourceHash": "4da8dbd74e8adc2f74b6c611b7e073800c9409673db17205b111390445816f6b",
+        "pageDate": "2026-03-13",
+        "title": "Form 10-K, fiscal year ended 2026-01-31"
+      },
+      "checkedAt": "2026-11-24T02:20:17.793Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1024401-000102440199000007",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440199000007/0001024401-99-000007.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1024401/000102440199000007/0001024401-99-000007.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "3f9f461587b0a6831ca97dc354f39e01fe4c6f06a502c13a9c9856ab64058376",
+        "recordedSourceHash": "3f9f461587b0a6831ca97dc354f39e01fe4c6f06a502c13a9c9856ab64058376",
+        "pageDate": "1999-03-31",
+        "title": "Form 10-K, fiscal year ended 1998-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:18.710Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1024401-000102440101500046",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500046/ene8-k1214.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500046/ene8-k1214.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "cc068ed77bf9a45bbba46fb7b409ad97915c0913cb912d92d80ccdbe2f574526",
+        "recordedSourceHash": "cc068ed77bf9a45bbba46fb7b409ad97915c0913cb912d92d80ccdbe2f574526",
+        "pageDate": "2001-12-17",
+        "title": "Form 8-K, event 2001-12-02 (Chapter 11)"
+      },
+      "checkedAt": "2026-11-24T02:20:19.437Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1024401-000095012904009127-a",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+        "recordedSourceHash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+        "pageDate": "2004-11-18",
+        "title": "Form 8-K, event 2004-11-17 (plan effective, CrossCountry sale)"
+      },
+      "checkedAt": "2026-11-24T02:20:20.239Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1024401-000095012904009127-b",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+        "recordedSourceHash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+        "pageDate": "2004-11-18",
+        "title": "Form 8-K, event 2004-11-17 (stock cancelled)"
+      },
+      "checkedAt": "2026-11-24T02:20:20.967Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1024401-000095012904009127-c",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1024401/000095012904009127/h20315e8vk.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+        "recordedSourceHash": "7ca86e91b0a1efdb2893fbe8b53ac50bd0bd709a3c413dc9d0f5e44feccca82c",
+        "pageDate": "2004-11-18",
+        "title": "Form 8-K, event 2004-11-17 (liquidation of assets)"
+      },
+      "checkedAt": "2026-11-24T02:20:21.695Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000095013499002242",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000095013499002242/0000950134-99-002242.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/723527/000095013499002242/0000950134-99-002242.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "ca3ce9bfb1c069f7cb68cb39cbd31aed9a169a3ee585f1ffeea6b373b60f4a16",
+        "recordedSourceHash": "ca3ce9bfb1c069f7cb68cb39cbd31aed9a169a3ee585f1ffeea6b373b60f4a16",
+        "pageDate": "1999-03-30",
+        "title": "Form 10-K, fiscal year ended 1998-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:22.446Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000090951802000544",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000090951802000544/mv7-22_8k.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/723527/000090951802000544/mv7-22_8k.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "1ad2b936ad505453ffd5106403f5cd92b0189524f9ed1c7bc96b295c84471967",
+        "recordedSourceHash": "1ad2b936ad505453ffd5106403f5cd92b0189524f9ed1c7bc96b295c84471967",
+        "pageDate": "2002-07-22",
+        "title": "Form 8-K, event 2002-07-21 (Chapter 11)"
+      },
+      "checkedAt": "2026-11-24T02:20:23.173Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000095010304000550",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000095010304000550/apr2004_mci8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/723527/000095010304000550/apr2004_mci8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "ac0d46c827c28bfe134ed89fea4675a173a551a5bd4609a4e5e1ff6d7521cd6b",
+        "recordedSourceHash": "c40bd2add67d8098921750389459ae8701acaf26a5b79e27b526a6802808f960",
+        "pageDate": "2004-04-20",
+        "title": "Form 8-K, 2004-04-20 (emergence)"
+      },
+      "checkedAt": "2026-11-24T02:20:23.990Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-732712-000119312506005591",
+      "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312506005591/d8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/732712/000119312506005591/d8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "b93b534dd6889dc34f70a0041391f3d2e56491c7bd30b50a3ad934d773701eef",
+        "recordedSourceHash": "88c654c9a8eefe186fd8eabf517b95d363813729381281cfa4ba55b56641d3fe",
+        "pageDate": "2006-01-12",
+        "title": "Form 8-K (Verizon), event 2006-01-06 (MCI merger completed)"
+      },
+      "checkedAt": "2026-11-24T02:20:24.817Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000104746999007702",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000104746999007702/0001047469-99-007702.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/806085/000104746999007702/0001047469-99-007702.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "03a57462c950bf1657f79352f4b4a9cc8a6352a706c855c3de6cba31891722b6",
+        "recordedSourceHash": "03a57462c950bf1657f79352f4b4a9cc8a6352a706c855c3de6cba31891722b6",
+        "pageDate": "1999-02-26",
+        "title": "Form 10-K405, fiscal year ended 1998-11-30"
+      },
+      "checkedAt": "2026-11-24T02:20:25.582Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000110465908059632",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059632/a08-22764_48k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059632/a08-22764_48k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "0d34ca7a3ba15f19e30c22e5d73b49890555901a12c6bb9d2d25c30e71efe69c",
+        "recordedSourceHash": "315a5f57e8cd3a7d8d1d9547daae0277db7eac2387d87483dbd5f33849faed16",
+        "pageDate": "2008-09-19",
+        "title": "Form 8-K, event 2008-09-15 (Chapter 11)"
+      },
+      "checkedAt": "2026-11-24T02:20:26.531Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000110465908059841",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059841/a08-22764_58k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/806085/000110465908059841/a08-22764_58k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "b831fb9f0ab48bed5f6f288cd000625205ced410b76a46932d2b43ec738eadd2",
+        "recordedSourceHash": "4e954107e1741c42bab23548c4d386b1dc8a427893a953f9d143ecfb2ec01293",
+        "pageDate": "2008-09-22",
+        "title": "Form 8-K, event 2008-09-16 (Barclays asset purchase)"
+      },
+      "checkedAt": "2026-11-24T02:20:27.288Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000090951812000100-a",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "1bc337b37de1a5fb52884c80761e2847e64dc8579cb57f991f09c78ceeb73a2f",
+        "recordedSourceHash": "14fde0acc34797e6419f6eedc8e352e600ac4a1147afb18155ed21cd9fdae615",
+        "pageDate": "2012-03-12",
+        "title": "Form 8-K, event 2012-03-06 (plan effective)"
+      },
+      "checkedAt": "2026-11-24T02:20:28.362Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-806085-000090951812000100-b",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/806085/000090951812000100/mm03-1212_8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "1bc337b37de1a5fb52884c80761e2847e64dc8579cb57f991f09c78ceeb73a2f",
+        "recordedSourceHash": "14fde0acc34797e6419f6eedc8e352e600ac4a1147afb18155ed21cd9fdae615",
+        "pageDate": "2012-03-12",
+        "title": "Form 8-K, event 2012-03-06 (liquidating trust)"
+      },
+      "checkedAt": "2026-11-24T02:20:29.210Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-813828-000100547799001528",
+      "url": "https://www.sec.gov/Archives/edgar/data/813828/000100547799001528/0001005477-99-001528.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/813828/000100547799001528/0001005477-99-001528.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "1199e8a668f9fb8305bc9ca05b23f10e19f5afefca7244fa115691d1c4e7ecc4",
+        "recordedSourceHash": "1199e8a668f9fb8305bc9ca05b23f10e19f5afefca7244fa115691d1c4e7ecc4",
+        "pageDate": "1999-03-31",
+        "title": "Form 10-K405 (Viacom), fiscal year ended 1998-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:30.176Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312504168524",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312504168524/d8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1085734/000119312504168524/d8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "3431696abb7bb579f0f8f21d9204a9b4b30a345ebecf26ccb41d336717476ee6",
+        "recordedSourceHash": "9c82c898802545c6969c73fa4eea29d48285efd20abb749b9f93a817d72cdd17",
+        "pageDate": "2004-10-08",
+        "title": "Form 8-K, event 2004-10-06 (Viacom split-off)"
+      },
+      "checkedAt": "2026-11-24T02:20:30.967Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312510215765",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312510215765/d8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1085734/000119312510215765/d8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "964d513624fe3f40c141646329cdc4a2e377a1f732300943db70e9d97821d1a7",
+        "recordedSourceHash": "581dee0f4ce507c100524133747eb2f3e1e26e90b2ababfcf9f9c8fd92ee4c41",
+        "pageDate": "2010-09-24",
+        "title": "Form 8-K, event 2010-09-23 (Chapter 11)"
+      },
+      "checkedAt": "2026-11-24T02:20:31.880Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312511186981-a",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "ef6097787f9c1876e34e954e6305c8585356dd2a625ec703d6cbf7cc3502c8ba",
+        "recordedSourceHash": "abf635f3ff3455218cdd7d158f3c591a434028770edd2a012e25f18b74e2f42c",
+        "pageDate": "2011-07-13",
+        "title": "Form 10-K, fiscal year ended 2011-01-02 (DISH asset sale)"
+      },
+      "checkedAt": "2026-11-24T02:20:32.893Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312511186981-b",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "ef6097787f9c1876e34e954e6305c8585356dd2a625ec703d6cbf7cc3502c8ba",
+        "recordedSourceHash": "abf635f3ff3455218cdd7d158f3c591a434028770edd2a012e25f18b74e2f42c",
+        "pageDate": "2011-07-13",
+        "title": "Form 10-K, fiscal year ended 2011-01-02 (winding up)"
+      },
+      "checkedAt": "2026-11-24T02:20:34.356Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000003123599000001",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000003123599000001/0000031235-99-000001.txt",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/31235/000003123599000001/0000031235-99-000001.txt",
+      "ok": true,
+      "failed": [],
+      "warnings": [],
+      "detail": {
+        "sourceHash": "bbcb5925c77947e5a2439d4d437afa5a24a067a3c8f05f053055ea9bfb1e3054",
+        "recordedSourceHash": "bbcb5925c77947e5a2439d4d437afa5a24a067a3c8f05f053055ea9bfb1e3054",
+        "pageDate": "1999-03-10",
+        "title": "Form 10-K, fiscal year ended 1998-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:35.093Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312512016443",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312512016443/d285282d8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/31235/000119312512016443/d285282d8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "128f5a72c3da0ed5fe86cb83aa791504e7a37175693747b66519bac0b7c0dde7",
+        "recordedSourceHash": "1b57616fe61b589d0372c5d86b29ebe6edec308a1d2d7ae6ffabf28dfa58d557",
+        "pageDate": "2012-01-19",
+        "title": "Form 8-K, event 2012-01-19 (Chapter 11)"
+      },
+      "checkedAt": "2026-11-24T02:20:36.030Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312513355259-a",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "ec0f25d4c7ab494b8515a5a891640a26060c2d75611e89bac71fd8c12784a6d1",
+        "recordedSourceHash": "52ded886022d180c3109957ff741671824febc9ba8bc075398cf1ce0ec16b637",
+        "pageDate": "2013-09-03",
+        "title": "Form 8-K, event 2013-09-03 (emergence)"
+      },
+      "checkedAt": "2026-11-24T02:20:36.773Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312513355259-b",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/31235/000119312513355259/d592194d8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "ec0f25d4c7ab494b8515a5a891640a26060c2d75611e89bac71fd8c12784a6d1",
+        "recordedSourceHash": "52ded886022d180c3109957ff741671824febc9ba8bc075398cf1ce0ec16b637",
+        "pageDate": "2013-09-03",
+        "title": "Form 8-K, event 2013-09-03 (stock cancelled)"
+      },
+      "checkedAt": "2026-11-24T02:20:37.541Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312513361762",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312513361762/d595566d8k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/31235/000119312513361762/d595566d8k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "dece2a0a8ed4cc1c6cf2e36fe2b485f9366acfe71efde5eaff99c5f935613c28",
+        "recordedSourceHash": "e17b358f8a5b703f60e5f19a1af59553366e1626638503224df36d75ac087fc2",
+        "pageDate": "2013-09-10",
+        "title": "Form 8-K, event 2013-09-03 (Personalized/Document Imaging sale)"
+      },
+      "checkedAt": "2026-11-24T02:20:38.305Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-31235-000119312526104214",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312526104214/kodk-20251231.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/31235/000119312526104214/kodk-20251231.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "5d417062373d9a49f0986df54f642559b1f0efff5b4363e182d8863f29fad3b5",
+        "recordedSourceHash": "a965b02f986d05effa057996d997acfa03fb9786e8829f1a27cfc7a69ba318be",
+        "pageDate": "2026-03-12",
+        "title": "Form 10-K, fiscal year ended 2025-12-31"
+      },
+      "checkedAt": "2026-11-24T02:20:39.469Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000119312504074088-a",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000119312504074088/d10k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/723527/000119312504074088/d10k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "3b708248c0f73f11e57f7bc302e54a1fa374f09299995e194e727370d5c3c8aa",
+        "recordedSourceHash": "61cfcc2fb4bc61de823b01779c0020e27e2da32bf06f981be13dccbed088abcf",
+        "pageDate": "2004-04-29",
+        "title": "Form 10-K, fiscal year ended 2003-12-31 (old stock cancelled)"
+      },
+      "checkedAt": "2026-11-24T02:20:40.479Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-723527-000119312504074088-b",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000119312504074088/d10k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/723527/000119312504074088/d10k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "3b708248c0f73f11e57f7bc302e54a1fa374f09299995e194e727370d5c3c8aa",
+        "recordedSourceHash": "61cfcc2fb4bc61de823b01779c0020e27e2da32bf06f981be13dccbed088abcf",
+        "pageDate": "2004-04-29",
+        "title": "Form 10-K, fiscal year ended 2003-12-31 (new stock to debt holders)"
+      },
+      "checkedAt": "2026-11-24T02:20:41.371Z"
+    },
+    {
+      "corpus": "us",
+      "id": "sec-1085734-000119312511186981-c",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "kind": "sec-filing",
+      "status": 200,
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1085734/000119312511186981/d10k.htm",
+      "ok": true,
+      "failed": [],
+      "warnings": [
+        "source-hash-changed"
+      ],
+      "detail": {
+        "sourceHash": "ef6097787f9c1876e34e954e6305c8585356dd2a625ec703d6cbf7cc3502c8ba",
+        "recordedSourceHash": "abf635f3ff3455218cdd7d158f3c591a434028770edd2a012e25f18b74e2f42c",
+        "pageDate": "2011-07-13",
+        "title": "Form 10-K, fiscal year ended 2011-01-02 (expected Chapter 7)"
+      },
+      "checkedAt": "2026-11-24T02:20:42.202Z"
+    }
+  ]
+}

@@ -163,3 +163,77 @@ the user one final time before the public repository is created.
   authorized representative (https://kiroween.devpost.com/rules, "Submission ownership").
 - **Open decisions.** Reviewer of the research events: not assigned yet. Judge access to the BBS:
   agenda issue #1.
+
+## 2026-11-23 (night, rebased on `main` a78df27) — 1998 time machine TUI
+
+- **What it is.** `TUI 1998` (chips bar, HELP, or `TUI <year>`) opens a second 1998 screen on the
+  same 80×25 grid: a six-step year bar (`[1998]---[1999]---[2000]---[2005]---[2023]---[2026]`,
+  clickable, `←`/`→`), the year-linked clock (`1998-11-23` … `2026-11-23`, same month-day as
+  today), and the year's survival counter (`41 계열사` / `워크아웃 12` / `분할 5 · 해체` /
+  `청산 2 · 추징 23조` / `승계 9 · GAP 1` / `청산·승계·GAP`).
+- **Two panes.** Left: the year's split structure as a tree with a `░▒▓█` water channel per branch;
+  `Enter` (or entering a year) lets the water flow, `prefers-reduced-motion` fills it at once.
+  Unverified segments are `[GAP]` dotted nodes and open the audit modal on click. Right: the
+  three layers `[1] 사건/현황`, `[2] 숨은 돈·지분·행위자`, `[3] 2026 파장 & GAP`.
+- **Bottom.** The Seoul Economic Daily box shows the primary article for the selected branch
+  (title, verbatim excerpt, doc id) and the shortcut bar `F1 · F3 · Enter · P · S · Space · Esc`
+  works by key and by mouse (cell hotspots are back for this screen only; the rest of the terminal
+  keeps the numbered menu).
+- **Retro details.** Web Audio cues (key click / year beep / modem) off by default with `[S]`;
+  a dot-printer modal (`[P]`) prints the archive report line by line and saves it as `.txt`;
+  CRT texture at 3.5 % scanlines with a 0.08 s afterglow on year changes; 1998–2000 use the
+  period names (`대우중공업㈜`, `조선해양부문`), 2005 the interim name, 2023–2026 today's
+  (`한화오션`). Everything else (`TRACE`, `WHOIS`, `LINEAGE`, `SOURCE`, `GO`, `TO 2026`, paging,
+  2400 bps, SSH/telnet) is untouched.
+- **Grounding.** Every fact in a branch comes from `data/groups/daewoo.json`; each `[2]`/`[3]` line
+  carries the article ids that prove it and `tests/timemachine/model.test.ts` fails if an id is
+  not in the archive, or if a branch has no source. Gaps are shown as gaps, never filled in.
+- **Compatibility.** `lib/text/cp949.ts` gains the four shading blocks `░▒▓█` (only `▒` exists in
+  KS C 5601; the other three are screen-only, 2 cells wide, and `toCp949Wire()` maps them to `▒`
+  for the SSH/telnet byte path). Box-drawing characters are drawn at 100 % cell width so the
+  1998 괘선 frame is continuous. `Effect` moved to `lib/terminal/effects.ts` so the TUI can add
+  sound/flash/download effects without a circular import.
+- **Verified.** 259 tests pass (37 of them new: model, screen geometry, keys, session), and a
+  headless-Chrome pass checks the six snapshots, water animation, GAP modal, printer download,
+  sound toggle, help/WHOIS/reader modals, KO/EN, reduced motion and a clean console
+  (`/workspace/work/atlas-lineage-tui-v2-verify/shots/`).
+- The old `lib/terminal/pccomm.ts` screens were superseded by the upstream `navigation.ts` while
+  this branch was in review, so the conflict was resolved in favour of `main` and this feature was
+  rebuilt on top of the queue/pager session instead of the older screen layer.
+
+## 2026-11-24
+
+### 5. A gate that was declared but never written
+- **What happened:** `package.json` listed `verify:sources`, `tasks.md` 2.4 was open, and
+  `journalism-grounding.md` promised that `npm test` fails when a cited URL has no passing
+  record — but `scripts/verify-sources.ts` did not exist, `data/verification/sources.json` was
+  never written, and no test looked at either. `verified: true` in the data meant "someone
+  opened the page", nothing more.
+- **Caught by:** the 2026-11-24 source audit, which had to run its verifier outside the repo.
+- **Fix:** `scripts/verify-sources.ts` now opens every cited URL (daewoo articles and stock
+  notices, SEC filings), compares title, publication date and excerpt, checks
+  `quote_hash = sha256(NFC(quote))`, and writes `data/verification/sources.json`. It exits 1 on
+  the first mismatch; the 2026-11-24 run is 83/83 daewoo and 40/40 SEC. `runs/` of the SEC
+  documents are recorded as warnings (`source-hash-changed`), not failures, because EDGAR
+  re-serves the same accession with different bytes over time. The steering line was corrected:
+  `npm test` stays offline, the gate is `verify:sources`.
+- **Also caught:** the steering claimed a URL-record test that did not exist, so the doc was
+  fixed rather than left flattering the build.
+
+### 6. A date the sources never gave
+- **What happened:** `evt-2001-08-23-dsme-exit` was dated 2001-08-23 while its only cited
+  article (sed-10444915) says "2002년 8월". Two errors in one row: the quote contradicted the
+  date, and no Seoul Economic Daily page gives the day.
+- **Caught by:** grounding rule 4 ("a source that says 'in 2021' gives 2021").
+- **Fix:** the event is dated `2001`, cites sed-13491045 ("2001년 워크아웃 졸업 이후 21년 만"),
+  and keeps the FSS/Yonhap cross-checks as cross-checks only. The same rule moved the 2013
+  Dongbu acquisition to year precision, because its day came from two Seoul Economic Daily
+  stories on Naver News (allowed domain violation) and no www.sedaily.com page states the day.
+
+### 7. Event types that could drift apart
+- **What happened:** the Korean corpus used 38 hyphen-case types and the US corpus 10
+  snake_case ones, with three names in common. Colour and legend had nothing stable to key on.
+- **Fix:** `data/schema/event-types.json` fixes nine axes (ownership, restructuring, split,
+  liquidation, rename, merger, state, legal, other) and keeps the original string as the
+  subtype. `scripts/validate-data.ts` fails on any type that is not in the table, so the two
+  corpora cannot drift again.

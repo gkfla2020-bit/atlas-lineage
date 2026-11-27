@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "note": {
+    "en": "Nine top-level event axes used by the graph, the timeline legend and the Korea-US comparison. The original type string is kept as the subtype (data/groups/*.json, data/global/*.json). A type that is not listed here fails validate:data, so the table and the corpora cannot drift apart.",
+    "ko": "그래프·타임라인 범례·한미 비교가 함께 쓰는 사건 상위 9축. 원래 유형 문자열은 subtype으로 그대로 보존한다(data/groups/*.json, data/global/*.json). 여기 없는 유형은 validate:data가 실패 처리하므로 표와 코퍼스가 어긋날 수 없다."
+  },
+  "axes": [
+    {
+      "id": "ownership",
+      "label": { "en": "Ownership", "ko": "소유·지배" },
+      "types": ["acquisition", "acquired", "acquisition-decision", "sale", "sale-failed", "asset_sale", "divested"]
+    },
+    {
+      "id": "restructuring",
+      "label": { "en": "Restructuring", "ko": "구조조정" },
+      "types": ["workout", "workout-exit", "creditor-support", "creditor-control", "default", "self-rescue", "rehabilitation", "chapter11", "plan_effective", "emergence"]
+    },
+    {
+      "id": "split",
+      "label": { "en": "Split", "ko": "분할·분리" },
+      "types": ["split", "separation", "breakup", "big-deal", "big-deal-collapse", "split_off"]
+    },
+    {
+      "id": "liquidation",
+      "label": { "en": "Liquidation", "ko": "청산·파산" },
+      "types": ["liquidation", "bankruptcy"]
+    },
+    {
+      "id": "rename",
+      "label": { "en": "Rename", "ko": "사명·제휴" },
+      "types": ["rename", "renamed", "alliance"]
+    },
+    {
+      "id": "merger",
+      "label": { "en": "Merger", "ko": "합병" },
+      "types": ["merger", "merged"]
+    },
+    {
+      "id": "state",
+      "label": { "en": "State", "ko": "상태·연혁" },
+      "types": ["founding", "launch", "milestone", "status-report", "return", "declaration", "resignation", "delisted", "scandal", "death", "baseline", "current_state"]
+    },
+    {
+      "id": "legal",
+      "label": { "en": "Legal", "ko": "법적 절차" },
+      "types": ["court-ruling", "approval", "legislation"]
+    },
+    {
+      "id": "other",
+      "label": { "en": "Other", "ko": "미분류" },
+      "types": []
+    }
+  ]
+}

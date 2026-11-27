@@ -9,23 +9,20 @@ import { padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
 import { children, stateAt, TRANSITION_LABEL, YEAR_MAX } from '@/lib/mock/lineage-state';
 import { ask, PREPARED } from '@/lib/mock/archivist';
 import { yearOf } from '@/lib/lineage/dates';
+import { todayKst } from '@/lib/lineage/dates';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { A, header, para, rule, t } from './format';
 import { parse } from './parser';
 import { companySummary, help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
 import { companyRef, goTarget, mainMenu } from './navigation';
+import type { Effect } from './effects';
+import type { Hotspot, TmState } from '@/lib/timemachine/screen';
+import { tmApply, tmEnter, type TmRunCtx } from '@/lib/timemachine/tui';
+import type { TmYear } from '@/lib/timemachine/model';
 
 export { A };
 
-export type Effect =
-  | { type: 'clear' }
-  | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
-  | { type: 'lang'; lang: Lang }
-  | { type: 'color'; theme: 'amber' | 'green' }
-  | { type: 'crt'; on: boolean }
-  | { type: 'microfilm'; eventId: string }
-  | { type: 'bye' }
-  | { type: 'speed'; fast: boolean | null };
+export type { Effect };
 
 export interface EngineContext {
   lang: Lang;
@@ -34,6 +31,12 @@ export interface EngineContext {
   repo?: ArchiveRepo;
   /** 시각 함수(테스트에서 고정). */
   now?: () => number;
+  /** 접속 로그에 남는 시스템 날짜(YYYY-MM-DD). */
+  today?: string;
+  /** 열려 있는 1998 타임머신 TUI 상태(없으면 꺼짐). */
+  tm?: TmState | null;
+  /** 타임머신 사운드 설정(화면을 오갔다 돌아와도 유지). */
+  tmSound?: boolean;
 }
 
 export interface EngineOutput {
@@ -41,6 +44,10 @@ export interface EngineOutput {
   effects: Effect[];
   /** 번호 선택: menu[i]는 번호 i+1을 눌렀을 때 실행할 명령 */
   menu?: string[];
+  /** 타임머신 화면의 클릭 영역(화면 기준 행·열). */
+  hotspots?: Hotspot[];
+  /** 타임머신 상태. `null`이면 타임머신을 나간다(없으면 그대로). */
+  tm?: TmState | null;
 }
 
 const T = {
@@ -261,6 +268,33 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         return out(para(t(lang, `${c.n}: no numbered list on screen. GO MAIN opens the menu.`, `${c.n}: 고를 목록이 없습니다. GO MAIN으로 주메뉴를 여세요.`), cols, ' '));
       case 'PAGE':
         return out(para(t(lang, 'No more pages.', '넘길 쪽이 없습니다.'), cols, ' '));
+      case 'TUI': {
+        // 1998 타임머신 TUI. 상태는 세션이 들고 다니고(ctx.tm), 엔진은 한 줄을 처리해 돌려준다.
+        const today = ctx.today ?? todayKst();
+        const tctx: TmRunCtx = {
+          lang,
+          repo,
+          today,
+          now: () => new Date((ctx.now ?? Date.now)()),
+          run: (line2) => runCommand(line2, { ...ctx, tm: null }, depth + 1).lines,
+        };
+        const state = ctx.tm ?? null;
+        let res;
+        if (state) {
+          res = tmApply(state, c.arg, tctx);
+        } else {
+          const y = Number(c.arg.trim());
+          const year = ([1998, 1999, 2000, 2005, 2023, 2026] as readonly number[]).includes(y) ? (y as TmYear) : 1998;
+          res = tmEnter(year, ctx.tmSound ?? false, tctx);
+        }
+        if (!res.state) {
+          // 타임머신에서 나간다: 주메뉴로 돌아간다.
+          const m = mainMenu(lang, cols);
+          return { lines: m.lines, effects: [...effects, ...res.effects], menu: m.menu, hotspots: [], tm: null };
+        }
+        effects.push(...res.effects);
+        return { lines: res.lines, effects, hotspots: res.hotspots, tm: res.state };
+      }
       case 'SPEED':
         effects.push({ type: 'speed', fast: c.fast });
         return out([c.fast === null ? t(lang, ' SPEED: toggled', ' 속도: 전환') : c.fast ? t(lang, ' SPEED: FAST', ' 속도: 빠르게(FAST)') : ' SPEED: 2400 BPS']);

@@ -530,16 +530,16 @@
       "lang": "ko",
       "byline": "유창욱 기자",
       "wire": null,
-      "retrieved_at": "2026-11-20",
-      "retrieved_basis": "source-ledger",
-      "quote": null,
-      "quote_hash": null
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "14일 업계에 따르면 대우조선해양은 23일 임시 주주총회를 열고 회사명을 한화오션으로 변경하는 안건을 처리할 예정이다.",
+      "quote_hash": "ab15af3434be41de8f206cbc475424f8e94133c2ec67d9d8d5aa299fe5d953a0"
     },
     {
       "id": "en-2026-04-28-ftc-hanwha-dsme",
       "title": "Korea FTC Extends Hanwha-Daewoo Shipbuilding Merger Remedies by Three Years",
       "publishedAt": "2026-04-28",
-      "url": "https://en.sedaily.com/politics/2026/04/28/korea-ftc-extends-hanwha-daewoo-shipbuilding-merger",
+      "url": "https://en.sedaily.com/economy/2026/04/28/korea-ftc-extends-hanwha-daewoo-shipbuilding-merger",
       "lang": "en",
       "byline": null,
       "wire": null,
@@ -578,7 +578,7 @@
       "id": "en-2026-08-06-daewoo-enc-ceo",
       "title": "Daewoo E&C President Kim Bo-hyun Resigns; Lee Kang-seok Tapped as Successor",
       "publishedAt": "2026-08-06",
-      "url": "https://en.sedaily.com/finance/2026/08/06/daewoo-ec-president-kim-bo-hyun-resigns-lee-kang-seok",
+      "url": "https://en.sedaily.com/realestate/2026/08/06/daewoo-ec-president-kim-bo-hyun-resigns-lee-kang-seok",
       "lang": "en",
       "byline": null,
       "wire": null,
@@ -591,7 +591,7 @@
       "id": "en-2026-04-01-mirae-brands",
       "title": "Mirae Asset Securities Ranks 13th in Korea's Top 100 Brands",
       "publishedAt": "2026-04-01",
-      "url": "https://en.sedaily.com/finance/2026/04/01/mirae-asset-securities-ranks-13th-in-koreas-top-100-brands",
+      "url": "https://en.sedaily.com/market/2026/04/01/mirae-asset-securities-ranks-13th-in-koreas-top-100-brands",
       "lang": "en",
       "byline": null,
       "wire": null,
@@ -617,7 +617,7 @@
       "id": "en-2026-08-07-posco-holdings",
       "title": "POSCO Holdings Raises 2.5 Trillion Won by Selling International, DX Stakes",
       "publishedAt": "2026-08-07",
-      "url": "https://en.sedaily.com/finance/2026/08/07/posco-holdings-raises-25-trillion-won-by-selling",
+      "url": "https://en.sedaily.com/business/2026/08/07/posco-holdings-raises-25-trillion-won-by-selling",
       "lang": "en",
       "byline": null,
       "wire": null,
@@ -682,7 +682,7 @@
       "id": "en-2026-04-10-gm-korea",
       "title": "GM Korea to Pay Up to 3 Trillion Won Dividend to U.S. Parent Amid Exit Rumors",
       "publishedAt": "2026-04-10",
-      "url": "https://en.sedaily.com/finance/2026/04/10/gm-korea-prepares-massive-dividend-to-us-parent-amid-exit",
+      "url": "https://en.sedaily.com/economy/2026/04/10/gm-korea-prepares-massive-dividend-to-us-parent-amid-exit",
       "lang": "en",
       "byline": null,
       "wire": null,
@@ -695,7 +695,7 @@
       "id": "en-2026-08-03-kg-mobility",
       "title": "KG Mobility Draws 108 Billion Won Investment from China's Chery",
       "publishedAt": "2026-08-03",
-      "url": "https://en.sedaily.com/finance/2026/08/03/chinas-chery-targets-korea-via-kg-mobility-with-108-billion",
+      "url": "https://en.sedaily.com/economy/2026/08/03/chinas-chery-targets-korea-via-kg-mobility-with-108-billion",
       "lang": "en",
       "byline": null,
       "wire": null,
@@ -783,32 +783,381 @@
       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789"
     },
     {
-      "id": "naver-011-0002294063",
-      "title": "동부그룹, 2,726억원에 대우일렉 인수",
-      "publishedAt": "2013-01-08",
-      "url": "https://n.news.naver.com/mnews/article/011/0002294063",
+      "id": "sed-13182381",
+      "title": "현대중공업그룹 건설기계3사 첫 ‘통합 채용’",
+      "publishedAt": "2021-09-13",
+      "url": "https://www.sedaily.com/article/13182381",
       "lang": "ko",
-      "byline": null,
+      "byline": "서종갑 기자",
       "wire": null,
-      "via": "naver-news",
-      "retrieved_at": "2026-11-20",
-      "retrieved_basis": "source-ledger",
-      "quote": "동부그룹은 8일 동부컨소시엄과 대우일렉 채권단이 대우일렉 인수를 위한 본계약을 체결했다고 밝혔다.",
-      "quote_hash": "12e8f7bd1883a73453f09c2a1dbe245067a1401dad3a3058a7a5f4d39cb171a6"
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "현대두산인프라코어는 사명을 바꾸고 첫 신입사원 채용에 나섰다.",
+      "quote_hash": "7639baf5aafdac9adb937ce19bf9f0c594bb52766fb40b9e1a9807c95eec963d"
     },
     {
-      "id": "naver-011-0002304834",
-      "title": "캠코 대우일렉 매각 종결",
-      "publishedAt": "2013-02-15",
-      "url": "https://n.news.naver.com/mnews/article/011/0002304834",
+      "id": "sed-13626911",
+      "title": "'두산' 떼고…HD현대인프라코어 새 출발",
+      "publishedAt": "2023-03-27",
+      "url": "https://www.sedaily.com/article/13626911",
+      "lang": "ko",
+      "byline": "박호현 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "HD현대인프라코어는 27일 인천 동구 본사에서 정기 주주총회를 열고 사명을 현대두산인프라코어에서 HD현대인프라코어로 변경하는 정관 변경 안건을 의결했다.",
+      "quote_hash": "fd2a2276a342b393e5963c9d75872f59d97e59ab1aa44d9cb9042e8f94a9a74c"
+    },
+    {
+      "id": "sed-14118369",
+      "title": "'국내 최대' HD건설기계 내년 1월 탄생…\"5년 내 글로벌 톱10 도약\"",
+      "publishedAt": "2025-09-16",
+      "url": "https://www.sedaily.com/article/14118369",
+      "lang": "ko",
+      "byline": "정혜진 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "양 사는 다음 달 10일까지 주식매수청구권 행사 기간을 거친 후 내년 1월 HD건설기계로 공식 출범한다.",
+      "quote_hash": "ddf6550b5913c4bb3632566ba3ce766a53ab7d0e653e551e2b49387e4774066f"
+    },
+    {
+      "id": "sed-20003383",
+      "title": "“우리 결혼했어요” HD건설기계 통합 광고, 조회수 1억뷰 돌파",
+      "publishedAt": "2026-02-02",
+      "url": "https://www.sedaily.com/article/20003383",
+      "lang": "ko",
+      "byline": "정혜진 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "HD건설기계는 지난달 양사 간 합병 절차를 완료하고 연 매출 8조 원 규모의 국내 최대 건설장비업체로 출범했다.",
+      "quote_hash": "31d30fbc21071afb07ef8c8f419fcee73501d34e44a7f08a1994df5666de6b87"
+    },
+    {
+      "id": "sed-notice-863816",
+      "title": "에이치디건설기계(주) 단일판매ㆍ공급계약체결(수시공시)",
+      "publishedAt": "2026-11-10",
+      "url": "https://www.sedaily.com/market/domesticStock/stockNotice/863816",
       "lang": "ko",
       "byline": null,
       "wire": null,
-      "via": "naver-news",
-      "retrieved_at": "2026-11-20",
-      "retrieved_basis": "source-ledger",
-      "quote": "한국자산관리공사(캠코)는 15일 서울 대치동 동부금융센터에서 3,167억원의 대우일렉트로닉스(대우일렉) 매각작업을 마무리했다고 밝혔다.",
-      "quote_hash": "04e87f72632078b7e7a540c82a74c8c0b3d4373aa388e776ece83c00c57cfd95"
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "당사는 2026년 1월 1일부로 HD현대인프라코어를 흡수합병하였습니다.",
+      "quote_hash": "d85ef8458bc5aa1747cffafa68a45ba9ccf9715dcf740b84cb551902feaa7cd7"
+    },
+    {
+      "id": "sed-12883104",
+      "title": "1인 가구 겨냥한 위니아전자 전자레인지 신모델 2종 출시",
+      "publishedAt": "2020-11-05",
+      "url": "https://www.sedaily.com/article/12883104",
+      "lang": "ko",
+      "byline": "변수연 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다.",
+      "quote_hash": "4cfbd595e375493488793300e8d22b57c587f8b19da2660841e2536d3a10d024"
+    },
+    {
+      "id": "sed-13769465",
+      "title": "‘법정 관리’ 위니아전자 \"멕시코 공장 매각대금으로 체불임금 변제 계획\"",
+      "publishedAt": "2023-09-26",
+      "url": "https://www.sedaily.com/article/13769465",
+      "lang": "ko",
+      "byline": "노우리 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "대유위니아그룹 계열사인 위니아전자는 대우전자의 후신으로, 외환위기 때 대우그룹이 부도난 후 동부그룹을 거쳐 2018년 대유위니아그룹에 인수됐다.",
+      "quote_hash": "4f9b5cfbdd5b3d3e856a1a309a742672a0508b80b6f9b1b4b0c279bbb3dbc410"
+    },
+    {
+      "id": "sed-14082627",
+      "title": "위니아 파산에 금호타이어 화재까지…박병규 청장 \"복합 경제 위기 정부 지원 절실\"",
+      "publishedAt": "2025-06-24",
+      "url": "https://www.sedaily.com/article/14082627",
+      "lang": "ko",
+      "byline": "광주=박지훈 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "김치냉장고 ‘딤채’를 생산하는 위니아(구 위니아딤채) 등 대유위니아 그룹의 주요 계열사 3사가 지난 6월 상장 폐지되거나 법원으로부터 파산 선고를 받으며 기업 기능이 사실상 정지됐다.",
+      "quote_hash": "a926788e9982688dfd13e59e9861812624d52789a8a3554ad8c2dd78334e0176"
+    },
+    {
+      "id": "sed-10191284",
+      "title": "워크아웃 14社 처리 조기결정",
+      "publishedAt": "2001-06-22",
+      "url": "https://www.sedaily.com/article/10191284",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "금감원은 이들에 대한 처리방향을 조기 결정할 방침인데 이중 신우와 오리온전기는 CRV 편입이 확정됐다.",
+      "quote_hash": "f601ef2f20ad76f4e94dd46764f97788c090dc0a80bc04f8e8ec7e3e82b63f15"
+    },
+    {
+      "id": "sed-10565880",
+      "title": "오리온PDP 중국에 팔렸다",
+      "publishedAt": "2006-12-14",
+      "url": "https://www.sedaily.com/article/10565880",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "중국 국가발전개혁위원회(NDRC)는 14일 웹사이트를 통해 창훙그룹 계열사가 오리온PDP 지분 75%를 9,990만달러에 인수했다고 밝혔다.",
+      "quote_hash": "52ca65c3182daff33c8c24dcf8795343bb66e3fa47a9571a836099b7b3df3ae8"
+    },
+    {
+      "id": "sed-10154148",
+      "title": "머큐리, 대우통신 정보통신부문 인수",
+      "publishedAt": "2000-10-10",
+      "url": "https://www.sedaily.com/article/10154148",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "대우통신(대표 이정태)과 머큐리(대표 김진찬)는 10일 한빛은행에서 최대 3,700억원의 매각대금을 지급하기로 하는 본계약을 체결했다.",
+      "quote_hash": "f7a74b28803fc00f32d457e327d8ce51061894a577599841ad1e49c36fac18f0"
+    },
+    {
+      "id": "sed-10467620",
+      "title": "대우루컴즈, 본사·연구소 통합이전",
+      "publishedAt": "2005-09-22",
+      "url": "https://www.sedaily.com/article/10467620",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "이로써 대우전자에서 분사한 대우루컴즈와 대우통신에서 분사한 대우컴퓨터가 하나의 조직으로 새 출발하게 됐다.",
+      "quote_hash": "42c677e187c64b44e90c58a0a90c521b11271415c7c547a41ef9489172e999bc"
+    },
+    {
+      "id": "sed-10956212",
+      "title": "S&T대우, S&T모티브로 사명 변경",
+      "publishedAt": "2012-03-09",
+      "url": "https://www.sedaily.com/article/10956212",
+      "lang": "ko",
+      "byline": "김영동 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "S&T대우는 9일 열린 주주총회에서 정관변경을 통해 'S&T모티브'로 사명을 바꿨다고 9일 밝혔다.",
+      "quote_hash": "9bff1ed6a3496ff01f9509c793d63b75d27cb4018f12cb0a58026f64500cb1b2"
+    },
+    {
+      "id": "sed-20085591",
+      "title": "SNT모티브, 자회사 SNT로보틱스 흡수합병 “로봇 사업 경쟁력 강화”",
+      "publishedAt": "2026-09-01",
+      "url": "https://www.sedaily.com/article/20085591",
+      "lang": "ko",
+      "byline": "부산=조원진 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "글로벌 자동차부품 및 방산 기업인 SNT모티브가 지분 100%를 보유한 자회사 SNT로보틱스를 흡수합병하며 미래 핵심 먹거리인 로봇 사업 경쟁력 강화에 전면 나선다.",
+      "quote_hash": "0fa33f270ab31370764d2d956f56cf9a71df65fddd703228b375bf359f94e864"
+    },
+    {
+      "id": "sed-10996549",
+      "title": "[CEO&Story] 김진호 대우산업개발 대표",
+      "publishedAt": "2012-08-31",
+      "url": "https://www.sedaily.com/article/10996549",
+      "lang": "ko",
+      "byline": "성행경 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "지난해 12월 대우자동차판매가 대우송도개발과 대우자동차판매ㆍ대우산업개발 등 3사로 분할되기 전 풍화그룹은 홍콩 내 자회사인 신흥산업개발을 통해 200억원 유상증자에 참여, 대우산업개발의 지분 62.47%를 매입하기로 했고 지난 6월 대금을 모두 완납했다.",
+      "quote_hash": "8d6c8f56a2f6caf833727bdd7111111c8a4711bc262c66b5af09a0d962972a5e"
+    },
+    {
+      "id": "sed-13781837",
+      "title": "회생절차 대우산업개발, 양태정 변호사 대표 직무대행 선임",
+      "publishedAt": "2023-10-25",
+      "url": "https://www.sedaily.com/article/13781837",
+      "lang": "ko",
+      "byline": "김민경 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "대우산업개발은 2011년 12월 대우자동차판매의 건설부문이 분할해 설립된 종합 건설사다.",
+      "quote_hash": "cd14ddc20614a6335de07315f79a03c02bcad9ef21a333ea2e1e0d8def520064"
+    },
+    {
+      "id": "sed-10715695",
+      "title": "[DART Money] 대우캐피탈",
+      "publishedAt": "2009-06-07",
+      "url": "https://www.sedaily.com/article/10715695",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "대우캐피탈은 1994년 대우그룹의 금융계열사로 출범했다가 2005년 아주그룹에 편입됐다.",
+      "quote_hash": "0ce1c606862f45c2ea00cd1478b8281ee9451103f9ed23442f45c7f15ae9f62b"
+    },
+    {
+      "id": "sed-12866314",
+      "title": "[시그널] 우리금융, 이번엔 아주캐피탈 품나",
+      "publishedAt": "2020-10-20",
+      "url": "https://www.sedaily.com/article/12866314",
+      "lang": "ko",
+      "byline": "조윤희 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "우리금융지주는 2017년 웰투시가 아주캐피탈 지분 74%를 인수할 당시 핵심 투자자(LP)로 약 1,000억원을 출자했다.",
+      "quote_hash": "49f3ad2ee5df8a194f3d94a18d1b41a08d4f13d567f9e6b2baf80991d0743da3"
+    },
+    {
+      "id": "sed-13427847",
+      "title": "[단독] 김태훈 우리은행 본부장 '그룹 M&A 총괄' 맡는다",
+      "publishedAt": "2022-07-01",
+      "url": "https://www.sedaily.com/article/13427847",
+      "lang": "ko",
+      "byline": "최필우 기자,임세원 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "아주캐피탈(현 우리금융캐피탈), 아주저축은행(현 우리금융저축은행), 동양자산운용(현 우리자산운용), ABL자산운용(현 우리글로벌자산운용) 인수가 그의 손을 거쳤다.",
+      "quote_hash": "3f168f7b34fa39ad86889b212b3ec5d58212efd90c264159f5bedd02666f960e"
+    },
+    {
+      "id": "sed-20110409",
+      "title": "지주계열 캐피털 순익 25% 감소",
+      "publishedAt": "2026-11-04",
+      "url": "https://www.sedaily.com/article/20110409",
+      "lang": "ko",
+      "byline": "정지원 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "우리금융캐피탈의 3분기 순익은 377억 원으로 21.3%, 하나캐피탈은 401억 원으로 18.5% 줄었다.",
+      "quote_hash": "ee72ad753b12316040e384e986084a24d6973660049abcac5d3b457938deeeb2"
+    },
+    {
+      "id": "sed-11265481",
+      "title": "성완종 전 회장 자살 소식에… 경남기업 하루 만에 48% 급락",
+      "publishedAt": "2015-04-09",
+      "url": "https://www.sedaily.com/article/11265481",
+      "lang": "ko",
+      "byline": "서민우 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "경남기업은 지난해 사업보고서에 대한 외부 회계 감사인의 감사 의견 거절에 따라 지난 1일 상장폐지가 결정됐다.",
+      "quote_hash": "b09f44a5c45b4a52d69161d5cda730be9d128378eabc4fac682833deefbe2408"
+    },
+    {
+      "id": "sed-11358939",
+      "title": "경남기업 M&A급물살...다음달 공고 나온다",
+      "publishedAt": "2016-03-17",
+      "url": "https://www.sedaily.com/article/11358939",
+      "lang": "ko",
+      "byline": "권경원 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "경남기업은 지난 2012년 시공능력평가 14위까지 올랐지만 건설경기 침체에 따른 유동성 위기로 인해 지난해 3월 27일 기업회생절차를 신청했다.",
+      "quote_hash": "5e9e0cd75657b7ef317db1da872872b3e14bfdf256bc927fe3dd68f3f0aafc38"
+    },
+    {
+      "id": "sed-11621837",
+      "title": "'삼라만상' 회사이름 처럼…'M&A 블랙홀' SM그룹",
+      "publishedAt": "2017-06-23",
+      "url": "https://www.sedaily.com/article/11621837",
+      "lang": "ko",
+      "byline": "송종호 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "SM그룹은 최근 경남기업 우선협상대상자로 선정됐다. 다음달 본계약을 체결하면 경남기업은 SM그룹의 20번째 M&A기업이 된다.",
+      "quote_hash": "7e9cbbb59c0dc313ad374b140d8ade070adfc50df8642f168b3d14f94ce42903"
+    },
+    {
+      "id": "sed-20073648",
+      "title": "SM그룹 경남기업, 노동청∙LH와 폭염 대응 현장 합동간담회",
+      "publishedAt": "2026-07-30",
+      "url": "https://www.sedaily.com/article/20073648",
+      "lang": "ko",
+      "byline": "정혜진 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "SM그룹의 건설부문 계열사 경남기업이 경기지방고용노동청, 한국토지주택공사(LH)와 함께 혹서기 온열질환 예방 등을 위한 합동간담회를 진행했다.",
+      "quote_hash": "13cfa14c38348776d1f769e904e52fb41a8b1f5078e0ecd8b5aee777bbef5b71"
+    },
+    {
+      "id": "sed-10251557",
+      "title": "파츠닉, 종합부품社로 변신",
+      "publishedAt": "2002-10-29",
+      "url": "https://www.sedaily.com/article/10251557",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "파츠닉은 98년 워크아웃에 들어가 99년 12월 알루코에 매각되었으며 이달 18일 정식으로 워크아웃을 졸업했다.",
+      "quote_hash": "891af7297fa1711c64c3ee87b92afa99997ad0fb046389f09a1bab25c7d679c5"
+    },
+    {
+      "id": "sed-11403528",
+      "title": "대우부품, 10억원 규모 제3자 배정 유상증자 결정",
+      "publishedAt": "2016-07-06",
+      "url": "https://www.sedaily.com/article/11403528",
+      "lang": "ko",
+      "byline": "박민주 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "대우부품(009320)은 운영자금 마련을 위해 10억원 규모 제3자배정 유상증자를 결정했다고 6일 공시했다.",
+      "quote_hash": "4898a3d97cc00bedf9981bcd5037bbb30672925f177e566b1e36af6c03af7092"
+    },
+    {
+      "id": "sed-notice-831710",
+      "title": "아진전자부품(주) 최대주주변경(수시공시)",
+      "publishedAt": "2026-07-16",
+      "url": "https://www.sedaily.com/market/domesticStock/stockNotice/831710",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "최대주주가 (주)우신산업에서 (주)아진카인텍으로 변경됨",
+      "quote_hash": "ff9ea6bc141fe1762f1500e59daf694fdba4d18f08fec724908c8fc2090f60ad"
+    },
+    {
+      "id": "sed-13491045",
+      "title": "대우조선해양, 결국 한화에 팔린다…2조 유상증자",
+      "publishedAt": "2022-09-26",
+      "url": "https://www.sedaily.com/article/13491045",
+      "lang": "ko",
+      "byline": "유현욱 기자",
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "대우조선해양이 돌고 돌아 한화그룹에 매각된다. 2001년 워크아웃(기업 재무구조 개선 작업) 졸업 이후 21년 만이자 2009년 한화에 매각이 무산된 지 13년 만이다.",
+      "quote_hash": "8b22f6289e2145db10feeac0e8b0e91c7b251539f17f8f54bfbec9abc594adba"
+    },
+    {
+      "id": "sed-13657978",
+      "title": "한화, 대우조선 인수 '최종관문' 통과",
+      "publishedAt": "2023-04-27",
+      "url": "https://www.sedaily.com/article/13657978",
+      "lang": "ko",
+      "byline": null,
+      "wire": null,
+      "retrieved_at": "2026-11-24",
+      "retrieved_basis": "open-check",
+      "quote": "공정위는 26일 전원회의를 열어 심의한 결과 한화에어로스페이스(012450) 및 한화시스템(272210) 등 5개 사업자가 대우조선해양 주식 49.3%를 취득하는 기업결합에 시정 조치를 부과하는 조건으로 승인 결정을 내린다고 27일 밝혔다.",
+      "quote_hash": "e7e0485da71a3de0293aad82ca17e7ccb3d2ee62f31772d9a8a8eaf1caaabc61"
     }
   ],
   "affiliates": [
@@ -1259,10 +1608,10 @@
         },
         {
           "id": "t-dsme-2001-exit",
-          "date": "2001-08-23",
+          "date": "2001",
           "type": "workout-exit",
           "to": null,
-          "eventId": "evt-2001-08-23-dsme-exit"
+          "eventId": "evt-2001-dsme-exit"
         },
         {
           "id": "t-dsme-2015-kdb",
@@ -1404,25 +1753,62 @@
             "ko": "현대두산인프라코어"
           },
           "eventId": "evt-2021-hyundai-doosan-infracore"
+        },
+        {
+          "id": "t-daewoo-machinery-2023-rename",
+          "date": "2023-03-27",
+          "type": "renamed",
+          "to": null,
+          "newName": {
+            "en": "HD Hyundai Infracore",
+            "ko": "HD현대인프라코어"
+          },
+          "eventId": "evt-2023-03-27-hd-infracore"
+        },
+        {
+          "id": "t-daewoo-machinery-2026-merge",
+          "date": "2026-01-01",
+          "type": "merged",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "HD Construction Equipment",
+              "ko": "HD건설기계"
+            },
+            "atlasGroupId": "hd-hyundai"
+          },
+          "eventId": "evt-2026-01-01-hd-construction-equipment"
         }
       ],
       "successor": {
         "name": {
-          "en": "Hyundai Doosan Infracore",
-          "ko": "현대두산인프라코어"
+          "en": "HD Construction Equipment",
+          "ko": "HD건설기계"
         },
         "group": {
-          "en": "Hyundai Heavy Industries Group",
-          "ko": "현대중공업그룹"
+          "en": "HD Hyundai",
+          "ko": "HD현대"
         },
-        "atlasGroupId": null,
-        "atlasUrl": null,
-        "asOf": "2021",
-        "current": false,
+        "atlasGroupId": "hd-hyundai",
+        "atlasUrl": "https://en.sedaily.com/atlas/groups?g=hd-hyundai",
+        "asOf": "2026-01-01",
+        "current": true,
         "evidence": [
           {
-            "source": "sed-13224617",
-            "excerpt": "현대중공업은 건설기계 제작사인 두산인프라코어를 인수해 현대두산인프라코어로 사명을 바꿨다."
+            "source": "sed-13626911",
+            "excerpt": "HD현대인프라코어는 27일 인천 동구 본사에서 정기 주주총회를 열고 사명을 현대두산인프라코어에서 HD현대인프라코어로 변경하는 정관 변경 안건을 의결했다."
+          },
+          {
+            "source": "sed-14118369",
+            "excerpt": "양 사는 다음 달 10일까지 주식매수청구권 행사 기간을 거친 후 내년 1월 HD건설기계로 공식 출범한다."
+          },
+          {
+            "source": "sed-20003383",
+            "excerpt": "HD건설기계는 지난달 양사 간 합병 절차를 완료하고 연 매출 8조 원 규모의 국내 최대 건설장비업체로 출범했다."
+          },
+          {
+            "source": "sed-notice-863816",
+            "excerpt": "당사는 2026년 1월 1일부로 HD현대인프라코어를 흡수합병하였습니다."
           }
         ]
       }
@@ -1565,7 +1951,7 @@
       },
       "parentId": null,
       "workout1999": true,
-      "status": "acquired",
+      "status": "liquidated",
       "membershipEvidence": [
         {
           "source": "sed-10099961",
@@ -1607,7 +1993,7 @@
         },
         {
           "id": "t-electronics-2013-dongbu",
-          "date": "2013-02-15",
+          "date": "2013",
           "type": "acquired",
           "to": {
             "kind": "entity",
@@ -1617,7 +2003,19 @@
             },
             "atlasGroupId": null
           },
-          "eventId": "evt-2013-02-15-dongbu"
+          "eventId": "evt-2013-dongbu"
+        },
+        {
+          "id": "t-electronics-2019-name",
+          "date": "2018",
+          "type": "renamed",
+          "to": null,
+          "newName": {
+            "en": "Winia Daewoo",
+            "ko": "위니아대우"
+          },
+          "eventId": "evt-2019-12-10-daewoo-names",
+          "dateNote": "The 2019-12-10 article says the name changed \"last year\" (2018); the exact day is not recorded."
         },
         {
           "id": "t-electronics-2018-daeyu",
@@ -1635,39 +2033,57 @@
           "eventId": "evt-2018-02-09-daeyu"
         },
         {
-          "id": "t-electronics-2019-name",
-          "date": "2019-12-10",
+          "id": "t-electronics-2020-name",
+          "date": "2020",
           "dateQualifier": "by",
           "type": "renamed",
           "to": null,
           "newName": {
-            "en": "Winia Daewoo",
-            "ko": "위니아대우"
+            "en": "Winia Electronics",
+            "ko": "위니아전자"
           },
-          "eventId": "evt-2019-12-10-daewoo-names"
+          "eventId": "evt-2020-winia-electronics"
+        },
+        {
+          "id": "t-electronics-2023-rehab",
+          "date": "2023-09",
+          "type": "rehabilitation",
+          "to": null,
+          "eventId": "evt-2023-09-winia-rehabilitation"
+        },
+        {
+          "id": "t-electronics-2025-bankruptcy",
+          "date": "2025-06",
+          "type": "bankruptcy",
+          "to": null,
+          "eventId": "evt-2025-06-winia-bankruptcy"
         }
       ],
       "successor": {
         "name": {
-          "en": "Winia Daewoo",
-          "ko": "위니아대우"
+          "en": "Winia Electronics",
+          "ko": "위니아전자"
         },
         "group": {
-          "en": "Daeyu Group",
-          "ko": "대유그룹"
+          "en": "Daeyu Winia Group",
+          "ko": "대유위니아그룹"
         },
         "atlasGroupId": null,
         "atlasUrl": null,
-        "asOf": "2019-12-10",
+        "asOf": "2025-06-24",
         "current": false,
         "evidence": [
           {
-            "source": "sed-12500036",
-            "excerpt": "현재 ‘대우’라는 이름을 사용하고 있는 곳은 대우건설(047040) , 위니아대우(옛 대우전자), 대우조선해양(042660) (옛 대우중공업 조선해양부문), 미래에셋대우(006800) (옛 대우증권) 등이 있다."
+            "source": "sed-12883104",
+            "excerpt": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다."
           },
           {
-            "source": "sed-11808852",
-            "excerpt": "10일 전자업계와 IB(투자은행)업계에 따르면 대유그룹은 9일 동부대우전자 및 그 재무적투자자(FI)들과 동부대우전자 인수를 위한 주식 매매계약(SPA)을 체결했다."
+            "source": "sed-13769465",
+            "excerpt": "대유위니아그룹 계열사인 위니아전자는 대우전자의 후신으로, 외환위기 때 대우그룹이 부도난 후 동부그룹을 거쳐 2018년 대유위니아그룹에 인수됐다."
+          },
+          {
+            "source": "sed-14082627",
+            "excerpt": "김치냉장고 ‘딤채’를 생산하는 위니아(구 위니아딤채) 등 대유위니아 그룹의 주요 계열사 3사가 지난 6월 상장 폐지되거나 법원으로부터 파산 선고를 받으며 기업 기능이 사실상 정지됐다."
           }
         ]
       }
@@ -2064,6 +2480,13 @@
           "eventId": "evt-1999-09-06-bank-management"
         },
         {
+          "id": "t-orion-2001-crv",
+          "date": "2001-06-22",
+          "type": "creditor-support",
+          "to": null,
+          "eventId": "evt-2001-06-22-orion-crv"
+        },
+        {
           "id": "t-orion-2005-matlin",
           "date": "2005-04",
           "type": "acquired",
@@ -2076,6 +2499,20 @@
             "atlasGroupId": null
           },
           "eventId": "evt-2005-04-orion"
+        },
+        {
+          "id": "t-orion-2006-pdp",
+          "date": "2006-12-14",
+          "type": "divested",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "Changhong Group",
+              "ko": "창훙그룹"
+            },
+            "atlasGroupId": null
+          },
+          "eventId": "evt-2006-12-14-orion-pdp-sale"
         }
       ],
       "successor": {
@@ -2094,10 +2531,15 @@
         "evidence": [
           {
             "source": "sed-10444915",
-            "wireSummary": {
-              "en": "A Yonhap story carried by Seoul Economic Daily in June 2005 reports that US firm Matlin Patterson acquired Orion Electric that April.",
-              "ko": "서울경제가 2005년 6월 전재한 연합뉴스 기사는 오리온전기가 그해 4월 미국 매틀린 패터슨에 인수됐다고 전했다."
-            }
+            "excerpt": "오리온전기는 지난 4월 미국 매틀린 패터슨사에 인수됐다."
+          },
+          {
+            "source": "sed-10191284",
+            "excerpt": "금감원은 이들에 대한 처리방향을 조기 결정할 방침인데 이중 신우와 오리온전기는 CRV 편입이 확정됐다."
+          },
+          {
+            "source": "sed-10565880",
+            "excerpt": "중국 국가발전개혁위원회(NDRC)는 14일 웹사이트를 통해 창훙그룹 계열사가 오리온PDP 지분 75%를 9,990만달러에 인수했다고 밝혔다."
           }
         ]
       }
@@ -2148,11 +2590,50 @@
           "eventId": "evt-1999-09-06-bank-management"
         },
         {
+          "id": "t-telecom-2000-mercury",
+          "date": "2000-10-10",
+          "type": "divested",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "Mercury",
+              "ko": "머큐리"
+            },
+            "atlasGroupId": null
+          },
+          "eventId": "evt-2000-10-10-mercury"
+        },
+        {
           "id": "t-telecom-2002-split",
           "date": "2002",
           "type": "split",
           "to": null,
           "eventId": "evt-2002-daewoo-telecom"
+        },
+        {
+          "id": "t-telecom-2005-computers",
+          "date": "2005-09-22",
+          "type": "divested",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "Daewoo Lucoms",
+              "ko": "대우루컴즈"
+            },
+            "atlasGroupId": null
+          },
+          "eventId": "evt-2005-09-22-daewoo-computers"
+        },
+        {
+          "id": "t-telecom-2012-snt",
+          "date": "2012-03-09",
+          "type": "renamed",
+          "to": null,
+          "newName": {
+            "en": "S&T Motive",
+            "ko": "S&T모티브"
+          },
+          "eventId": "evt-2012-03-09-snt-motive"
         }
       ],
       "successor": null
@@ -2209,6 +2690,13 @@
           "type": "workout-exit",
           "to": null,
           "eventId": "evt-2002-11-motor-sales-exit"
+        },
+        {
+          "id": "t-motor-sales-2011-split",
+          "date": "2011-12",
+          "type": "split",
+          "to": null,
+          "eventId": "evt-2011-12-motor-sales-split"
         }
       ],
       "successor": null
@@ -2229,7 +2717,7 @@
       },
       "parentId": null,
       "workout1999": true,
-      "status": "unknown",
+      "status": "acquired",
       "membershipEvidence": [
         {
           "source": "sed-10099961",
@@ -2257,9 +2745,68 @@
             "atlasGroupId": null
           },
           "eventId": "evt-1999-09-06-bank-management"
+        },
+        {
+          "id": "t-capital-2005-ajoo",
+          "date": "2005",
+          "type": "acquired",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "Aju Group",
+              "ko": "아주그룹"
+            },
+            "atlasGroupId": null
+          },
+          "eventId": "evt-2005-daewoo-capital-ajoo"
+        },
+        {
+          "id": "t-capital-2017-welltoosh",
+          "date": "2017",
+          "type": "acquired",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "Welltooth Investment",
+              "ko": "웰투시인베스트먼트"
+            },
+            "atlasGroupId": null
+          },
+          "eventId": "evt-2017-ajoo-capital-welltoosh"
         }
       ],
-      "successor": null
+      "successor": {
+        "name": {
+          "en": "Woori Financial Capital",
+          "ko": "우리금융캐피탈"
+        },
+        "group": {
+          "en": "Woori Financial Group",
+          "ko": "우리금융그룹"
+        },
+        "atlasGroupId": null,
+        "atlasUrl": null,
+        "asOf": "2026-11-04",
+        "current": true,
+        "evidence": [
+          {
+            "source": "sed-10715695",
+            "excerpt": "대우캐피탈은 1994년 대우그룹의 금융계열사로 출범했다가 2005년 아주그룹에 편입됐다."
+          },
+          {
+            "source": "sed-12866314",
+            "excerpt": "우리금융지주는 2017년 웰투시가 아주캐피탈 지분 74%를 인수할 당시 핵심 투자자(LP)로 약 1,000억원을 출자했다."
+          },
+          {
+            "source": "sed-13427847",
+            "excerpt": "아주캐피탈(현 우리금융캐피탈), 아주저축은행(현 우리금융저축은행), 동양자산운용(현 우리자산운용), ABL자산운용(현 우리글로벌자산운용) 인수가 그의 손을 거쳤다."
+          },
+          {
+            "source": "sed-20110409",
+            "excerpt": "우리금융캐피탈의 3분기 순익은 377억 원으로 21.3%, 하나캐피탈은 401억 원으로 18.5% 줄었다."
+          }
+        ]
+      }
     },
     {
       "id": "kyungnam-enterprises",
@@ -2278,7 +2825,7 @@
       },
       "parentId": null,
       "workout1999": true,
-      "status": "unknown",
+      "status": "acquired",
       "membershipEvidence": [
         {
           "source": "sed-10099961",
@@ -2306,9 +2853,68 @@
             "atlasGroupId": null
           },
           "eventId": "evt-1999-09-06-bank-management"
+        },
+        {
+          "id": "t-kyungnam-2015-rehab",
+          "date": "2015-03-27",
+          "type": "rehabilitation",
+          "to": null,
+          "eventId": "evt-2015-03-27-kyungnam-rehabilitation"
+        },
+        {
+          "id": "t-kyungnam-2015-delist",
+          "date": "2015-04-01",
+          "type": "delisted",
+          "to": null,
+          "eventId": "evt-2015-04-01-kyungnam-delisting"
+        },
+        {
+          "id": "t-kyungnam-2017-sm",
+          "date": "2017-06-23",
+          "type": "acquired",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "SM Group",
+              "ko": "SM그룹"
+            },
+            "atlasGroupId": "sm"
+          },
+          "eventId": "evt-2017-06-23-kyungnam-sm"
         }
       ],
-      "successor": null
+      "successor": {
+        "name": {
+          "en": "Kyungnam Enterprises",
+          "ko": "경남기업"
+        },
+        "group": {
+          "en": "SM Group",
+          "ko": "SM그룹"
+        },
+        "atlasGroupId": "sm",
+        "atlasUrl": "https://en.sedaily.com/atlas/groups?g=sm",
+        "asOf": "2026-07-30",
+        "current": true,
+        "evidence": [
+          {
+            "source": "sed-11358939",
+            "excerpt": "경남기업은 지난 2012년 시공능력평가 14위까지 올랐지만 건설경기 침체에 따른 유동성 위기로 인해 지난해 3월 27일 기업회생절차를 신청했다."
+          },
+          {
+            "source": "sed-11265481",
+            "excerpt": "경남기업은 지난해 사업보고서에 대한 외부 회계 감사인의 감사 의견 거절에 따라 지난 1일 상장폐지가 결정됐다."
+          },
+          {
+            "source": "sed-11621837",
+            "excerpt": "SM그룹은 최근 경남기업 우선협상대상자로 선정됐다. 다음달 본계약을 체결하면 경남기업은 SM그룹의 20번째 M&A기업이 된다."
+          },
+          {
+            "source": "sed-20073648",
+            "excerpt": "SM그룹의 건설부문 계열사 경남기업이 경기지방고용노동청, 한국토지주택공사(LH)와 함께 혹서기 온열질환 예방 등을 위한 합동간담회를 진행했다."
+          }
+        ]
+      }
     },
     {
       "id": "daewoo-electronic-components",
@@ -2326,7 +2932,7 @@
       },
       "parentId": null,
       "workout1999": true,
-      "status": "unknown",
+      "status": "acquired",
       "membershipEvidence": [
         {
           "source": "sed-10099961",
@@ -2354,9 +2960,57 @@
             "atlasGroupId": null
           },
           "eventId": "evt-1999-09-06-bank-management"
+        },
+        {
+          "id": "t-components-1999-alruco",
+          "date": "1999-12",
+          "type": "acquired",
+          "to": {
+            "kind": "entity",
+            "name": {
+              "en": "Alruco consortium",
+              "ko": "알루코 컨소시엄"
+            },
+            "atlasGroupId": null
+          },
+          "eventId": "evt-2002-10-18-partsnic-exit"
+        },
+        {
+          "id": "t-components-2002-exit",
+          "date": "2002-10-18",
+          "type": "workout-exit",
+          "to": null,
+          "eventId": "evt-2002-10-18-partsnic-exit"
         }
       ],
-      "successor": null
+      "successor": {
+        "name": {
+          "en": "AJIN Electronic Components",
+          "ko": "아진전자부품"
+        },
+        "group": {
+          "en": "AJIN Group",
+          "ko": "아진그룹"
+        },
+        "atlasGroupId": null,
+        "atlasUrl": null,
+        "asOf": "2026-07-16",
+        "current": true,
+        "evidence": [
+          {
+            "source": "sed-10251557",
+            "excerpt": "파츠닉은 98년 워크아웃에 들어가 99년 12월 알루코에 매각되었으며 이달 18일 정식으로 워크아웃을 졸업했다."
+          },
+          {
+            "source": "sed-11403528",
+            "excerpt": "대우부품(009320)은 운영자금 마련을 위해 10억원 규모 제3자배정 유상증자를 결정했다고 6일 공시했다."
+          },
+          {
+            "source": "sed-notice-831710",
+            "excerpt": "최대주주가 (주)우신산업에서 (주)아진카인텍으로 변경됨"
+          }
+        ]
+      }
     }
   ],
   "events": [
@@ -2374,7 +3028,10 @@
         "en": "The Daewoo Group began with Daewoo Industrial, a textile company Kim Woo-choong founded on 22 March 1967.",
         "ko": "대우그룹은 김우중 전 회장이 1967년 3월 22일 세운 섬유 회사 대우실업에서 출발했다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "It began in the 1960s export-led industrialisation, as a textile exporter.",
+        "ko": "1960년대 수출 주도 산업화 시기에 섬유 수출 회사로 출발했다."
+      },
       "sourceArticle": {
         "source": "sed-12500036",
         "excerpt": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다."
@@ -2520,13 +3177,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "대우와 GM은 98년 2월 전략적 제휴협상을 벌인다는 내용의 양해각서를 체결했다.",
           "quote_hash": "5e6f88f54495bbd2e9e4ce7b1bbde90ee7dca8d76a34909ef309edca82ab83fa"
-        },
-        {
-          "doc_id": "sed-10097618",
-          "url": "https://www.sedaily.com/article/10097618",
-          "retrieved_at": "2026-11-20",
-          "quote": "IMF쇼크로 국내경제가 흔들리자 대우가 98년 급히 GM쪽에 SOS를 보낸 데서 비롯됐다.",
-          "quote_hash": "5f77240919868cc13033ef812f4ca0d2d64f4c56ec98e6473fcc587cc271245c"
         }
       ],
       "verified": true
@@ -2577,7 +3227,10 @@
         "en": "By 1998 the Daewoo Group had 41 affiliates and 396 overseas subsidiaries and ranked second among Korean business groups.",
         "ko": "1998년 대우그룹은 41개 계열사와 396개 해외법인을 거느린 재계 서열 2위 기업집단이 됐다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "On the eve of the foreign exchange crisis the group had grown to 41 affiliates and 396 overseas offices.",
+        "ko": "외환위기 직전 대우는 계열사 41개, 해외법인 396개까지 커져 있었다."
+      },
       "sourceArticle": {
         "source": "sed-12499840",
         "excerpt": "대우실업에서 출발한지 30여년 만인 1998년 대우그룹은 41개 계열사, 396개 해외법인을 거느린 재계 서열 2위 대기업으로까지 성장했다."
@@ -2627,13 +3280,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "㈜대우가 올들어 2,630억원에 달하는 재무구조 개선노력을 펼친 것으로 나타났다.",
           "quote_hash": "e59f83b6733ee101c3f44b734de8cb691ac89984926ebe93202ccc796b33d3c4"
-        },
-        {
-          "doc_id": "sed-10084258",
-          "url": "https://www.sedaily.com/article/10084258",
-          "retrieved_at": "2026-11-20",
-          "quote": "청주 백화점부지와 면목동, 군산, 광주의 하이퍼부지를 한국까르푸에 700억원에 매각했다고 밝혔다.",
-          "quote_hash": "bf7c532954ec4f7546cfc9abd5a0a8e235469c600bb1b61657f687d489dcaa1c"
         }
       ],
       "verified": true
@@ -2652,7 +3298,10 @@
         "en": "On 19 July 1999, 69 creditor institutions led by Korea First Bank voted new support for Daewoo after the group offered more collateral, including Chairman Kim's personal assets.",
         "ko": "1999년 7월 19일 제일은행 등 69개 채권금융기관은 대우 신규지원을 의결했고, 대우는 김우중 회장의 사재 등을 추가 담보로 내놓았다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Under the creditor-led restructuring that followed the 1997 crisis, new money was extended to keep the affiliates running.",
+        "ko": "외환위기 뒤 채권단 주도 구조조정 체제에서 계열사 운영 자금이 지원됐다."
+      },
       "sourceArticle": {
         "source": "sed-10095095",
         "excerpt": "주채권은행인 제일은행을 비롯한 69개 채권금융기관은 19일 서울 명동 은행회관에서 채권단협의회를 열고 이같은 내용을 의결했다."
@@ -2670,13 +3319,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "주채권은행인 제일은행을 비롯한 69개 채권금융기관은 19일 서울 명동 은행회관에서 채권단협의회를 열고 이같은 내용을 의결했다.",
           "quote_hash": "950f0ff9321fe03d819056e1df4727476f2fab20bb1d701eec765bcf8d47054b"
-        },
-        {
-          "doc_id": "sed-10095095",
-          "url": "https://www.sedaily.com/article/10095095",
-          "retrieved_at": "2026-11-20",
-          "quote": "채권단은 또 대우그룹이 김우중(金宇中) 회장의 사재 등 추가담보를 제공함에 따라 배분비율과 이에 따른 신규자금 지원비율 등을 산정했다.",
-          "quote_hash": "27673b03de51d650978eb9be8376fcce6d912cb662493b48d55cb5c7cf53833f"
         }
       ],
       "verified": true
@@ -2742,20 +3384,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
           "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb"
-        },
-        {
-          "doc_id": "sed-10099961",
-          "url": "https://www.sedaily.com/article/10099961",
-          "retrieved_at": "2026-11-20",
-          "quote": "대우 채권단은 워크아웃 대상 12개사에 대해 현행 워크아웃 협약에 따라 1차로 3개월간 채권행사를 유예한다.",
-          "quote_hash": "1cf260c3b2d5c17dcfe34dd335d786aa76c61e0ff05466224f85f61af0e1c52f"
-        },
-        {
-          "doc_id": "sed-10099961",
-          "url": "https://www.sedaily.com/article/10099961",
-          "retrieved_at": "2026-11-20",
-          "quote": "대우증권은 채권단이 인수 후 분할해 유동성을 지원하고 3자매각키로 함에 따라 워크아웃 대상에서 제외됐다.",
-          "quote_hash": "f232227b06194547c4deaf1da639ed4eb95c1003f58e66633ecb9f98849b8875"
         },
         {
           "doc_id": "en-2026-04-28-age-of-banks",
@@ -2932,7 +3560,10 @@
         "en": "The Daewoo Group, once Korea's second-largest, was dissolved in April 2000.",
         "ko": "한때 재계 서열 2위였던 대우그룹은 2000년 4월 해체됐다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "The August 1999 workout led to the breakup: the group was dissolved in April 2000 and each affiliate was sold or wound down separately.",
+        "ko": "1999년 8월 워크아웃에 이어 2000년 4월 그룹이 해체되면서 계열사는 각각 매각·정리 절차를 밟았다."
+      },
       "sourceArticle": {
         "source": "sed-12500036",
         "excerpt": "한때 재계 서열 2위 대기업으로 성장한 대우그룹은 2000년 4월 해체됐다."
@@ -3011,7 +3642,10 @@
         "en": "On 27 June 2000 shareholders approved splitting Daewoo Heavy Industries; from 1 August its shipbuilding arm would become Daewoo Shipbuilding and its machinery arm Daewoo Comprehensive Machinery.",
         "ko": "대우중공업은 2000년 6월 27일 임시 주총에서 회사 분할을 승인했다. 8월 1일부터 조선해양부문은 대우조선공업, 종합기계부문은 대우종합기계가 된다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Creditors split Daewoo Heavy Industries into shipbuilding, machinery and aerospace so that each could be sold separately.",
+        "ko": "채권단은 대우중공업을 조선·기계·항공 부문으로 나눠 각각 매각하기로 했다."
+      },
       "sourceArticle": {
         "source": "sed-10144107",
         "excerpt": "대우중공업은 27일 임시 주주총회를 열고 조선해양부문과 종합기계부문으로 회사를 분할하는 안을 승인했다."
@@ -3043,13 +3677,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "대우중공업은 27일 임시 주주총회를 열고 조선해양부문과 종합기계부문으로 회사를 분할하는 안을 승인했다.",
           "quote_hash": "a07a2775238b63851a55a1c421ace2d693ed8ca0eb314835336b5f44a7edca5e"
-        },
-        {
-          "doc_id": "sed-10144107",
-          "url": "https://www.sedaily.com/article/10144107",
-          "retrieved_at": "2026-11-20",
-          "quote": "이에 따라 8월1일부터 조선해양부문은 대우조선공업㈜, 종합기계부문은 대우종합기계㈜로 분할된다.",
-          "quote_hash": "5ca78da60db56861a71baeac8d2e3900c7b38a3801c0be2c4b0a836dcef96fab"
         },
         {
           "doc_id": "sed-10139653",
@@ -3111,7 +3738,10 @@
         "en": "Daewoo Motor was declared in final default in November 2000, leaving banks with more than 500 billion won in extra losses and court-receivership provisions.",
         "ko": "대우자동차는 2000년 11월 최종 부도 처리됐고, 은행권은 5,000억원이 넘는 추가 손실과 법정관리 충당금 부담을 안았다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "After the default, Daewoo Motor stayed under creditor management until its assets were sold.",
+        "ko": "부도 이후 대우자동차는 채권단 관리 아래에서 매각 절차를 밟았다."
+      },
       "sourceArticle": {
         "source": "sed-10157013",
         "excerpt": "대우자동차가 최종 부도처리됨으로써 은행권이 추가로 부담해야할 손실이 5,000억원을 넘는 것으로 집계됐다."
@@ -3191,8 +3821,8 @@
       "verified": true
     },
     {
-      "id": "evt-2001-08-23-dsme-exit",
-      "date": "2001-08-23",
+      "id": "evt-2001-dsme-exit",
+      "date": "2001",
       "type": "workout-exit",
       "affiliateIds": [
         "daewoo-shipbuilding"
@@ -3202,17 +3832,13 @@
         "ko": "대우조선, 대우 계열사 첫 워크아웃 졸업"
       },
       "summary": {
-        "en": "Daewoo Shipbuilding was the first former Daewoo affiliate to leave its workout, on 23 August 2001.",
-        "ko": "대우조선은 2001년 8월 23일 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다."
+        "en": "Daewoo Shipbuilding was the first former Daewoo affiliate to leave its workout, in 2001. Seoul Economic Daily does not give the day.",
+        "ko": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다. 서울경제 기사는 날짜를 연 단위로만 적는다."
       },
       "policyContext": null,
       "sourceArticle": {
-        "source": "sed-10444915",
-        "excerpt": "2002년 8월 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다.",
-        "editorNote": {
-          "en": "Correction: this 2005 Yonhap story says August 2002. Contemporary records (Financial Supervisory Service release of 5 September 2001; Yonhap timeline of 21 January 2009) date the exit to 23 August 2001, which also fits the same story's November 2001 exit for Daewoo Comprehensive Machinery.",
-          "ko": "정정: 이 2005년 연합뉴스 기사는 '2002년 8월'로 적었으나, 당시 자료(금융감독원 2001년 9월 5일 보도자료, 연합뉴스 2009년 1월 21일 일지)는 2001년 8월 23일로 기록한다. 같은 기사의 대우종합기계 2001년 11월 졸업과도 이쪽이 맞는다."
-        }
+        "source": "sed-13491045",
+        "excerpt": "대우조선해양이 돌고 돌아 한화그룹에 매각된다. 2001년 워크아웃(기업 재무구조 개선 작업) 졸업 이후 21년 만이자 2009년 한화에 매각이 무산된 지 13년 만이다."
       },
       "additionalSources": [],
       "crossChecks": [
@@ -3235,14 +3861,15 @@
       ],
       "sources": [
         {
-          "doc_id": "sed-10444915",
-          "url": "https://www.sedaily.com/article/10444915",
-          "retrieved_at": "2026-11-20",
-          "quote": "2002년 8월 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다.",
-          "quote_hash": "8fa5c67363889726b1220f8c4f65e358c863408fda496f10047a61a4b3e7a169"
+          "doc_id": "sed-13491045",
+          "url": "https://www.sedaily.com/article/13491045",
+          "retrieved_at": "2026-11-24",
+          "quote": "대우조선해양이 돌고 돌아 한화그룹에 매각된다. 2001년 워크아웃(기업 재무구조 개선 작업) 졸업 이후 21년 만이자 2009년 한화에 매각이 무산된 지 13년 만이다.",
+          "quote_hash": "8b22f6289e2145db10feeac0e8b0e91c7b251539f17f8f54bfbec9abc594adba"
         }
       ],
-      "verified": true
+      "verified": true,
+      "dateNote": "서울경제는 \"2001년 워크아웃 졸업\"으로만 적는다. 8월 23일은 비서울경제 교차 자료(금감원 보도자료·연합뉴스)로만 확인돼 날짜를 연 단위로 낮췄다."
     },
     {
       "id": "evt-2001-11-machinery-exit",
@@ -3292,7 +3919,10 @@
         "en": "On 30 April 2002 Daewoo Motor was sold to General Motors for $1.2 billion despite fire-sale complaints, and was split into five companies including GM Daewoo.",
         "ko": "2002년 4월 30일 대우자동차는 '헐값' 논란에도 12억 달러에 GM에 팔렸고, GM대우차 등 5개사로 나뉘었다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "The sale to GM was one of the last steps in the restructuring that began with the 1999 workout.",
+        "ko": "GM 매각은 1999년 워크아웃으로 시작된 구조조정의 마지막 단계 중 하나였다."
+      },
       "sourceArticle": {
         "source": "sed-10256784",
         "excerpt": "지난 4월30일 대우자동차가 '헐값' 시비에도 불구하고 마침내 12억 달러에 미국 제너럴모터스(GM)에 매각됐다."
@@ -3310,13 +3940,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "지난 4월30일 대우자동차가 '헐값' 시비에도 불구하고 마침내 12억 달러에 미국 제너럴모터스(GM)에 매각됐다.",
           "quote_hash": "71c9283f1cf79464514b1f77c229218ee632e00bae7f34155c7f9ef2d7e365b0"
-        },
-        {
-          "doc_id": "sed-10256784",
-          "url": "https://www.sedaily.com/article/10256784",
-          "retrieved_at": "2026-11-20",
-          "quote": "이에 따라 대우차는 ▦GM대우차 ▦대우인천차 ▦대우버스 ▦대우상용차 ▦대우차 잔존법인 등 5개사로 분할돼 각각 새로운 길을 걷고있다.",
-          "quote_hash": "a6b07f33b2aa6a18a48b4a920dc064199db656de1c21ff5d230f9a415b3f9440"
         }
       ],
       "verified": true
@@ -3601,20 +4224,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "In April that year, the Supreme Court's second division ordered seven people, including former Daewoo President Kang Byung-ho, to pay 23.0358 trillion won in penalties",
           "quote_hash": "3a7d5d986e82e4b11f4d584b67f3365bb26998afbd453c12d768e9790bca7e3b"
-        },
-        {
-          "doc_id": "en-2026-09-06-daewoo-forfeiture",
-          "url": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
-          "retrieved_at": "2026-11-20",
-          "quote": "The astronomical penalty of 23 trillion won imposed over Daewoo Group's illegal outflow of foreign currency dates back to 2005.",
-          "quote_hash": "255a79bc117e6dd71fb3d9d4fe725d0d7d34c53fc015644a3341f39cba52cec7"
-        },
-        {
-          "doc_id": "en-2026-09-06-daewoo-forfeiture",
-          "url": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
-          "retrieved_at": "2026-11-20",
-          "quote": "on charges including illegal foreign exchange transactions, accounting fraud and fraudulent borrowing",
-          "quote_hash": "8378e9e434a70f7895bf97236e249aa6f950e75bd09c36cd82c1fef230b25249"
         }
       ],
       "verified": true
@@ -3635,7 +4244,10 @@
         "en": "On 29 April 2005 Daewoo Comprehensive Machinery, acquired by Doosan Heavy Industries, renamed itself Doosan Infracore, and Doosan paid the balance to complete the purchase.",
         "ko": "두산중공업이 인수한 대우종합기계는 2005년 4월 29일 두산인프라코어로 사명을 바꿨고, 두산중공업은 같은 날 나머지 대금을 내 인수를 마무리했다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Creditors sold Daewoo Heavy Industries’ machinery arm to Doosan, which renamed it Doosan Infracore.",
+        "ko": "채권단이 대우종합기계를 두산그룹에 매각하면서 사명이 두산인프라코어로 바뀌었다."
+      },
       "sourceArticle": {
         "source": "sed-10435004",
         "excerpt": "두산중공업이 인수한 대우종합기계는 29일 인천 상공회의소에서 임시주총을 열고 두산인프라코어㈜로 사명을 변경하고"
@@ -3653,13 +4265,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "두산중공업이 인수한 대우종합기계는 29일 인천 상공회의소에서 임시주총을 열고 두산인프라코어㈜로 사명을 변경하고",
           "quote_hash": "8a0db5e71093f5d01bcfb6a557273b6a628eb4afcc59629d11117b4cd60dc162"
-        },
-        {
-          "doc_id": "sed-10435004",
-          "url": "https://www.sedaily.com/article/10435004",
-          "retrieved_at": "2026-11-20",
-          "quote": "한편 두산중공업은 이날 본계약 체결 이후 정밀실사와 정산과정을 통해 드러난 손실보전금 2,093억원을 차감한 나머지 전액을 납입해 대우종합기계 인수 계약을 완료했다.",
-          "quote_hash": "56a146ccf5ec330cff8378f947afae491ec990ec21f5a75340085bae2f38fa55"
         }
       ],
       "verified": true
@@ -3778,7 +4383,10 @@
         "en": "Former Daewoo Group Chairman Kim Woo-choong ended more than five years and eight months abroad, landing at Incheon at 5:50 a.m. on 14 June 2005 and surrendering to prosecutors.",
         "ko": "김우중 전 대우그룹 회장은 5년 8개월여의 해외 도피를 끝내고 2005년 6월 14일 새벽 5시 50분 인천공항으로 귀국해 검찰에 자수했다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Kim had left the country in 1999; he returned in June 2005 and was taken into custody.",
+        "ko": "김 전 회장은 1999년 해외로 떠났다가 2005년 6월 귀국해 검찰에 자수했다."
+      },
       "sourceArticle": {
         "source": "sed-10445219",
         "excerpt": "김우중 전 대우그룹 회장이 5년8개월여의 해외 도피생활을 마감하고 14일 새벽5시50분 인천국제공항을 통해 귀국, 검찰에 자수했다."
@@ -3870,13 +4478,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "금호아시아나그룹은 15일 서울 한남동 하얏트호텔에서 신훈 금호아시아나그룹 건설부문 부회장과 김우석 한국자산관리공사(캠코) 사장 등이 참석한 가운데 대우건설 주식 매매 본계약을 체결했다.",
           "quote_hash": "65df1089129210156d7b290367a0be0e5c7896b0cbbacbb5c4900c409d1a7a48"
-        },
-        {
-          "doc_id": "sed-10561334",
-          "url": "https://www.sedaily.com/article/10561334",
-          "retrieved_at": "2026-11-20",
-          "quote": "금호아시아나 컨소시엄은 대우건설 주식 72.1%(2억4,466만여주)를 6조4,255억원에 인수하기로 합의했으며 다음달 주식양도와 잔금수령 등의 마지막 절차를 거치게 된다.",
-          "quote_hash": "0d0fef4845509772a7f8a9ce4298477cd87ff861ee28a7974a11d9c6c8e932a7"
         }
       ],
       "verified": true
@@ -3914,13 +4515,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "In 2010, through its subsidiary D&A, the family pursued an acquisition of Daewoo Electronics, then under a debt workout",
           "quote_hash": "3d73e77e9a4619c76a2706ed01e77e48e75a5f5745667a7fb31500d1ecb17ce9"
-        },
-        {
-          "doc_id": "en-2026-09-30-dayyani",
-          "url": "https://en.sedaily.com/society/2026/09/30/korea-wins-second-dayyani-arbitration-blocking-770-billion",
-          "retrieved_at": "2026-11-20",
-          "quote": "the creditors terminated the contract, citing failure to submit a letter of investment commitment",
-          "quote_hash": "df7c53a6f8394585f317d10950d75d2d1ecbfd4b95478537cdcbe4b453f2a0ee"
         }
       ],
       "verified": true
@@ -4017,7 +4611,10 @@
         "en": "On 1 November 2010 POSCO disclosed that it was adding Daewoo International as an affiliate through a 67.96% stake.",
         "ko": "포스코는 2010년 11월 1일 지분 67.96% 인수로 대우인터내셔널을 계열사로 추가한다고 공시했다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "POSCO bought Daewoo International, bringing the former Daewoo trading arm into the POSCO Group.",
+        "ko": "포스코가 대우인터내셔널을 인수하며 옛 대우 무역부문이 포스코 계열로 편입됐다."
+      },
       "sourceArticle": {
         "source": "sed-10827577",
         "excerpt": "포스코는 지분 67.96% 인수를 통해 대우인터내셔널을 계열사로 추가한다고 1일 공시했다."
@@ -4067,13 +4664,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "산업은행은 자체 조성한 사모투자펀드(KDB PEF)가 대우건설의 제3자배정 유상증자에 참여해 신주를 인수하고 1조원의 증자대금을 납입했다고 29일 밝혔다.",
           "quote_hash": "812d635d5e6989d279c014373f4c36fec7d0bd07963c6019eeccc6f5ad385a8d"
-        },
-        {
-          "doc_id": "sed-10843236",
-          "url": "https://www.sedaily.com/article/10843236",
-          "retrieved_at": "2026-11-20",
-          "quote": "산업은행이 대우건설의 유상증자에 참여해 1조원을 수혈하고 본격적으로 경영에 참여한다.",
-          "quote_hash": "9dd1458f0714f3398ac6f3cc49f982dd80571aa8dc07dee1cdc5bbdc8304e3ad"
         }
       ],
       "verified": true
@@ -4111,71 +4701,42 @@
           "retrieved_at": "2026-11-20",
           "quote": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
           "quote_hash": "acbbe589cdfc9b07699ae0bb1fcdfebedf3ec3e617888978e6e8b5127bc46681"
-        },
-        {
-          "doc_id": "sed-10854376",
-          "url": "https://www.sedaily.com/article/10854376",
-          "retrieved_at": "2026-11-20",
-          "quote": "사명 변경은 올 1분기 중 관련 절차를 마치는 대로 완료될 예정이다.",
-          "quote_hash": "ea014a0b4b2cb8a7bc3f682ca437efcfed10218411bb2417eb002d7420cdb335"
         }
       ],
       "verified": true
     },
     {
-      "id": "evt-2013-02-15-dongbu",
-      "date": "2013-02-15",
+      "id": "evt-2013-dongbu",
+      "date": "2013",
       "type": "acquisition",
       "affiliateIds": [
         "daewoo-electronics"
       ],
       "title": {
-        "en": "Dongbu completes the purchase of Daewoo Electronics",
-        "ko": "동부그룹, 대우일렉트로닉스 인수 완료"
+        "en": "Dongbu takes over Daewoo Electronics",
+        "ko": "동부그룹, 대우일렉트로닉스 인수"
       },
       "summary": {
-        "en": "KAMCO completed the sale of Daewoo Electronics to the Dongbu consortium on 15 February 2013, a month after the 8 January main contract and after four failed sale attempts.",
-        "ko": "캠코는 2013년 2월 15일 대우일렉트로닉스 매각을 마무리해 동부컨소시엄에 넘겼다. 1월 8일 본계약 한 달 만이며, 앞서 네 차례 매각이 무산됐다."
+        "en": "Daewoo Electronics, renamed Daewoo Electronics Corp. (Daewoo Elec) in 2002, was taken over by the Dongbu Group in 2013 and became Dongbu Daewoo Electronics.",
+        "ko": "2002년 대우일렉트로닉스로 출범한 대우전자는 2013년 동부그룹에 인수돼 동부대우전자가 됐다."
       },
       "policyContext": null,
       "sourceArticle": {
-        "source": "naver-011-0002304834",
-        "excerpt": "한국자산관리공사(캠코)는 15일 서울 대치동 동부금융센터에서 3,167억원의 대우일렉트로닉스(대우일렉) 매각작업을 마무리했다고 밝혔다."
+        "source": "sed-12500837",
+        "excerpt": "대우그룹 해체 후 대우모터공업을 통해 2002년 대우일렉트로닉스가 출범한 뒤 2013년 동부그룹에 인수되며 동부대우전자로 변경됐다."
       },
-      "additionalSources": [
-        {
-          "source": "naver-011-0002304834",
-          "excerpt": "이후 네 차례 매각무산 등 난관을 극복하고 이날 동부컨소시엄에 매각됐다."
-        },
-        {
-          "source": "naver-011-0002294063",
-          "excerpt": "동부그룹은 8일 동부컨소시엄과 대우일렉 채권단이 대우일렉 인수를 위한 본계약을 체결했다고 밝혔다."
-        }
-      ],
+      "additionalSources": [],
       "sources": [
         {
-          "doc_id": "naver-011-0002304834",
-          "url": "https://n.news.naver.com/mnews/article/011/0002304834",
+          "doc_id": "sed-12500837",
+          "url": "https://www.sedaily.com/article/12500837",
           "retrieved_at": "2026-11-20",
-          "quote": "한국자산관리공사(캠코)는 15일 서울 대치동 동부금융센터에서 3,167억원의 대우일렉트로닉스(대우일렉) 매각작업을 마무리했다고 밝혔다.",
-          "quote_hash": "04e87f72632078b7e7a540c82a74c8c0b3d4373aa388e776ece83c00c57cfd95"
-        },
-        {
-          "doc_id": "naver-011-0002304834",
-          "url": "https://n.news.naver.com/mnews/article/011/0002304834",
-          "retrieved_at": "2026-11-20",
-          "quote": "이후 네 차례 매각무산 등 난관을 극복하고 이날 동부컨소시엄에 매각됐다.",
-          "quote_hash": "7007cb4d7fe1133eb7448226d64fd5b7251bd9cfa8428f34dfb524a78d3bfe2f"
-        },
-        {
-          "doc_id": "naver-011-0002294063",
-          "url": "https://n.news.naver.com/mnews/article/011/0002294063",
-          "retrieved_at": "2026-11-20",
-          "quote": "동부그룹은 8일 동부컨소시엄과 대우일렉 채권단이 대우일렉 인수를 위한 본계약을 체결했다고 밝혔다.",
-          "quote_hash": "12e8f7bd1883a73453f09c2a1dbe245067a1401dad3a3058a7a5f4d39cb171a6"
+          "quote": "대우그룹 해체 후 대우모터공업을 통해 2002년 대우일렉트로닉스가 출범한 뒤 2013년 동부그룹에 인수되며 동부대우전자로 변경됐다.",
+          "quote_hash": "7ed21c15627d7fb5977a2e48d2b772265f1b2ea74442befac74555995b7898c1"
         }
       ],
-      "verified": true
+      "verified": true,
+      "dateNote": "서울경제는 \"2013년 동부그룹에 인수\"로만 적는다. 2013-02-15 매각 종결은 비서울경제(서울경제 네이버 연재) 기사로만 확인돼 날짜를 연 단위로 낮췄다."
     },
     {
       "id": "evt-2015-dsme-accounting",
@@ -4225,7 +4786,10 @@
         "en": "On 7 April 2016 the Mirae Asset consortium paid KDB the 2.082 trillion won balance for Daewoo Securities, and KDB signed the closing agreement the same day.",
         "ko": "미래에셋컨소시엄은 2016년 4월 7일 산업은행에 대우증권 인수 잔금 2조820억원을 냈고, 산업은행은 같은 날 거래종결합의서를 체결했다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Mirae Asset completed its purchase of Daewoo Securities, ending KDB’s ownership of the brokerage.",
+        "ko": "미래에셋이 대우증권 인수를 마무리하며 산업은행 체제가 끝났다."
+      },
       "sourceArticle": {
         "source": "sed-11366224",
         "excerpt": "미래에셋증권·미래에셋자산운용으로 구성된 미래에셋컨소시엄은 7일 산업은행에 대우증권 인수 잔금 2조820억원을 납부했다고 밝혔다."
@@ -4243,13 +4807,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "미래에셋증권·미래에셋자산운용으로 구성된 미래에셋컨소시엄은 7일 산업은행에 대우증권 인수 잔금 2조820억원을 납부했다고 밝혔다.",
           "quote_hash": "b7d9d0b2edfa7d1ccaf9b5903f1aa319b87f27d3933d94062aa9a9f6c494eaac"
-        },
-        {
-          "doc_id": "sed-11366224",
-          "url": "https://www.sedaily.com/article/11366224",
-          "retrieved_at": "2026-11-20",
-          "quote": "산업은행 역시 이날 미래에셋컨소시엄과 대우증권 주식매각에 대한 모든 절차를 완료하고 거래종결합의서를 체결했다고 발표했다.",
-          "quote_hash": "f18171a7f5e131d816f9cf0ed3db0df73923006ce45a6310dd2c2c9027bc16a4"
         }
       ],
       "verified": true
@@ -4287,13 +4844,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "미래에셋대우와 미래에셋증권의 통합 증권사인 ‘미래에셋대우’는 합병과정을 마무리하고 29일 공식 출범했다고 밝혔다.",
           "quote_hash": "b99051b976c5460417152ab0ce1dc18e879d9c9ca8ee9b29eea49b5faa7e99c9"
-        },
-        {
-          "doc_id": "sed-11499665",
-          "url": "https://www.sedaily.com/article/11499665",
-          "retrieved_at": "2026-11-20",
-          "quote": "미래에셋대우(옛 대우증권)가 미래에셋증권(037620)과의 합병 작업을 성공적으로 마무리하며 자기자본 6조6,000억원 규모의 초대형 투자은행(IB)으로 새롭게 태어났다.",
-          "quote_hash": "633db3bcc134bf0ffe5e02cb477ef33d882ba3354ce52ff2a2e8db621e60357b"
         }
       ],
       "verified": true
@@ -4363,13 +4913,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "대우그룹 해체 20년을 맞은 올해 4월 대우실업이 모태인 포스코대우가 포스코인터내셔널로 사명을 변경했다.",
           "quote_hash": "4d7796e0100e4040fc9c541c423bd074a684e49fd755e595fe9cbd63a74af479"
-        },
-        {
-          "doc_id": "sed-12499840",
-          "url": "https://www.sedaily.com/article/12499840",
-          "retrieved_at": "2026-11-20",
-          "quote": "포스코그룹이 2010년 대우인터내셔널을 인수하며 수년간 ‘대우’라는 이름을 썼으나 포스코그룹사의 정체성을 강화하기 위해 지웠다.",
-          "quote_hash": "b43e4b8845904edda69ad27035891a18f1c0042403b7792836fcec30cea28fcc"
         }
       ],
       "verified": true
@@ -4389,7 +4932,10 @@
         "en": "Former Daewoo Group Chairman Kim Woo-choong died on 9 December 2019; of about 18 trillion won in penalties, only 89.2 billion won had been collected.",
         "ko": "김우중 전 대우그룹 회장은 2019년 12월 9일 별세했다. 18조원가량의 추징금 가운데 집행된 것은 892억원뿐이었다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Kim’s death closed the era of the group’s founder; the remaining Daewoo-named companies were already inside other groups.",
+        "ko": "김 전 회장의 별세로 창업자 시대가 끝났다. ‘대우’ 이름을 쓰는 회사들은 이미 다른 그룹에 속해 있었다."
+      },
       "sourceArticle": {
         "source": "sed-12500623",
         "excerpt": "김우중 전 대우그룹 회장이 지난 9일 별세함에 따라 그가 남긴 18조원에 달하는 추징금은 공범으로 함께 유죄 판결을 받은 전직 대우그룹 임원들이 연대 책임으로 부담하게 될 것으로 전망된다."
@@ -4407,13 +4953,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "김우중 전 대우그룹 회장이 지난 9일 별세함에 따라 그가 남긴 18조원에 달하는 추징금은 공범으로 함께 유죄 판결을 받은 전직 대우그룹 임원들이 연대 책임으로 부담하게 될 것으로 전망된다.",
           "quote_hash": "a40b217fdccd93a74f24159a01dad0fe290f98251a047a2f7788defa5311ed5e"
-        },
-        {
-          "doc_id": "sed-12500623",
-          "url": "https://www.sedaily.com/article/12500623",
-          "retrieved_at": "2026-11-20",
-          "quote": "현재까지 집행된 추징금은 892억원에 불과하다.",
-          "quote_hash": "be7af5ddbb8b942c5f506d18286400008813128525379b03fe700e685420013c"
         }
       ],
       "verified": true
@@ -4441,7 +4980,12 @@
         "source": "sed-12500036",
         "excerpt": "현재 ‘대우’라는 이름을 사용하고 있는 곳은 대우건설(047040) , 위니아대우(옛 대우전자), 대우조선해양(042660) (옛 대우중공업 조선해양부문), 미래에셋대우(006800) (옛 대우증권) 등이 있다."
       },
-      "additionalSources": [],
+      "additionalSources": [
+        {
+          "source": "sed-12500837",
+          "excerpt": "지난해에는 대유위니아그룹으로 편입되며 위니아대우로 명칭을 바꿨다."
+        }
+      ],
       "sources": [
         {
           "doc_id": "sed-12500036",
@@ -4449,6 +4993,13 @@
           "retrieved_at": "2026-11-20",
           "quote": "현재 ‘대우’라는 이름을 사용하고 있는 곳은 대우건설(047040) , 위니아대우(옛 대우전자), 대우조선해양(042660) (옛 대우중공업 조선해양부문), 미래에셋대우(006800) (옛 대우증권) 등이 있다.",
           "quote_hash": "c4fb6ac0de78be709efd26052ee759f71d8ff4c547938ba87b2b3071f011ea21"
+        },
+        {
+          "doc_id": "sed-12500837",
+          "url": "https://www.sedaily.com/article/12500837",
+          "retrieved_at": "2026-11-20",
+          "quote": "지난해에는 대유위니아그룹으로 편입되며 위니아대우로 명칭을 바꿨다.",
+          "quote_hash": "aebc69ac02f2749fe87dd0303811b681e574f9c0afe58e8c9582c640e63fb30f"
         }
       ],
       "verified": true
@@ -4486,13 +5037,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "현대중공업그룹 지주사인 현대중공업지주와 KDB인베스트먼트(KDBI) 컨소시엄은 5일 두산중공업과 두산인프라코어에 대한 인수 본계약을 체결했다고 밝혔다.",
           "quote_hash": "c9cf7aff4348623ec29b349d1faf5cd1ab4c87782260aea5f6adb8a7e2b01102"
-        },
-        {
-          "doc_id": "sed-12976991",
-          "url": "https://www.sedaily.com/article/12976991",
-          "retrieved_at": "2026-11-20",
-          "quote": "본계약에 따르면 현대중공업지주 컨소시엄은 두산중공업이 보유하고 있는 두산인프라코어 지분 전량(34.97%)을 8,500억 원에 인수한다.",
-          "quote_hash": "0f8de695153ea0ecfd125c6c340af84f06abe0d0a2d5d233f1710a9743c7cc0e"
         }
       ],
       "verified": true
@@ -4531,13 +5075,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "미래에셋대우가 통합 출범 5년 만에 사명에서 ‘대우’를 떼고 미래에셋증권으로 다시 태어난다.",
           "quote_hash": "b94d14a301416c01653489a2c45062aab25663d79c4f1ed77d06458a2d34850a"
-        },
-        {
-          "doc_id": "sed-13005053",
-          "url": "https://www.sedaily.com/article/13005053",
-          "retrieved_at": "2026-11-20",
-          "quote": "오는 24일 정기 주주총회의 결의를 통해 사명이 확정될 예정",
-          "quote_hash": "5d9dcbf3ad2f4f33ac4ed443d0c150c778ca5674c7dfd96a0cac35cda20db4af"
         }
       ],
       "verified": true
@@ -4595,7 +5132,12 @@
         "source": "sed-13224617",
         "excerpt": "현대중공업은 건설기계 제작사인 두산인프라코어를 인수해 현대두산인프라코어로 사명을 바꿨다."
       },
-      "additionalSources": [],
+      "additionalSources": [
+        {
+          "source": "sed-13182381",
+          "excerpt": "현대두산인프라코어는 사명을 바꾸고 첫 신입사원 채용에 나섰다."
+        }
+      ],
       "sources": [
         {
           "doc_id": "sed-13224617",
@@ -4603,6 +5145,13 @@
           "retrieved_at": "2026-11-20",
           "quote": "현대중공업은 건설기계 제작사인 두산인프라코어를 인수해 현대두산인프라코어로 사명을 바꿨다.",
           "quote_hash": "904f6a83f23b365baba17477be4a06c8852e2badb8d1bfa129d2ba5869cba344"
+        },
+        {
+          "doc_id": "sed-13182381",
+          "url": "https://www.sedaily.com/article/13182381",
+          "retrieved_at": "2026-11-24",
+          "quote": "현대두산인프라코어는 사명을 바꾸고 첫 신입사원 채용에 나섰다.",
+          "quote_hash": "7639baf5aafdac9adb937ce19bf9f0c594bb52766fb40b9e1a9807c95eec963d"
         }
       ],
       "verified": true
@@ -4623,7 +5172,10 @@
         "en": "Jungheung Group acquired Daewoo E&C in 2021.",
         "ko": "중흥그룹은 2021년 대우건설을 인수했다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Jungheung Group bought Daewoo E&C from KDB, ending more than a decade of creditor ownership.",
+        "ko": "중흥그룹이 산업은행에서 대우건설을 인수하며 10여 년의 채권단 체제가 끝났다."
+      },
       "sourceArticle": {
         "source": "en-2026-08-06-daewoo-enc-ceo",
         "excerpt": "Following Jungheung Group's acquisition of Daewoo E&C in 2021"
@@ -4632,7 +5184,7 @@
       "sources": [
         {
           "doc_id": "en-2026-08-06-daewoo-enc-ceo",
-          "url": "https://en.sedaily.com/finance/2026/08/06/daewoo-ec-president-kim-bo-hyun-resigns-lee-kang-seok",
+          "url": "https://en.sedaily.com/realestate/2026/08/06/daewoo-ec-president-kim-bo-hyun-resigns-lee-kang-seok",
           "retrieved_at": "2026-11-20",
           "quote": "Following Jungheung Group's acquisition of Daewoo E&C in 2021",
           "quote_hash": "c80530c1bb75075d7f4454d4e50cfa69819c2605892838de6817bdfebe0546f8"
@@ -4688,7 +5240,10 @@
         "en": "On 26 August 2022 the court approved Ssangyong Motor's rehabilitation plan, making KG Group the new owner.",
         "ko": "서울회생법원은 2022년 8월 26일 쌍용차 회생계획안을 인가했고 KG그룹이 새 주인이 됐다."
       },
-      "policyContext": null,
+      "policyContext": {
+        "en": "Ssangyong Motor came out of court receivership under KG Group, which renamed it KG Mobility in 2023.",
+        "ko": "쌍용자동차는 회생절차를 마치고 KG그룹에 인수됐고, 2023년 KG모빌리티로 사명을 바꿨다."
+      },
       "sourceArticle": {
         "source": "sed-13469849",
         "excerpt": "법원이 쌍용차 회생계획안을 인가하면서 KG그룹이 쌍용차의 새 주인이 됐다."
@@ -4706,13 +5261,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "법원이 쌍용차 회생계획안을 인가하면서 KG그룹이 쌍용차의 새 주인이 됐다.",
           "quote_hash": "fde1c52d5e119fb9b7344fee5ee6e6caed521c5e6c81579059ff6bee0c8762bb"
-        },
-        {
-          "doc_id": "sed-13469849",
-          "url": "https://www.sedaily.com/article/13469849",
-          "retrieved_at": "2026-11-20",
-          "quote": "서울회생법원 회생1부(서경환 법원장, 이동식 나상훈 부장판사)는 26일 쌍용차 회생계획안 인가를 결정했다.",
-          "quote_hash": "d595d75dbf272b994f0a57ca9af33aab59e8f63374f8abd7a2eb957ca9b374dc"
         }
       ],
       "verified": true
@@ -4750,13 +5298,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "서울회생법원 제1부(서경환 법원장, 이동식 부장판사)는 11일 쌍용차의 기업회생절차 종결을 결정했다고 밝혔다.",
           "quote_hash": "a7faec43d3b4de9d4f37e10895998f5e8843d745563417cffab47dcc9f0a8e91"
-        },
-        {
-          "doc_id": "sed-13519714",
-          "url": "https://www.sedaily.com/article/13519714",
-          "retrieved_at": "2026-11-20",
-          "quote": "회생계획상 변제 대상인 3517억원 상당의 회생담보권 및 회생채권 대부분을 변제 완료했다",
-          "quote_hash": "8b7dcf9fff96e53fb9531e23f037ab8309d3f935d5088622359a5e9ab2b3bc74"
         }
       ],
       "verified": true
@@ -4794,13 +5335,6 @@
           "retrieved_at": "2026-11-20",
           "quote": "쌍용차는 22일 평택 본사에서 열린 주주총회에서 KG 모빌리티로 사명 변경을 확정했다고 밝혔다.",
           "quote_hash": "e511c72e42e0b39eeaa1f8d44d59c92d8e51ed214523fa446f8645d111b60c65"
-        },
-        {
-          "doc_id": "sed-13624008",
-          "url": "https://www.sedaily.com/article/13624008",
-          "retrieved_at": "2026-11-20",
-          "quote": "지난해 KG그룹에 인수된 쌍용자동차가 사명을 KG 모빌리티로 공식 변경했다.",
-          "quote_hash": "785592bd2fe536e2087859f53e9769d57fcfc16bdfb587c18c6cf75f13f5cdae"
         }
       ],
       "verified": true
@@ -4836,8 +5370,12 @@
           "excerpt": "한화그룹이 대우조선해양(042660) 인수 작업을 최종 완료하고 한화오션으로 새롭게 출발한다."
         },
         {
+          "source": "sed-13670716",
+          "excerpt": "14일 업계에 따르면 대우조선해양은 23일 임시 주주총회를 열고 회사명을 한화오션으로 변경하는 안건을 처리할 예정이다."
+        },
+        {
           "source": "en-2026-04-28-ftc-hanwha-dsme",
-          "excerpt": "The extension will end in May 2029."
+          "excerpt": "remedies imposed when it approved the 2023 merger among Hanwha Aerospace (012450.KS), Hanwha Systems (272210.KS), and Hanwha Ocean (042660.KS), formerly Daewoo Shipbuilding & Marine Engineering"
         },
         {
           "source": "en-2026-10-05-kdb-stakes",
@@ -4853,18 +5391,18 @@
           "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789"
         },
         {
-          "doc_id": "sed-13680252",
-          "url": "https://www.sedaily.com/article/13680252",
-          "retrieved_at": "2026-11-20",
-          "quote": "한화그룹이 대우조선해양(042660) 인수 작업을 최종 완료하고 한화오션으로 새롭게 출발한다.",
-          "quote_hash": "40fac82798b56248d520fb38f8872fa8aec982342e49585746f4f192242c7e47"
+          "doc_id": "sed-13670716",
+          "url": "https://www.sedaily.com/article/13670716",
+          "retrieved_at": "2026-11-24",
+          "quote": "14일 업계에 따르면 대우조선해양은 23일 임시 주주총회를 열고 회사명을 한화오션으로 변경하는 안건을 처리할 예정이다.",
+          "quote_hash": "ab15af3434be41de8f206cbc475424f8e94133c2ec67d9d8d5aa299fe5d953a0"
         },
         {
           "doc_id": "en-2026-04-28-ftc-hanwha-dsme",
-          "url": "https://en.sedaily.com/politics/2026/04/28/korea-ftc-extends-hanwha-daewoo-shipbuilding-merger",
+          "url": "https://en.sedaily.com/economy/2026/04/28/korea-ftc-extends-hanwha-daewoo-shipbuilding-merger",
           "retrieved_at": "2026-11-20",
-          "quote": "The extension will end in May 2029.",
-          "quote_hash": "21ee520fe4dce48fbc19d6a2e252a931e2cb922202575bbdc3ec865b590dab7f"
+          "quote": "remedies imposed when it approved the 2023 merger among Hanwha Aerospace (012450.KS), Hanwha Systems (272210.KS), and Hanwha Ocean (042660.KS), formerly Daewoo Shipbuilding & Marine Engineering",
+          "quote_hash": "d3582f71fea0efef45ed1033fad711d76a0ad103873a13ad74dfc32a157bd249"
         },
         {
           "doc_id": "en-2026-10-05-kdb-stakes",
@@ -4916,20 +5454,883 @@
           "retrieved_at": "2026-11-20",
           "quote": "the National Assembly passed a revision to the Act on Regulation and Punishment of Criminal Proceeds Concealment introducing a standalone forfeiture system",
           "quote_hash": "439be1f09f6f5c4c6690f7e098b614aed7bd9aee6c169e7eb47621c5348f9376"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-1992-10-gm-split",
+      "date": "1992-10",
+      "type": "separation",
+      "affiliateIds": [
+        "daewoo-motor"
+      ],
+      "title": {
+        "en": "Daewoo and GM part ways",
+        "ko": "대우, GM과 완전 결별"
+      },
+      "summary": {
+        "en": "Daewoo and GM separated in October 1992. Kim Woo-choong bought GM’s remaining stake and took the independent route, after GM interfered with the Tico and Daewoo’s own models.",
+        "ko": "대우와 GM은 1992년 10월 완전히 갈라섰다. GM이 티코 생산과 독자모델 개발에 계속 간섭하자 김우중 회장은 GM 지분까지 인수하고 독자 노선으로 돌아섰다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10097618",
+        "excerpt": "대우와 GM이 완전 별거에 들어간 것은 92년 10월. 경영권을 넘겨줬지만 지분은 넘기지 않고 여전히 대우자동차에 영향력을 행사해오던 GM이 대우의 티코 생산, 독자모델 생산, 동구진출 문제 등에 사사건건 시비를 걸자 金회장은 GM지분까지 완전 인수, 독립의 길을 걷기 시작했다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10097618",
+          "url": "https://www.sedaily.com/article/10097618",
+          "retrieved_at": "2026-11-20",
+          "quote": "대우와 GM이 완전 별거에 들어간 것은 92년 10월. 경영권을 넘겨줬지만 지분은 넘기지 않고 여전히 대우자동차에 영향력을 행사해오던 GM이 대우의 티코 생산, 독자모델 생산, 동구진출 문제 등에 사사건건 시비를 걸자 金회장은 GM지분까지 완전 인수, 독립의 길을 걷기 시작했다.",
+          "quote_hash": "d3d3f5e7a4855a7f141582a671dde3b9afebd9d8ee68830ae1779e04c2276989"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-1993-03-22-world-management",
+      "date": "1993-03-22",
+      "type": "declaration",
+      "affiliateIds": [],
+      "title": {
+        "en": "Kim Woo-choong declares “world management”",
+        "ko": "김우중, ‘세계경영’ 선언"
+      },
+      "summary": {
+        "en": "Daewoo declared “world management” on 22 March 1993 and began buying car plants in Poland, Hungary, Romania and Uzbekistan.",
+        "ko": "대우는 1993년 3월 22일 ‘세계경영’을 선언하고 폴란드·헝가리·루마니아·우즈베키스탄 등지에서 자동차공장을 인수하며 해외 확장에 나섰다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "excerpt": "지난 88년 동베를린에 국내 최초의 동구권 지사를 세웠던 대우그룹은 93년 3월22일 `세계 경영'을 선언, 과거 사회주의권 국가였던 폴란드, 헝가리, 루마니아, 우즈베키스탄 등지에서 자동차공장을 인수하는 등 본격적인 영토 확장에 나섰다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": "지난 88년 동베를린에 국내 최초의 동구권 지사를 세웠던 대우그룹은 93년 3월22일 `세계 경영'을 선언, 과거 사회주의권 국가였던 폴란드, 헝가리, 루마니아, 우즈베키스탄 등지에서 자동차공장을 인수하는 등 본격적인 영토 확장에 나섰다.",
+          "quote_hash": "da97fd708441d537543fe755e40acf856dd0c63818ea0dc53233c307a0ef42cc"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-1998-12-08-restructuring-plan",
+      "date": "1998-12-08",
+      "type": "self-rescue",
+      "affiliateIds": [],
+      "title": {
+        "en": "Daewoo plans to cut 41 affiliates to 10",
+        "ko": "대우, 계열사 41개→10개 구조조정 계획"
+      },
+      "summary": {
+        "en": "On 8 December 1998 Daewoo announced a detailed restructuring plan to reduce its 41 affiliates to 10.",
+        "ko": "대우그룹은 1998년 12월 8일 41개 계열사를 10개사로 줄이는 구조조정 세부계획을 내놨다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "excerpt": "대우그룹은 98년 12월 8일 41개 계열사를 10개사로 감축하는 구조조정 세부계획,99년 1월21일 ㈜대우의 수영만 부지 매각 등의 재무구조 개선 계획"
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": "대우그룹은 98년 12월 8일 41개 계열사를 10개사로 감축하는 구조조정 세부계획,99년 1월21일 ㈜대우의 수영만 부지 매각 등의 재무구조 개선 계획",
+          "quote_hash": "6c8346c1d0aaa22f605512caa7a6efb620eed36eacaef59f1462519bbe2bf84a"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-1999-06-big-deal-collapse",
+      "date": "1999-06",
+      "type": "big-deal-collapse",
+      "affiliateIds": [],
+      "title": {
+        "en": "The Samsung Motors big-deal talks collapse",
+        "ko": "삼성차 빅딜 협상 무산"
+      },
+      "summary": {
+        "en": "The big-deal talks to take over Samsung Motors, run with Samsung, collapsed at the end of June 1999.",
+        "ko": "삼성과 진행하던 삼성자동차 인수 빅딜 협상은 1999년 6월 말 무산됐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "excerpt": "삼성과 진행했던 삼성자동차 인수 빅딜 협상도 6월말 결국 무산됐다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": "삼성과 진행했던 삼성자동차 인수 빅딜 협상도 6월말 결국 무산됐다.",
+          "quote_hash": "c59ecd1327fe6b7a803769c957984cd3b03fe2c365abf48aa33ecb78dbde13a6"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-1999-11-kim-resignation",
+      "date": "1999-11",
+      "type": "resignation",
+      "affiliateIds": [],
+      "title": {
+        "en": "Kim Woo-choong’s resignation is accepted",
+        "ko": "김우중 회장 사표 수리"
+      },
+      "summary": {
+        "en": "In November 1999 Kim’s resignation was formally accepted and his office at the Daewoo headquarters in Namdaemun was closed.",
+        "ko": "1999년 11월 김 회장의 사표가 정식 수리되고 남대문 대우본사 집무실도 폐쇄됐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10444915",
+        "excerpt": "99년 11월 김 회장의 사표가 정식 수리되고 남대문 대우본사 집무실도 폐쇄돼김 회장은 대우와는 완전히 인연을 끊게 됐고"
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10444915",
+          "url": "https://www.sedaily.com/article/10444915",
+          "retrieved_at": "2026-11-20",
+          "quote": "99년 11월 김 회장의 사표가 정식 수리되고 남대문 대우본사 집무실도 폐쇄돼김 회장은 대우와는 완전히 인연을 끊게 됐고",
+          "quote_hash": "906890777911b4a9d17f5522531292e17c6f49db08311acae55b30702e3ff4df"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2023-04-27-ftc-approval",
+      "date": "2023-04-27",
+      "type": "approval",
+      "affiliateIds": [
+        "daewoo-shipbuilding"
+      ],
+      "title": {
+        "en": "The FTC clears Hanwha’s takeover of DSME with remedies",
+        "ko": "공정위, 한화의 대우조선 인수 조건부 승인"
+      },
+      "summary": {
+        "en": "The Fair Trade Commission said on 27 April 2023 that it would approve the acquisition of a 49.3% stake in DSME by Hanwha Aerospace, Hanwha Systems and three other companies, subject to remedies.",
+        "ko": "공정위는 2023년 4월 27일 한화에어로스페이스·한화시스템 등 5개 사업자의 대우조선해양 지분 49.3% 취득을 시정조치 부과 조건으로 승인한다고 밝혔다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-13657978",
+        "excerpt": "공정위는 26일 전원회의를 열어 심의한 결과 한화에어로스페이스(012450) 및 한화시스템(272210) 등 5개 사업자가 대우조선해양 주식 49.3%를 취득하는 기업결합에 시정 조치를 부과하는 조건으로 승인 결정을 내린다고 27일 밝혔다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-13657978",
+          "url": "https://www.sedaily.com/article/13657978",
+          "retrieved_at": "2026-11-24",
+          "quote": "공정위는 26일 전원회의를 열어 심의한 결과 한화에어로스페이스(012450) 및 한화시스템(272210) 등 5개 사업자가 대우조선해양 주식 49.3%를 취득하는 기업결합에 시정 조치를 부과하는 조건으로 승인 결정을 내린다고 27일 밝혔다.",
+          "quote_hash": "e7e0485da71a3de0293aad82ca17e7ccb3d2ee62f31772d9a8a8eaf1caaabc61"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2000-10-10-mercury",
+      "date": "2000-10-10",
+      "type": "divested",
+      "affiliateIds": [
+        "daewoo-telecom"
+      ],
+      "title": {
+        "en": "Mercury buys Daewoo Telecom’s network business",
+        "ko": "머큐리, 대우통신 정보통신부문 인수"
+      },
+      "summary": {
+        "en": "Daewoo Telecom and Mercury signed the main contract on 10 October 2000 to transfer the information and communications business for up to 370 billion won.",
+        "ko": "대우통신과 머큐리는 2000년 10월 10일 한빛은행에서 정보통신부문을 최대 3,700억원에 넘기는 본계약을 체결했다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10154148",
+        "excerpt": "대우통신(대표 이정태)과 머큐리(대표 김진찬)는 10일 한빛은행에서 최대 3,700억원의 매각대금을 지급하기로 하는 본계약을 체결했다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10154148",
+          "url": "https://www.sedaily.com/article/10154148",
+          "retrieved_at": "2026-11-24",
+          "quote": "대우통신(대표 이정태)과 머큐리(대표 김진찬)는 10일 한빛은행에서 최대 3,700억원의 매각대금을 지급하기로 하는 본계약을 체결했다.",
+          "quote_hash": "f7a74b28803fc00f32d457e327d8ce51061894a577599841ad1e49c36fac18f0"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2005-09-22-daewoo-computers",
+      "date": "2005-09-22",
+      "type": "divested",
+      "affiliateIds": [
+        "daewoo-telecom"
+      ],
+      "title": {
+        "en": "Daewoo Computers merges into Daewoo Lucoms",
+        "ko": "대우컴퓨터, 대우루컴즈로 통합"
+      },
+      "summary": {
+        "en": "Daewoo Computers, spun off from Daewoo Telecom, merged with Daewoo Lucoms of Daewoo Electronics in September 2005 into one organisation.",
+        "ko": "대우통신에서 분사한 대우컴퓨터는 2005년 9월 대우전자에서 분사한 대우루컴즈와 한 조직으로 통합됐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10467620",
+        "excerpt": "이로써 대우전자에서 분사한 대우루컴즈와 대우통신에서 분사한 대우컴퓨터가 하나의 조직으로 새 출발하게 됐다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10467620",
+          "url": "https://www.sedaily.com/article/10467620",
+          "retrieved_at": "2026-11-24",
+          "quote": "이로써 대우전자에서 분사한 대우루컴즈와 대우통신에서 분사한 대우컴퓨터가 하나의 조직으로 새 출발하게 됐다.",
+          "quote_hash": "42c677e187c64b44e90c58a0a90c521b11271415c7c547a41ef9489172e999bc"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2012-03-09-snt-motive",
+      "date": "2012-03-09",
+      "type": "renamed",
+      "affiliateIds": [
+        "daewoo-telecom"
+      ],
+      "title": {
+        "en": "S&T Daewoo becomes S&T Motive",
+        "ko": "S&T대우, S&T모티브로 사명 변경"
+      },
+      "summary": {
+        "en": "S&T Daewoo, the Daewoo Precision line split from Daewoo Telecom, changed its name to S&T Motive at a shareholders’ meeting on 9 March 2012; the company continues as SNT Motive in 2026.",
+        "ko": "대우통신에서 분사한 대우정밀 계보인 S&T대우는 2012년 3월 9일 주주총회에서 사명을 S&T모티브로 바꿨다. 이 회사는 2026년 SNT모티브로 남아 있다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10956212",
+        "excerpt": "S&T대우는 9일 열린 주주총회에서 정관변경을 통해 'S&T모티브'로 사명을 바꿨다고 9일 밝혔다."
+      },
+      "additionalSources": [
+        {
+          "source": "sed-20085591",
+          "excerpt": "글로벌 자동차부품 및 방산 기업인 SNT모티브가 지분 100%를 보유한 자회사 SNT로보틱스를 흡수합병하며 미래 핵심 먹거리인 로봇 사업 경쟁력 강화에 전면 나선다."
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "sed-10956212",
+          "url": "https://www.sedaily.com/article/10956212",
+          "retrieved_at": "2026-11-24",
+          "quote": "S&T대우는 9일 열린 주주총회에서 정관변경을 통해 'S&T모티브'로 사명을 바꿨다고 9일 밝혔다.",
+          "quote_hash": "9bff1ed6a3496ff01f9509c793d63b75d27cb4018f12cb0a58026f64500cb1b2"
         },
         {
-          "doc_id": "en-2026-09-06-daewoo-forfeiture",
-          "url": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
-          "retrieved_at": "2026-11-20",
-          "quote": "22.9465 trillion won in penalties has yet to be collected",
-          "quote_hash": "52fdcbaf5c112508bc69ed41f2803739945cee1502497d89395cf8b2516a9c4e"
+          "doc_id": "sed-20085591",
+          "url": "https://www.sedaily.com/article/20085591",
+          "retrieved_at": "2026-11-24",
+          "quote": "글로벌 자동차부품 및 방산 기업인 SNT모티브가 지분 100%를 보유한 자회사 SNT로보틱스를 흡수합병하며 미래 핵심 먹거리인 로봇 사업 경쟁력 강화에 전면 나선다.",
+          "quote_hash": "0fa33f270ab31370764d2d956f56cf9a71df65fddd703228b375bf359f94e864"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2011-12-motor-sales-split",
+      "date": "2011-12",
+      "type": "split",
+      "affiliateIds": [
+        "daewoo-motor-sales"
+      ],
+      "title": {
+        "en": "Daewoo Motor Sales splits into three",
+        "ko": "대우자동차판매, 3사로 분할"
+      },
+      "summary": {
+        "en": "Daewoo Motor Sales was split in December 2011 into Daewoo Songdo Development, Daewoo Motor Sales and Daewoo Industrial Development. The construction arm entered court receivership in 2023.",
+        "ko": "대우자동차판매는 2011년 12월 대우송도개발·대우자동차판매·대우산업개발 3사로 분할됐다. 건설부문인 대우산업개발은 2023년 회생절차에 들어갔다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10996549",
+        "excerpt": "지난해 12월 대우자동차판매가 대우송도개발과 대우자동차판매ㆍ대우산업개발 등 3사로 분할되기 전 풍화그룹은 홍콩 내 자회사인 신흥산업개발을 통해 200억원 유상증자에 참여, 대우산업개발의 지분 62.47%를 매입하기로 했고 지난 6월 대금을 모두 완납했다."
+      },
+      "additionalSources": [
+        {
+          "source": "sed-13781837",
+          "excerpt": "대우산업개발은 2011년 12월 대우자동차판매의 건설부문이 분할해 설립된 종합 건설사다."
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "sed-10996549",
+          "url": "https://www.sedaily.com/article/10996549",
+          "retrieved_at": "2026-11-24",
+          "quote": "지난해 12월 대우자동차판매가 대우송도개발과 대우자동차판매ㆍ대우산업개발 등 3사로 분할되기 전 풍화그룹은 홍콩 내 자회사인 신흥산업개발을 통해 200억원 유상증자에 참여, 대우산업개발의 지분 62.47%를 매입하기로 했고 지난 6월 대금을 모두 완납했다.",
+          "quote_hash": "8d6c8f56a2f6caf833727bdd7111111c8a4711bc262c66b5af09a0d962972a5e"
         },
         {
-          "doc_id": "en-2026-09-06-daewoo-forfeiture",
-          "url": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
-          "retrieved_at": "2026-11-20",
-          "quote": "even when an indictment is difficult because the person has died, fled abroad or cannot be located",
-          "quote_hash": "b14f121961b3350129ccb8bc2c4cd95da1a6bfac2594d474a00ec61e98009d5d"
+          "doc_id": "sed-13781837",
+          "url": "https://www.sedaily.com/article/13781837",
+          "retrieved_at": "2026-11-24",
+          "quote": "대우산업개발은 2011년 12월 대우자동차판매의 건설부문이 분할해 설립된 종합 건설사다.",
+          "quote_hash": "cd14ddc20614a6335de07315f79a03c02bcad9ef21a333ea2e1e0d8def520064"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2001-06-22-orion-crv",
+      "date": "2001-06-22",
+      "type": "creditor-support",
+      "affiliateIds": [
+        "orion-electric"
+      ],
+      "title": {
+        "en": "Orion Electric is assigned to a CRV",
+        "ko": "오리온전기, CRV 편입 확정"
+      },
+      "summary": {
+        "en": "The Financial Supervisory Service fixed Orion Electric’s route as a corporate restructuring vehicle (CRV) when it decided workout exits early in 2001.",
+        "ko": "금감원은 2001년 워크아웃 기업 처리방침을 조기 결정하면서 오리온전기를 기업구조조정투자회사(CRV) 편입 대상으로 확정했다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10191284",
+        "excerpt": "금감원은 이들에 대한 처리방향을 조기 결정할 방침인데 이중 신우와 오리온전기는 CRV 편입이 확정됐다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10191284",
+          "url": "https://www.sedaily.com/article/10191284",
+          "retrieved_at": "2026-11-24",
+          "quote": "금감원은 이들에 대한 처리방향을 조기 결정할 방침인데 이중 신우와 오리온전기는 CRV 편입이 확정됐다.",
+          "quote_hash": "f601ef2f20ad76f4e94dd46764f97788c090dc0a80bc04f8e8ec7e3e82b63f15"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2006-12-14-orion-pdp-sale",
+      "date": "2006-12-14",
+      "type": "divested",
+      "affiliateIds": [
+        "orion-electric"
+      ],
+      "title": {
+        "en": "Orion PDP is sold to China’s Changhong",
+        "ko": "오리온PDP, 중국 창훙에 매각"
+      },
+      "summary": {
+        "en": "China’s National Development and Reform Commission said on 14 December 2006 that a Changhong Group company had bought 75% of Orion PDP for 99.9 million dollars.",
+        "ko": "중국 국가발전개혁위원회는 2006년 12월 14일 창훙그룹 계열사가 오리온PDP 지분 75%를 9,990만달러에 인수했다고 밝혔다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10565880",
+        "excerpt": "중국 국가발전개혁위원회(NDRC)는 14일 웹사이트를 통해 창훙그룹 계열사가 오리온PDP 지분 75%를 9,990만달러에 인수했다고 밝혔다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10565880",
+          "url": "https://www.sedaily.com/article/10565880",
+          "retrieved_at": "2026-11-24",
+          "quote": "중국 국가발전개혁위원회(NDRC)는 14일 웹사이트를 통해 창훙그룹 계열사가 오리온PDP 지분 75%를 9,990만달러에 인수했다고 밝혔다.",
+          "quote_hash": "52ca65c3182daff33c8c24dcf8795343bb66e3fa47a9571a836099b7b3df3ae8"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2023-03-27-hd-infracore",
+      "date": "2023-03-27",
+      "type": "renamed",
+      "affiliateIds": [
+        "daewoo-machinery"
+      ],
+      "title": {
+        "en": "Hyundai Doosan Infracore drops “Doosan”",
+        "ko": "현대두산인프라코어, HD현대인프라코어로"
+      },
+      "summary": {
+        "en": "Hyundai Doosan Infracore changed its name to HD Hyundai Infracore at its shareholders’ meeting on 27 March 2023, removing Doosan from the name.",
+        "ko": "현대두산인프라코어는 2023년 3월 27일 주주총회에서 사명을 HD현대인프라코어로 바꾸며 이름에서 ‘두산’을 뗐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-13626911",
+        "excerpt": "HD현대인프라코어는 27일 인천 동구 본사에서 정기 주주총회를 열고 사명을 현대두산인프라코어에서 HD현대인프라코어로 변경하는 정관 변경 안건을 의결했다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-13626911",
+          "url": "https://www.sedaily.com/article/13626911",
+          "retrieved_at": "2026-11-24",
+          "quote": "HD현대인프라코어는 27일 인천 동구 본사에서 정기 주주총회를 열고 사명을 현대두산인프라코어에서 HD현대인프라코어로 변경하는 정관 변경 안건을 의결했다.",
+          "quote_hash": "fd2a2276a342b393e5963c9d75872f59d97e59ab1aa44d9cb9042e8f94a9a74c"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2026-01-01-hd-construction-equipment",
+      "date": "2026-01-01",
+      "type": "merged",
+      "affiliateIds": [
+        "daewoo-machinery"
+      ],
+      "title": {
+        "en": "HD Hyundai Infracore merges into HD Construction Equipment",
+        "ko": "HD현대인프라코어, HD건설기계로 합병"
+      },
+      "summary": {
+        "en": "HD Hyundai Construction Equipment absorbed HD Hyundai Infracore on 1 January 2026; the merged company is HD Construction Equipment.",
+        "ko": "HD현대건설기계는 2026년 1월 1일부로 HD현대인프라코어를 흡수합병했고 합병법인은 HD건설기계다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-20003383",
+        "excerpt": "HD건설기계는 지난달 양사 간 합병 절차를 완료하고 연 매출 8조 원 규모의 국내 최대 건설장비업체로 출범했다."
+      },
+      "additionalSources": [
+        {
+          "source": "sed-notice-863816",
+          "excerpt": "당사는 2026년 1월 1일부로 HD현대인프라코어를 흡수합병하였습니다."
+        },
+        {
+          "source": "sed-14118369",
+          "excerpt": "양 사는 다음 달 10일까지 주식매수청구권 행사 기간을 거친 후 내년 1월 HD건설기계로 공식 출범한다."
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "sed-20003383",
+          "url": "https://www.sedaily.com/article/20003383",
+          "retrieved_at": "2026-11-24",
+          "quote": "HD건설기계는 지난달 양사 간 합병 절차를 완료하고 연 매출 8조 원 규모의 국내 최대 건설장비업체로 출범했다.",
+          "quote_hash": "31d30fbc21071afb07ef8c8f419fcee73501d34e44a7f08a1994df5666de6b87"
+        },
+        {
+          "doc_id": "sed-notice-863816",
+          "url": "https://www.sedaily.com/market/domesticStock/stockNotice/863816",
+          "retrieved_at": "2026-11-24",
+          "quote": "당사는 2026년 1월 1일부로 HD현대인프라코어를 흡수합병하였습니다.",
+          "quote_hash": "d85ef8458bc5aa1747cffafa68a45ba9ccf9715dcf740b84cb551902feaa7cd7"
+        },
+        {
+          "doc_id": "sed-14118369",
+          "url": "https://www.sedaily.com/article/14118369",
+          "retrieved_at": "2026-11-24",
+          "quote": "양 사는 다음 달 10일까지 주식매수청구권 행사 기간을 거친 후 내년 1월 HD건설기계로 공식 출범한다.",
+          "quote_hash": "ddf6550b5913c4bb3632566ba3ce766a53ab7d0e653e551e2b49387e4774066f"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2020-winia-electronics",
+      "date": "2020",
+      "dateNote": "The exact date is not recorded; an article of 5 November 2020 already uses the name Winia Electronics.",
+      "type": "renamed",
+      "affiliateIds": [
+        "daewoo-electronics"
+      ],
+      "title": {
+        "en": "Winia Daewoo becomes Winia Electronics",
+        "ko": "위니아대우, 위니아전자로"
+      },
+      "summary": {
+        "en": "The company was called Winia Electronics by November 2020. Seoul Economic Daily does not record the date the name changed.",
+        "ko": "회사는 2020년 11월 기사에 이미 ‘위니아전자’로 표기된다. 서울경제는 사명 변경일을 따로 적지 않았다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-12883104",
+        "excerpt": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-12883104",
+          "url": "https://www.sedaily.com/article/12883104",
+          "retrieved_at": "2026-11-24",
+          "quote": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다.",
+          "quote_hash": "4cfbd595e375493488793300e8d22b57c587f8b19da2660841e2536d3a10d024"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2023-09-winia-rehabilitation",
+      "date": "2023-09",
+      "dateNote": "The application is reported in an article of 26 September 2023; the article gives no filing date.",
+      "type": "rehabilitation",
+      "affiliateIds": [
+        "daewoo-electronics"
+      ],
+      "title": {
+        "en": "Winia Electronics files for court receivership",
+        "ko": "위니아전자, 기업회생절차 신청"
+      },
+      "summary": {
+        "en": "Winia Electronics applied for court receivership in September 2023, citing a worsening cash crisis, and offered the sale of its Mexican plant to pay unpaid wages.",
+        "ko": "위니아전자는 2023년 9월 최악의 경영 위기로 기업회생절차(법정관리)를 신청하고 멕시코 공장 매각대금을 체불임금 변제에 쓰겠다고 밝혔다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-13769465",
+        "excerpt": "최악의 경영 위기로 기업회생절차(법정관리)를 신청한 위니아(071460)전자가 멕시코 공장 매각대금과 이란 가문의 매출채권 강제집행으로 확보할 배당금을 체불임금 변제에 사용하겠다고 밝혔다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-13769465",
+          "url": "https://www.sedaily.com/article/13769465",
+          "retrieved_at": "2026-11-24",
+          "quote": "최악의 경영 위기로 기업회생절차(법정관리)를 신청한 위니아(071460)전자가 멕시코 공장 매각대금과 이란 가문의 매출채권 강제집행으로 확보할 배당금을 체불임금 변제에 사용하겠다고 밝혔다.",
+          "quote_hash": "358dc15d9de52c0d885a3c8736a74771ac7781b0a0032b588878afb03aacd1ed"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2025-06-winia-bankruptcy",
+      "date": "2025-06",
+      "type": "bankruptcy",
+      "affiliateIds": [
+        "daewoo-electronics"
+      ],
+      "title": {
+        "en": "The Winia companies are declared bankrupt",
+        "ko": "위니아 계열 3사 파산 선고"
+      },
+      "summary": {
+        "en": "In June 2025 the main Winia group companies, including Winia Electronics, were delisted or declared bankrupt, ending their operations.",
+        "ko": "2025년 6월 위니아전자를 포함한 대유위니아그룹 주요 계열사 3사가 상장 폐지되거나 파산 선고를 받아 기업 기능이 사실상 멈췄다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-14082627",
+        "excerpt": "김치냉장고 ‘딤채’를 생산하는 위니아(구 위니아딤채) 등 대유위니아 그룹의 주요 계열사 3사가 지난 6월 상장 폐지되거나 법원으로부터 파산 선고를 받으며 기업 기능이 사실상 정지됐다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-14082627",
+          "url": "https://www.sedaily.com/article/14082627",
+          "retrieved_at": "2026-11-24",
+          "quote": "김치냉장고 ‘딤채’를 생산하는 위니아(구 위니아딤채) 등 대유위니아 그룹의 주요 계열사 3사가 지난 6월 상장 폐지되거나 법원으로부터 파산 선고를 받으며 기업 기능이 사실상 정지됐다.",
+          "quote_hash": "a926788e9982688dfd13e59e9861812624d52789a8a3554ad8c2dd78334e0176"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2005-daewoo-capital-ajoo",
+      "date": "2005",
+      "type": "acquired",
+      "affiliateIds": [
+        "daewoo-capital"
+      ],
+      "title": {
+        "en": "Daewoo Capital joins the Aju Group",
+        "ko": "대우캐피탈, 아주그룹에 편입"
+      },
+      "summary": {
+        "en": "Daewoo Capital, launched in 1994 as a Daewoo financial affiliate, was taken over by the Aju Group in 2005.",
+        "ko": "1994년 대우그룹 금융계열사로 출발한 대우캐피탈은 2005년 아주그룹에 편입됐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10715695",
+        "excerpt": "대우캐피탈은 1994년 대우그룹의 금융계열사로 출범했다가 2005년 아주그룹에 편입됐다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10715695",
+          "url": "https://www.sedaily.com/article/10715695",
+          "retrieved_at": "2026-11-24",
+          "quote": "대우캐피탈은 1994년 대우그룹의 금융계열사로 출범했다가 2005년 아주그룹에 편입됐다.",
+          "quote_hash": "0ce1c606862f45c2ea00cd1478b8281ee9451103f9ed23442f45c7f15ae9f62b"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2017-ajoo-capital-welltoosh",
+      "date": "2017",
+      "type": "acquired",
+      "affiliateIds": [
+        "daewoo-capital"
+      ],
+      "title": {
+        "en": "Welltooth buys 74% of Aju Capital",
+        "ko": "웰투시, 아주캐피탈 지분 74% 인수"
+      },
+      "summary": {
+        "en": "In 2017 Welltooth Investment bought 74% of Aju Capital; Woori Financial Group joined as a key investor with about 100 billion won.",
+        "ko": "2017년 웰투시인베스트먼트가 아주캐피탈 지분 74%를 인수했고, 우리금융지주가 핵심 투자자로 약 1,000억원을 출자했다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-12866314",
+        "excerpt": "우리금융지주는 2017년 웰투시가 아주캐피탈 지분 74%를 인수할 당시 핵심 투자자(LP)로 약 1,000억원을 출자했다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-12866314",
+          "url": "https://www.sedaily.com/article/12866314",
+          "retrieved_at": "2026-11-24",
+          "quote": "우리금융지주는 2017년 웰투시가 아주캐피탈 지분 74%를 인수할 당시 핵심 투자자(LP)로 약 1,000억원을 출자했다.",
+          "quote_hash": "49f3ad2ee5df8a194f3d94a18d1b41a08d4f13d567f9e6b2baf80991d0743da3"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2022-07-01-woori-capital",
+      "date": "2022-07-01",
+      "type": "status-report",
+      "affiliateIds": [
+        "daewoo-capital"
+      ],
+      "title": {
+        "en": "Aju Capital is now Woori Financial Capital",
+        "ko": "아주캐피탈은 우리금융캐피탈"
+      },
+      "summary": {
+        "en": "By July 2022 Seoul Economic Daily refers to Aju Capital as Woori Financial Capital; the date Woori Financial Group closed the purchase is not recorded.",
+        "ko": "2022년 7월 서울경제는 아주캐피탈을 ‘현 우리금융캐피탈’로 적는다. 우리금융지주의 인수 종결일은 기사에 없다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-13427847",
+        "excerpt": "아주캐피탈(현 우리금융캐피탈), 아주저축은행(현 우리금융저축은행), 동양자산운용(현 우리자산운용), ABL자산운용(현 우리글로벌자산운용) 인수가 그의 손을 거쳤다."
+      },
+      "additionalSources": [
+        {
+          "source": "sed-20110409",
+          "excerpt": "우리금융캐피탈의 3분기 순익은 377억 원으로 21.3%, 하나캐피탈은 401억 원으로 18.5% 줄었다."
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "sed-13427847",
+          "url": "https://www.sedaily.com/article/13427847",
+          "retrieved_at": "2026-11-24",
+          "quote": "아주캐피탈(현 우리금융캐피탈), 아주저축은행(현 우리금융저축은행), 동양자산운용(현 우리자산운용), ABL자산운용(현 우리글로벌자산운용) 인수가 그의 손을 거쳤다.",
+          "quote_hash": "3f168f7b34fa39ad86889b212b3ec5d58212efd90c264159f5bedd02666f960e"
+        },
+        {
+          "doc_id": "sed-20110409",
+          "url": "https://www.sedaily.com/article/20110409",
+          "retrieved_at": "2026-11-24",
+          "quote": "우리금융캐피탈의 3분기 순익은 377억 원으로 21.3%, 하나캐피탈은 401억 원으로 18.5% 줄었다.",
+          "quote_hash": "ee72ad753b12316040e384e986084a24d6973660049abcac5d3b457938deeeb2"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2015-03-27-kyungnam-rehabilitation",
+      "date": "2015-03-27",
+      "type": "rehabilitation",
+      "affiliateIds": [
+        "kyungnam-enterprises"
+      ],
+      "title": {
+        "en": "Kyungnam Enterprises files for court receivership",
+        "ko": "경남기업, 기업회생절차 신청"
+      },
+      "summary": {
+        "en": "Kyungnam Enterprises applied for court receivership on 27 March 2015 after a liquidity crisis.",
+        "ko": "경남기업은 2015년 3월 27일 유동성 위기로 기업회생절차를 신청했다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-11358939",
+        "excerpt": "경남기업은 지난 2012년 시공능력평가 14위까지 올랐지만 건설경기 침체에 따른 유동성 위기로 인해 지난해 3월 27일 기업회생절차를 신청했다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-11358939",
+          "url": "https://www.sedaily.com/article/11358939",
+          "retrieved_at": "2026-11-24",
+          "quote": "경남기업은 지난 2012년 시공능력평가 14위까지 올랐지만 건설경기 침체에 따른 유동성 위기로 인해 지난해 3월 27일 기업회생절차를 신청했다.",
+          "quote_hash": "5e9e0cd75657b7ef317db1da872872b3e14bfdf256bc927fe3dd68f3f0aafc38"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2015-04-01-kyungnam-delisting",
+      "date": "2015-04-01",
+      "type": "delisted",
+      "affiliateIds": [
+        "kyungnam-enterprises"
+      ],
+      "title": {
+        "en": "Kyungnam Enterprises is delisted",
+        "ko": "경남기업, 상장폐지"
+      },
+      "summary": {
+        "en": "Kyungnam Enterprises was delisted on 1 April 2015 after its auditor refused an opinion on the 2014 accounts.",
+        "ko": "경남기업은 2014년 사업보고서에 대한 감사의견 거절로 2015년 4월 1일 상장폐지가 결정됐다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-11265481",
+        "excerpt": "경남기업은 지난해 사업보고서에 대한 외부 회계 감사인의 감사 의견 거절에 따라 지난 1일 상장폐지가 결정됐다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-11265481",
+          "url": "https://www.sedaily.com/article/11265481",
+          "retrieved_at": "2026-11-24",
+          "quote": "경남기업은 지난해 사업보고서에 대한 외부 회계 감사인의 감사 의견 거절에 따라 지난 1일 상장폐지가 결정됐다.",
+          "quote_hash": "b09f44a5c45b4a52d69161d5cda730be9d128378eabc4fac682833deefbe2408"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2017-06-23-kyungnam-sm",
+      "date": "2017-06-23",
+      "type": "acquisition-decision",
+      "affiliateIds": [
+        "kyungnam-enterprises"
+      ],
+      "title": {
+        "en": "SM Group is picked as Kyungnam Enterprises’ preferred buyer",
+        "ko": "SM그룹, 경남기업 우선협상대상자 선정"
+      },
+      "summary": {
+        "en": "SM Group was selected as the preferred bidder for Kyungnam Enterprises in June 2017; by 2026 the company is an SM Group construction affiliate.",
+        "ko": "SM그룹은 2017년 6월 경남기업 우선협상대상자로 선정됐고, 2026년에는 SM그룹의 건설부문 계열사로 남아 있다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-11621837",
+        "excerpt": "SM그룹은 최근 경남기업 우선협상대상자로 선정됐다. 다음달 본계약을 체결하면 경남기업은 SM그룹의 20번째 M&A기업이 된다."
+      },
+      "additionalSources": [
+        {
+          "source": "sed-20073648",
+          "excerpt": "SM그룹의 건설부문 계열사 경남기업이 경기지방고용노동청, 한국토지주택공사(LH)와 함께 혹서기 온열질환 예방 등을 위한 합동간담회를 진행했다."
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "sed-11621837",
+          "url": "https://www.sedaily.com/article/11621837",
+          "retrieved_at": "2026-11-24",
+          "quote": "SM그룹은 최근 경남기업 우선협상대상자로 선정됐다. 다음달 본계약을 체결하면 경남기업은 SM그룹의 20번째 M&A기업이 된다.",
+          "quote_hash": "7e9cbbb59c0dc313ad374b140d8ade070adfc50df8642f168b3d14f94ce42903"
+        },
+        {
+          "doc_id": "sed-20073648",
+          "url": "https://www.sedaily.com/article/20073648",
+          "retrieved_at": "2026-11-24",
+          "quote": "SM그룹의 건설부문 계열사 경남기업이 경기지방고용노동청, 한국토지주택공사(LH)와 함께 혹서기 온열질환 예방 등을 위한 합동간담회를 진행했다.",
+          "quote_hash": "13cfa14c38348776d1f769e904e52fb41a8b1f5078e0ecd8b5aee777bbef5b71"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2002-10-18-partsnic-exit",
+      "date": "2002-10-18",
+      "type": "workout-exit",
+      "affiliateIds": [
+        "daewoo-electronic-components"
+      ],
+      "title": {
+        "en": "Partsnic leaves its workout",
+        "ko": "파츠닉, 워크아웃 졸업"
+      },
+      "summary": {
+        "en": "Daewoo Electronic Components, sold to the Alruco consortium in December 1999 and renamed Partsnic, formally left its workout on 18 October 2002.",
+        "ko": "1999년 12월 알루코에 매각돼 파츠닉으로 이름을 바꾼 대우전자부품은 2002년 10월 18일 정식으로 워크아웃을 졸업했다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-10251557",
+        "excerpt": "파츠닉은 98년 워크아웃에 들어가 99년 12월 알루코에 매각되었으며 이달 18일 정식으로 워크아웃을 졸업했다."
+      },
+      "additionalSources": [],
+      "sources": [
+        {
+          "doc_id": "sed-10251557",
+          "url": "https://www.sedaily.com/article/10251557",
+          "retrieved_at": "2026-11-24",
+          "quote": "파츠닉은 98년 워크아웃에 들어가 99년 12월 알루코에 매각되었으며 이달 18일 정식으로 워크아웃을 졸업했다.",
+          "quote_hash": "891af7297fa1711c64c3ee87b92afa99997ad0fb046389f09a1bab25c7d679c5"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "evt-2016-07-06-daewoo-parts",
+      "date": "2016-07-06",
+      "type": "status-report",
+      "affiliateIds": [
+        "daewoo-electronic-components"
+      ],
+      "title": {
+        "en": "The 009320 company trades as Daewoo Parts",
+        "ko": "종목코드 009320, 대우부품으로"
+      },
+      "summary": {
+        "en": "In 2016 the listed company with ticker 009320 was Daewoo Parts; by 2026 the same ticker is AJIN Electronic Components.",
+        "ko": "2016년 종목코드 009320을 쓰는 회사는 대우부품이었고, 2026년 같은 코드는 아진전자부품이다."
+      },
+      "policyContext": null,
+      "sourceArticle": {
+        "source": "sed-11403528",
+        "excerpt": "대우부품(009320)은 운영자금 마련을 위해 10억원 규모 제3자배정 유상증자를 결정했다고 6일 공시했다."
+      },
+      "additionalSources": [
+        {
+          "source": "sed-notice-831710",
+          "excerpt": "최대주주가 (주)우신산업에서 (주)아진카인텍으로 변경됨"
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "sed-11403528",
+          "url": "https://www.sedaily.com/article/11403528",
+          "retrieved_at": "2026-11-24",
+          "quote": "대우부품(009320)은 운영자금 마련을 위해 10억원 규모 제3자배정 유상증자를 결정했다고 6일 공시했다.",
+          "quote_hash": "4898a3d97cc00bedf9981bcd5037bbb30672925f177e566b1e36af6c03af7092"
+        },
+        {
+          "doc_id": "sed-notice-831710",
+          "url": "https://www.sedaily.com/market/domesticStock/stockNotice/831710",
+          "retrieved_at": "2026-11-24",
+          "quote": "최대주주가 (주)우신산업에서 (주)아진카인텍으로 변경됨",
+          "quote_hash": "ff9ea6bc141fe1762f1500e59daf694fdba4d18f08fec724908c8fc2090f60ad"
         }
       ],
       "verified": true
@@ -4946,12 +6347,12 @@
         "ko": "2021년 이후 현대두산인프라코어"
       },
       "why": {
-        "en": "An en.sedaily.com article (2026-04-27) reports HD Hyundai Infracore merged into HD Construction Equipment in January 2026, but no verified article links Hyundai Doosan Infracore to HD Hyundai Infracore.",
-        "ko": "영문판 2026-04-27 기사는 HD현대인프라코어가 2026년 1월 HD건설기계로 합병됐다고 쓰지만, 현대두산인프라코어와 HD현대인프라코어를 잇는 기사는 아직 확인하지 못했다."
+        "en": "The 2023 rename and the January 2026 merger are now cited, but no Seoul Economic Daily article gives the August 2021 date on which Hyundai Heavy Industries Group completed its purchase of Doosan Infracore.",
+        "ko": "2023년 사명 변경과 2026년 1월 합병은 사료로 확인했다. 다만 현대중공업그룹의 두산인프라코어 인수 완료일(2021년 8월)을 명시한 서울경제 기사는 아직 없다."
       },
       "searchHints": [
-        "현대두산인프라코어 HD현대인프라코어 사명 변경",
-        "HD현대인프라코어 HD현대건설기계 합병"
+        "현대중공업 두산인프라코어 인수 완료 2021년 8월",
+        "현대제뉴인 두산인프라코어 지분 인수"
       ]
     },
     {
@@ -4964,12 +6365,12 @@
         "ko": "2019년 이후 위니아대우"
       },
       "why": {
-        "en": "Last verified state is Winia Daewoo (December 2019).",
-        "ko": "마지막 확인 상태는 2019년 12월의 위니아대우다."
+        "en": "The name change to Winia Electronics and its 2025 bankruptcy are cited, but Seoul Economic Daily gives no date for the 2020 rename and no article on the final bankruptcy ruling of July 2025.",
+        "ko": "위니아전자 사명과 2025년 파산은 사료로 확인했다. 다만 2020년 사명 변경일과 2025년 7월 파산 확정을 다룬 서울경제 기사는 아직 없다."
       },
       "searchHints": [
-        "위니아대우 위니아전자 사명",
-        "위니아전자 회생"
+        "위니아대우 위니아전자 사명 변경 2020",
+        "위니아전자 파산 확정 2025년 7월"
       ]
     },
     {
@@ -4982,12 +6383,12 @@
         "ko": "2005년 이후 오리온전기"
       },
       "why": {
-        "en": "Last verified: acquired by Matlin Patterson (April 2005).",
-        "ko": "마지막 확인: 2005년 4월 매틀린 패터슨 인수."
+        "en": "The last Seoul Economic Daily record is the April 2005 Matlin Patterson purchase; the 31 October 2005 resolution to dissolve the company and its liquidation are recorded only outside Seoul Economic Daily.",
+        "ko": "서울경제 사료상 마지막 확인은 2005년 4월 매틀린 패터슨 인수다. 2005년 10월 31일 법인 해산 결의와 청산은 서울경제 밖 자료로만 확인된다."
       },
       "searchHints": [
-        "오리온전기 매틀린패터슨",
-        "오리온전기 파산"
+        "오리온전기 법인 해산 2005년 10월",
+        "오리온전기 청산 매일신문"
       ]
     },
     {
@@ -5000,11 +6401,13 @@
         "ko": "대우통신 사업부문 인수자"
       },
       "why": {
-        "en": "Only the 2002 split-off is recorded.",
-        "ko": "2002년 분할 매각까지만 기록됐다."
+        "en": "The 2000 sale to Mercury and the 2005 Daewoo Computers merger are cited; the 2001 Daewoo Teletech spin-off, the 2002 split into Daewoo Precision, Daewoo Powertrain and Daewoo Plastics, and the closure of the remaining company on 21 June 2019 are not in Seoul Economic Daily.",
+        "ko": "2000년 머큐리 매각과 2005년 대우컴퓨터 통합은 사료로 확인했다. 2001년 대우텔레텍 분리, 2002년 대우정밀·대우파워트레인·대우플라스틱 분할, 2019년 6월 21일 잔존법인 폐업은 서울경제에서 확인하지 못했다."
       },
       "searchHints": [
-        "대우통신 사업부문 매각"
+        "대우텔레텍 분리 2001",
+        "대우통신 대우정밀 대우파워트레인 분할 2002",
+        "대우통신 폐업 2019"
       ]
     },
     {
@@ -5017,12 +6420,13 @@
         "ko": "2002년 이후 대우자동차판매"
       },
       "why": {
-        "en": "Only the November 2002 workout exit is recorded.",
-        "ko": "2002년 11월 워크아웃 졸업까지만 기록됐다."
+        "en": "The December 2011 three-way split is now cited; the 2010 return to workout, the Youngan Hat (Daewoo Bus) purchase and the Jayil Motor renaming are not in Seoul Economic Daily.",
+        "ko": "2011년 12월 3사 분할은 사료로 확인했다. 2010년 워크아웃 재돌입, 영안모자(대우버스) 인수, 자일자동차 계보는 서울경제에서 확인하지 못했다."
       },
       "searchHints": [
-        "대우자동차판매 워크아웃",
-        "대우자판 매각"
+        "대우자동차판매 2010 워크아웃",
+        "영안모자 대우버스 인수",
+        "자일자동차 대우자동차판매"
       ]
     },
     {
@@ -5035,11 +6439,12 @@
         "ko": "1999년 이후 대우캐피탈"
       },
       "why": {
-        "en": "No later article verified.",
-        "ko": "이후 기사를 확인하지 못했다."
+        "en": "Woori Financial Capital is cited as the current name; the closing date of Woori Financial Group’s purchase and the exact date of the rename are not in Seoul Economic Daily.",
+        "ko": "현재 이름이 우리금융캐피탈이라는 점은 사료로 확인했다. 우리금융지주의 인수 종결일과 사명 변경일을 명시한 서울경제 기사는 아직 없다."
       },
       "searchHints": [
-        "대우캐피탈 매각"
+        "우리금융 아주캐피탈 인수 종결 2021",
+        "아주캐피탈 우리금융캐피탈 사명 변경"
       ]
     },
     {
@@ -5052,12 +6457,12 @@
         "ko": "1999년 이후 경남기업"
       },
       "why": {
-        "en": "No later article verified.",
-        "ko": "이후 기사를 확인하지 못했다."
+        "en": "SM Group’s preferred-bidder selection (June 2017) and the company’s 2026 status are cited; the date of the main contract that closed the purchase is not in Seoul Economic Daily.",
+        "ko": "SM그룹 우선협상대상자 선정(2017년 6월)과 2026년 현황은 사료로 확인했다. 본계약 체결일(2017년 7월 예정)은 서울경제에서 확인하지 못했다."
       },
       "searchHints": [
-        "경남기업 워크아웃 졸업",
-        "경남기업 매각"
+        "SM그룹 경남기업 본계약 2017년",
+        "삼라마이다스 경남기업 인수 완료"
       ]
     },
     {
@@ -5070,11 +6475,12 @@
         "ko": "1999년 이후 대우전자부품"
       },
       "why": {
-        "en": "No later article verified.",
-        "ko": "이후 기사를 확인하지 못했다."
+        "en": "The Alruco purchase, the 009320 continuity and the 2026 largest-shareholder change are cited; the 2008 rehabilitation, the 2010 AJIN purchase and the 2006 name restoration are not in Seoul Economic Daily.",
+        "ko": "알루코 매각, 종목코드 009320의 연속성, 2026년 최대주주 변경은 사료로 확인했다. 2008년 회생절차, 2010년 아진그룹 인수, 2006년 대우전자부품 사명 환원은 서울경제에서 확인하지 못했다."
       },
       "searchHints": [
-        "대우전자부품 매각"
+        "대우전자부품 회생절차 2008",
+        "아진산업 대우부품 인수 2009"
       ]
     },
     {
@@ -5187,18 +6593,17 @@
       "id": "gap-cont-dsme-exit-2001",
       "claimType": "contemporary-source",
       "affiliateId": "daewoo-shipbuilding",
-      "eventId": "evt-2001-08-23-dsme-exit",
+      "eventId": "evt-2001-dsme-exit",
       "subject": {
         "en": "Seoul Economic Daily article of August 2001 on the shipyard's workout exit",
         "ko": "대우조선 워크아웃 졸업 당시(2001년 8월) 서울경제 기사"
       },
       "why": {
-        "en": "The event is dated by non-SED cross-checks; a period SED clipping is wanted.",
-        "ko": "날짜는 비서울경제 교차 자료로 잡았다. 당시 서울경제 지면이 필요하다."
+        "en": "The exit is recorded at year precision from a 2022 retrospective; the Seoul Economic Daily page of 23 August 2001 itself has not been found.",
+        "ko": "졸업 사실은 2022년 회고 기사로 연 단위까지만 기록했다. 2001년 8월 23일자 서울경제 지면은 아직 찾지 못했다."
       },
       "searchHints": [
-        "대우조선 워크아웃 졸업",
-        "대우조선공업 조기졸업"
+        "대우조선 워크아웃 졸업 2001년 8월 23일 서울경제"
       ]
     },
     {
@@ -5299,15 +6704,19 @@
         "ko": "확인했으나 아직 이벤트로 넣지 않은 분기점"
       },
       "why": {
-        "en": "1992-10 Daewoo–GM split (10097618), 1993-03-22 'global management', 1998-12-08 plan, 1999-06 Samsung Motors talks, 1999-11 Kim's resignation (10444915), 2023 FTC approval (en 2026-04-28).",
-        "ko": "1992-10 대우·GM 결별(10097618), 1993-03-22 세계경영, 1998-12-08 구조조정 계획, 1999-06 삼성차 빅딜 무산, 1999-11 김 회장 사표 수리(10444915), 2023 공정위 승인(영문 2026-04-28)."
+        "en": "All six turning points are now events. Four of them (1993-03-22, 1998-12-08, 1999-06, 1999-11) rest on a single 2005 wire story carried by Seoul Economic Daily (sed-10444915), so contemporary Seoul Economic Daily pages are still missing.",
+        "ko": "6개 분기점은 모두 사건으로 넣었다. 다만 1993-03-22·1998-12-08·1999-06·1999-11 네 건은 2005년 연합뉴스 전재 기사(10444915) 한 건에만 기대고 있어 당시 서울경제 지면은 아직 없다."
       },
-      "searchHints": []
+      "searchHints": [
+        "세계경영 선언 1993년 3월 서울경제",
+        "대우 구조조정 계획 1998년 12월 서울경제",
+        "김우중 사표 수리 1999년 11월 서울경제"
+      ]
     }
   ],
   "meta": {
-    "lastVerified": "2026-11-20",
+    "lastVerified": "2026-11-24",
     "editor": "Kiro (agent), with Aside review, for Seoul Economic Daily",
-    "note": "Excerpts up to 200 characters, quoted with publisher, reporter, input date and link (BigKinds member rule, 2026-11-20). Yonhap stories are marked wire: yonhap. npm run verify:sources has not been run yet."
+    "note": "Excerpts up to 200 characters, quoted with publisher, reporter, input date and link (BigKinds member rule, 2026-11-20). Yonhap stories are marked wire: yonhap. npm run verify:sources checks every cited URL and writes data/verification/sources.json (2026-11-24). reviewed: 0 (opened, not content-reviewed)."
   }
 }

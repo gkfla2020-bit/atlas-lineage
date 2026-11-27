@@ -20,7 +20,9 @@ the archivist produces. They exist because a lineage archive that is wrong once 
 ## 2. Verify before writing
 - Open the article and confirm the title, the publication date and that the excerpt appears
   in the body. `npm run verify:sources` does this mechanically and writes
-  `data/verification/sources.json`; `npm test` fails if a cited URL has no passing record.
+  `data/verification/sources.json`. Run it before a commit: it exits 1 when any cited URL,
+  title, date or excerpt does not match, and the record it writes is what a reviewer reads.
+  `npm test` itself stays offline and does not fetch anything.
 - Search results go stale. Two en.sedaily.com URLs returned by a search engine on
   2026-11-20 answered HTTP 404. Never cite a URL that has not been fetched.
 - The same English article can live under several section paths (`/politics/`, `/news/`,

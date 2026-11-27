@@ -9,6 +9,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { AXIS_OF_TYPE } from '../lib/archive/event-types';
 
 export const QUOTE_MAX = 200;
 export const STRING_MAX = 600;
@@ -54,6 +55,8 @@ export function checkEvents(events: Obj[], docIds: Set<string>, label: string): 
   events.forEach((e, i) => {
     const at = `${label}.events[${i}]`;
     for (const k of ['id', 'date', 'type'] as const) if (typeof e[k] !== 'string' || !e[k]) issues.push({ rule: `missing-${k}`, at });
+    // 사건 유형은 9축 매핑표(data/schema/event-types.json)에 있어야 한다.
+    if (typeof e.type === 'string' && e.type && !AXIS_OF_TYPE.has(e.type)) issues.push({ rule: 'unmapped-event-type', at });
     if (typeof e.verified !== 'boolean') issues.push({ rule: 'missing-verified', at });
     else if (e.verified) verified++;
     const src = e.sources;

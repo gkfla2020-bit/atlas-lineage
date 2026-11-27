@@ -64,7 +64,7 @@ unless marked en (en.sedaily.com) or Naver.
 | Construction arm → Daewoo E&C (plan) | 2000-08-11 | 10148886 | SED 권구찬 (2000-08-11) | 확인 |
 | Daewoo Motor final default | 2000-11 | 10157013 · 10157061 | SED 이진우 · 김상연 (2000-11-08) | 확인 (10157084, 10157065 are Yonhap, unused) |
 | Daewoo Corp. split into three | 2000-12-27 | 10162736 | Yonhap via SED (2000-12-26) | 보조 as primary → gap |
-| DSME exits workout | 2001-08-23 | 10444915 (+ FSS 2001-09-05, Yonhap 2009-01-21 cross-checks) | Yonhap via SED | corrected; gap for a period SED article |
+| DSME exits workout | 2001 | 13491045 ("2001년 워크아웃 졸업 이후 21년 만") + FSS 2001-09-05·Yonhap 2009-01-21 cross-checks | SED 유현욱 (2022-09-26) | 2026-11-24: 서울경제가 연 단위로만 적어 날짜를 2001로 낮추고 10444915의 "2002년 8월" 인용을 뺐다. 8월 23일은 cross-check로만 남는다. |
 | Daewoo Comprehensive Machinery exits | 2001-11 | 10444915 | Yonhap via SED | 보조 only → gap |
 | Daewoo Motor sold to GM ($1.2bn) | 2002-04-30 | 10256784 | SED, no byline (2002-12-26) | 확인 |
 | GM Daewoo launched | 2002-10-17 | 10472690 | Yonhap via SED (2005-10-16), date derived | gap (launch-day article) |
@@ -87,9 +87,9 @@ unless marked en (en.sedaily.com) or Naver.
 | POSCO adds Daewoo Intl as affiliate (67.96%) | 2010-11-01 | 10827577 | SED 이재유 (2010-11-01) | 확인 |
 | KDB PEF pays 1tn into Daewoo E&C | 2010-12-29 | 10843236 | SED, no byline | 확인 |
 | GM Daewoo → GM Korea announced | 2011-01-20 | 10854376 | SED, no byline | 확인; effective date gap |
-| Dongbu main contract | 2013-01-08 | Naver 011/0002294063 | SED via Naver News | 확인 |
+| Dongbu takes over Daewoo Electronics | 2013 | 12500837 ("2013년 동부그룹에 인수되며 동부대우전자로 변경됐다") | SED 박한신 (2019-12-10) | 2026-11-24: 허용 도메인 밖 Naver 2건을 서울경제 원문으로 교체하며 날짜를 연 단위로 낮췄다. |
 | Dongbu 138bn investment split | 2013-02-04 | Naver 011/0002301736 | SED 김종성 via Naver News | 보조 (unused) |
-| KAMCO closes Daewoo Electronics sale | 2013-02-15 | Naver 011/0002304834 | SED via Naver News (Aside: 서민우) | 확인 |
+| KAMCO closes Daewoo Electronics sale | 2013-02-15 (not cited) | Naver 011/0002304834 | SED via Naver News (Aside: 서민우) | 삭제: 허용 도메인 위반. 일 단위는 서울경제로 확인되지 않아 사건 날짜에서 뺐다. |
 | DSME accounting scandal, KDB support | 2015 | en 2026-10-05 | SED English edition | 확인 (retrospective) |
 | Mirae preferred bidder | 2015-12 | — | — | gap |
 | 'KDB' dropped from Daewoo Securities name | 2016-04-03 | 11364162 | SED 김민형 | 보조 (unused) |
@@ -128,8 +128,9 @@ Winia Daewoo (2019) · Orion Electric (2005).
    in the Devpost text. The hook and MCP commands point to scripts that do not exist yet
    (`scripts/validate-data.ts`, `check-i18n.ts`, `check-gitignore.mjs`,
    `hooks/guard-gitignore.mjs`, `mcp/lineage-mcp.ts`).
-2. `npm run verify:sources` is not written yet; titles, dates and excerpts above were checked
-   with `scripts/research/fetch-articles.ts` (full texts cached in git-ignored `.cache/`).
+2. `npm run verify:sources` now exists (2026-11-24): it opens every cited URL, compares title,
+   publication date and excerpt, and writes `data/verification/sources.json`. The 2026-11-20
+   checks above were done by hand with `scripts/research/fetch-articles.ts`.
 3. With the 200-character rule, Yonhap excerpts may now replace the `wireSummary` lines that
    remain in daewoo.json (Orion Electric successor, Daewoo Corp. split, GM Daewoo launch).
 4. 21 gaps are listed in daewoo.json `gaps`; the search hints there are for people, not facts.

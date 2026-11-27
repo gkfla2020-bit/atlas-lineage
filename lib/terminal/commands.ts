@@ -684,6 +684,7 @@ export function help(lang: Lang, cols: number): string[] {
     ['READ <no>', 'open an article on microfilm', '기사를 마이크로필름으로'],
     ['ASK <question>', 'archivist demo (prepared answers)', '아키비스트 시연 (준비된 답)'],
     ['GAPS', 'what is not verified yet', '아직 확인하지 못한 항목'],
+    ['TUI 1998', '1998 time machine TUI (6 snapshots, water flow, 3 layers)', '1998 타임머신 TUI (6개 시점 · 물줄기 · 3겹 이야기)'],
     ['LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE', '', ''],
   ];
   const w = 20;

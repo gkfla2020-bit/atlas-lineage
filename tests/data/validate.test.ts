@@ -13,7 +13,7 @@ describe('data validation', () => {
   it('committed public data passes and every event has sources + verified', () => {
     const r = validatePublic(group);
     expect(r.issues).toEqual([]);
-    expect(r.stats.events).toBe(62);
+    expect(r.stats.events).toBe(87);
     expect(group.events.every((e: { sources: unknown[]; verified: unknown }) => e.sources.length > 0 && typeof e.verified === 'boolean')).toBe(true);
   });
 
