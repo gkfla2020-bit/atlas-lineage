@@ -119,6 +119,14 @@ function keyEvent(state: TmState, key: string, ctx: TmRunCtx): TmResult {
         const nextIndex = count ? (m.gapIndex + 1) % count : 0;
         return withRender({ ...state, modal: { ...m, gapIndex: nextIndex } }, ctx, [{ type: 'sound', cue: 'click' }]);
       }
+      // [Enter] 그 가지의 1차 사료를 연다(모달의 클릭 버튼과 같은 길).
+      if (k === 'ENTER') {
+        const frame = frameFor(state.year);
+        const b = frame.branches.find((x) => x.key === m.branch) ?? selected(state);
+        const id = b?.leadSource;
+        if (!id) return withRender(state, ctx, []);
+        return openReader(state, `SOURCE ${id}`, ctx.run(`SOURCE ${id}`), ctx);
+      }
       return withRender(state, ctx, []);
     }
     if (m.kind === 'help') {
