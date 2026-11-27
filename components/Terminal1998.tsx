@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { fetchPrivateArchive } from '@/lib/archive/client-private';
-import { createRepo } from '@/lib/archive/repo';
+import { createRepo, PublicRepo } from '@/lib/archive/repo';
 import { daewoo } from '@/lib/archive/load';
 import { todayKst } from '@/lib/lineage/dates';
 import { COLS, ROWS } from '@/lib/terminal/grid';
@@ -18,7 +18,9 @@ import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
 import { charsDue, readSpeed, writeSpeed } from '@/lib/terminal/stream';
 import type { Effect } from '@/lib/terminal/engine';
+import { clockFor, type TmState } from '@/lib/timemachine/screen';
 import { playCue } from '@/lib/timemachine/sound';
+import TimemachineView from './TimemachineView';
 
 interface Props {
   visible: boolean;
@@ -77,6 +79,8 @@ export default function Terminal1998(props: Props) {
   /** 1998 타임머신 TUI가 화면에 떠 있는가(CRT 질감·상태 막대). */
   const [tui, setTui] = useState(false);
   const [tuiYear, setTuiYear] = useState<number | null>(null);
+  /** React/CSS 판이 읽는 타임머신 상태(글자 격자와 같은 상태 객체의 사본). */
+  const [tmState, setTmState] = useState<TmState | null>(null);
   const [tuiSound, setTuiSound] = useState(false);
   /** 시점 전환 잔광 0.08초를 다시 틀기 위한 열쇠. */
   const [flashKey, setFlashKey] = useState(0);
@@ -256,13 +260,25 @@ export default function Terminal1998(props: Props) {
         }
       }
       const s2 = sessionRef.current;
-      setTuiYear(s2?.tm ? s2.tm.year : null);
+      const tm = s2?.tm ?? null;
+      setTuiYear(tm ? tm.year : null);
+      // 글자 격자 화면과 React/CSS 판이 같은 상태를 본다(흐르는 물줄기도 60ms마다 함께 간다).
+      setTmState(tm ? { ...tm } : null);
       // 모션 줄이기를 켰으면 물줄기는 기다리지 않고 바로 찬 상태로 보인다.
       if (s2?.tm && reducedMotion.current && s2.tm.flowing) s2.tmKey('FLOW_END');
       dirty.current = true;
     },
     [setSpeed, snapshot, whenDrained],
   );
+
+  /** 타임머신 입력 줄에 남은 글자를 비운다(누르지 않고 모달을 닫을 때). */
+  const clearTmInput = useCallback(() => {
+    const s = sessionRef.current;
+    if (!s) return;
+    let guard = 0;
+    while (s.input && guard++ < 400) s.backspace();
+    dirty.current = true;
+  }, []);
 
   const submit = useCallback(() => {
     const s = sessionRef.current;
@@ -285,6 +301,15 @@ export default function Terminal1998(props: Props) {
   );
   const tmRunRef = useRef(tmRun);
   tmRunRef.current = tmRun;
+
+  /** 화면(React/CSS 판)에서 온 클릭·입력. 명령을 보낸 뒤 초점을 단말기 입력으로 돌려준다(키보드가 계속 듣게). */
+  const tmUi = useCallback(
+    (cmd: string) => {
+      tmRun(cmd);
+      inputRef.current?.focus({ preventScroll: true });
+    },
+    [tmRun],
+  );
 
   /** 캔버스 클릭 → 그 칸의 클릭 영역(연도 칩·가지·단축키)을 실행한다. */
   const onGridClick = useCallback(
@@ -583,6 +608,7 @@ export default function Terminal1998(props: Props) {
           <div
             ref={boxRef}
             className="grid-host"
+            aria-hidden={tmState ? true : undefined}
             onClick={onGridClick}
             onWheel={(e) => {
               sessionRef.current?.grid.scrollView(e.deltaY < 0 ? 3 : -3);
@@ -591,6 +617,22 @@ export default function Terminal1998(props: Props) {
           >
             <canvas ref={canvasRef} className="grid-canvas" role="img" aria-label={ko ? '80×25 문자 단말기 화면' : '80×25 character terminal screen'} />
           </div>
+          {tmState ? (
+            <TimemachineView
+              state={tmState}
+              lang={lang}
+              repo={sessionRef.current?.repo}
+              clock={clockFor(tmState, {
+                lang,
+                repo: sessionRef.current?.repo ?? PublicRepo,
+                today: todayKst(new Date()),
+                now: () => new Date(),
+              })}
+              today={todayKst(new Date())}
+              onCommand={tmUi}
+              onClearInput={clearTmInput}
+            />
+          ) : null}
           <textarea
             ref={inputRef}
             className="grid-input"
