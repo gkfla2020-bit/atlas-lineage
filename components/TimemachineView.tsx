@@ -325,7 +325,7 @@ function Scene1998(a: SceneArgs) {
   return (
     <div className="tmw-scene">
       <div className="tmw-scene-head">
-        <b>{t(lang, '[대우그룹: 계열사 41곳]', '[DAEWOO GROUP: 41 AFFILIATES]')}</b>
+        <b>{t(lang, '[대우그룹: 계열사 37곳]', '[DAEWOO GROUP: 37 AFFILIATES]')}</b>
         <span className="tmw-scene-sub">
           {t(lang, '회장 김우중 · 네 개의 기둥 위에 세운 복합기업', 'Chairman Kim Woo-choong · a conglomerate on four pillars')}
         </span>
@@ -582,7 +582,7 @@ function RightPanel(props: {
         <p className="tmw-status">{textOf(b.status, lang)}</p>
         {event ? (
           <p className="tmw-event">
-            <span className="tmw-event-date">{event.date}</span> {textOf(event.title, lang)}
+            <span className="tmw-event-date">{event.date}</span> {textOf({ ko: event.title.ko, en: event.title.en ?? event.title.ko }, lang)}
           </p>
         ) : null}
         {b.eventIds.length > 1 ? <p className="tmw-more">+{b.eventIds.length - 1} {t(lang, '건 더', 'more')}</p> : null}
