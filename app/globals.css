@@ -784,9 +784,10 @@ a { color: inherit; }
 .tmw-left,
 .tmw-right { border: 3px double var(--tmw-line); padding: 8px 10px; min-height: 0; overflow: auto; }
 .tmw-left { display: flex; flex-direction: column; gap: 6px; }
+.tmw-left > * { flex-shrink: 0; }
 
 /* ---------- 연도별 구조(공통) ---------- */
-.tmw-scene { display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+.tmw-scene { display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto; }
 .tmw-scene-head { display: flex; flex-direction: column; gap: 1px; }
 .tmw-scene-head b { color: var(--tmw-acc); letter-spacing: .05em; font-size: 12px; }
 .tmw-scene-sub { color: var(--tmw-dim); font-size: 11px; }
