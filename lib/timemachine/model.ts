@@ -72,10 +72,10 @@ const F = (source: string | string[], koText: string, enText: string): TmFact =>
 export const TM_FRAMES: readonly TmFrame[] = [
   {
     year: 1998,
-    counter: { ko: '41 계열사', en: '41 affiliates' },
+    counter: { ko: '37 계열사', en: '37 affiliates' },
     note: {
-      ko: '1998-12 구조조정 계획 보도 기준 · 해외법인 396개',
-      en: 'as reported in the Dec 1998 restructuring plan · 396 overseas units',
+      ko: '공정위 1998-04-15 지정 기준 · 해외법인 396개(1998-12 구조조정 계획 보도)',
+      en: 'KFTC designation of 1998-04-15 · 396 overseas units (Dec 1998 restructuring report)',
     },
     branches: [
       {

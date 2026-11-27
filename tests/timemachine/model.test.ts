@@ -67,7 +67,7 @@ describe('1998 타임머신 자료', () => {
   });
 
   it('생존 카운터는 데이터의 수치를 쓴다', () => {
-    expect(frameFor(1998).counter.ko).toContain('41');
+    expect(frameFor(1998).counter.ko).toContain('37');
     expect(frameFor(2005).counter.ko).toContain('23조');
     expect(frameFor(2026).counter.ko).toContain('GAP');
     expect(frameFor(2026).note.ko).toContain('22조9,465억');
