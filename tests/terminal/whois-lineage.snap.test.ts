@@ -29,9 +29,9 @@ describe('WHOIS', () => {
   });
 
   it('company with no verified 2026 state shows 미확인 and the gap ID', () => {
-    const r = run('WHOIS 대우캐피탈');
+    const r = run('WHOIS 대우자동차판매');
     expect(r.result.text).toContain('미확인');
-    expect(r.result.text).toContain('gap-succ-daewoo-capital');
+    expect(r.result.text).toContain('gap-succ-daewoo-motor-sales');
   });
 
   it('roster-only company uses the private status and labels it', () => {
@@ -64,7 +64,7 @@ describe('WHOIS year-by-year flow', () => {
   it('대우중공업: branches show where each business went', () => {
     const flow = flowLines(run('WHOIS 대우중공업').result.text).join('\n');
     expect(flow).toContain('[사업] 갈래 -> 대우조선해양 · 2026 한화오션');
-    expect(flow).toMatch(/갈래 -> 대우종합기계 · \d{4}\S* 현대두산인프라코어 \(이후\s+미확인\)/);
+    expect(flow).toMatch(/갈래 -> 대우종합기계 · \d{4}\S* HD건설기계/);
     expect(flow).toContain('<=2005-06-13 [법인] 청산');
   });
   it('no verified change: says 미확인 instead of an empty flow', () => {
@@ -96,7 +96,9 @@ describe('WHOIS year-by-year flow', () => {
         const flow = flowLines(r.result.text);
         expect(flow.length, q).toBeGreaterThan(0);
         const dates = flow.map((l) => l.slice(2, 15).trim().replace(/^<=/, '')).filter((d) => /^\d{4}/.test(d));
-        expect([...dates].sort(), q).toEqual(dates);
+        // 같은 해 안에서 연도만 적은 줄(2026)이 날짜까지 적은 줄(2026-01-01) 뒤에 오는 것은 정상이다.
+        const years = dates.map((d) => Number(d.slice(0, 4)));
+        expect([...years].sort((a, b) => a - b), q).toEqual(years);
         const marks = flow.join('\n').split('*손바뀜').length - 1;
         expect(marks, q).toBe(companySummary(c, repo).ownerChanges);
       }

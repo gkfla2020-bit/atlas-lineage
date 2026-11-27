@@ -7,6 +7,8 @@
  *   FAST 모드거나 아무 키나 누르면 남은 글자를 한 번에 쓴다. 스피너는 없다.
  * - 한 화면(내용 23줄)을 넘는 출력은 쪽으로 나눈다. [N]다음 [P]이전 [Q]그만.
  * - 목록을 낸 명령 뒤에는 번호만 입력해 그 항목을 실행할 수 있다.
+ * - 1998 타임머신 TUI가 열려 있으면(`tm`) 그 화면이 주인이다: 키와 클릭이 `TUI ...` 한 줄로
+ *   바뀌어 엔진을 지나고, 출력은 대기열을 거치지 않고 즉시 그린다(60ms 애니메이션).
  */
 import type { Lang } from '@/lib/types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
@@ -16,6 +18,8 @@ import { COLS, Grid, ROWS } from './grid';
 import { AnsiWriter, isVisibleToken, stripAnsi, tokenize } from './ansi';
 import { runCommand, welcome, type Effect } from './engine';
 import { parse } from './parser';
+import { todayKst } from '@/lib/lineage/dates';
+import type { Hotspot, TmState } from '@/lib/timemachine/screen';
 
 export const PROMPT = 'ATLAS> ';
 /** 입력은 프롬프트 뒤 한 줄 안에서만 편집한다. */
@@ -67,6 +71,12 @@ export class TerminalSession {
   history: string[] = [];
   menu: string[] | null = null;
   pager: Pager | null = null;
+  /** 열려 있는 1998 타임머신 TUI 상태. null이면 꺼짐. */
+  tm: TmState | null = null;
+  /** 타임머신 사운드 설정(화면 사이를 오가도 유지). */
+  tmSound = false;
+  /** 타임머신 화면의 클릭 영역. 마우스 클릭이 이 명령을 실행한다. */
+  tmHot: Hotspot[] = [];
   private histIdx = -1;
   private now: () => number;
   private queue: string[] = [];
@@ -147,6 +157,70 @@ export class TerminalSession {
     this.enqueue(`\x1b[1m${PROMPT}\x1b[22m`);
   }
 
+  // ---------------------------------------------------------------- 타임머신 TUI
+
+  /** 타임머신 화면 24줄 + 프롬프트를 대기열 없이 바로 그린다. */
+  private paintTm(lines: string[]): void {
+    this.queue = [];
+    this.head = 0;
+    this.pager = null;
+    this.grid.clear();
+    for (const l of lines) {
+      for (const tok of tokenize(`${l}\x1b[0m\n`)) this.writer.feed(tok);
+    }
+    this.prompt();
+  }
+
+  /**
+   * 타임머신 키 하나. 키는 모두 `TUI KEY <키>` 한 줄로 바뀌어 엔진을 지난다
+   * (마우스 클릭의 hotspot cmd와 같은 길). 기록(history)에는 남기지 않는다.
+   */
+  tmKey(key: string): SubmitResult {
+    return this.tmRun(`TUI KEY ${key}`);
+  }
+
+  /** 타임머신 명령줄(=hotspot cmd) 실행. */
+  tmCommand(cmd: string): SubmitResult {
+    return this.tmRun(cmd);
+  }
+
+  private tmRun(line: string): SubmitResult {
+    const t0 = performance.now();
+    const wasTm = this.tm !== null;
+    const out = runCommand(line, {
+      lang: this.lang,
+      cols: COLS,
+      repo: this.repo,
+      now: this.now,
+      // 오늘 날짜도 같은 시계에서 가져온다. 실제 시계를 쓰면 하루만 지나도 화면이 달라져 테스트가 깨진다.
+      today: todayKst(new Date(this.now())),
+      tm: this.tm,
+      tmSound: this.tmSound,
+    });
+    for (const e of out.effects) {
+      if (e.type === 'clear') this.grid.clear();
+      if (e.type === 'lang') this.lang = e.lang;
+      if (e.type === 'sound-state') this.tmSound = e.on;
+    }
+    if (out.tm !== undefined) this.tm = out.tm;
+    this.tmHot = out.hotspots ?? [];
+    if (out.menu) this.menu = out.menu;
+    if (this.tm) this.paintTm(out.lines);
+    else {
+      if (wasTm) this.grid.clear();
+      this.show(out.lines);
+      if (wasTm || this.fast) this.flushAll();
+    }
+    return {
+      command: line,
+      ran: line,
+      effects: out.effects,
+      ms: performance.now() - t0,
+      text: out.lines.map(stripAnsi).join('\n'),
+      pages: 1,
+    };
+  }
+
   private pagerPrompt(): void {
     const p = this.pager!;
     const ko = this.lang === 'ko';
@@ -204,6 +278,11 @@ export class TerminalSession {
    * 그 밖의 글자는 쪽 넘기기를 닫고 새 입력 줄에 넣는다.
    */
   key(k: string): boolean {
+    // 타임머신 화면이 열려 있으면 모든 키가 그 화면의 키다.
+    if (this.tm) {
+      this.tmKey(k);
+      return true;
+    }
     if (this.busy) {
       this.flushAll();
       return true;
@@ -302,16 +381,35 @@ export class TerminalSession {
     const parsed = parse(command);
     let ran = command;
     if (parsed.kind === 'NUMBER' && this.menu && this.menu[parsed.n - 1]) ran = this.menu[parsed.n - 1]!;
-    const out = runCommand(ran, { lang: this.lang, cols: COLS, repo: this.repo, now: this.now });
+    // 타임머신 안에서 친 명령은 그 화면의 명령줄로 해석한다: 결과는 읽기 모달(F3 검색은 WHOIS).
+    if (this.tm && command.trim() && !/^tui\b/i.test(command.trim())) {
+      ran = this.tm.modal?.kind === 'whois' && this.tm.modal.typing ? `TUI WHOIS ${command.trim()}` : `TUI CMD ${command}`;
+    }
+    const input = { lang: this.lang, cols: COLS, repo: this.repo, now: this.now, today: todayKst(new Date(this.now())), tm: this.tm, tmSound: this.tmSound };
+    const wasTm = this.tm !== null;
+    const out = runCommand(ran, input);
+    if (out.tm !== undefined) this.tm = out.tm;
+    this.tmHot = out.hotspots ?? [];
     for (const e of out.effects) {
       if (e.type === 'clear') this.grid.clear();
       if (e.type === 'lang') this.lang = e.lang;
       if (e.type === 'speed') this.fast = e.fast ?? !this.fast;
+      if (e.type === 'sound-state') this.tmSound = e.on;
     }
     // 목록이 아닌 출력은 앞 목록을 그대로 둔다(번호 선택이 이어지게). 새 목록이 오면 바꾼다.
     if (out.menu) this.menu = out.menu;
     else if (parsed.kind !== 'NUMBER' && parsed.kind !== 'EMPTY' && parsed.kind !== 'PAGE') this.menu = null;
-    const pages = this.show(out.lines);
+    // 타임머신은 24줄 전체를 스스로 그린다: 쪽 넘기기·2400bps 대기열을 거치지 않는다.
+    let pages = 1;
+    if (this.tm) this.paintTm(out.lines);
+    else {
+      // 타임머신에서 나오면 화면을 비우고 메뉴를 위에서부터 바로 그린다(화면 전환은 즉시).
+      if (wasTm) {
+        this.grid.clear();
+        pages = this.show(out.lines);
+        this.flushAll();
+      } else pages = this.show(out.lines);
+    }
     const ms = performance.now() - t0;
     if (this.fast) this.flushAll();
     return { command, ran, effects: out.effects, ms, text: out.lines.map(stripAnsi).join('\n'), pages };

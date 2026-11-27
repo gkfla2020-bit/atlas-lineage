@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { fetchPrivateArchive } from '@/lib/archive/client-private';
-import { createRepo } from '@/lib/archive/repo';
+import { createRepo, PublicRepo } from '@/lib/archive/repo';
 import { daewoo } from '@/lib/archive/load';
 import { todayKst } from '@/lib/lineage/dates';
 import { COLS, ROWS } from '@/lib/terminal/grid';
@@ -18,6 +18,9 @@ import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
 import { charsDue, readSpeed, writeSpeed } from '@/lib/terminal/stream';
 import type { Effect } from '@/lib/terminal/engine';
+import { clockFor, type TmState } from '@/lib/timemachine/screen';
+import { playCue } from '@/lib/timemachine/sound';
+import TimemachineView from './TimemachineView';
 
 interface Props {
   visible: boolean;
@@ -45,7 +48,7 @@ const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas,
 const LINE = 1.2;
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
-const CHIPS = ['GO MAIN', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
+const CHIPS = ['GO MAIN', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TO 2026'];
 
 
 export default function Terminal1998(props: Props) {
@@ -55,6 +58,8 @@ export default function Terminal1998(props: Props) {
   const sessionRef = useRef<TerminalSession | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  /** 화면 글자 사본(자동 검증용). 캔버스는 그림이라 글자가 없다. */
+  const mirrorRef = useRef<HTMLPreElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const composing = useRef(false);
   const blinkOn = useRef(true);
@@ -71,6 +76,16 @@ export default function Terminal1998(props: Props) {
   const [live, setLive] = useState('');
   const [privateOn, setPrivateOn] = useState(false);
   const [online, setOnline] = useState(0);
+  /** 1998 타임머신 TUI가 화면에 떠 있는가(CRT 질감·상태 막대). */
+  const [tui, setTui] = useState(false);
+  const [tuiYear, setTuiYear] = useState<number | null>(null);
+  /** React/CSS 판이 읽는 타임머신 상태(글자 격자와 같은 상태 객체의 사본). */
+  const [tmState, setTmState] = useState<TmState | null>(null);
+  const [tuiSound, setTuiSound] = useState(false);
+  /** 시점 전환 잔광 0.08초를 다시 틀기 위한 열쇠. */
+  const [flashKey, setFlashKey] = useState(0);
+  const reducedMotion = useRef(false);
+  const soundRef = useRef(false);
 
   const draw = useCallback(() => {
     const s = sessionRef.current;
@@ -120,6 +135,8 @@ export default function Terminal1998(props: Props) {
       if (cx < box.scrollLeft) box.scrollLeft = Math.max(0, cx - 4 * m.cellW);
       else if (cx + 2 * m.cellW > box.scrollLeft + box.clientWidth) box.scrollLeft = cx + 4 * m.cellW - box.clientWidth;
     }
+    // 화면 글자 사본을 DOM에 남긴다(캔버스 대신 읽을 수 있게). 화면 읽기 프로그램은 위의 aria-live를 쓴다.
+    if (mirrorRef.current) mirrorRef.current.textContent = g.toText();
     dirty.current = false;
   }, []);
 
@@ -210,6 +227,29 @@ export default function Terminal1998(props: Props) {
         if (e.type === 'microfilm') p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
         if (e.type === 'mode') p.onModern(snapshot());
+        // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
+        if (e.type === 'tui') setTui(e.on);
+        if (e.type === 'sound-state') {
+          soundRef.current = e.on;
+          setTuiSound(e.on);
+        }
+        if (e.type === 'flash' && !reducedMotion.current) setFlashKey((n) => n + 1);
+        if (e.type === 'sound' && (e.cue === 'click' || soundRef.current)) void playCue(e.cue);
+        if (e.type === 'download') {
+          try {
+            const blob = new Blob([e.text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = e.name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+          } catch {
+            /* 내려받기가 막혀도 화면은 그대로 */
+          }
+        }
         if (e.type === 'bye') {
           const s = sessionRef.current;
           if (s) {
@@ -219,9 +259,26 @@ export default function Terminal1998(props: Props) {
           }
         }
       }
+      const s2 = sessionRef.current;
+      const tm = s2?.tm ?? null;
+      setTuiYear(tm ? tm.year : null);
+      // 글자 격자 화면과 React/CSS 판이 같은 상태를 본다(흐르는 물줄기도 60ms마다 함께 간다).
+      setTmState(tm ? { ...tm } : null);
+      // 모션 줄이기를 켰으면 물줄기는 기다리지 않고 바로 찬 상태로 보인다.
+      if (s2?.tm && reducedMotion.current && s2.tm.flowing) s2.tmKey('FLOW_END');
+      dirty.current = true;
     },
     [setSpeed, snapshot, whenDrained],
   );
+
+  /** 타임머신 입력 줄에 남은 글자를 비운다(누르지 않고 모달을 닫을 때). */
+  const clearTmInput = useCallback(() => {
+    const s = sessionRef.current;
+    if (!s) return;
+    let guard = 0;
+    while (s.input && guard++ < 400) s.backspace();
+    dirty.current = true;
+  }, []);
 
   const submit = useCallback(() => {
     const s = sessionRef.current;
@@ -230,6 +287,45 @@ export default function Terminal1998(props: Props) {
     dirty.current = true;
     void finish(r);
   }, [finish]);
+
+  /** 타임머신 명령 한 번(키·클릭·단축키 버튼 모두 이 길로 온다). */
+  const tmRun = useCallback(
+    (cmd: string) => {
+      const s = sessionRef.current;
+      if (!s) return;
+      const r = s.tmCommand(cmd);
+      dirty.current = true;
+      void finish(r);
+    },
+    [finish],
+  );
+  const tmRunRef = useRef(tmRun);
+  tmRunRef.current = tmRun;
+
+  /** 화면(React/CSS 판)에서 온 클릭·입력. 명령을 보낸 뒤 초점을 단말기 입력으로 돌려준다(키보드가 계속 듣게). */
+  const tmUi = useCallback(
+    (cmd: string) => {
+      tmRun(cmd);
+      inputRef.current?.focus({ preventScroll: true });
+    },
+    [tmRun],
+  );
+
+  /** 캔버스 클릭 → 그 칸의 클릭 영역(연도 칩·가지·단축키)을 실행한다. */
+  const onGridClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      const s = sessionRef.current;
+      const cv = canvasRef.current;
+      if (!s?.tm || !cv) return;
+      const rect = cv.getBoundingClientRect();
+      const m = metrics.current;
+      const col = Math.floor((e.clientX - rect.left) / m.cellW);
+      const row = Math.floor((e.clientY - rect.top) / m.cellH);
+      const hit = s.tmHot.find((h) => h.row === row && col >= h.start && col < h.end);
+      if (hit) tmRun(hit.cmd);
+    },
+    [tmRun],
+  );
 
   const runChip = useCallback(
     (cmd: string) => {
@@ -345,17 +441,30 @@ export default function Terminal1998(props: Props) {
     const onResize = () => layout();
     window.addEventListener('resize', onResize);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reducedMotion.current = reduce;
     const blink = reduce
       ? 0
       : window.setInterval(() => {
           blinkOn.current = !blinkOn.current;
           dirty.current = true;
         }, 530);
-    const clock = window.setInterval(() => setOnline((x) => x + 1), 1000);
+    // 1초마다 접속 시간을, 타임머신이 떠 있으면 그 시계도 새로 그린다.
+    const clock = window.setInterval(() => {
+      setOnline((x) => x + 1);
+      if (sessionRef.current?.tm) dirty.current = true;
+    }, 1000);
+    // 물줄기·도트 프린터는 60ms마다 한 칸씩 나간다.
+    const tmTick = window.setInterval(() => {
+      const s = sessionRef.current;
+      if (!s?.tm) return;
+      if (s.tm.flowing) tmRunRef.current('TUI KEY FLOW_TICK');
+      else if (s.tm.modal?.kind === 'print' && s.tm.modal.printing) tmRunRef.current('TUI KEY PRINT_TICK');
+    }, 60);
     return () => {
       window.removeEventListener('resize', onResize);
       if (blink) window.clearInterval(blink);
       window.clearInterval(clock);
+      window.clearInterval(tmTick);
     };
   }, [layout]);
 
@@ -382,6 +491,41 @@ export default function Terminal1998(props: Props) {
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     const s = sessionRef.current;
     if (!s || e.key === 'F2') return;
+    // --- 1998 타임머신 TUI: 단축키가 먼저다. 글자는 [:] 명령줄·F3 검색에서만 받는다.
+    if (s.tm) {
+      if (s.tm.typing) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          while (s.input) s.backspace();
+          tmRun('TUI KEY ESC');
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submit();
+          return;
+        }
+        return; // 나머지 글자는 입력 줄이 받는다
+      }
+      const named: Record<string, string> = {
+        ArrowLeft: 'LEFT',
+        ArrowRight: 'RIGHT',
+        ArrowUp: 'UP',
+        ArrowDown: 'DOWN',
+        Enter: 'ENTER',
+        Escape: 'ESC',
+        F1: 'F1',
+        F3: 'F3',
+        PageUp: 'PGUP',
+        PageDown: 'PGDN',
+        ' ': 'SPACE',
+      };
+      const single: Record<string, string> = { p: 'P', s: 'S', n: 'N', g: 'GAP', ':': ':', '/': ':' };
+      const key = named[e.key] ?? single[e.key.toLowerCase()];
+      e.preventDefault();
+      if (key) tmRun(`TUI KEY ${key}`);
+      return;
+    }
     // 접속 장면·출력 중: 아무 키 = 남은 글자 바로 쓰기
     if (bootingRef.current || s.busy) {
       skip();
@@ -464,6 +608,8 @@ export default function Terminal1998(props: Props) {
           <div
             ref={boxRef}
             className="grid-host"
+            aria-hidden={tmState ? true : undefined}
+            onClick={onGridClick}
             onWheel={(e) => {
               sessionRef.current?.grid.scrollView(e.deltaY < 0 ? 3 : -3);
               dirty.current = true;
@@ -471,6 +617,22 @@ export default function Terminal1998(props: Props) {
           >
             <canvas ref={canvasRef} className="grid-canvas" role="img" aria-label={ko ? '80×25 문자 단말기 화면' : '80×25 character terminal screen'} />
           </div>
+          {tmState ? (
+            <TimemachineView
+              state={tmState}
+              lang={lang}
+              repo={sessionRef.current?.repo}
+              clock={clockFor(tmState, {
+                lang,
+                repo: sessionRef.current?.repo ?? PublicRepo,
+                today: todayKst(new Date()),
+                now: () => new Date(),
+              })}
+              today={todayKst(new Date())}
+              onCommand={tmUi}
+              onClearInput={clearTmInput}
+            />
+          ) : null}
           <textarea
             ref={inputRef}
             className="grid-input"
@@ -490,7 +652,10 @@ export default function Terminal1998(props: Props) {
           <div className="sr-only" aria-live="polite">
             {live}
           </div>
+          <pre ref={mirrorRef} className="sr-only" data-testid="screen-text" aria-hidden="true" />
           {crt && <div className="scanlines" aria-hidden />}
+          {tui && <div className="tui-crt" aria-hidden />}
+          {tui && flashKey > 0 && <div className="tui-afterglow" key={flashKey} aria-hidden />}
           {crt && <div className="vignette" aria-hidden />}
         </div>
         <div className="bezel-label">
@@ -500,8 +665,20 @@ export default function Terminal1998(props: Props) {
       </div>
 
       <div className="term-status">
-        <span className="st-cell inv">GO MAIN</span>
-        <span className="st-cell">{fast ? 'FAST' : '2400 BPS'}</span>
+        {tui ? <span className="st-cell inv">TUI {tuiYear ?? ''}</span> : <span className="st-cell inv">GO MAIN</span>}
+        {tui ? (
+          <button
+            type="button"
+            className={`st-cell st-btn ${tuiSound ? 'inv' : ''}`}
+            aria-pressed={tuiSound}
+            title={ko ? '레트로 사운드 켜기/끄기 (S)' : 'Retro sound on/off (S)'}
+            onClick={() => tmRun('TUI KEY S')}
+          >
+            {tuiSound ? 'SND ON' : 'SND OFF'}
+          </button>
+        ) : (
+          <span className="st-cell">{fast ? 'FAST' : '2400 BPS'}</span>
+        )}
         <span className="st-cell">GUEST</span>
         <span className="st-cell">
           {ko ? '접속' : 'ONLINE'} {hh}:{mm}:{ss}

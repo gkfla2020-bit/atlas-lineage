@@ -68,8 +68,11 @@ claim. A cross-check note is our own sentence in English, never a quote of the r
   `data/verification/`, never the excerpt text.
 - Excerpts longer than 125 characters were matched by a tool's judgment, not by a literal
   comparison. A person opens the original again before such a source is used in the demo.
-- `npm run verify:sources` does the check mechanically and writes
-  `data/verification/sources.json`; `npm test` fails if a cited URL has no passing record.
+- `npm run verify:sources` does the check mechanically and offline, from saved article copies,
+  and writes `data/verification/sources.json`. `npm test` itself does not fetch anything.
+- A team check of 2026-11-24 opened every cited URL once (83 Daewoo, 40 SEC, all passed); its
+  record is kept as `data/verification/team-check-2026-11-24.json` (titles, dates and hashes
+  only, no article text). The merge of 2026-11-27 kept the offline script.
 - Search results go stale. Two en.sedaily.com URLs returned by a search engine on
   2026-11-20 answered HTTP 404. Never cite a URL that has not been fetched.
 - The same English article can live under several section paths (`/politics/`, `/news/`,

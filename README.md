@@ -49,6 +49,14 @@ merged** (see [docs/HANDOFF.md](docs/HANDOFF.md) and [docs/DEVLOG.md](docs/DEVLO
 - **Korea vs US.** Ten US companies (five that thrived, five that went through Chapter 11) traced
   from SEC EDGAR primary filings: 44 events and 85 sources; all 85 quotes were found in the
   filing text. US WHOIS adds headcount and revenue as filed and the major acquisitions and sales.
+- **1998 time machine TUI.** `TUI 1998` (or the chip) opens a second 1998 screen: a six-step year
+  bar (`←`/`→`, clickable) from 1998 to 2026 with the year-linked clock and a survival counter, the
+  year's split structure with a `░▒▓█` water channel on the left, and a three-layer story on the
+  right (`[1]` what happened, `[2]` money, stakes and actors, `[3]` 2026 fallout and GAP reasons).
+  `[GAP]` rows open an audit modal with the reason and the collected source IDs. `P` prints the
+  archive report on a dot printer and saves it as `.txt`; `S` turns retro Web Audio cues on
+  (off by default); the CRT texture is 3.5 % scanlines with a 0.08 s afterglow on year changes.
+  1998–2000 use the period names, 2023–2026 the names in use today.
 - **2026 view.** `TO 2026` turns the terminal's glyphs into the nodes of a dark knowledge graph
   (zoom, pan, lineage-path highlight, evidence inspector, year slider) in about three seconds.
 - **Real dial-in.** The same session runs over SSH and telnet: `npm run bbs`, then
@@ -86,11 +94,12 @@ lib/terminal/        80×25 grid, ANSI, parser, commands, session, VT output for
 lib/mock/            Mockup-only logic: per-year lineage state, prepared archivist answers
 lib/lineage, lib/text, lib/sources, lib/types.ts   Shared helpers and data types
 server/bbs/          SSH and telnet servers on the same terminal session
-data/groups/         daewoo.json: 56 sources, 18 companies, 66 events, 21 gaps
+data/groups/         daewoo.json: 83 sources, 18 companies, 87 events, 21 gaps
 data/global/         us-corpus.json: 10 US companies from SEC EDGAR
 data/schema/         event-types.json: event type → 9 axes in 6 display groups (draft, not used on screen)
 data/notes/          daewoo-source-ledger.md: every article ID, corrections, open items
 data/verification/   atlas-groups.json: ATLAS group IDs read from en.sedaily.com (read-only)
+                     team-check-2026-11-24.json: the team's one-time URL check (titles, dates, hashes)
 scripts/, tools/     Validator, guards, MCP server, SEC collector
 docs/                DEVLOG.md, HANDOFF.md, KIRO_USAGE.md, DEMO.md, mockup/
 .kiro/               Kiro specs (01 to 05), steering, hooks, MCP settings. Must stay committed.

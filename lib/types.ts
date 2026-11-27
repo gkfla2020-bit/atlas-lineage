@@ -41,7 +41,7 @@ export interface SourceRecord {
   via?: 'naver-news';
   /** Step 1 (scripts/migrate-sources.ts): when the page was fetched and on what record. */
   retrieved_at?: string;
-  retrieved_basis?: 'source-ledger';
+  retrieved_basis?: 'source-ledger' | 'open-check';
   /** First verbatim excerpt cited from this source (<= 200 chars) and sha256(NFC(quote)). */
   quote?: string | null;
   quote_hash?: string | null;
@@ -103,7 +103,15 @@ export type TransitionType =
   | 'split'
   | 'separated'
   | 'default'
-  | 'liquidation';
+  | 'liquidation'
+  /** 법원 회생절차 개시·신청 */
+  | 'rehabilitation'
+  /** 파산 선고 */
+  | 'bankruptcy'
+  /** 상장폐지 */
+  | 'delisted'
+  /** 사업부·자산을 다른 회사로 넘김 */
+  | 'divested';
 
 /** Transition types that change who owns or controls the company. */
 export const OWNERSHIP_TRANSITIONS: ReadonlySet<TransitionType> = new Set<TransitionType>([

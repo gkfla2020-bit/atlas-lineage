@@ -16,7 +16,7 @@ describe('data validation', () => {
   it('committed public data passes and every event has sources + verified', () => {
     const r = validatePublic(group);
     expect(r.issues).toEqual([]);
-    expect(r.stats.events).toBe(66);
+    expect(r.stats.events).toBe(87);
     expect(group.events.every((e: { sources: unknown[]; verified: unknown }) => e.sources.length > 0 && typeof e.verified === 'boolean')).toBe(true);
   });
 
@@ -41,9 +41,10 @@ describe('data validation', () => {
     expect(r).toEqual(expect.arrayContaining(['no-sources', 'quote-hash-mismatch', 'quote-over-200', 'broken-doc-ref', 'string-too-long', 'missing-verified']));
   });
   it('the DSME workout exit is year-only until a primary print source is secured (review item b)', () => {
-    const e = group.events.find((x: { id: string }) => x.id === 'evt-2001-08-23-dsme-exit');
+    // 2026-11-27 병합: 팀 검수 판은 서울경제 13491045(「2001년 워크아웃 졸업」)를 근거로 같은 사건을 evt-2001-dsme-exit로 둔다.
+    const e = group.events.find((x: { id: string }) => x.id === 'evt-2001-dsme-exit');
     expect(e.date).toBe('2001');
-    expect(e.dateNote).toContain('Year only');
+    expect(e.dateNote).toContain('연 단위');
     expect(JSON.stringify(e.summary)).not.toMatch(/23 August|8월 23일/);
     const t = group.affiliates.flatMap((a: { transitions: { eventId: string; date: string }[] }) => a.transitions).find((x: { eventId: string }) => x.eventId === e.id);
     expect(t.date).toBe('2001');

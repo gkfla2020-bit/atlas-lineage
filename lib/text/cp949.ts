@@ -5,11 +5,28 @@
  * - CP949 2바이트 코드로 표현되는 글자(한글 완성형, 한자, 전각 기호, 괘선 등): 전각 2칸
  * - 그 밖의 글자(조합형 자모, 이모지, CP949에 없는 라틴 문자 등): 표현 불가(-1).
  *   화면에 넣기 전에 `sanitizeForGrid`가 `?`(1칸)로 바꾼다. 조합형은 받지 않는다.
+ * - 예외: 화면 전용 음영 글자 `░▒▓█`(0x2591–0x2593, 0x2588)는 KS X 1001에 `▒`만 있어
+ *   CP949로는 세 글자를 인코딩할 수 없다. 1990년대 BBS 화면의 물줄기·막대에 쓰던 글자라
+ *   화면(캔버스)에서는 전각 2칸으로 그린다(`SCREEN_ONLY_WIDE`). SSH/telnet으로 바이트를
+ *   내보내는 경로는 이 세 글자를 `▒`로 바꿔야 한다(`toCp949Wire`).
  *
  * 판정표는 시작할 때 한 번 만든다(buildTable 참고).
  */
 
 let table: Set<number> | null = null;
+
+/** 화면에만 그리는 음영 글자(CP949 인코딩 불가). 폭은 전각 2칸으로 둔다. */
+const SCREEN_ONLY_WIDE = new Set([
+  0x2591, // ░ light shade
+  0x2592, // ▒ medium shade (KS X 1001에도 있다)
+  0x2593, // ▓ dark shade
+  0x2588, // █ full block
+]);
+
+/** SSH/telnet 바이트 경로용: CP949로 인코딩할 수 없는 음영 글자를 `▒`로 바꾼다. */
+export function toCp949Wire(text: string): string {
+  return text.replace(/[\u2591\u2593\u2588]/g, '\u2592');
+}
 
 /**
  * CP949 = KS X 1001(완성형, 0xA1A1–0xFEFE) + 확장 완성형(UHC) 한글 8,822자.
@@ -53,6 +70,7 @@ export function cp949Width(ch: string): -1 | 0 | 1 | 2 {
   if (cp === undefined) return 0;
   if (cp < 0x20 || cp === 0x7f) return 0;
   if (cp < 0x7f) return 1;
+  if (SCREEN_ONLY_WIDE.has(cp)) return 2;
   return cp949Set().has(cp) ? 2 : -1;
 }
 

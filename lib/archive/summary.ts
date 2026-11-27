@@ -29,6 +29,10 @@ export const TRANSITION_LAYER: Record<TransitionType, Layer> = {
   separated: 'entity',
   default: 'entity',
   liquidation: 'entity',
+  rehabilitation: 'entity',
+  bankruptcy: 'entity',
+  delisted: 'entity',
+  divested: 'business',
 };
 
 const BUSINESS_RESEARCH_TYPES = new Set(['split', 'trademark', 'asset_sale', 'business_transfer', 'spin_off']);

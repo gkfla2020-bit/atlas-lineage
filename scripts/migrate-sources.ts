@@ -19,7 +19,8 @@ export function migrate(g: RawLineageGroup): RawLineageGroup {
     const s = byId.get(c.source);
     if (!s) throw new Error(`unknown source ${c.source}`);
     const quote = c.excerpt ? c.excerpt.normalize('NFC') : null;
-    return { doc_id: s.id, url: s.url, retrieved_at: LEDGER_RETRIEVED_AT, quote, quote_hash: quote ? quoteHash(quote) : null };
+    // 수집 시점은 출처 레코드가 들고 있는 값을 따른다(2026-11-20 대장 · 2026-11-24 재수집).
+    return { doc_id: s.id, url: s.url, retrieved_at: s.retrieved_at ?? LEDGER_RETRIEVED_AT, quote, quote_hash: quote ? quoteHash(quote) : null };
   };
   const firstQuote = new Map<string, string>();
   const note = (c: Citation) => {
@@ -27,7 +28,14 @@ export function migrate(g: RawLineageGroup): RawLineageGroup {
   };
   const events = g.events.map((e) => {
     [e.sourceArticle, ...e.additionalSources].forEach(note);
-    const sources = [e.sourceArticle, ...e.additionalSources].map(ref);
+    // 한 사건이 같은 문서를 여러 번 인용해도 sources 참조는 문서당 1건으로 모은다.
+    const sources: ReturnType<typeof ref>[] = [];
+    const seen = new Set<string>();
+    for (const c of [e.sourceArticle, ...e.additionalSources]) {
+      if (seen.has(c.source)) continue;
+      seen.add(c.source);
+      sources.push(ref(c));
+    }
     // 인계 세션에서 모든 출처를 받아 확인했다(출처 대장). 열람 확인 = true.
     return { ...e, sources, verified: sources.length > 0 };
   });
@@ -39,13 +47,13 @@ export function migrate(g: RawLineageGroup): RawLineageGroup {
   g.founder?.evidence.forEach(note);
   g.chairman?.evidence.forEach(note);
   const sources = g.sources.map((s) => {
-    const quote = firstQuote.get(s.id) ?? null;
+    const quote = s.quote ?? firstQuote.get(s.id) ?? null;
     return {
       ...s,
-      retrieved_at: LEDGER_RETRIEVED_AT,
-      retrieved_basis: 'source-ledger' as const,
+      retrieved_at: s.retrieved_at ?? LEDGER_RETRIEVED_AT,
+      retrieved_basis: s.retrieved_basis ?? ('source-ledger' as const),
       quote,
-      quote_hash: quote ? quoteHash(quote) : null,
+      quote_hash: quote ? (s.quote_hash ?? quoteHash(quote)) : null,
     };
   });
   return { ...g, sources, events };
