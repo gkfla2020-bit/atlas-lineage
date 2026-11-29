@@ -12,12 +12,24 @@ import { BbsConnection, type ConnectionOptions } from './connection';
 
 const { Server, utils } = ssh2;
 
+/**
+ * ssh2가 만든 ed25519 키 중 약 0.5%(3000개 중 16개 측정)는 같은 라이브러리가 다시 읽지 못한다
+ * ("Malformed OpenSSH private key"). 읽히는 키가 나올 때까지 다시 만든다.
+ */
+export function generateReadableKey(): string {
+  for (let i = 0; i < 50; i++) {
+    const k = utils.generateKeyPairSync('ed25519');
+    if (!(utils.parseKey(k.private) instanceof Error)) return k.private;
+  }
+  throw new Error('could not generate a readable SSH host key');
+}
+
 export function hostKey(dir: string): Buffer {
   const file = join(dir, 'host_ed25519');
-  if (!existsSync(file)) {
+  // 이전 실행이 남긴 읽을 수 없는 키도 새로 만든다.
+  if (!existsSync(file) || utils.parseKey(readFileSync(file)) instanceof Error) {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
-    const k = utils.generateKeyPairSync('ed25519');
-    writeFileSync(file, k.private, { mode: 0o600 });
+    writeFileSync(file, generateReadableKey(), { mode: 0o600 });
     chmodSync(file, 0o600);
   }
   return readFileSync(file);
