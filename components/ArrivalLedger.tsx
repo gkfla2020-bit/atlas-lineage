@@ -98,36 +98,49 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
               {ko ? <>정정: 대우는 1999년에 사망한 것으로 보도됐다. {total}개 조각 중 <em>{counts.live}개는 살아 있다.</em></> : <>Correction: Daewoo was reported dead in 1999. Of its {total} pieces, <em>{counts.live} are alive.</em></>}
             </h1>
             <p className="ar-dek">{ko ? '조각마다 당시 기사가 붙습니다. 기록이 없는 곳은 지어내지 않고 비워 둡니다.' : 'Each piece cites the article of the time. Where the archive has no record, we leave it blank.'}</p>
-            <div className="ar-notices">
+            <div className="ar-chart" key={filter ?? 'all'}>
+              <div className="ar-root" aria-hidden><i /><span className="num">{ko ? '대우그룹 1998' : 'Daewoo Group 1998'}</span></div>
+              <div className="ar-axisrow" aria-hidden>
+                <span />
+                <span className="ar-axis num"><i style={{ left: 0 }}>1998</i><i style={{ left: `${pos(2010)}%` }}>2010</i><i style={{ right: 0 }}>2026</i></span>
+                <span />
+              </div>
               {STATES.filter((st) => !filter || filter === st).map((st) => (
                 <section key={st} className={`ar-group s-${st}`}>
-                  <h2><span>{ko ? HEAD[st].ko : HEAD[st].en}</span><span className="ar-ax num">1998 — 2026</span></h2>
+                  <h2><span>{ko ? HEAD[st].ko : HEAD[st].en}</span><span className="num">{counts[st]}</span></h2>
                   {branches.filter((b) => b.state === st).map((b, i) => {
                     const end = st === 'live' ? 100 : st === 'gap' ? 0 : pos(Number((b.asOf ?? '2005').slice(0, 4)));
+                    const result =
+                      st === 'live' ? <><span className="ar-arrow">→</span> <strong>{b.to}</strong></>
+                      : st === 'last' ? <><strong>{b.to}</strong> <em>{b.asOf?.slice(0, 4)}</em></>
+                      : st === 'ended' ? <em>{ko ? `${b.asOf?.slice(0, 4)} 청산` : `liquidated ${b.asOf?.slice(0, 4)}`}</em>
+                      : <em>{ko ? '행방 불명' : 'unknown'}</em>;
                     return (
                       <Fragment key={b.key}>
-                        <article className={`ar-notice ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${300 + i * 70}ms` }}>
+                        <article className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${300 + i * 45}ms` }}>
                           <button onClick={() => setSelected(selected === b.key ? null : b.key)} aria-expanded={selected === b.key}>
                             <span className="ar-name">{b.from}</span>
-                            <span className="ar-life num">{st === 'ended' && b.asOf ? `1998–${b.asOf.slice(0, 4)}` : '1998–'}</span>
-                            <span className="ar-text">{notice(b)}</span>
-                            <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${450 + i * 70}ms` }}>
+                            <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${450 + i * 45}ms` }}>
                               <i className="ar-rest" style={{ left: `${end}%` }} />
                               {end > 0 && <i className="ar-solid" style={{ width: `${end}%` }} />}
                               {[...b.years].map(Number).filter((y) => y >= Y0 && y <= Y1).map((y) => <i key={y} className="ar-t" style={{ left: `${pos(y)}%` }} />)}
                               <i className={`ar-mark s-${st}`} style={{ left: `${end}%` }}>{st === 'ended' ? '✕' : st === 'gap' ? '?' : ''}</i>
                             </span>
+                            <span className="ar-result">{result}</span>
                           </button>
                           {selected === b.key && insp && (
-                            <ol className="ar-story">
-                              {[...insp.events].sort((x, y) => x.date.localeCompare(y.date)).map((e) => (
-                                <li key={e.id}>
-                                  <span className="num">{e.date.slice(0, 7)}</span> {L(e.title, lang)}
-                                  {!e.verified && <em> · {ko ? '미확인' : 'unverified'}</em>}
-                                  {e.publicEventId && <button className="ar-art" onClick={() => onFilm(e.publicEventId!)}>{ko ? '원문' : 'article'} ▸</button>}
-                                </li>
-                              ))}
-                            </ol>
+                            <div className="ar-detail">
+                              <p className="ar-text">{notice(b)}</p>
+                              <ol className="ar-story">
+                                {[...insp.events].sort((x, y) => x.date.localeCompare(y.date)).map((e) => (
+                                  <li key={e.id}>
+                                    <span className="num">{e.date.slice(0, 7)}</span> {L(e.title, lang)}
+                                    {!e.verified && <em> · {ko ? '미확인' : 'unverified'}</em>}
+                                    {e.publicEventId && <button className="ar-art" onClick={() => onFilm(e.publicEventId!)}>{ko ? '원문' : 'article'} ▸</button>}
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
                           )}
                         </article>
                       </Fragment>

@@ -78,3 +78,57 @@
   .ar-big b { font-size: 200px; }
   .ar-notices { column-count: 1; }
 }
+
+/* v1.1: one screen. A single aligned chart: name | lifespan bar (shared 1998 to 2026 axis) | today's name */
+.ar-chart { display: block; }
+.ar-axisrow, .ar-row > button { display: grid; grid-template-columns: 215px minmax(0, 1fr) 230px; gap: 0 16px; align-items: center; }
+.ar-axis { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .08em; color: var(--mute2); padding-bottom: 3px; }
+.ar-axis i { font-style: normal; }
+.ar-group { margin: 0 0 6px; }
+.ar-group h2 { margin: 0; padding: 4px 0 2px; border-bottom: 1px solid var(--ink); font-size: 10.5px; }
+.ar-group.s-live h2 { border-color: var(--sig); }
+.ar-row { border-bottom: 1px solid var(--rule2); animation: ar-fade .6s both; }
+.ar-row > button { width: 100%; background: transparent; border: 0; padding: 4px 0; text-align: left; color: inherit; min-height: 27px; }
+.ar-row > button:hover { background: var(--hover); }
+.ar-row .ar-name { font-weight: 700; font-size: 13px; font-variant: small-caps; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-row .ar-bar { margin: 0; }
+.ar-result { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-result strong { font-weight: 700; }
+.s-live .ar-result strong { color: var(--sig); } .ar-arrow { color: var(--sig); }
+.ar-result em { font-style: italic; color: var(--mute); font-size: 12.5px; }
+.ar-row.open { background: var(--hover); }
+.ar-detail { padding: 2px 4px 10px 4px; grid-column: 1 / -1; animation: ar-up .3s both; }
+.ar-detail .ar-text { margin: 4px 0 6px; font-size: 13.5px; line-height: 1.4; }
+.ar-main h1 { font-size: clamp(24px, 2.2vw, 32px); margin-bottom: 4px; }
+.ar-dek { margin-bottom: 10px; font-size: 14px; }
+.arrival-in { padding-top: 12px; padding-bottom: 20px; }
+.ar-big b { font-size: clamp(200px, 26vh, 300px); }
+.ar-poster { gap: 14px; }
+@media (max-height: 820px) { .ar-big b { font-size: 190px; } .ar-small b { font-size: 48px; } .ar-howto, .ar-stamp { display: none; } }
+@media (max-width: 900px) { .ar-axisrow, .ar-row > button { grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr); gap: 0 8px; } }
+
+/* The core motif: one stem grows from the 1998 root and forks into the four states, then into the 18 pieces. */
+@keyframes ar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ar-branch { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ar-chart { position: relative; padding-left: 64px; }
+.ar-root { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .08em; color: var(--mute2); }
+.ar-root i { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); margin-left: 15px; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink); }
+.ar-root span { display: none; }
+.ar-axisrow { margin-top: 0; }
+.ar-group { position: relative; margin: 0; padding-bottom: 8px; }
+.ar-group::before { content: ''; position: absolute; left: -44px; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: .55; transform-origin: top; animation: ar-grow .7s cubic-bezier(.2,.7,.2,1) both; }
+.ar-group.s-live::before { background: var(--sig); opacity: 1; width: 3px; left: -44.5px; }
+.ar-group h2::before { content: ''; position: absolute; left: -44px; top: 11px; width: 44px; height: 2px; background: var(--ink); opacity: .55; transform-origin: left; animation: ar-branch .5s .3s cubic-bezier(.2,.7,.2,1) both; }
+.ar-group.s-live h2::before { background: var(--sig); opacity: 1; }
+.ar-group h2 { position: relative; }
+.ar-row { position: relative; }
+.ar-row::before { content: ''; position: absolute; left: -44px; top: 14px; width: 44px; height: 1.5px; background: var(--ink); opacity: .45; transform-origin: left; animation: ar-branch .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: inherit; }
+.ar-group.s-live .ar-row::before { background: var(--sig); opacity: .9; }
+.ar-group.s-gap .ar-row::before { background: repeating-linear-gradient(90deg, var(--mute2) 0 3px, transparent 3px 6px); height: 1.5px; opacity: .8; }
+.ar-row.open::before { height: 3px; opacity: 1; }
+@media (max-width: 900px) { .ar-chart { padding-left: 28px; } .ar-group::before, .ar-group h2::before, .ar-row::before { left: -20px; width: 20px; } .ar-group::before { width: 2px; } }
+.ar-row .ar-bar { grid-column: auto; margin: 0; }
+.ar-row .ar-name, .ar-row .ar-result { grid-column: auto; }
+.ar-axis { position: relative; display: block; height: 12px; }
+.ar-axis i { position: absolute; top: 0; transform: translateX(0); }
+.ar-axisrow, .ar-row > button { grid-template-columns: 250px minmax(0, 1fr) 230px; }
