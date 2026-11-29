@@ -69,10 +69,23 @@ function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null
       const tidy = () => {
         const el = document.querySelector('.dash-graph .react-flow') as HTMLElement | null;
         if (!el) return;
-        const vp = rf.getViewport();
+        let vp = rf.getViewport();
         const b = rf.getNodesBounds(rf.getNodes());
-        const top = b.y * vp.zoom + vp.y;
-        if (top > 130 && b.height * vp.zoom + 140 < el.clientHeight) rf.setViewport({ x: vp.x, y: vp.y - (top - 90), zoom: vp.zoom }, { duration: 250 });
+        const W = el.clientWidth, H = el.clientHeight;
+        // 가로: 왼쪽 회사 이름 열과 오른쪽 2026 이름이 잘리지 않게 한다. 내용이 화면보다 넓으면 알맞게 축소한다.
+        let zoom = vp.zoom;
+        if (b.width * zoom > W - 48) zoom = Math.max(0.3, (W - 48) / b.width);
+        let x = vp.x;
+        const left = b.x * zoom + (zoom === vp.zoom ? vp.x : 0);
+        if (zoom !== vp.zoom) x = 24 - b.x * zoom;
+        else if (left < 24 || left + b.width * zoom > W - 24) x = Math.min(24 - b.x * zoom, Math.max(vp.x, W - 24 - (b.x + b.width) * zoom));
+        // 세로: 내용이 위에서 떠 있으면(선택 계열사가 위쪽 줄일 때) 맨 위 줄이 위쪽에 붙게 한다.
+        let y = vp.y;
+        if (zoom !== vp.zoom) y = vp.y + (b.y * vp.zoom + vp.y) * 0; // 아래에서 다시 계산
+        const topAt = (yy: number) => b.y * zoom + yy;
+        if (zoom !== vp.zoom) y = 90 - b.y * zoom;
+        else if (topAt(y) > 130 && b.height * zoom + 140 < H) y = y - (topAt(y) - 90);
+        if (x !== vp.x || y !== vp.y || zoom !== vp.zoom) rf.setViewport({ x, y, zoom }, { duration: 250 });
       };
       const after = () => window.setTimeout(tidy, 60);
       if (focus && focus.length) void rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.12, duration: 450, minZoom: 0.45, maxZoom: 1.15 }).then(after);
