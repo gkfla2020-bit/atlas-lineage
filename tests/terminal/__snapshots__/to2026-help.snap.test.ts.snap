@@ -16,7 +16,7 @@ exports[`HELP > English 1`] = `
   TRACE daewoo        group tree
   EVENT <year>        turning points in a year
   READ <no>           open an article on microfilm
-  ASK <question>      archivist demo (prepared answers)
+  ASK <question>      ask the archive (records only, cited)
   GAPS                what is not verified yet
   LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
 
@@ -41,7 +41,7 @@ exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
   TRACE daewoo        그룹 전체 계보 나무
   EVENT <year>        그 해의 분기점
   READ <no>           기사를 마이크로필름으로
-  ASK <question>      아키비스트 시연 (준비된 답)
+  ASK <question>      아카이브에 묻기 (기록만, 출처 표시)
   GAPS                아직 확인하지 못한 항목
   LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
 

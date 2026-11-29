@@ -682,7 +682,7 @@ export function help(lang: Lang, cols: number): string[] {
     ['TRACE daewoo', 'group tree', '그룹 전체 계보 나무'],
     ['EVENT <year>', 'turning points in a year', '그 해의 분기점'],
     ['READ <no>', 'open an article on microfilm', '기사를 마이크로필름으로'],
-    ['ASK <question>', 'archivist demo (prepared answers)', '아키비스트 시연 (준비된 답)'],
+    ['ASK <question>', 'ask the archive (records only, cited)', '아카이브에 묻기 (기록만, 출처 표시)'],
     ['GAPS', 'what is not verified yet', '아직 확인하지 못한 항목'],
     ['LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE', '', ''],
   ];

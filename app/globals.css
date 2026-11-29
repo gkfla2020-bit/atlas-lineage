@@ -859,6 +859,11 @@ a { color: inherit; }
 .kpi-card.s-gap b { color: #9aa0aa; }
 .kpi-card .kpi-k { letter-spacing: .6px; }
 
+/* ask-the-archive: notes under answers and refusals */
+.a-note { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #475569; }
+.a-bubble.none .a-note { color: #9a3412; font-weight: 400; }
+.qchips button.gap { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
+
 /* dashboard v3: 2026 outcome nodes use the signal-state colours */
 .ln-outcome.st-live { border-color: rgba(62,232,255,.8); background: linear-gradient(90deg, rgba(62,232,255,.2), #0c1528); }
 .ln-outcome.st-live .ln-label { color: #eafcff; }
