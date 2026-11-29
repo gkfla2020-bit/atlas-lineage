@@ -59,11 +59,13 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
   // First visit in a session (or ?intro=1): a short opening that starts once the terminal-to-2026 morph has finished.
   // The stem grows in the dark, forks into the 18 pieces, then the numeral and headline arrive. Click to skip.
   const [phase, setPhase] = useState<'wait' | 'intro' | 'done'>('done');
+  const [played, setPlayed] = useState(false); // the opening has started; its class stays so nothing restarts when it ends
+  const [skipped, setSkipped] = useState(false);
   useEffect(() => {
     const force = new URLSearchParams(window.location.search).get('intro') === '1';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let seen = false;
-    try { seen = window.sessionStorage.getItem('atlas.arrival.seen') === '1'; window.sessionStorage.setItem('atlas.arrival.seen', '1'); } catch { /* ignore */ }
+    try { seen = window.sessionStorage.getItem('atlas.arrival.seen') === '1'; } catch { /* ignore */ }
     if ((!force && seen) || reduce) return;
     setPhase('wait');
     let n = 0;
@@ -72,13 +74,15 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
       n++;
       if (!document.querySelector('.morph') || n > 80) {
         window.clearInterval(poll);
+        try { window.sessionStorage.setItem('atlas.arrival.seen', '1'); } catch { /* ignore */ }
         setPhase('intro');
+        setPlayed(true);
         end = window.setTimeout(() => setPhase('done'), 5200);
       }
     }, 80);
     return () => { window.clearInterval(poll); window.clearTimeout(end); };
   }, []);
-  const intro = phase !== 'done';
+  const intro = played || phase === 'wait';
   const alive = useCount(counts.live, intro ? 1600 : 900, intro ? 1500 : 0, phase !== 'wait');
   const base = intro ? 900 : 300;
   const step = intro ? 90 : 45;
@@ -92,8 +96,8 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
   };
 
   return (
-    <div className={`arrival ${phase === 'wait' ? 'wait' : ''} ${phase === 'intro' ? 'intro' : ''}`} onClick={() => phase !== 'done' && setPhase('done')}>
-      {phase === 'intro' && <div className="ar-curtain" aria-hidden />}
+    <div className={`arrival ${phase === 'wait' ? 'wait' : ''} ${played && !skipped ? 'intro' : ''} ${skipped ? 'skip' : ''}`} onClick={() => { if (phase !== 'done') { setSkipped(true); setPhase('done'); } }}>
+      {phase === 'intro' && !skipped && <div className="ar-curtain" aria-hidden />}
       <div className="arrival-in">
         <div className="ar-mast">
           <span>{ko ? '정정 · CORRECTION' : 'CORRECTION'}</span>

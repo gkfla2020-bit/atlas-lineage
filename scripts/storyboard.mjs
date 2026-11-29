@@ -91,19 +91,26 @@ try {
   await page.getByRole('button', { name: 'TO 2026' }).click();
   await page.waitForTimeout(1000);
   await shot('s8a-morph');
-  await page.waitForTimeout(3500);
-  await shot('s8b-dashboard');
-
-  // S8 도착 화면: 상태 막대 → 회사 이야기 → 묻기(답변과 거절)
-  await page.locator('.dh-seg.s-gap').click();
+  // S7 2026 도착: 시네마틱 오프닝(전환이 끝난 뒤) → 정지된 한 화면 → 상태 필터 → 한 줄 열기 → 묻기
+  await page.waitForSelector('.arrival.intro', { timeout: 9000 }).catch(() => {});
   await page.waitForTimeout(900);
+  await shot('s8b1-open-stem');
+  await page.waitForTimeout(1400);
+  await shot('s8b2-open-branches');
+  await page.waitForTimeout(3200);
+  await shot('s8b-arrival');
+  t0 = Date.now();
+  await page.locator('.ar-small button').nth(2).click(); // 행방을 알 수 없는 곳
+  await page.waitForTimeout(1200);
   await shot('s8c-state-gap');
-  await page.locator('.dh-seg.s-live').click();
-  await page.waitForTimeout(700);
-  await page.locator('.es-names button').first().click();
-  await page.waitForTimeout(2200);
+  log.push(`도착 화면 상태 필터(기록 없음 5): 클릭 1회, ${(Date.now() - t0) / 1000}s`);
+  await page.locator('.ar-small button').nth(2).click();
+  await page.waitForTimeout(900);
+  await page.locator('.ar-row > button').nth(3).click(); // 대우조선해양
+  await page.waitForTimeout(1000);
   await shot('s8d-company-story');
-  await page.getByRole('tab', { name: /Ask/ }).click();
+  await page.getByText(/Ask the archive/).first().click();
+  await page.waitForTimeout(1200);
   t0 = Date.now();
   await page.getByRole('button', { name: /Where is Daewoo Shipbuilding now/ }).click();
   await page.waitForFunction(() => /Hanwha/.test(document.querySelector('.insp .answer')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
