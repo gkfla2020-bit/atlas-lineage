@@ -29,7 +29,8 @@
     "import:research": "tsx tools/import-research.ts",
     "migrate:sources": "tsx scripts/migrate-sources.ts",
     "review": "tsx tools/review.ts",
-    "shot": "tsx scripts/shot.ts"
+    "shot": "tsx scripts/shot.ts",
+    "build:static": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",
