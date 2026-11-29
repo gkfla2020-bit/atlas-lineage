@@ -58,3 +58,6 @@ This repository is an independent work. Hosting it on company infrastructure and
 | Update | `YES=1 bash scripts/deploy-aws.sh` again (re-uploads and invalidates `/` and `/index.html`) |
 | Remove | `YES=delete bash scripts/deploy-aws.sh --destroy` |
 | Checked | title, question card, terminal command, 18-row arrival and Ask answer work in a browser; HTTP redirects to HTTPS; security headers present; one expected 404 (`/api/private-archive`) |
+
+## Custom domain (al.sedaily.ai)
+`YES=1 bash scripts/attach-domain.sh` points `al.sedaily.ai` at the distribution. It adds the name and the already issued `*.sedaily.ai` certificate (us-east-1) to this one distribution and creates two alias records (A, AAAA) in the `sedaily.ai` Route 53 zone. It stops without changing anything if the name already has a record that is not this distribution. `--detach` undoes it (the certificate is left alone). Checked before writing the script: the zone `sedaily.ai` is in this AWS account, the wildcard certificate is ISSUED, and `al.sedaily.ai` had no record.
