@@ -831,3 +831,4 @@ a { color: inherit; }
 .cs-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 @media (max-width: 720px) { .cs-q { font-size: 22px; } .cs-step { grid-template-columns: 70px 1fr; } .cs-answer-v { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { .cs-step, .cs-answer { transition: none; } }
+.sg-click-hint { position: absolute; top: 8px; right: 12px; z-index: 1; font-size: 12px; color: #3ee8ff; border: 1px solid #1d6b7a; background: rgba(3,8,10,.85); padding: 2px 8px; pointer-events: none; }

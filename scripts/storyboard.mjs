@@ -54,7 +54,7 @@ try {
   await page.waitForTimeout(1200);
   await shot('s4-lineage');
   log.push(`S4 신호 선 클릭 → 계보: ${(Date.now() - t0) / 1000}s, 클릭 1회`);
-  await typeCmd('READ evt-2023-05-23-hanwha-ocean');
+  await typeCmd('2'); // 계보 결과의 "2.original article" 번호 선택
   await page.waitForTimeout(1200);
   await shot('s4b-microfilm');
   await page.keyboard.press('Escape');

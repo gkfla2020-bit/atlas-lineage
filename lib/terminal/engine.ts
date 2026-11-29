@@ -244,8 +244,11 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         if (!f.match) return out(lines);
         const other = c.kind === 'WHOIS' ? 'LINEAGE' : 'WHOIS';
         const firstDoc = c.kind === 'WHOIS' ? companySummary(f.match, repo).evidenceDocs[0] : undefined;
-        const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), 'GO MAIN'];
-        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), t(lang, 'main menu', '주메뉴')];
+        // 계보에서는 가장 최근 사건의 원문 기사를 마이크로필름 판독기로 바로 열 수 있다(READ).
+        const affId = f.match.affiliate?.id;
+        const latest = c.kind === 'LINEAGE' && affId ? events.filter((e) => e.affiliateIds.includes(affId)).sort((x, y) => y.date.localeCompare(x.date))[0] : undefined;
+        const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), ...(latest ? [`READ ${latest.id}`] : []), 'GO MAIN'];
+        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), ...(latest ? [t(lang, 'original article', '원문 기사')] : []), t(lang, 'main menu', '주메뉴')];
         lines.push(...para(labels.map((l, i) => `${i + 1}.${l}`).join('  '), cols, '  ', A.hi));
         return out(lines, menu);
       }
