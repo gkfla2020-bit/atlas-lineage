@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Lang } from '@/lib/types';
 import SourceCompare from './SourceCompare';
+import SignalStory from './SignalStory';
 
 interface Props {
   lang: Lang;
@@ -19,6 +20,7 @@ interface Props {
 export default function FirstScreenHero({ lang, ready, onTrace }: Props) {
   const ko = lang === 'ko';
   const [compare, setCompare] = useState(false);
+  const [signal, setSignal] = useState(false);
   return (
     <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
       <div className="hero1-copy">
@@ -32,6 +34,9 @@ export default function FirstScreenHero({ lang, ready, onTrace }: Props) {
       </div>
       <div className="hero1-cta">
         <div className="hero1-actions">
+          <button type="button" className="hero1-link" onClick={() => setSignal(true)}>
+            {ko ? '1998 전화 걸기' : 'Dial 1998'}
+          </button>
           <button type="button" className="hero1-link" onClick={() => setCompare(true)}>
             {ko ? '원문 나란히 보기' : 'Compare the sources'}
           </button>
@@ -44,6 +49,7 @@ export default function FirstScreenHero({ lang, ready, onTrace }: Props) {
         </div>
       </div>
       {compare && <SourceCompare lang={lang} onClose={() => setCompare(false)} />}
+      {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} />}
     </div>
   );
 }
