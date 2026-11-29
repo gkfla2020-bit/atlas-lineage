@@ -90,7 +90,7 @@ The same terminal command engine answers through MCP, the browser, SSH and telne
 
 ## Where Claude Code was used instead of Kiro
 Recorded so the write-up does not credit Kiro for work it did not do. The person who made the changes below used Claude Code in a local session:
-- Design iterations and implementation of the question card, the `STORY` and signal screens, the 2026 dashboard (v2 to v6: state counts, graph fit, event strip, arrival screen), and the dashboard polish PRs (see `docs/design/*/` and `docs/worklog/`).
+- Design iterations and implementation of the question card, the `STORY` and signal screens, the prologue, the 2026 arrival (correction-style chart with fan, lifespan bars and playback) and the explorer layer, the terminal menu, the 1998-to-2026 bridge (tab names, link to the terminal, transition), the narrative bible and glossary, and the demo-video pipeline (`tools/video`); see `docs/design/*/` and `docs/worklog/`.
 - "Ask the archive" P1 (`lib/archivist/compose.ts`, `tests/archivist/eval.test.ts`). The Kiro spec for the archivist (`.kiro/specs/03-grounded-ai-archivist`) was **not** used to build it.
 - CI speed-up, branching rules, PR template and worklog setup.
 Spec 04 (terminal to dashboard continuity) is reserved for a Kiro experiment; no result exists yet. Counts of Kiro specs, hooks and steering above come from the files in `.kiro/`.
