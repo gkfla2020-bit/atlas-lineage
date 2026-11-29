@@ -798,3 +798,12 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .sg-ring .sg-wave { animation: none; } }
 .sg-svg.ring .sg-branch, .sg-svg.ring .sg-line.trunk { visibility: hidden; }
+
+/* ---------- flow integration (design: flow v1) ---------- */
+.tool-signal { color: #3ee8ff; border-color: #1d6b7a; }
+.sg-branch.click { cursor: pointer; }
+.sg-branch.click:hover .base, .sg-branch.click:focus-visible .base { stroke-width: 3.2; filter: drop-shadow(0 0 5px rgba(255,255,255,.8)); }
+.sg-branch.click:hover .sg-to, .sg-branch.click:focus-visible .sg-to { fill: #fff; text-decoration: underline; }
+.sg-branch.click:focus-visible { outline: none; }
+.sg-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.sg-hint { margin-right: auto; font-size: 12px; color: #9a927c; }

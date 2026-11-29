@@ -17,6 +17,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "verify": "npm run typecheck && npm test && npm run validate:data && npm run check:i18n && npm run check:gitignore && npm run check:private && npm run build",
+    "verify:fast": "npm run typecheck && npm test",
     "validate:data": "tsx scripts/validate-data.ts",
     "check:i18n": "tsx scripts/check-i18n.ts",
     "check:gitignore": "node scripts/check-gitignore.mjs",

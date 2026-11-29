@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  시안 기획서 틀. 복사해서 docs/design/<주제>/<버전>/plan.html 로 저장한다.
+  이미지는 같은 폴더의 before/, after/ (npm run shot 이 생성)를 상대 경로로 참조한다.
+  해당 없는 섹션은 지운다. 빈 섹션 금지. 문체는 docs/worklog/README.md 를 따른다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 기획서 · flow v1</title>
+<style>
+  :root { --bg:#f5f5f7; --ink:#2b2b2b; --sub:#888; --line:#d9d9de; --blue:#3a5bd9; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: Inter, "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height:1.6; }
+  .bar { height:10px; background:var(--blue); }
+  main { max-width:1080px; margin:0 auto; padding:72px 32px 96px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:14px; letter-spacing:.02em; }
+  h1 { font-size:56px; line-height:1.1; margin:8px 0 12px; color:var(--blue); font-weight:800; letter-spacing:-.02em; }
+  .lead { font-size:20px; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:14px; margin:0 0 56px; }
+  section { display:grid; grid-template-columns:200px 1fr; gap:32px; padding:36px 0; border-top:1px solid var(--line); }
+  section > h2 { margin:0; font-size:30px; line-height:1.1; font-weight:800; }
+  section > h2 small { display:block; color:var(--blue); font-weight:300; font-size:34px; margin-top:6px; }
+  .row { display:grid; grid-template-columns:96px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .pill { display:inline-block; height:26px; padding:0 14px; border-radius:13px; background:var(--blue); color:#fff;
+    font-size:12px; font-weight:700; line-height:26px; text-align:center; align-self:start; }
+  .row b { display:block; font-size:17px; }
+  .row div > span { color:#555; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ba figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .ba figcaption { padding:8px 12px; font-size:12px; font-weight:700; color:var(--blue); border-bottom:1px solid var(--line); }
+  .ba img { display:block; width:100%; height:auto; }
+  .mobile { display:grid; grid-template-columns:repeat(2, 180px); gap:16px; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  a { color:var(--blue); }
+  @media (max-width:760px){ section{grid-template-columns:1fr} .ba{grid-template-columns:1fr} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+
+  <div class="eyebrow">DESIGN PLAN · v1</div>
+  <h1>화면 통합 흐름 v1</h1>
+  <p class="lead">신호 화면, 이야기 화면, 터미널 계보, 2026 대시보드를 한 흐름으로 이어 어느 화면에서든 다음 화면으로 갈 수 있게 함</p>
+  <p class="meta">브랜치 design/flow-integration-v1 · 작성일 2026-11-29 · 관련 <a href="../../signal/v1/plan.html">signal v1</a>, <a href="../../story-screen/v2/plan.html">story-screen v2</a></p>
+
+  <section>
+    <h2>Problem<small>01</small></h2>
+    <div>
+      <div class="row"><span class="pill">문제</span><div><b>신호 화면, 이야기 화면, 대시보드가 따로 열려 사용자 흐름이 끊김</b><span>신호 화면에서 본 갈래를 눌러도 아무 일도 일어나지 않고, 대시보드에서는 신호 화면으로 갈 수 없었음</span></div></div>
+      <div class="row"><span class="pill">목표</span><div><b>"신호를 보고 → 근거를 읽고 → 오늘의 지도로" 한 줄 흐름</b><span>선택 회사 유지(스펙 04)는 Kiro 실험용으로 남겨 둠</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compare<small>02</small></h2>
+    <div>
+      <div class="ba">
+        <figure><figcaption>① 신호 화면: 선을 누르면 이동</figcaption><img src="after/1-signal.png" alt="signal view"></figure>
+        <figure><figcaption>② 터미널: 그 계열사의 계보와 출처 ID</figcaption><img src="after/2-lineage.png" alt="lineage after click"></figure>
+      </div>
+      <div class="ba" style="margin-top:16px">
+        <figure><figcaption>③ 이야기 화면(STORY 2026)</figcaption><img src="after/3-story.png" alt="story screen"></figure>
+        <figure><figcaption>④ 대시보드에서도 SIGNAL 버튼으로 신호 화면</figcaption><img src="after/4-signal-from-dashboard.png" alt="signal from dashboard"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes<small>03</small></h2>
+    <div>
+      <table>
+        <tr><th>영역</th><th>Before</th><th>After</th></tr>
+        <tr><td>신호 화면의 선</td><td>눌러도 반응 없음</td><td>눌러(또는 Enter) 그 계열사의 `LINEAGE`로 이동. 터미널이 아니면 터미널로 돌아와 실행</td></tr>
+        <tr><td>신호 화면 하단</td><td>키 안내만</td><td>"이야기 화면 &lt;연도&gt; ▸", "2026 지도 ▸" 버튼</td></tr>
+        <tr><td>상단 바</td><td>모드 전환만</td><td>SIGNAL 버튼(터미널, 대시보드 어디서든)</td></tr>
+        <tr><td>터미널 명령</td><td>-</td><td>`SIGNAL`: 신호 화면을 엶(웹). SSH, telnet에서는 STORY 안내. 이야기 화면 키 안내줄에 SIGNAL 추가</td></tr>
+        <tr><td>CI(부수 변경)</td><td>직렬 약 64초</td><td>병렬 작업 3개, `npm run verify:fast`(약 5초) 추가</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reference<small>04</small></h2>
+    <div>
+      <div class="row"><span class="pill">기준</span><div><b>docs/design/story/README.md의 논증 순서</b><span>문제 → 통찰 → 해법 → 증명 → 의미가 화면 이동 순서(신호, 근거, 지도)와 일치하도록 연결</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decision<small>05</small></h2>
+    <div>
+      <div class="row"><span class="pill">가설</span><div><b>신호에서 근거까지 클릭 한 번으로 이어지면 "모든 줄에 출처가 있다"는 메시지가 직접 체험됨</b><span>기각 조건: 방문자가 선이 눌린다는 것을 모르고 지나감</span></div></div>
+      <div class="row"><span class="pill">검증</span><div><b>실제 브라우저로 시나리오 8단계 통과: Dial, 선 클릭 → LINEAGE, 상단 SIGNAL → 이야기 화면, 대시보드 → SIGNAL → 터미널 복귀, 2026 지도, Esc 닫기. 테스트 231개 통과</b><span>선이 눌린다는 단서(마우스 오른쪽 손 모양과 하단 안내문)는 있으나 방문자가 알아차리는지는 미검증. 모바일 흐름, 한국어 흐름은 미검증</span></div></div>
+      <div class="row"><span class="pill">다음</span><div><b>후보</b><span>"선택 회사 유지"(스펙 04, Kiro에서 수행), 전체 흐름을 영상 6개 장면 순서로 리허설</span></div></div>
+    </div>
+  </section>
+
+</main>
+<div class="bar"></div>
+</body>
+</html>

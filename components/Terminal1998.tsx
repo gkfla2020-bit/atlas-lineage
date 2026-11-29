@@ -32,6 +32,11 @@ interface Props {
   onPhosphor: (p: Theme) => void;
   onModern: (snapshot?: GridSnapshot) => void;
   onFilm: (eventId: string) => void;
+  /** 신호 화면 열기(앱 수준) */
+  onSignal: () => void;
+  /** 다른 화면이 터미널에 시킨 명령(예: 신호 화면에서 갈래를 누름) */
+  pending: { id: number; text: string } | null;
+  onPendingDone: (id: number) => void;
 }
 
 /** TO 2026 모핑용: 지금 화면에 보이는 글자 칸의 화면 좌표. */
@@ -217,6 +222,7 @@ export default function Terminal1998(props: Props) {
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
         if (e.type === 'story') pulses.current = e.pulses;
+        if (e.type === 'signal') p.onSignal();
         if (e.type === 'crt') p.onCrt(e.on);
         if (e.type === 'microfilm') p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
@@ -253,6 +259,14 @@ export default function Terminal1998(props: Props) {
     },
     [finish],
   );
+
+  // 다른 화면(신호 화면)이 시킨 명령은 터미널이 보이고 접속이 끝난 뒤 실행한다.
+  const { pending, onPendingDone } = props;
+  useEffect(() => {
+    if (!pending || !visible || !booted) return;
+    runChip(pending.text);
+    onPendingDone(pending.id);
+  }, [pending, visible, booted, runChip, onPendingDone]);
 
   // 이야기 화면의 흐르는 신호: 약 3회/초로 다시 그린다. 동작 줄이기 설정이면 정지 화면.
   useEffect(() => {
@@ -462,7 +476,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
-      <FirstScreenHero lang={lang} ready={booted} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
+      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">
