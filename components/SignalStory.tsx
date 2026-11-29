@@ -231,6 +231,24 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
                 );
               })}
             </svg>
+            {/* 좁은 화면: 지도 대신 계열사별 목록(1998 이름 → 오늘 이름). 누르면 그 계열사의 계보로 이동 */}
+            <ul className="sg-list" aria-label={ko ? '계열사별 신호' : 'Signals by affiliate'}>
+              {branches.map((b) => (
+                <li key={b.key} className={`sg-li ${b.state} ${isActive(b, st.year) ? '' : 'dim'}`}>
+                  <button type="button" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onRun(`LINEAGE ${b.ref}`); }}>
+                    <span className="sg-li-from">{b.from}</span>
+                    <span className="sg-li-arrow" aria-hidden>{b.state === 'live' ? '===>' : b.state === 'last' ? '--->' : b.state === 'ended' ? '--x' : '-.-'}</span>
+                    <span className="sg-li-to">
+                      {b.state === 'live' || b.state === 'last'
+                        ? `${b.to}${b.state === 'last' ? ` (${ko ? '마지막 확인' : 'last verified'} ${b.asOf?.slice(0, 4) ?? ''})` : ''}`
+                        : b.state === 'ended'
+                          ? `${ko ? '청산' : 'ended'} ${b.asOf?.slice(0, 7) ?? ''}`
+                          : `[GAP] ${ko ? '후계 기록 없음' : 'no verified successor'}`}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <aside className="sg-side">
