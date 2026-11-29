@@ -27,12 +27,12 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }
     <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
       <div className="hero1-copy">
         <h1 className="hero1-title">{ko ? '1999년, 끝났다고들 했다. 그 조각들은 지금 어디에?' : 'In 1999 it was said to be over. Where did its pieces go?'}</h1>
-        <div className="hero1-cases" lang="en">
-          <span>Enron · Chapter 11, 2001</span>
+        <div className="hero1-cases">
+          <span>{ko ? '엔론 · 챕터 11, 2001' : 'Enron · Chapter 11, 2001'}</span>
           <span className="hero1-x">×</span>
-          <span>Daewoo affiliates · creditor workout, 1999</span>
+          <span>{ko ? '대우 계열사 · 채권단 워크아웃, 1999' : 'Daewoo affiliates · creditor workout, 1999'}</span>
         </div>
-        <div className="hero1-by" lang="en">Built at Seoul Economic Daily, founded in 1960.</div>
+        <div className="hero1-by">{ko ? '서울경제신문(1960년 창간)에서 만들었습니다.' : 'Built at Seoul Economic Daily, founded in 1960.'}</div>
       </div>
       <div className="hero1-cta">
         <div className="hero1-actions">
