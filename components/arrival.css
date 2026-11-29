@@ -266,6 +266,6 @@ html[lang='ko'] .ar-text, html[lang='ko'] .ar-howto { line-height: 1.55; word-br
 .ar-howto { display: none; }
 .ar-fork { opacity: .75; }
 @media (max-width: 900px) { .ar-legend { display: none; } }
-@media (max-height: 800px) { .ar-legend { gap: 2px; padding-top: 6px; } .ar-lgt { font-size: 11.5px; } .ar-lgn { display: none; } .ar-sym { font-size: 12px; } .ar-links { display: none; } }
+@media (max-height: 800px) { .ar-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; padding-top: 6px; } .ar-legend dt { grid-column: 1 / -1; } .ar-lg { grid-template-columns: 18px 1fr; } .ar-lgt { font-size: 10.5px; line-height: 1.25; } .ar-lgn { display: none; } .ar-sym { font-size: 12px; } }
 /* owner change = a small diamond, so it is not mistaken for the hollow circle that ends a "last known" line */
 .ar-own { width: 7px; height: 7px; margin-left: -3.5px; top: 3.5px; border-radius: 1px; transform: rotate(45deg); border-width: 1.5px; }
