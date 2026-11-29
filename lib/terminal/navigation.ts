@@ -33,12 +33,15 @@ export const MAIN_MENU: MenuItem[] = [
 ];
 
 const footer = (lang: Lang, cols: number) =>
-  para(t(lang, 'Type a number, or GO <code>.  GO MAIN = this menu.', '번호를 누르거나 GO <코드>.  GO MAIN = 이 메뉴'), cols, '  ', A.hi);
+  para(t(lang, 'Start with 1. Type a number, or GO <code>.  GO MAIN = this menu.', '1번부터 시작하세요. 번호를 누르거나 GO <코드>.  GO MAIN = 이 메뉴'), cols, '  ', A.hi);
 
 export function mainMenu(lang: Lang, cols: number): NavOut {
   const lines = [...header(t(lang, 'ATLAS LINEAGE :: MAIN MENU', 'ATLAS LINEAGE :: 주메뉴'), cols)];
   MAIN_MENU.forEach((m, i) => {
-    lines.push(`  ${A.b(String(i + 1).padStart(2, ' '))}. ${padEndToWidth(truncateToWidth(L2(m, lang), 44), 46)}${A.d(`GO ${m.code}`)}`);
+    // The first item is where to begin: a marker and bold text; the codes stay dim.
+    const mark = i === 0 ? A.hi('>') : ' ';
+    const label = padEndToWidth(truncateToWidth(L2(m, lang), 44), 46);
+    lines.push(` ${mark}${A.b(String(i + 1).padStart(2, ' '))}. ${i === 0 ? A.b(label) : label}${A.d(`GO ${m.code}`)}`);
   });
   lines.push(...footer(lang, cols));
   return { lines, menu: MAIN_MENU.map((m) => m.cmd) };

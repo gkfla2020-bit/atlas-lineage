@@ -64,7 +64,8 @@ export function banner(lang: Lang, cols: number, today: string, repo: ArchiveRep
   return [
     ...art.map((l) => A.hi(A.b(l))),
     rule(cols, '='),
-    ...para(t(lang, `SEOUL ECONOMIC DAILY ARCHIVE BBS · DAEWOO GROUP 1967-2000 · GUEST · ${today}`, `서울경제 아카이브 BBS · 대우그룹 1967-2000 · 손님 · ${today}`), cols, ' '),
+    ' ' + A.b(t(lang, 'SEOUL ECONOMIC DAILY ARCHIVE BBS', '서울경제 아카이브 BBS')),
+    ' ' + A.d(t(lang, `DAEWOO GROUP 1967-2000 · GUEST · ${today}`, `대우그룹 1967-2000 · 손님 · ${today}`)),
     ...para(counts, cols, ' ', A.d),
     rule(cols, '='),
   ];
