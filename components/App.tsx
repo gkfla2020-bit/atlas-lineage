@@ -124,7 +124,7 @@ export default function App() {
             onPendingDone={onPendingDone}
           />
         </div>
-        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} />}
+        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} />}
       </main>
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
       {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}

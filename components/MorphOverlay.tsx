@@ -1,32 +1,35 @@
 'use client';
 /**
- * TO 2026 전환 막. 1998 화면에 보이던 글자(GridSnapshot)가 2026 그래프 노드 자리로 모인다.
+ * TO 2026 전환 막. 1998 화면에 보이던 글자(GridSnapshot)가 2026 도착 화면의 이름 자리(없으면 그래프 노드)로 모인다.
  * 대시보드는 이 막 아래에서 바로 그려진다. 아무 키·클릭이면 건너뛴다. 3.1초 뒤 스스로 사라진다.
  */
 import { useEffect, useRef } from 'react';
 import type { GridSnapshot } from './Terminal1998';
-import { MORPH, assignTargets, curtain, frame, mixColor, rand, type Particle, type Rect } from '@/lib/terminal/morph';
+import { MORPH, assignTargets, pickTargets, curtain, frame, mixColor, rand, type Particle, type Rect } from '@/lib/terminal/morph';
 
 const AMBER: [number, number, number] = [255, 180, 58];
 const GREEN: [number, number, number] = [61, 255, 143];
 const CYAN: [number, number, number] = [62, 232, 255];
 const FONT = '"D2Coding", "NanumGothicCoding", Menlo, Consolas, monospace';
 
-function nodeRects(): Rect[] {
-  const els = Array.from(document.querySelectorAll<HTMLElement>('.dash .react-flow__node'));
+function visibleRects(selector: string): Rect[] {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const out: Rect[] = [];
-  for (const el of els) {
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>(selector))) {
     const r = el.getBoundingClientRect();
-    if (r.width > 2 && r.right > 0 && r.bottom > 0 && r.left < vw && r.top < vh) out.push({ x: r.left, y: r.top, w: r.width, h: r.height });
+    if (r.width > 2 && r.height > 2 && r.right > 0 && r.bottom > 0 && r.left < vw && r.top < vh) out.push({ x: r.left, y: r.top, w: r.width, h: r.height });
   }
-  if (out.length) return out;
-  // 좁은 화면: 그래프 대신 목록과 숫자 카드로 모인다
-  return Array.from(document.querySelectorAll<HTMLElement>('.dash .kpi-card, .dash .rail-list button'))
-    .map((el) => el.getBoundingClientRect())
-    .filter((r) => r.width > 2 && r.top < vh)
-    .map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height }));
+  return out;
+}
+
+/** Landing spots: the arrival's names first (the glyphs settle where the pieces are named), then the explorer's graph nodes, then its list. */
+function nodeRects(): Rect[] {
+  return pickTargets([
+    visibleRects('.arrival .ar-name, .arrival .ar-result strong'),
+    visibleRects('.dash .react-flow__node'),
+    visibleRects('.dash .kpi-card, .dash .rail-list button'),
+  ]);
 }
 
 export default function MorphOverlay({ snapshot, onDone }: { snapshot: GridSnapshot; onDone: () => void }) {
