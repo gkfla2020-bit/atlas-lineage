@@ -7,14 +7,51 @@ import type { Lang } from '@/lib/types';
 import { L } from '@/lib/archive/load';
 import type { Inspection } from '@/lib/graph/inspector';
 
+export interface StateGroup {
+  state: 'live' | 'last' | 'ended' | 'gap';
+  items: { key: string; from: string; to: string; asOf: string | null }[];
+}
+
 interface Props {
   lang: Lang;
   data: Inspection | null;
   onFilm: (eventId: string) => void;
+  /** Shown when no company is selected: the companies in the chosen state, old name to today's name. */
+  group?: StateGroup | null;
+  onPick?: (key: string) => void;
 }
 
-export default function EventStrip({ lang, data, onFilm }: Props) {
+const GROUP_TITLE = {
+  live: { en: 'Alive in 2026: old name to today\'s name', ko: '2026년에도 이어짐: 옛 이름 → 지금 이름' },
+  last: { en: 'Last verified earlier: the latest name we can cite', ko: '마지막 확인만 있음: 인용할 수 있는 마지막 이름' },
+  ended: { en: 'Ended: liquidated', ko: '청산으로 끝남' },
+  gap: { en: 'No successor on record: left blank, never guessed', ko: '후계 기록 없음: 선을 긋지 않고 비워 둠' },
+} as const;
+
+export default function EventStrip({ lang, data, onFilm, group, onPick }: Props) {
   const ko = lang === 'ko';
+  if (!data && group) {
+    return (
+      <div className="es es-group" aria-label={ko ? '선택한 상태의 회사' : 'Companies in the chosen state'}>
+        <div className="es-head">
+          <b>{ko ? GROUP_TITLE[group.state].ko : GROUP_TITLE[group.state].en}</b>
+          <span>{group.items.length}</span>
+        </div>
+        <ul className="es-names">
+          {group.items.map((i) => (
+            <li key={i.key}>
+              <button onClick={() => onPick?.(i.key)}>
+                <span className="es-from">{i.from}</span>
+                <span className="es-arrow" aria-hidden>{i.to ? '→' : '?'}</span>
+                <span className="es-to">{i.to || (ko ? '기록 없음' : 'no record')}</span>
+                {i.asOf && <em>{i.asOf.slice(0, 7)}</em>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
   if (!data) {
     return (
       <div className="es es-empty">

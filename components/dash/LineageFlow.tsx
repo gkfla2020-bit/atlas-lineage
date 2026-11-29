@@ -57,6 +57,8 @@ interface Props {
   fitKey: string;
   /** 회사 키 → 신호 상태(한국 대우 계열사) */
   stateByKey?: Record<string, 'live' | 'last' | 'ended' | 'gap'>;
+  /** When set, lines of the other states are dimmed (arrival state bar). */
+  stateFilter?: 'live' | 'last' | 'ended' | 'gap' | null;
 }
 
 /** 고른 회사가 있으면 그 계보 경로에 맞춰 읽을 수 있는 크기로 확대하고, 없으면 전체를 보인다. */
@@ -106,10 +108,10 @@ function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null
 /** 멀리서 볼 때(축소) 글자를 화면 기준 약 12px로 유지하는 배율과, 작은 단계 이름을 숨길지 여부 */
 export function semanticZoom(zoom: number): { far: boolean; kz: number } {
   const z = zoom > 0 ? zoom : 1;
-  return { far: z < 0.72, kz: Math.max(1, Math.min(3, 12 / (11.5 * z))) };
+  return { far: z < 0.9, kz: Math.max(1, Math.min(3, 12 / (11.5 * z))) };
 }
 
-export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey, stateByKey }: Props) {
+export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey, stateByKey, stateFilter }: Props) {
   const ko = lang === 'ko';
   const zoom = useStore((st) => st.transform[2]);
   const sz = semanticZoom(zoom);
@@ -132,25 +134,29 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
           country: n.country,
           fate: n.fate,
           state: n.country === 'KR' && n.companyKey ? stateByKey?.[n.companyKey] : undefined,
-          dim: !!path && !path.nodes.has(n.id),
+          dim: (!!path && !path.nodes.has(n.id)) || (!!stateFilter && n.country === 'KR' && !!n.companyKey && stateByKey?.[n.companyKey] !== stateFilter),
           sel: n.id === selected,
           onPath: !!path && path.nodes.has(n.id),
         },
       })),
-    [graph, path, selected, ko, stateByKey],
+    [graph, path, selected, ko, stateByKey, stateFilter],
   );
+
+  const keyOfNode = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n.country === 'KR' ? n.companyKey : null])), [graph]);
 
   const edges: Edge[] = useMemo(
     () =>
       graph.edges.map((e) => {
         const on = !!path && path.edges.has(e.id);
+        const ck = keyOfNode.get(e.source) ?? keyOfNode.get(e.target) ?? null;
+        const filteredOut = !!stateFilter && !!ck && stateByKey?.[ck] !== stateFilter;
         return {
           id: e.id,
           source: e.source,
           target: e.target,
           type: 'smoothstep',
           animated: on,
-          className: ['le', `le-${e.layer}`, e.verified ? '' : 'le-unv', on ? 'le-on' : '', path && !on ? 'le-dim' : ''].join(' '),
+          className: ['le', `le-${e.layer}`, e.verified ? '' : 'le-unv', on ? 'le-on' : '', (path && !on) || filteredOut ? 'le-dim' : ''].join(' '),
           label: undefined, // 사건 설명은 그래프 아래 EventStrip이 읽기 쉽게 보여 준다
           labelClassName: 'le-label',
           labelBgClassName: 'le-label-bg',
@@ -158,7 +164,7 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
           focusable: false,
         };
       }),
-    [graph, path, ko],
+    [graph, path, ko, keyOfNode, stateFilter, stateByKey],
   );
 
   const ticks = useMemo(() => {

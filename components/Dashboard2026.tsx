@@ -14,6 +14,13 @@ import { buildGraph, YEAR0, YEAR_END, type Country } from '@/lib/graph/build';
 import { inspect } from '@/lib/graph/inspector';
 import { companySummary } from '@/lib/terminal/commands';
 import { buildBranches, countStates } from '@/lib/story/model';
+
+const STATE_LABEL = {
+  live: { en: 'alive in 2026', ko: '2026년에도 이어짐' },
+  last: { en: 'last seen earlier', ko: '마지막 확인만' },
+  ended: { en: 'ended', ko: '청산으로 끝남' },
+  gap: { en: 'no record, left blank', ko: '기록 없음, 비워 둠' },
+} as const;
 import LineageFlow from './dash/LineageFlow';
 import EventStrip from './dash/EventStrip';
 import InspectorPanel from './dash/InspectorPanel';
@@ -48,7 +55,8 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
   const [playing, setPlaying] = useState(false);
   const [country, setCountry] = useState<CountryF>('KR');
   const [cohort, setCohort] = useState<CohortF>('all');
-  const [selected, setSelected] = useState<string | null>('o:daewoo-shipbuilding');
+  const [selected, setSelected] = useState<string | null>(null);
+  const [stateFilter, setStateFilter] = useState<'live' | 'last' | 'ended' | 'gap' | null>('live');
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -103,6 +111,11 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
   // 이야기 화면(신호 지도)과 같은 분류와 같은 숫자: lib/story/model.ts
   const branchesAll = useMemo(() => buildBranches('en', repo), [repo]);
   const sig = useMemo(() => countStates(branchesAll), [branchesAll]);
+  const total = branchesAll.length;
+  const group = useMemo(
+    () => (stateFilter ? { state: stateFilter, items: branchesAll.filter((b) => b.state === stateFilter).map((b) => ({ key: b.key, from: b.from, to: b.to, asOf: b.asOf })) } : null),
+    [stateFilter, branchesAll],
+  );
   const stateByKey = useMemo(() => Object.fromEntries(branchesAll.map((b) => [b.key, b.state])), [branchesAll]);
 
   const gapsAll = useMemo(
@@ -124,46 +137,47 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
     setSelected(out ? out.id : `c:${c.key}`);
   };
 
+  // A selected company outside the chosen state would be dimmed: drop the filter then.
+  useEffect(() => {
+    if (!selected || !stateFilter) return;
+    const k = nodeById.get(selected)?.companyKey;
+    if (k && stateByKey[k] !== stateFilter) setStateFilter(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+
   const fitKey = `${country}|${cohort}|${narrow}`;
 
   return (
     <div className={`dash ${narrow ? 'narrow' : ''}`}>
-      <section className="dash-kpis" aria-label={ko ? '집계' : 'Totals'}>
-        <div className="kpi-card">
-          <span className="kpi-k">{ko ? '대우 계보 기록' : 'Daewoo records'}</span>
-          <b className="num">{kpi.krLineage}</b>
-          <span className="kpi-s">{ko ? `1998 → ${year} · 미국 비교 ${kpi.us}곳` : `1998 → ${year} · ${kpi.us} U.S. cases to compare`}</span>
+      <section className="dash-hero" aria-label={ko ? '도착: 대우의 지금' : 'Arrival: where Daewoo is now'}>
+        <div className="dh-copy">
+          <h1>
+            {ko
+              ? `대우는 1999년에 해체됐다. ${total}개 조각 중 ${sig.live}곳은 지금도 살아 있다.`
+              : `Daewoo was declared dead in 1999. ${sig.live} of its ${total} pieces are still alive.`}
+          </h1>
+          <p className="dh-meta num">
+            {ko
+              ? `줄마다 당시 기사 출처 · 사건 ${kpi.events} · 열람한 출처 ${kpi.opened}/${kpi.sources} · 기록된 빈칸 ${gapsAll.length + privateUnverified} · 투자 자문이 아닌 기록입니다`
+              : `Every line cites an article · ${kpi.events} events · ${kpi.opened}/${kpi.sources} sources opened · ${gapsAll.length + privateUnverified} gaps recorded · a record, not investment advice`}
+          </p>
         </div>
-        <div className="kpi-card s-live">
-          <span className="kpi-k">{ko ? '오늘도 이어짐' : 'Live in 2026'}</span>
-          <b className="num">{sig.live}</b>
-          <span className="kpi-s">{ko ? '2026년 법인 확인' : 'verified, with a source'}</span>
-        </div>
-        <div className="kpi-card s-last">
-          <span className="kpi-k">{ko ? '마지막 확인만' : 'Last verified earlier'}</span>
-          <b className="num">{sig.last}</b>
-          <span className="kpi-s">{ko ? '이름은 알지만 최근 확인 없음' : 'name known, not re-confirmed'}</span>
-        </div>
-        <div className="kpi-card s-ended">
-          <span className="kpi-k">{ko ? '청산으로 끝남' : 'Ended'}</span>
-          <b className="num">{sig.ended}</b>
-          <span className="kpi-s">{ko ? '2005 청산' : 'liquidated'}</span>
-        </div>
-        <div className="kpi-card s-gap">
-          <span className="kpi-k">{ko ? '후계 기록 없음' : 'No successor on record'}</span>
-          <b className="num">{sig.gap}</b>
-          <span className="kpi-s">{ko ? '선을 긋지 않고 비워 둠' : 'left blank, never guessed'}</span>
-        </div>
-        <div className="kpi-card brand">
-          <span className="kpi-k">{ko ? '열람한 출처' : 'Sources opened'}</span>
-          <b className="num">
-            {kpi.opened}
-            <small>/{kpi.sources}</small>
-          </b>
-          <span className="kpi-s">
-            {ko ? `사건 ${kpi.events} · 기록된 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events · ${gapsAll.length + privateUnverified} gaps recorded`}
-            {kpi.priv ? (ko ? ' · 비공개 연결(로컬)' : ' · private connected (local)') : ''}
-          </span>
+        <button className="dh-play" onClick={() => { setSelected(null); setYear(YEAR0); setPlaying(true); }}>
+          ▶ {ko ? '1998 → 2026 재생' : 'Watch 1998 → 2026'}
+        </button>
+        <div className="dh-bar" role="group" aria-label={ko ? '상태별 계열사' : 'Companies by state'}>
+          {(['live', 'last', 'ended', 'gap'] as const).map((st) => (
+            <button
+              key={st}
+              className={`dh-seg s-${st} ${stateFilter === st ? 'on' : ''}`}
+              style={{ flexGrow: Math.max(sig[st], 1) }}
+              aria-pressed={stateFilter === st}
+              onClick={() => { setStateFilter(stateFilter === st ? null : st); setSelected(null); }}
+            >
+              <b className="num">{sig[st]}</b>
+              <span>{ko ? STATE_LABEL[st].ko : STATE_LABEL[st].en}</span>
+            </button>
+          ))}
         </div>
       </section>
 
@@ -216,16 +230,16 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
         {narrow ? (
           <>
             <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 목록에서 회사를 고르면 아래에 이야기가 나옵니다.' : 'On narrow screens, pick a company from the list and its story reads below.'}</div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} />
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
           </>
         ) : (
           <>
             <div className="dg-flow">
               <ReactFlowProvider>
-                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} />
+                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={stateFilter} />
               </ReactFlowProvider>
             </div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} />
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
           </>
         )}
       </main>
