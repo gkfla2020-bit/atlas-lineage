@@ -11,6 +11,8 @@ npm run build:static
 - Needs Node 20.9 or later. Run `npm run verify` first (typecheck, tests, data checks, private-material check, build).
 
 ## 2. Upload
+One command does steps 1 to 3 for a fresh account: `bash scripts/deploy-aws.sh` (it asks before it creates a new private bucket and a CloudFront distribution under the default *.cloudfront.net name; it changes no DNS and touches nothing that exists; `--destroy` removes what it made). The steps below are what it does, for a team that prefers to do it by hand.
+
 Upload the **contents** of `site/` to the bucket root (not the folder itself). Nothing else is needed; there is no backend, database or secret.
 
 ## 3. CloudFront settings
