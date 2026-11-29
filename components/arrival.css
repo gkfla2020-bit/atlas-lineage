@@ -180,3 +180,4 @@
 }
 .arrival.wait .arrival-in { opacity: 0; }
 .arrival.wait * { animation: none !important; }
+.arrival.skip * { animation: none !important; }
