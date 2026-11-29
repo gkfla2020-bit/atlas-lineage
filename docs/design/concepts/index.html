@@ -1,0 +1,69 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>큰 틀: 문제 정의와 시안 3개 비교</title>
+<style>
+:root{--bg:#f5f5f7;--ink:#2b2b2b;--sub:#888;--line:#d9d9de;--blue:#3a5bd9;--card:#fff}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55}
+.bar{height:10px;background:var(--blue)}main{max-width:1180px;margin:0 auto;padding:60px 32px 90px}
+.eyebrow{color:var(--blue);font-weight:700;font-size:14px}h1{font-size:46px;line-height:1.1;margin:6px 0 10px;color:var(--blue);font-weight:800;letter-spacing:-.02em}
+h2{font-size:26px;margin:44px 0 10px}h3{font-size:18px;margin:0 0 6px}.lead{font-size:19px;margin:0 0 6px}.meta{color:var(--sub);font-size:14px;margin:0 0 20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid3 img{width:100%;border-radius:6px;border:1px solid var(--line);display:block;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line)}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sub);font-size:12px}
+.pill{display:inline-block;height:22px;padding:0 10px;border-radius:11px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;line-height:22px}
+.rec{border:2px solid var(--blue)}.s{font-weight:800;color:var(--blue)}small{color:var(--sub)}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}h1{font-size:34px}}
+</style></head><body><div class="bar"></div><main>
+<div class="eyebrow">BIG PICTURE · v1</div>
+<h1>문제 정의와 시안 3개</h1>
+<p class="lead">세부보다 큰 틀: 첫 10초에 무엇을 보여줘야 평가 기준에 닿는가</p>
+<p class="meta">작성일 2026-11-29 · 점수는 작성자 추정이며 사용자 테스트 전(미검증) · 화면은 <code>?concept=terminal | signal | case</code>로 직접 비교</p>
+
+<h2>1. 문제 정의</h2>
+<div class="box"><h3>누구의 어떤 일인가</h3>
+<p><b>사용자</b>: 영문 심사위원, 외국인 투자자·분석가. 로그인 없이 URL을 열고 <b>30초</b> 안에 판단함(대회 원문의 테스트 기준).<br>
+<b>하려는 일</b>: "오늘 보이는 한화오션이나 POSCO International이 어디서 왔는지" 알고 싶음. 1999년 해체된 대우그룹까지 거슬러 추적할 수단이 없음.<br>
+<b>우리의 약속</b>: 모든 줄이 서울경제 기사나 SEC 공시에 닿고, 근거 없는 연결은 긋지 않음.<br>
+<b>핵심 질문</b>: 방문자가 첫 10초에 "이게 나한테 왜 필요하지?"에 답을 얻는가.</p></div>
+<div class="box"><h3>지금의 문제 (관찰)</h3>
+<p>현재 첫 화면은 터미널 메뉴(ASCII 로고, 번호 메뉴, 프롬프트)임. 방문자가 <b>질문을 던지기 전에 명령 체계를 배워야</b> 하고, "신호가 오늘까지 이어졌다"는 가장 강한 장면은 한 번 더 눌러야(Dial 1998) 나옴. 즉 부활의 형식(터미널)이 먼저 보이고 부활이 푸는 문제(추적)는 뒤에 있음.</p></div>
+
+<h2>2. 평가 기준 대비 격차</h2>
+<table><tr><th>기준</th><th>심사위원이 보려는 것</th><th>현재 근거</th><th>격차</th></tr>
+<tr><td>Potential Impact</td><td>실제 문제와 사용자, 쓸 이유</td><td>소개 띠 문구, 계보와 출처</td><td><b>가장 큼</b>: 첫 화면이 "답"이 아니라 "도구"를 보여줌</td></tr>
+<tr><td>Technological Implementation</td><td>Kiro 활용의 깊이와 전략</td><td>스펙 4, 스티어링 8, 훅 7, MCP, PBT(docs/kiro)</td><td>중간: 영상 S9 녹화와 스펙 04 실험 미수행(사용자 몫)</td></tr>
+<tr><td>Design</td><td>완결된 제품 경험</td><td>세 화면(터미널, 이야기, 대시보드) 통합 흐름</td><td>중간: 룩은 일관되나 진입 순서가 정해져 있지 않음</td></tr>
+<tr><td>Innovation</td><td>공개 자원의 독특한 결합</td><td>서울경제 기사 + SEC 공시, PC통신 질감</td><td>작음: 있으나 첫 10초에 드러나지 않음</td></tr>
+<tr><td>Presentation</td><td>영상이 끝까지 명확, 기억에 남음</td><td>스토리보드 v1(2:55)</td><td>중간: 영상 첫 10초의 훅이 터미널이면 약함</td></tr></table>
+
+<h2>3. 시안 3개 (첫 화면의 접근)</h2>
+<div class="grid3">
+<div class="box"><span class="pill">A</span><h3>터미널 먼저 (현재)</h3><img src="v1/after/a-terminal-desktop.png" alt="A"><small>주소 <code>?concept=terminal</code></small><p><b>장점</b>: 부활의 질감이 즉시 전달됨, 실제 SSH 자산과 일치.<br><b>단점</b>: 질문과 답이 숨어 있음. 방문자가 명령을 알아야 함.</p></div>
+<div class="box"><span class="pill">B</span><h3>신호 지도 먼저</h3><img src="v1/after/b-signal-desktop.png" alt="B"><small>주소 <code>?concept=signal</code></small><p><b>장점</b>: 시각적 임팩트가 큼(벨, 선이 갈라짐, 8/3/2/5), 근거 없는 선은 긋지 않는 원칙이 보임.<br><b>단점</b>: 18개를 한꺼번에 보여줘 "그래서 무엇을 알게 되나"가 약함.</p></div>
+<div class="box"><span class="pill">C</span><h3>질문 하나에 답하는 카드</h3><img src="v1/after/c-case-desktop.png" alt="C"><small>주소 <code>?concept=case</code></small><p><b>장점</b>: 질문 → 근거 단계 → 답(한화오션)이 10초 안에 읽힘. 문제와 사용자가 곧바로 보임. 모든 줄이 기사에 닿음.<br><b>단점</b>: 한 회사만 보여줌. 부활 질감(PC통신)은 약함.</p></div></div>
+
+<h3 style="margin-top:18px">평가 기준 점수 (1~5, 작성자 추정, 미검증)</h3>
+<table><tr><th>기준</th><th>A 터미널</th><th>B 신호</th><th>C 카드</th><th>이유</th></tr>
+<tr><td>Potential Impact</td><td>2</td><td>3</td><td class="s">5</td><td>C만 "실제 질문에 대한 답"을 첫 화면에서 줌</td></tr>
+<tr><td>Design</td><td>3</td><td class="s">4</td><td class="s">4</td><td>B는 인상, C는 읽기 쉬움. A는 정보가 많아 첫 인상이 분산됨</td></tr>
+<tr><td>Innovation</td><td>4</td><td class="s">5</td><td>3</td><td>B가 "신호가 갈라진다"는 고유한 표현. C는 일반 타임라인에 가까움</td></tr>
+<tr><td>Presentation(첫 10초 훅)</td><td>2</td><td>4</td><td class="s">5</td><td>영상 첫 장면으로 질문과 답이 한 화면에 있는 C가 가장 명확</td></tr>
+<tr><td>Resurrection 적합</td><td class="s">5</td><td>4</td><td>3</td><td>부활의 형식은 A가 가장 강함</td></tr>
+<tr><td>Technological Implementation</td><td colspan="3">시안과 무관(영상 S9, docs/kiro가 담당)</td><td>-</td></tr></table>
+
+<h2>4. 권고: 깔때기 순서 C → B → A</h2>
+<div class="box rec"><p>세 시안은 경쟁이 아니라 <b>깊이 순서</b>로 합칠 수 있음.<br>
+<b>1) 답 먼저(C)</b>: 첫 화면에서 질문 하나와 답. 문제와 증거를 10초 안에.<br>
+<b>2) 폭(B)</b>: "나머지 17곳 보기"로 신호 지도. 근거 없는 선은 긋지 않는 원칙을 보여줌.<br>
+<b>3) 깊이(A)</b>: 닫으면 터미널. 명령, SSH, 이야기 화면(STORY)으로 부활의 기술 증거.<br>
+이유: Impact와 Presentation(합쳐 평가의 40%)은 첫 10초의 "답"에서 갈리고, Resurrection 질감은 첫 화면이 아니라 2단계 이후에도 충분히 전달됨. 단 이 순서는 <b>사용자 테스트 전의 가설</b>임.</p></div>
+
+<h2>5. 테스트 계획 (5명, 로그아웃 브라우저, 각 1분)</h2>
+<table><tr><th>시나리오</th><th>측정</th><th>통과 기준</th></tr>
+<tr><td>URL만 주고 "이 사이트가 무엇을 하는지" 말하게 함(설명 없이 10초)</td><td>요약 정확도</td><td>5명 중 4명이 "대우의 조각이 지금 어디 있는지 추적한다"에 가깝게 말함</td></tr>
+<tr><td>"대우조선의 옛 조선소는 지금 누구 것?" 답을 찾게 함</td><td>답에 이르는 시간, 클릭 수</td><td>30초 안에 "Hanwha Ocean"과 근거 기사를 찾음</td></tr>
+<tr><td>"이 정보를 믿을 수 있나"를 묻고 그 근거를 가리키게 함</td><td>근거 위치를 찾았는지</td><td>5명 중 4명이 기사 출처를 가리킴</td></tr>
+<tr><td>8/3/2/5(신호 현황)의 뜻을 설명하게 함</td><td>이해도</td><td>"끊긴 것도 있고, 모르는 것도 정직하게 비워 둔다"를 말함</td></tr></table>
+<p class="meta">시안 A, B, C를 사람마다 다르게 열어(A 2명, B 1명, C 2명) 비교. 결과는 이 문서에 이어 기록.</p>
+
+<h2>6. 한계와 위험</h2>
+<div class="box"><p>• 점수는 추정이며 테스트 전임. • C는 한 회사의 이야기라 "아카이브의 폭"을 가려 보일 수 있어 "나머지 17곳" 버튼이 중요함. • C의 일부 단계는 회고 기사(2026년 기사로 1999년 사건을 설명)가 출처임. 화면에는 기사 날짜를 그대로 표기함. • 한국어 화면과 모바일 흐름은 미검증. • 스펙 04(선택 회사 유지)는 Kiro 실험으로 남김.</p></div>
+</main><div class="bar"></div></body></html>
