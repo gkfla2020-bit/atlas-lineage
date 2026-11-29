@@ -93,6 +93,26 @@ try {
   await shot('s8a-morph');
   await page.waitForTimeout(3500);
   await shot('s8b-dashboard');
+
+  // S8 도착 화면: 상태 막대 → 회사 이야기 → 묻기(답변과 거절)
+  await page.locator('.dh-seg.s-gap').click();
+  await page.waitForTimeout(900);
+  await shot('s8c-state-gap');
+  await page.locator('.dh-seg.s-live').click();
+  await page.waitForTimeout(700);
+  await page.locator('.es-names button').first().click();
+  await page.waitForTimeout(2200);
+  await shot('s8d-company-story');
+  await page.getByRole('tab', { name: /Ask/ }).click();
+  t0 = Date.now();
+  await page.getByRole('button', { name: /Where is Daewoo Shipbuilding now/ }).click();
+  await page.waitForFunction(() => /Hanwha/.test(document.querySelector('.insp .answer')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+  log.push(`묻기 답변(출처 포함): 클릭 1회, 표시까지 ${(Date.now() - t0) / 1000}s`);
+  await page.waitForTimeout(2800);
+  await shot('s8e-ask-answer');
+  await page.getByRole('button', { name: /Telecom now/ }).click();
+  await page.waitForTimeout(2200);
+  await shot('s8f-ask-refusal');
 } catch (e) {
   log.push('ERROR ' + String(e).slice(0, 300));
 } finally {
