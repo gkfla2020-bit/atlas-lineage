@@ -46,7 +46,7 @@ const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas,
 const LINE = 1.2;
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
-const CHIPS = ['GO MAIN', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
+const CHIPS = ['GO MAIN', 'STORY 1999', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
 
 
 export default function Terminal1998(props: Props) {

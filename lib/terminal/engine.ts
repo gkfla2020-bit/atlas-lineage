@@ -14,6 +14,7 @@ import { A, header, para, rule, t } from './format';
 import { parse } from './parser';
 import { companySummary, help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
 import { companyRef, goTarget, mainMenu } from './navigation';
+import { storyPage } from './story';
 
 export { A };
 
@@ -21,7 +22,7 @@ export type Effect =
   | { type: 'clear' }
   | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
   | { type: 'lang'; lang: Lang }
-  | { type: 'color'; theme: 'amber' | 'green' }
+  | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
   | { type: 'bye' }
@@ -287,6 +288,11 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'CLS':
         effects.push({ type: 'clear' });
         return out([]);
+      case 'STORY': {
+        const page = storyPage(c.year, lang, cols, repo);
+        if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'ansi' });
+        return out(page.lines, page.menu);
+      }
       case 'MODERN':
         effects.push({ type: 'mode', mode: 'modern', year: 2026, requestedAt: (ctx.now ?? Date.now)() });
         return out([t(lang, ' Switching to the 2026 view.', ' 2026 화면으로 전환합니다.')]);
