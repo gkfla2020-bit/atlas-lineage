@@ -4,7 +4,7 @@
  * Poster numerals on the left, the 18 pieces as notices on the right, each with a 1998-to-2026 lifespan bar.
  * The graph, source ledger and Ask live one layer down ("Explore"). Data comes from the same model as the signal view.
  */
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { L } from '@/lib/archive/load';
 import { PublicRepo } from '@/lib/archive/repo';
@@ -85,6 +85,69 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
     return () => { window.clearInterval(poll); window.clearTimeout(end); };
   }, []);
   const intro = played || phase === 'wait';
+  // The fan: one root point forks into the four states, then into the 18 pieces. Drawn from the real row positions.
+  const chartRef = useRef<HTMLDivElement>(null);
+  const [geo, setGeo] = useState<Geo>({ h: 0, groups: [], byKey: {}, barL: 0, barW: 0 });
+  useLayoutEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    const measure = () => {
+      const top = el.getBoundingClientRect().top;
+      const groups = [...el.querySelectorAll<HTMLElement>('.ar-group')].map((g) => {
+        const h2 = g.querySelector('h2')!.getBoundingClientRect();
+        const rows = [...g.querySelectorAll<HTMLElement>('.ar-row > button')].map((r) => {
+          const b = r.getBoundingClientRect();
+          return b.top + b.height / 2 - top;
+        });
+        return { st: (g.className.match(/s-(live|last|ended|gap)/)?.[1] ?? 'gap') as State, y: h2.top + h2.height / 2 - top, rows };
+      });
+      const byKey: Record<string, number> = {};
+      el.querySelectorAll<HTMLElement>('.ar-row').forEach((r) => {
+        const b = r.querySelector('button')!.getBoundingClientRect();
+        byKey[r.dataset.key ?? ''] = b.top + b.height / 2 - top;
+      });
+      const bar = el.querySelector<HTMLElement>('.ar-bar')?.getBoundingClientRect();
+      const left = el.getBoundingClientRect().left;
+      setGeo({ h: el.getBoundingClientRect().height, groups, byKey, barL: bar ? bar.left - left : 0, barW: bar?.width ?? 0 });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [filter, selected, ko, phase]);
+  // Playback: the cursor moves 1998 to 2026; each bar draws up to the cursor and a name appears when its last recorded change is reached.
+  const [year, setYear] = useState(Y1);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => {
+      setYear((y) => {
+        if (y >= Y1) { window.clearInterval(id); setPlaying(false); return Y1; }
+        return y + 1;
+      });
+    }, 360);
+    return () => window.clearInterval(id);
+  }, [playing]);
+  const play = () => { if (phase !== 'done') { setSkipped(true); setPhase('done'); } if (year >= Y1) setYear(Y0); setPlaying((p) => !p); };
+  const cursor = pos(year);
+  const running = year < Y1;
+  // Real structure from the archive: when a piece split off a parent, and the years its owner changed.
+  const owners = useMemo(() => {
+    const m: Record<string, number[]> = {};
+    for (const b of branches) m[b.key] = (inspect(PublicRepo, b.key)?.events ?? []).filter((e) => e.ownerChange).map((e) => Number(e.date.slice(0, 4))).filter((y) => Number.isFinite(y));
+    return m;
+  }, [branches]);
+  const parentOf = useMemo(() => {
+    const m: Record<string, { parent: string; year: number }> = {};
+    for (const c of PublicRepo.companiesIn('KR')) {
+      const pid = c.affiliate?.parentId;
+      if (!pid) continue;
+      const p = PublicRepo.findCompany(pid).match?.affiliate;
+      const sp = p?.transitions.find((t) => t.type === 'split');
+      m[c.key] = { parent: pid, year: sp ? Number(sp.date.slice(0, 4)) : 2000 };
+    }
+    return m;
+  }, []);
   const alive = useCount(counts.live, intro ? 1600 : 900, intro ? 1500 : 0, phase !== 'wait');
   const base = intro ? 900 : 300;
   const step = intro ? 90 : 45;
@@ -131,35 +194,44 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
               {ko ? <>정정: 대우는 1999년에 사망한 것으로 보도됐다. {total}개 조각 중 <em>{counts.live}개는 살아 있다.</em></> : <>Correction: Daewoo was reported dead in 1999. Of its {total} pieces, <em>{counts.live} are alive.</em></>}
             </h1>
             <p className="ar-dek">{ko ? '조각마다 당시 기사가 붙습니다. 기록이 없는 곳은 지어내지 않고 비워 둡니다.' : 'Each piece cites the article of the time. Where the archive has no record, we leave it blank.'}</p>
-            <div className="ar-chart" key={filter ?? 'all'}>
+            <div className="ar-chart" key={filter ?? 'all'} ref={chartRef}>
+              <Fan geo={geo} />
+              <Forks geo={geo} branches={branches} year={year} />
               <div className="ar-root" aria-hidden><i /><span className="num">{ko ? '대우그룹 1998' : 'Daewoo Group 1998'}</span></div>
               <div className="ar-axisrow" aria-hidden>
-                <span />
+                <button className="ar-play" onClick={play} aria-label={ko ? '1998에서 2026까지 재생' : 'Play 1998 to 2026'}>
+                  {playing ? '❚❚' : '▶'} <span>{ko ? '1998 → 2026 재생' : 'Watch 1998 → 2026'}</span>
+                </button>
                 <span className="ar-axis num"><i style={{ left: 0 }}>1998</i><i style={{ left: `${pos(2010)}%` }}>2010</i><i style={{ right: 0 }}>2026</i></span>
-                <span />
+                <span className={`ar-year num ${running ? 'on' : ''}`}>{running ? year : ''}</span>
               </div>
               {STATES.filter((st) => !filter || filter === st).map((st) => (
                 <section key={st} className={`ar-group s-${st}`}>
                   <h2><span>{ko ? HEAD[st].ko : HEAD[st].en}</span><span className="num">{counts[st]}</span></h2>
                   {branches.filter((b) => b.state === st).map((b, i) => {
                     const end = st === 'live' ? 100 : st === 'gap' ? 0 : pos(Number((b.asOf ?? '2005').slice(0, 4)));
+                    const last = Math.max(0, ...[...b.years].map(Number).filter((y) => y >= Y0 && y <= Y1));
+                    const shown = !running || year >= last;
                     const result =
-                      st === 'live' ? <><span className="ar-arrow">→</span> <strong>{b.to}</strong></>
+                      st === 'live' ? <><span className="ar-arrow">→</span> <strong title={b.to}>{b.to.replace(/ \(KAI\)$/, '')}</strong>{owners[b.key]?.length ? <em className="ar-yr num"> {Math.max(...owners[b.key]!)}</em> : null}</>
                       : st === 'last' ? <><strong>{b.to}</strong> <em>{b.asOf?.slice(0, 4)}</em></>
                       : st === 'ended' ? <em>{ko ? `${b.asOf?.slice(0, 4)} 청산` : `liquidated ${b.asOf?.slice(0, 4)}`}</em>
                       : <em>{ko ? '행방 불명' : 'unknown'}</em>;
                     return (
                       <Fragment key={b.key}>
-                        <article className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
+                        <article data-key={b.key} className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
                           <button onClick={() => setSelected(selected === b.key ? null : b.key)} aria-expanded={selected === b.key}>
                             <span className="ar-name" title={b.from}>{shortName(b.from)}</span>
-                            <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms` }}>
+                            <span className={`ar-bar s-${st} ${running ? 'cut' : ''}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms`, clipPath: running ? `inset(-4px ${100 - cursor}% -4px 0)` : undefined }}>
                               <i className="ar-rest" style={{ left: `${end}%` }} />
-                              {end > 0 && <i className="ar-solid" style={{ width: `${end}%` }} />}
+                              {parentOf[b.key] && <i className="ar-pre" style={{ width: `${pos(parentOf[b.key]!.year)}%` }} />}
+                              {end > 0 && <i className="ar-solid" style={{ left: `${parentOf[b.key] ? pos(parentOf[b.key]!.year) : 0}%`, width: `${end - (parentOf[b.key] ? pos(parentOf[b.key]!.year) : 0)}%` }} />}
+                              {[...new Set(owners[b.key] ?? [])].filter((y) => y >= Y0 && y <= Y1).map((y) => <i key={`o${y}`} className="ar-own" style={{ left: `${pos(y)}%` }} title={String(y)} />)}
                               {[...b.years].map(Number).filter((y) => y >= Y0 && y <= Y1).map((y) => <i key={y} className="ar-t" style={{ left: `${pos(y)}%` }} />)}
                               <i className={`ar-mark s-${st}`} style={{ left: `${end}%` }}>{st === 'ended' ? '✕' : st === 'gap' ? '?' : ''}</i>
+                              {running && <i className="ar-now" style={{ left: `${cursor}%` }} />}
                             </span>
-                            <span className="ar-result">{result}</span>
+                            <span className="ar-result" style={{ opacity: shown ? 1 : 0.12 }}>{result}</span>
                           </button>
                           {selected === b.key && insp && (
                             <div className="ar-detail">
@@ -187,5 +259,51 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
         <p className="ar-foot">{ko ? '투자 자문이 아닌 기록입니다. 근거가 없는 줄은 긋지 않았습니다.' : 'A record of cited articles, not investment advice. We draw no line we cannot source.'}</p>
       </div>
     </div>
+  );
+}
+
+const FAN_COLOR: Record<State, string> = { live: 'var(--sig)', last: 'var(--mute)', ended: 'var(--mute)', gap: 'var(--mute2)' };
+
+/** Root dot at the left centre; a thick curve to each state heading, then a thin curve to each piece. */
+function Fan({ geo }: { geo: { h: number; groups: { st: State; y: number; rows: number[] }[] } }) {
+  if (!geo.groups.length || !geo.h) return null;
+  const rootY = geo.h / 2, X0 = 12, X1 = 74, X2 = 118;
+  let d = 0;
+  return (
+    <svg className="ar-fan" width={X2} height={geo.h} viewBox={`0 0 ${X2} ${geo.h}`} aria-hidden>
+      {geo.groups.map((g) => (
+        <g key={g.st} className={`s-${g.st}`}>
+          <path pathLength={1} className="ar-p1" style={{ animationDelay: `${0.2 + d++ * 0.12}s`, stroke: FAN_COLOR[g.st] }} d={`M${X0},${rootY} C${X1 * 0.7},${rootY} ${X1 * 0.5},${g.y} ${X1},${g.y}`} />
+          {g.rows.map((ry, i) => (
+            <path key={i} pathLength={1} className="ar-p2" style={{ animationDelay: `${0.7 + d * 0.05 + i * 0.05}s`, stroke: FAN_COLOR[g.st] }} d={`M${X1},${g.y} C${(X1 + X2) / 2 + 8},${g.y} ${(X1 + X2) / 2 - 8},${ry} ${X2},${ry}`} />
+          ))}
+        </g>
+      ))}
+      <circle className="ar-root-dot" cx={X0} cy={rootY} r={6} />
+    </svg>
+  );
+}
+
+interface Geo { h: number; groups: { st: State; y: number; rows: number[] }[]; byKey: Record<string, number>; barL: number; barW: number }
+
+/** A piece that split off a parent leaves the parent's bar at the split year and lands on its own row. */
+function Forks({ geo, branches, year }: { geo: Geo; branches: ReturnType<typeof buildBranches>; year: number }) {
+  if (!geo.barW) return null;
+  const parents: { from: string; to: string; yr: number }[] = [];
+  for (const c of PublicRepo.companiesIn('KR')) {
+    const pid = c.affiliate?.parentId;
+    if (!pid || !branches.some((b) => b.key === c.key)) continue;
+    const sp = PublicRepo.findCompany(pid).match?.affiliate?.transitions.find((t) => t.type === 'split');
+    parents.push({ from: pid, to: c.key, yr: sp ? Number(sp.date.slice(0, 4)) : 2000 });
+  }
+  return (
+    <svg className="ar-forks" width="100%" height={geo.h} aria-hidden>
+      {parents.map((p) => {
+        const y1 = geo.byKey[p.from], y2 = geo.byKey[p.to];
+        if (y1 === undefined || y2 === undefined) return null;
+        const x = geo.barL + (pos(p.yr) / 100) * geo.barW;
+        return <path key={p.to} className="ar-fork" style={{ opacity: year >= p.yr ? 1 : 0.1 }} d={`M${x},${y1} C${x + 22},${y1} ${x + 22},${y2} ${x},${y2}`} />;
+      })}
+    </svg>
   );
 }
