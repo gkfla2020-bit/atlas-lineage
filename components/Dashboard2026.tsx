@@ -157,8 +157,8 @@ export default function Dashboard2026({ lang, onFilm, initialTab, onBack }: Prop
         <div className="dh-copy">
           <h1>
             {ko
-              ? `1999년, 끝났다고들 했다. ${total}개 조각 가운데 ${sig.live}개가 아직 여기에 있다.`
-              : `In 1999 it was said to be over. Of its ${total} pieces, ${sig.live} are still here.`}
+              ? <><span className="sent">1999년, 끝났다고들 했다.</span> <span className="sent">{total}개 조각 가운데 {sig.live}개가 아직 여기에 있다.</span></>
+              : <><span className="sent">In 1999 it was said to be over.</span> <span className="sent">Of its {total} pieces, {sig.live} are still here.</span></>}
           </h1>
           <p className="dh-meta num">
             {ko

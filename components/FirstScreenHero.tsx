@@ -26,7 +26,7 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }
   return (
     <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
       <div className="hero1-copy">
-        <h1 className="hero1-title">{ko ? '1999년, 끝났다고들 했다. 그 조각들은 지금 어디에?' : 'In 1999 it was said to be over. Where did its pieces go?'}</h1>
+        <h1 className="hero1-title">{ko ? <><span className="sent">1999년, 끝났다고들 했다.</span> <span className="sent">그 조각들은 지금 어디에?</span></> : <><span className="sent">In 1999 it was said to be over.</span> <span className="sent">Where did its pieces go?</span></>}</h1>
         <div className="hero1-cases">
           <span>{ko ? '엔론 · 챕터 11, 2001' : 'Enron · Chapter 11, 2001'}</span>
           <span className="hero1-x">×</span>

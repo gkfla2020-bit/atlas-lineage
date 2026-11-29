@@ -1056,3 +1056,16 @@ a { color: inherit; }
 .dash-narrow-note { font-style: italic; }
 .ln.sel, .ln.sel .ln-label { color: #090c14; }
 .ln-outcome.sel { background: #ece7da; border-color: #ece7da; }
+
+/* typography and line breaks; slim scrollbars everywhere */
+.sent { display: inline-block; }
+h1, h2, h3 { text-wrap: balance; }
+p, .demo-note, .a-bubble, .ar-text, .ar-lgt, .ar-lgn, .es-title, .cs-body span, .insp-now, .ev-title { text-wrap: pretty; }
+html[lang='ko'] body { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name { word-break: keep-all; }
+* { scrollbar-width: thin; scrollbar-color: rgba(163,173,194,.38) transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(163,173,194,.38); border-radius: 3px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(163,173,194,.65); }
+*::-webkit-scrollbar-corner { background: transparent; }
