@@ -4,7 +4,7 @@
  * Poster numerals on the left, the 18 pieces as notices on the right, each with a 1998-to-2026 lifespan bar.
  * The graph, source ledger and Ask live one layer down ("Explore"). Data comes from the same model as the signal view.
  */
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { L } from '@/lib/archive/load';
 import { PublicRepo } from '@/lib/archive/repo';
@@ -85,6 +85,29 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
     return () => { window.clearInterval(poll); window.clearTimeout(end); };
   }, []);
   const intro = played || phase === 'wait';
+  // The fan: one root point forks into the four states, then into the 18 pieces. Drawn from the real row positions.
+  const chartRef = useRef<HTMLDivElement>(null);
+  const [geo, setGeo] = useState<{ h: number; groups: { st: State; y: number; rows: number[] }[] }>({ h: 0, groups: [] });
+  useLayoutEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    const measure = () => {
+      const top = el.getBoundingClientRect().top;
+      const groups = [...el.querySelectorAll<HTMLElement>('.ar-group')].map((g) => {
+        const h2 = g.querySelector('h2')!.getBoundingClientRect();
+        const rows = [...g.querySelectorAll<HTMLElement>('.ar-row > button')].map((r) => {
+          const b = r.getBoundingClientRect();
+          return b.top + b.height / 2 - top;
+        });
+        return { st: (g.className.match(/s-(live|last|ended|gap)/)?.[1] ?? 'gap') as State, y: h2.top + h2.height / 2 - top, rows };
+      });
+      setGeo({ h: el.getBoundingClientRect().height, groups });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [filter, selected, ko, phase]);
   // Playback: the cursor moves 1998 to 2026; each bar draws up to the cursor and a name appears when its last recorded change is reached.
   const [year, setYear] = useState(Y1);
   const [playing, setPlaying] = useState(false);
@@ -147,7 +170,8 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
               {ko ? <>정정: 대우는 1999년에 사망한 것으로 보도됐다. {total}개 조각 중 <em>{counts.live}개는 살아 있다.</em></> : <>Correction: Daewoo was reported dead in 1999. Of its {total} pieces, <em>{counts.live} are alive.</em></>}
             </h1>
             <p className="ar-dek">{ko ? '조각마다 당시 기사가 붙습니다. 기록이 없는 곳은 지어내지 않고 비워 둡니다.' : 'Each piece cites the article of the time. Where the archive has no record, we leave it blank.'}</p>
-            <div className="ar-chart" key={filter ?? 'all'}>
+            <div className="ar-chart" key={filter ?? 'all'} ref={chartRef}>
+              <Fan geo={geo} />
               <div className="ar-root" aria-hidden><i /><span className="num">{ko ? '대우그룹 1998' : 'Daewoo Group 1998'}</span></div>
               <div className="ar-axisrow" aria-hidden>
                 <button className="ar-play" onClick={play} aria-label={ko ? '1998에서 2026까지 재생' : 'Play 1998 to 2026'}>
@@ -208,5 +232,27 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
         <p className="ar-foot">{ko ? '투자 자문이 아닌 기록입니다. 근거가 없는 줄은 긋지 않았습니다.' : 'A record of cited articles, not investment advice. We draw no line we cannot source.'}</p>
       </div>
     </div>
+  );
+}
+
+const FAN_COLOR: Record<State, string> = { live: 'var(--sig)', last: 'var(--mute)', ended: 'var(--mute)', gap: 'var(--mute2)' };
+
+/** Root dot at the left centre; a thick curve to each state heading, then a thin curve to each piece. */
+function Fan({ geo }: { geo: { h: number; groups: { st: State; y: number; rows: number[] }[] } }) {
+  if (!geo.groups.length || !geo.h) return null;
+  const rootY = geo.h / 2, X0 = 12, X1 = 74, X2 = 118;
+  let d = 0;
+  return (
+    <svg className="ar-fan" width={X2} height={geo.h} viewBox={`0 0 ${X2} ${geo.h}`} aria-hidden>
+      {geo.groups.map((g) => (
+        <g key={g.st} className={`s-${g.st}`}>
+          <path pathLength={1} className="ar-p1" style={{ animationDelay: `${0.2 + d++ * 0.12}s`, stroke: FAN_COLOR[g.st] }} d={`M${X0},${rootY} C${X1 * 0.7},${rootY} ${X1 * 0.5},${g.y} ${X1},${g.y}`} />
+          {g.rows.map((ry, i) => (
+            <path key={i} pathLength={1} className="ar-p2" style={{ animationDelay: `${0.7 + d * 0.05 + i * 0.05}s`, stroke: FAN_COLOR[g.st] }} d={`M${X1},${g.y} C${(X1 + X2) / 2 + 8},${g.y} ${(X1 + X2) / 2 - 8},${ry} ${X2},${ry}`} />
+          ))}
+        </g>
+      ))}
+      <circle className="ar-root-dot" cx={X0} cy={rootY} r={6} />
+    </svg>
   );
 }

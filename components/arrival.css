@@ -198,3 +198,19 @@ html[lang='ko'] .ar-text, html[lang='ko'] .ar-howto { line-height: 1.55; word-br
 .ar-now { position: absolute; top: -3px; width: 2px; height: 20px; margin-left: -1px; background: var(--sig); opacity: .9; box-shadow: 0 0 8px var(--sig); }
 .ar-result { transition: opacity .4s; }
 @media (max-width: 900px) { .ar-play span { display: none; } .ar-year { font-size: 16px; } }
+
+/* the fan: one point forks into the states and then the pieces (drawn from measured row positions) */
+@keyframes ar-stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ar-fan { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ar-fan path { fill: none; stroke-dasharray: 1; stroke-dashoffset: 0; animation: ar-stroke .9s cubic-bezier(.2,.7,.2,1) both; }
+.ar-p1 { stroke-width: 2.6; opacity: .95; }
+.ar-p2 { stroke-width: 1.4; opacity: .8; }
+.ar-fan .s-gap path { stroke-dasharray: .02 .02; }
+.ar-fan .s-live .ar-p2 { stroke-width: 1.8; }
+.ar-root-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+@media (min-width: 901px) {
+  .ar-chart { padding-left: 128px; }
+  .ar-group::before, .ar-group h2::before, .ar-row::before, .ar-root { display: none; }
+}
+@media (max-width: 900px) { .ar-fan { display: none; } }
+.arrival.skip .ar-fan path, .arrival.wait .ar-fan path { animation: none !important; }
