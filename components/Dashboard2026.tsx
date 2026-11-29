@@ -13,6 +13,7 @@ import { FATE_LABEL } from '@/lib/archive/summary';
 import { buildGraph, YEAR0, YEAR_END, type Country } from '@/lib/graph/build';
 import { inspect } from '@/lib/graph/inspector';
 import { companySummary } from '@/lib/terminal/commands';
+import { buildBranches, countStates } from '@/lib/story/model';
 import LineageFlow from './dash/LineageFlow';
 import InspectorPanel from './dash/InspectorPanel';
 
@@ -98,6 +99,9 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
     };
   }, [repo]);
 
+  // 이야기 화면(신호 지도)과 같은 분류와 같은 숫자: lib/story/model.ts
+  const sig = useMemo(() => countStates(buildBranches('en', repo)), [repo]);
+
   const gapsAll = useMemo(
     () => [
       ...repo.group.gaps.map((g) => ({ id: g.id, text: `${g.id} · ${L(g.subject, lang)}`, country: 'KR' as const })),
@@ -123,37 +127,40 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
     <div className={`dash ${narrow ? 'narrow' : ''}`}>
       <section className="dash-kpis" aria-label={ko ? '집계' : 'Totals'}>
         <div className="kpi-card">
-          <span className="kpi-k">{ko ? '대우 계보 기록' : 'Daewoo lineage records'}</span>
+          <span className="kpi-k">{ko ? '대우 계보 기록' : 'Daewoo records'}</span>
           <b className="num">{kpi.krLineage}</b>
-          <span className="kpi-s">{kpi.roster ? (ko ? `1998 명단 ${kpi.roster}곳 연결(로컬)` : `1998 roster ${kpi.roster} (local)`) : ko ? '1998 명단 37곳(비공개)' : '1998 roster 37 (private)'}</span>
+          <span className="kpi-s">{ko ? `1998 → ${year} · 미국 비교 ${kpi.us}곳` : `1998 → ${year} · ${kpi.us} U.S. cases to compare`}</span>
         </div>
-        <div className="kpi-card">
-          <span className="kpi-k">{ko ? '미국 비교군' : 'US comparison'}</span>
-          <b className="num">{kpi.us}</b>
-          <span className="kpi-s">SEC EDGAR · {ko ? '흥 5 / 망 5' : '5 thrived / 5 failed'}</span>
+        <div className="kpi-card s-live">
+          <span className="kpi-k">{ko ? '오늘도 이어짐' : 'Live in 2026'}</span>
+          <b className="num">{sig.live}</b>
+          <span className="kpi-s">{ko ? '2026년 법인 확인' : 'verified, with a source'}</span>
         </div>
-        <div className="kpi-card">
-          <span className="kpi-k">{ko ? '사건' : 'Events'}</span>
-          <b className="num">{kpi.events}</b>
-          <span className="kpi-s">{ko ? `미확인 ${kpi.unverified}` : `unverified ${kpi.unverified}`}</span>
+        <div className="kpi-card s-last">
+          <span className="kpi-k">{ko ? '마지막 확인만' : 'Last verified earlier'}</span>
+          <b className="num">{sig.last}</b>
+          <span className="kpi-s">{ko ? '이름은 알지만 최근 확인 없음' : 'name known, not re-confirmed'}</span>
         </div>
-        <div className="kpi-card">
-          <span className="kpi-k">{ko ? '출처 열람 확인' : 'Sources opened'}</span>
+        <div className="kpi-card s-ended">
+          <span className="kpi-k">{ko ? '청산으로 끝남' : 'Ended'}</span>
+          <b className="num">{sig.ended}</b>
+          <span className="kpi-s">{ko ? '2005 청산' : 'liquidated'}</span>
+        </div>
+        <div className="kpi-card s-gap">
+          <span className="kpi-k">{ko ? '후계 기록 없음' : 'No successor on record'}</span>
+          <b className="num">{sig.gap}</b>
+          <span className="kpi-s">{ko ? '선을 긋지 않고 비워 둠' : 'left blank, never guessed'}</span>
+        </div>
+        <div className="kpi-card brand">
+          <span className="kpi-k">{ko ? '열람한 출처' : 'Sources opened'}</span>
           <b className="num">
             {kpi.opened}
             <small>/{kpi.sources}</small>
           </b>
-          <span className="kpi-s">{ko ? `내용 검수 완료 ${kpi.reviewed}건` : `content-reviewed ${kpi.reviewed}`}</span>
-        </div>
-        <div className="kpi-card warn">
-          <span className="kpi-k">{ko ? '빈칸(근거 부재)' : 'Gaps (no evidence)'}</span>
-          <b className="num">{gapsAll.length + privateUnverified}</b>
-          <span className="kpi-s">{ko ? '지어내지 않고 비워 둠' : 'left blank, never guessed'}</span>
-        </div>
-        <div className="kpi-card brand">
-          <span className="kpi-k">ATLAS LINEAGE · 2026</span>
-          <b className="dash-year num">{year}</b>
-          <span className="kpi-s">{kpi.priv ? (ko ? '비공개 리서치 연결됨(로컬 전용)' : 'private research connected (local)') : ko ? '공개 데이터' : 'public data'}</span>
+          <span className="kpi-s">
+            {ko ? `사건 ${kpi.events} · 기록된 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events · ${gapsAll.length + privateUnverified} gaps recorded`}
+            {kpi.priv ? (ko ? ' · 비공개 연결(로컬)' : ' · private connected (local)') : ''}
+          </span>
         </div>
       </section>
 

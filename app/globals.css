@@ -847,3 +847,14 @@ a { color: inherit; }
   .sg-svg, .sg-click-hint { display: none; }
   .sg-list { display: grid; }
 }
+
+/* dashboard v2: signal-state strip (same colours as the signal view) */
+.kpi-card.s-live::before { background: linear-gradient(90deg, #3ee8ff, transparent); }
+.kpi-card.s-last::before { background: linear-gradient(90deg, #e3c58a, transparent); }
+.kpi-card.s-ended::before { background: linear-gradient(90deg, #ff7a70, transparent); }
+.kpi-card.s-gap::before { background: linear-gradient(90deg, #8a909a, transparent); }
+.kpi-card.s-live b { color: #3ee8ff; text-shadow: 0 0 14px rgba(62,232,255,.45); }
+.kpi-card.s-last b { color: #e3c58a; }
+.kpi-card.s-ended b { color: #ff7a70; }
+.kpi-card.s-gap b { color: #9aa0aa; }
+.kpi-card .kpi-k { letter-spacing: .6px; }
