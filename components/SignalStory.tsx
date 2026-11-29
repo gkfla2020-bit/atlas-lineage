@@ -160,6 +160,7 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
 
         <div className="sg-main">
           <div className="sg-map">
+            {phase === 'live' && <div className="sg-click-hint" aria-hidden>{ko ? '선을 눌러 보세요 ▸' : 'Click a line ▸'}</div>}
             {phase === 'ring' && (
               <div className="sg-ring" aria-live="polite">
                 <svg viewBox="0 0 160 110" width="200" aria-hidden className="sg-handset">

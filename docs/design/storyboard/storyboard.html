@@ -92,11 +92,11 @@ h3 { font-size:20px; margin:34px 0 10px; }
     <div class="info">
       <div class="sid"><span class="pill">S4</span><b>0:45-1:10</b> · 25초</div>
       <h2>선을 누르면 근거가 나온다</h2>
-      <h4>화면 동작</h4><ol><li>&quot;Hanwha Ocean&quot; 선 클릭 → 계보(1998 → 2026, 단계마다 출처 ID)</li><li>`READ evt-2023-05-23-hanwha-ocean` 입력 → 마이크로필름 판독기에 서울경제 원문 기사(200자 이내 발췌, 원문 링크)</li></ol>
+      <h4>화면 동작</h4><ol><li>&quot;Hanwha Ocean&quot; 선 클릭 → 계보(1998 → 2026, 단계마다 출처 ID)</li><li>계보 하단의 "2.original article"을 번호 `2`로 선택 → 마이크로필름 판독기에 서울경제 원문 기사(200자 이내 발췌, 원문 링크)</li></ol>
       <h4>내레이션(영어)</h4><p class="nar">“Click a line, and every step cites a Seoul Economic Daily article. Open the original.”</p>
       <h4>자막</h4><p class="cap">Every line cites its source</p>
       <h4>근거</h4><p>LINEAGE #6(대우조선해양 → 한화오션), 사건 2023-05-23, 기사 입력일 2023-05-24, 발췌 83자</p>
-      <h4>주의</h4><p class="note">신호 선 클릭에서 계보까지 1.4초(리허설 측정). READ 명령은 직접 입력해야 열림(발견성 낮음, 영상에서는 미리 입력해 두거나 자막으로 안내)</p>
+      <h4>주의</h4><p class="note">신호 선 클릭에서 계보까지 1.4초(리허설 측정). 원문 기사는 번호 2 한 번으로 열림(v2에서 연결). 신호 화면에는 "Click a line" 안내 표시</p>
     </div>
   </section>
   <section class="scene">
@@ -176,8 +176,8 @@ h3 { font-size:20px; margin:34px 0 10px; }
   <table>
     <tr><th>흐름</th><th>측정</th><th>판단</th></tr>
     <tr><td>첫 화면 → Trace Daewoo → 출처 ID가 있는 계보</td><td>클릭 1회, 0.14초</td><td>30초 테스트 기준에 충분. 단 사람이 결과를 읽는 시간은 별도</td></tr>
-    <tr><td>Dial 1998 → 선 클릭 → 계보</td><td>클릭 2회, 연출 포함 약 5초(벨 건너뛰면 약 2초)</td><td>이야기 흐름은 되나 "선이 눌린다"는 단서가 약함(하단 안내문뿐)</td></tr>
-    <tr><td>마이크로필름 판독기까지</td><td>READ 명령 직접 입력 필요</td><td>발견성 낮음. 개선 후보: 계보 결과에서 출처를 눌러 판독기를 여는 연결</td></tr>
+    <tr><td>Dial 1998 → 선 클릭 → 계보</td><td>클릭 2회, 연출 포함 약 5초(벨 건너뛰면 약 2초)</td><td>이야기 흐름은 됨. "Click a line" 안내를 지도 오른쪽 위에 추가(v2)</td></tr>
+    <tr><td>마이크로필름 판독기까지</td><td>계보 결과에서 번호 2 선택(v2 개선 후). 이전에는 READ 명령 직접 입력</td><td>해결: 흐름이 신호 선 → 계보 → 원문으로 3동작에 이어짐</td></tr>
     <tr><td>TO 2026 → 대시보드</td><td>약 3.5초</td><td>정상. 보던 회사가 이어지지 않음(스펙 04 대기)</td></tr>
   </table>
 
