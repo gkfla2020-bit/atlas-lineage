@@ -23,20 +23,21 @@ const Y0 = 1998, Y1 = 2026;
 const pos = (y: number) => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
 
 /** Counts up once so the first second has a beat. Respects reduced motion. */
-function useCount(target: number, ms = 900) {
+function useCount(target: number, ms = 900, delay = 0, active = true) {
   const [n, setN] = useState(0);
   useEffect(() => {
+    if (!active) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(target); return; }
-    const t0 = performance.now();
+    const t0 = performance.now() + delay;
     let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min((t - t0) / ms, 1);
+      const p = Math.max(Math.min((t - t0) / ms, 1), 0);
       setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, ms]);
+  }, [target, ms, delay, active]);
   return n;
 }
 
@@ -55,7 +56,32 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
   const [selected, setSelected] = useState<string | null>(null);
   const [filter, setFilter] = useState<State | null>(null);
   const insp = useMemo(() => (selected ? inspect(PublicRepo, selected) : null), [selected]);
-  const alive = useCount(counts.live);
+  // First visit in a session (or ?intro=1): a short opening that starts once the terminal-to-2026 morph has finished.
+  // The stem grows in the dark, forks into the 18 pieces, then the numeral and headline arrive. Click to skip.
+  const [phase, setPhase] = useState<'wait' | 'intro' | 'done'>('done');
+  useEffect(() => {
+    const force = new URLSearchParams(window.location.search).get('intro') === '1';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    try { seen = window.sessionStorage.getItem('atlas.arrival.seen') === '1'; window.sessionStorage.setItem('atlas.arrival.seen', '1'); } catch { /* ignore */ }
+    if ((!force && seen) || reduce) return;
+    setPhase('wait');
+    let n = 0;
+    let end = 0;
+    const poll = window.setInterval(() => {
+      n++;
+      if (!document.querySelector('.morph') || n > 80) {
+        window.clearInterval(poll);
+        setPhase('intro');
+        end = window.setTimeout(() => setPhase('done'), 5200);
+      }
+    }, 80);
+    return () => { window.clearInterval(poll); window.clearTimeout(end); };
+  }, []);
+  const intro = phase !== 'done';
+  const alive = useCount(counts.live, intro ? 1600 : 900, intro ? 1500 : 0, phase !== 'wait');
+  const base = intro ? 900 : 300;
+  const step = intro ? 90 : 45;
 
   const notice = (b: (typeof branches)[number]) => {
     const asOf = b.asOf ? b.asOf.slice(0, 7) : '';
@@ -66,7 +92,8 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
   };
 
   return (
-    <div className="arrival">
+    <div className={`arrival ${phase === 'wait' ? 'wait' : ''} ${phase === 'intro' ? 'intro' : ''}`} onClick={() => phase !== 'done' && setPhase('done')}>
+      {phase === 'intro' && <div className="ar-curtain" aria-hidden />}
       <div className="arrival-in">
         <div className="ar-mast">
           <span>{ko ? '정정 · CORRECTION' : 'CORRECTION'}</span>
@@ -117,10 +144,10 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
                       : <em>{ko ? '행방 불명' : 'unknown'}</em>;
                     return (
                       <Fragment key={b.key}>
-                        <article className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${300 + i * 45}ms` }}>
+                        <article className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
                           <button onClick={() => setSelected(selected === b.key ? null : b.key)} aria-expanded={selected === b.key}>
                             <span className="ar-name">{b.from}</span>
-                            <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${450 + i * 45}ms` }}>
+                            <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms` }}>
                               <i className="ar-rest" style={{ left: `${end}%` }} />
                               {end > 0 && <i className="ar-solid" style={{ width: `${end}%` }} />}
                               {[...b.years].map(Number).filter((y) => y >= Y0 && y <= Y1).map((y) => <i key={y} className="ar-t" style={{ left: `${pos(y)}%` }} />)}

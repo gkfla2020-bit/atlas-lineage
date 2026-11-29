@@ -145,3 +145,38 @@
   .ar-big b { font-size: 150px; }
   .ar-main h1 { font-size: 24px; }
 }
+
+/* cinematic opening: dark, the stem grows, forks into the pieces, then the numeral and headline arrive. Click to skip. */
+@keyframes ar-curtain { 0% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ar-rise { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.ar-curtain { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(900px 500px at 38% 50%, rgba(0,0,0,0) 0%, #02040a 80%); animation: ar-curtain 3.4s ease-out both; }
+.arrival.intro .ar-group::before { animation-duration: 1.4s; animation-delay: .25s; }
+.arrival.intro .ar-group h2::before { animation-delay: .9s; animation-duration: .7s; }
+.arrival.intro .ar-group h2, .arrival.intro .ar-axisrow { animation: ar-fade 1s 1s both; }
+.arrival.intro .ar-big, .arrival.intro .ar-small, .arrival.intro .ar-howto, .arrival.intro .ar-links, .arrival.intro .ar-stamp, .arrival.intro .ar-mast { animation: ar-rise 1.1s 1.7s both; }
+.arrival.intro .ar-main h1 { animation: ar-rise 1.2s 2.4s both; }
+.arrival.intro .ar-dek, .arrival.intro .ar-foot { animation: ar-fade 1.2s 3.1s both; }
+.arrival.intro .ar-root { animation: ar-fade .6s 0s both; }
+
+/* one screen on laptops: tighter rows when the window is short */
+@media (max-height: 900px) {
+  .ar-row > button { min-height: 24px; padding: 2px 0; }
+  .ar-row::before { top: 12px; }
+  .ar-group h2::before { top: 10px; }
+  .ar-main h1 { font-size: 26px; }
+  .ar-dek { font-size: 13px; margin-bottom: 6px; }
+}
+@media (max-height: 800px) {
+  .ar-row > button { min-height: 21px; padding: 1px 0; }
+  .ar-row::before { top: 10.5px; }
+  .ar-row .ar-name, .ar-result { font-size: 12px; }
+  .ar-group h2 { padding-top: 2px; }
+  .ar-group { padding-bottom: 4px; }
+  .ar-main h1 { font-size: 22px; margin-bottom: 2px; }
+  .ar-dek { display: none; }
+  .arrival-in { padding-top: 8px; padding-bottom: 8px; }
+  .ar-big b { font-size: 150px; }
+  .ar-body { margin-top: 10px; }
+}
+.arrival.wait .arrival-in { opacity: 0; }
+.arrival.wait * { animation: none !important; }
