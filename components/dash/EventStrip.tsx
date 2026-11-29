@@ -22,10 +22,10 @@ interface Props {
 }
 
 const GROUP_TITLE = {
-  live: { en: 'Alive in 2026: old name to today\'s name', ko: '2026년에도 이어짐: 옛 이름 → 지금 이름' },
-  last: { en: 'Last verified earlier: the latest name we can cite', ko: '마지막 확인만 있음: 인용할 수 있는 마지막 이름' },
-  ended: { en: 'Ended: liquidated', ko: '청산으로 끝남' },
-  gap: { en: 'No successor on record: left blank, never guessed', ko: '후계 기록 없음: 선을 긋지 않고 비워 둠' },
+  live: { en: 'Still here: old name to today\'s name', ko: '아직 여기에: 옛 이름 → 지금 이름' },
+  last: { en: 'Last known: the latest name we can cite', ko: '마지막 확인: 인용할 수 있는 마지막 이름' },
+  ended: { en: 'Ended: wound up', ko: '끝남: 청산' },
+  gap: { en: 'Empty seats: no record, left blank, never guessed', ko: '빈자리: 기록 없음, 지어내지 않고 비워 둠' },
 } as const;
 
 export default function EventStrip({ lang, data, onFilm, group, onPick }: Props) {
