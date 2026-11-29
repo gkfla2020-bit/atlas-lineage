@@ -286,9 +286,11 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
         </div>
         <div className="sg-actions">
           <span className="sg-hint">{ko ? '선을 누르면 그 계열사의 계보와 출처로 이동' : 'Click a line to open that company’s lineage and sources'}</span>
-          <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onRun(`STORY ${st.year}`); }}>
-            {ko ? `이야기 화면 ${st.year} ▸` : `Story screen ${st.year} ▸`}
-          </button>
+          {Number(st.year) <= 2000 && (
+            <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onRun(`STORY ${st.year}`); }}>
+              {ko ? `${st.year} 해체 화면 ▸` : `${st.year} breakup screen ▸`}
+            </button>
+          )}
           <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(); }}>
             {ko ? '2026 지도 ▸' : '2026 map ▸'}
           </button>

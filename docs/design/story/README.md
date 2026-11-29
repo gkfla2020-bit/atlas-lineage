@@ -71,3 +71,16 @@
 
 - PC통신 룩의 정확한 기준(하이텔, 천리안의 실제 화면 구성)은 추가 조사 필요
 - 미국 비교 장면의 룩(현재는 SEC 공시 인용 카드)을 바꿀 필요가 있는지
+
+## 9. 화면의 역할 분담 (겹침 금지, 2026-11-29 결정)
+
+| 막 | 화면 | 연도 | 맡는 일 | 보여주지 않는 것 |
+|---|---|---|---|---|
+| 훅 | 질문 카드(`?concept=case`가 기본 첫 화면) | 1998 → 오늘 | 질문 하나와 근거가 붙은 답 | 18개 전체 |
+| 1막 해체 | 터미널 `STORY` | 1998, 1999, 2000 | 그 시점의 사건과 그때의 계열사 상태 | 오늘의 운명(8/3/2/5), 2005 이후 |
+| 2막 여정 | 신호 화면(`SIGNAL`) | 1998 → 2026 | 신호가 어디로 갔는지, 신호 현황 8/3/2/5 | 사건의 상세(1막이 담당) |
+| 3막 도착 | 2026 대시보드 | 2026 | 오늘의 지도와 필터 | - |
+
+원칙: 한 정보는 한 화면에만 둔다. 다른 화면에서는 그곳으로 가는 길(SIGNAL, TO 2026)만 보여준다. 이유: 1998 단말이 2023년을 아는 시대 모순을 없애고, 두 시대의 대비(옛 세계 / 여정 / 오늘)를 유지하기 위함.
+
+Screen roles (English, for reviewers): the question card hooks; the terminal `STORY` screen covers only the breakup (1998-2000); the `SIGNAL` view covers the journey and the 8/3/2/5 status; the 2026 dashboard is the arrival. Each fact lives on one screen; the others only point to it.

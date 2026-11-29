@@ -1,42 +1,50 @@
 import { describe, expect, it } from 'vitest';
 import { displayWidth } from '@/lib/text/width';
-import { storyPage, STORY_WIDTH } from '@/lib/terminal/story';
-import { STAGES } from '@/lib/story/model';
+import { storyPage, STORY_WIDTH, STORY_YEARS } from '@/lib/terminal/story';
 import { PublicRepo } from '@/lib/archive/repo';
 import { run } from './helpers';
 
 // eslint-disable-next-line no-control-regex
 const plain = (s: string) => s.replace(/\x1b\[[0-9;]*m/g, '');
 
-describe('STORY screen', () => {
-  it.each(STAGES.flatMap((s) => (['en', 'ko'] as const).map((lang) => [s.year, lang] as const)))('%s (%s) fits one 80x25 screen without paging', (year, lang) => {
-    const page = storyPage(Number(year), lang, 80, PublicRepo);
+describe('STORY screen (act 1: the breakup, 1998-2000)', () => {
+  it.each(STORY_YEARS.flatMap((y) => (['en', 'ko'] as const).map((lang) => [y, lang] as const)))('%s (%s) fits one 80x25 screen without paging', (year, lang) => {
+    const page = storyPage(year, lang, 80, PublicRepo);
     expect(page.lines.length).toBeLessThanOrEqual(23);
     for (const line of page.lines) expect(displayWidth(plain(line)), plain(line)).toBeLessThanOrEqual(STORY_WIDTH);
     expect(plain(page.lines[0]!)).toContain(`[>${year}<]`);
-    expect(page.menu).toHaveLength(6);
+    expect(page.menu).toHaveLength(3);
   });
 
-  it('1999 shows the recorded workout event and its source id', () => {
+  it('1999 lists exactly the 12 affiliates of the recorded workout, each marked [W]', () => {
     const text = storyPage(1999, 'en', 80, PublicRepo).lines.map(plain).join('\n');
+    expect(text).toContain('12 AFFILIATES IN THIS EVENT');
     expect(text).toContain('Creditors place 12');
     expect(text).toContain('under workout');
+    expect(text.match(/\[W\]/g)).toHaveLength(9); // 12 rows, the first 9 shown, the rest as "+3 more"
+    expect(text).toContain('+3 more');
     expect(text).toMatch(/SOURCE sed-\d+/);
   });
 
-  it('shows how the signal map counts add up (8 live, 3 last seen, 2 ended, 5 gap)', () => {
-    const text = storyPage(2026, 'en', 80, PublicRepo).lines.map(plain).join('\n');
-    expect(text).toMatch(/8 live\s+3 last seen/);
-    expect(text).toMatch(/2 ended\s+5 gap/);
-    // 네 가지 상태가 모두 화면에 보인다(빈칸 행이 "더 있음" 뒤로 밀리지 않는다)
-    expect(text).toContain('===>');
-    expect(text).toContain('--->');
-    expect(text).toContain('--x');
-    expect(text).toContain('[GAP]');
+  it('does not repeat the signal map: no today-status counters or connector lines on the act-1 screen', () => {
+    for (const y of STORY_YEARS) {
+      const text = storyPage(y, 'en', 80, PublicRepo).lines.map(plain).join('\n');
+      expect(text).not.toMatch(/\d live\s+\d last seen/);
+      expect(text).not.toContain('===>');
+      expect(text).toContain('SIGNAL'); // points to the next act instead
+    }
   });
 
-  it('an unknown year is refused with the allowed list, and a narrow screen is refused', () => {
-    expect(storyPage(1900, 'en', 80).lines.join(' ')).toContain('1999');
+  it('1998 shows the events of the year and the 41-affiliate summary', () => {
+    const text = storyPage(1998, 'en', 80, PublicRepo).lines.map(plain).join('\n');
+    expect(text).toContain('EVENTS OF THE YEAR');
+    expect(text).toContain('41 affiliates');
+  });
+
+  it('a year after the breakup is refused and points to SIGNAL; a narrow screen is refused', () => {
+    const r = storyPage(2023, 'en', 80).lines.join(' ');
+    expect(r).toContain('1998, 1999, 2000');
+    expect(r).toContain('SIGNAL');
     expect(storyPage(1999, 'en', 60).lines.join(' ')).toContain('80');
   });
 
@@ -46,10 +54,8 @@ describe('STORY screen', () => {
     expect(r.result.effects).toContainEqual({ type: 'color', theme: 'ansi' });
     expect(r.result.pages).toBe(1);
     expect(r.screen).toContain('[>1999<]');
-    const n = run('STORY', { repo: PublicRepo, lang: 'en' });
-    expect(n.screen).toContain('[>1999<]');
-    const idx = run('STORY 6', { repo: PublicRepo, lang: 'en' });
-    expect(idx.screen).toContain('[>2026<]');
+    expect(run('STORY', { repo: PublicRepo, lang: 'en' }).screen).toContain('[>1999<]');
+    expect(run('STORY 3', { repo: PublicRepo, lang: 'en' }).screen).toContain('[>2000<]');
   });
 });
 
