@@ -19,6 +19,8 @@ const HEAD: Record<State, { en: string; ko: string }> = {
   ended: { en: 'Ended', ko: '끝난 곳' },
   gap: { en: 'Whereabouts unknown', ko: '행방을 알 수 없는 곳' },
 };
+/** Display-only shortening so the longest names fit one line; the full name stays in the tooltip. */
+const shortName = (s: string) => s.replace(/ Engineering$/, '').replace(/ aviation division$/, ' aviation');
 const Y0 = 1998, Y1 = 2026;
 const pos = (y: number) => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
 
@@ -150,7 +152,7 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
                       <Fragment key={b.key}>
                         <article className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
                           <button onClick={() => setSelected(selected === b.key ? null : b.key)} aria-expanded={selected === b.key}>
-                            <span className="ar-name">{b.from}</span>
+                            <span className="ar-name" title={b.from}>{shortName(b.from)}</span>
                             <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms` }}>
                               <i className="ar-rest" style={{ left: `${end}%` }} />
                               {end > 0 && <i className="ar-solid" style={{ width: `${end}%` }} />}
