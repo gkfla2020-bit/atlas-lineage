@@ -2,6 +2,7 @@
  * 메인 명령 6개: HELP, TRACE <수>, WHOIS, LINEAGE, SOURCE, TO 2026.
  * 데이터는 모두 ArchiveRepo에서 온다. 없는 값은 지어내지 않고 `미확인`/`미수록`으로 보인다.
  */
+import { US_SECTION, hasChapter11, usCaseTag, usGroupLabel } from '@/lib/archive/us-case';
 import { secLabel } from '@/lib/archive/sec-label';
 import type { Lang, Localized } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
@@ -291,7 +292,8 @@ function notFound(q: string, repo: ArchiveRepo, cmd: string, lang: Lang, cols: n
   return out;
 }
 
-const COHORT = { thrived: { en: 'US · thrived', ko: '미국 · 흥한 기업' }, failed: { en: 'US · failed / dissolved', ko: '미국 · 망한·해체 기업' } };
+/** v4: 이분법 대신 사건 단위 표기(lib/archive/us-case.ts). */
+const usTag = (g: { events: { type: string; date: string }[] }, lang: Lang) => [L(US_SECTION, lang), usCaseTag(g.events, lang)].filter(Boolean).join(' · ');
 
 function edgarUrl(cik: string) {
   return `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}`;
@@ -403,7 +405,7 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
   // 1998년 이름 = 1998 기준 공시를 낸 회사 이름. 모회사 공시면 '모회사 소유'로 적는다(Blockbuster → Viacom).
   const baseDoc = base ? (repo.source(base.sources[0]?.doc_id ?? '') as (SourceDoc & { cik?: string }) | null) : null;
   const name1998 = !baseDoc ? g.name : baseDoc.cik === g.cik ? baseDoc.publisher : t(lang, `${g.name} (owned by ${baseDoc.publisher})`, `${g.name} (${baseDoc.publisher} 소유)`);
-  out.push(...field('1998', `${name1998} · ${L(COHORT[g.cohort], lang)}`, cols));
+  out.push(...field('1998', `${name1998} · ${usTag(g, lang)}`, cols));
   if (base) out.push(...field('', lang === 'en' && base.title.en ? base.title.en : base.title.ko, cols, LW, A.d));
   const fate = L(FATE_LABEL[g.fate], lang);
   out.push(...field('2026', g.current_name ? `${g.current_name} (${fate})` : `${fate}`, cols, LW, A.b));
@@ -432,7 +434,8 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
 
 function lineageGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
   const out = [...header(`LINEAGE :: ${g.name}  1998 -> 2026`, cols), ...summaryBlock(c, repo, lang, cols)];
-  out.push(`  ${A.b(g.name)} ${A.d(`(${L(COHORT[g.cohort], lang)})`)}`);
+  out.push(`  ${A.b(g.name)}`);
+  out.push(...para(`(${usTag(g, lang)})`, cols, '  ', A.d));
   const evs: GlobalEvent[] = [...g.events].sort((x, y) => x.date.localeCompare(y.date));
   evs.forEach((e, i) => {
     const last = i === evs.length - 1;

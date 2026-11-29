@@ -2,6 +2,7 @@
  * 2026 화면 오른쪽 인스펙터 내용(순수 함수). 회사 하나를 고르면 요약·사건·사료 카드를 만든다.
  * 터미널 WHOIS/LINEAGE와 같은 요약 함수(companySummary)를 써서 두 화면의 숫자가 늘 같다.
  */
+import { US_SECTION, usCaseTag } from '@/lib/archive/us-case';
 import type { Lang, Localized } from '@/lib/types';
 import type { SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
@@ -68,7 +69,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
 
   if (c.global) {
     const g = c.global;
-    tag = g.cohort === 'thrived' ? { en: 'US · thrived', ko: '미국 · 흥한 기업' } : { en: 'US · failed / dissolved', ko: '미국 · 망한·해체 기업' };
+    tag = { en: [US_SECTION.en, usCaseTag(g.events, 'en')].filter(Boolean).join(' · '), ko: [US_SECTION.ko, usCaseTag(g.events, 'ko')].filter(Boolean).join(' · ') };
     for (const e of g.events) {
       events.push({
         id: e.id,

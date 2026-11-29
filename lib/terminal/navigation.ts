@@ -2,6 +2,7 @@
  * PC통신식 탐색: 주메뉴, GO <코드>, 번호 선택 목록, 한국-미국 비교 화면.
  * 목록을 낸 명령은 menu(번호 → 실행할 명령)를 함께 돌려준다. 번호만 입력하면 세션이 그 명령을 실행한다.
  */
+import { hasChapter11, usGroupLabel } from '@/lib/archive/us-case';
 import type { Lang } from '@/lib/types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
 import { FATE_LABEL, type Fate } from '@/lib/archive/summary';
@@ -27,7 +28,7 @@ export const MAIN_MENU: MenuItem[] = [
   { code: 'WHOIS', cmd: 'GO WHOIS', en: 'Where is it now? (pick a company)', ko: '지금 어디에? (회사 고르기)' },
   { code: 'LINEAGE', cmd: 'GO LINEAGE', en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026' },
   { code: 'SOURCE', cmd: 'GO SOURCE', en: 'Primary sources', ko: '근거 사료' },
-  { code: 'US', cmd: 'GO US', en: 'Korea vs US: restructuring and survival', ko: '한국-미국 구조조정·생존 비교' },
+  { code: 'US', cmd: 'GO US', en: 'Korea vs 10 selected U.S. case studies', ko: '한국 vs 미국 사례 10곳' },
   { code: '2026', cmd: 'TO 2026', en: 'Open the 2026 knowledge graph', ko: '2026 지식 그래프 열기' },
   { code: 'HELP', cmd: 'HELP', en: 'All commands', ko: '명령어 전체' },
 ];
@@ -130,7 +131,7 @@ export function daewooFates(repo: ArchiveRepo): Record<Fate, number> {
 }
 
 export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
-  const lines = [...header(t(lang, 'KOREA vs US :: RESTRUCTURING AND SURVIVAL', '한국 vs 미국 :: 구조조정과 생존'), cols)];
+  const lines = [...header(t(lang, 'KOREA vs 10 SELECTED U.S. CASE STUDIES', '한국 vs 미국 사례 10곳(선정)'), cols)];
   const order: Fate[] = ['alive', 'merged', 'sold', 'liquidated', 'unknown'];
   const kr = sideStats(repo, 'KR', (c) => c.affiliate !== null);
   const us = sideStats(repo, 'US');
@@ -160,16 +161,16 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
     ),
   ];
   lines.push(...row(t(lang, `KOREA · Daewoo Group, ${kr.total} companies with a lineage record`, `한국 · 대우그룹 계보 기록 ${kr.total}곳`), kr));
-  lines.push(...row(t(lang, `US · SEC EDGAR comparison, ${us.total} companies`, `미국 · SEC EDGAR 비교군 ${us.total}곳`), us));
+  lines.push(...row(t(lang, `US · ${us.total} selected case studies, SEC EDGAR`, `미국 · 선정 사례 ${us.total}곳, SEC EDGAR`), us));
   if (us.total === 0) {
     lines.push(...para(L2(repo.corpus.status_note, lang), cols, '    ', A.hi));
     return { lines };
   }
   const menu: string[] = [];
   lines.push(A.u(`    ${padEndToWidth(t(lang, 'NO COMPANY', '번호 회사'), 32)}${padEndToWidth(t(lang, 'FATE', '결과'), 12)}${padEndToWidth(t(lang, 'OWNER', '손바뀜'), 8)}${padEndToWidth(t(lang, 'YEARS', '햇수'), 7)}${t(lang, 'SRC', '사료')}`));
-  for (const cohort of ['thrived', 'failed'] as const) {
-    lines.push(...para(cohort === 'thrived' ? t(lang, 'Thrived', '흥한 기업') : t(lang, 'Failed / dissolved (Chapter 11)', '망한·해체 기업 (Chapter 11)'), cols, '  ', A.hi));
-    for (const c of repo.companiesIn('US').filter((x) => x.global?.cohort === cohort)) {
+  for (const ch11 of [false, true]) {
+    lines.push(...para(L2(usGroupLabel(ch11), lang), cols, '  ', A.hi));
+    for (const c of repo.companiesIn('US').filter((x) => hasChapter11(x.global?.events ?? []) === ch11)) {
       const s = companySummary(c, repo);
       menu.push(`WHOIS ${c.global!.ticker ?? c.name_ko}`);
       lines.push(

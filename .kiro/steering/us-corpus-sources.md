@@ -10,9 +10,9 @@ restructurings. It is held to the same standard as the Daewoo archive: primary r
 nothing filled in by guess.
 
 ## Scope (approved 2026-11-23)
-- Thrived: Apple (AAPL, CIK 0000320193), Microsoft (MSFT, 0000789019), Amazon (AMZN, 0001018724),
+- No Chapter 11 on record: Apple (AAPL, CIK 0000320193), Microsoft (MSFT, 0000789019), Amazon (AMZN, 0001018724),
   Berkshire Hathaway (BRK-B, 0001067983), Walmart (WMT, 0000104169).
-- Failed / dissolved: Enron (Chapter 11, 2001), WorldCom (2002), Lehman Brothers (2008),
+- Chapter 11 filed: Enron (Chapter 11, 2001), WorldCom (2002), Lehman Brothers (2008),
   Blockbuster (2010), Eastman Kodak (2012).
 - Adding or removing a company needs a human decision.
 

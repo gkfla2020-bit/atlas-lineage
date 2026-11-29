@@ -2,11 +2,12 @@
  * 2026 지식 그래프 데이터(순수 함수, 화면 없음). 같은 데이터면 늘 같은 그래프·배치가 나온다.
  *
  * 모양: 회사마다 한 줄(lane). 가로는 연도(1998 → 2026).
- * - 노드: 묶음(대우그룹·미국 흥한/망한) → 1998 회사 → 사건 뒤의 상태 … → 2026 상태.
+ * - 노드: 묶음(대우그룹·미국 사례: Chapter 11 신청 기록 있음/없음) → 1998 회사 → 사건 뒤의 상태 … → 2026 상태.
  *   사업(알맹이)이 다른 회사로 간 사건은 줄을 벗어나 '갈래' 노드(분할 회사·인수자)로 뻗는다.
  * - 엣지: 사건 하나 = 엣지 하나. 유형·법인/사업·근거 문서 ID·확인 여부를 가진다.
  * - 원천: 대우 공개 데이터 + 미국 SEC 코퍼스. 비공개 리서치는 그래프에 넣지 않고 인스펙터에만 보인다.
  */
+import { hasChapter11, usGroupLabel } from '@/lib/archive/us-case';
 import type { Localized, Transition } from '@/lib/types';
 import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
@@ -286,14 +287,15 @@ function buildKorea(repo: ArchiveRepo, b: Builder, laneStart: number): { company
 function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter: GraphOptions['cohort']): { companyKey: string; lane: number; country: Country }[] {
   const lanes: { companyKey: string; lane: number; country: Country }[] = [];
   let lane = laneStart;
+  // v4: 묶음은 사건으로 나눈다(Chapter 11 신청 기록 유무). 필터 값 'failed' = 기록 있음, 'thrived' = 없음(내부 값).
   for (const cohort of ['thrived', 'failed'] as const) {
     if (cohortFilter && cohortFilter !== 'all' && cohortFilter !== cohort) continue;
-    const list = repo.companiesIn('US').filter((c) => c.global?.cohort === cohort);
+    const list = repo.companiesIn('US').filter((c) => hasChapter11(c.global?.events ?? []) === (cohort === 'failed'));
     if (!list.length) continue;
     const g = b.node({
       id: `g:us-${cohort}`,
       kind: 'group',
-      label: cohort === 'thrived' ? { en: 'US · thrived', ko: '미국 · 흥한 기업' } : { en: 'US · failed (Ch.11)', ko: '미국 · 망한·해체' },
+      label: usGroupLabel(cohort === 'failed'),
       country: 'US',
       companyKey: null,
       lane,

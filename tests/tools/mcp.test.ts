@@ -41,7 +41,7 @@ describe('lineage-archive MCP server', () => {
     const c = await client();
     const t = textOf(await c.callTool({ name: 'run_terminal_command', arguments: { command: 'TO 2026' } }));
     expect(t).toContain('[effects]');
-    expect(textOf(await c.callTool({ name: 'run_terminal_command', arguments: { command: 'GO US' } }))).toContain('KOREA vs US');
+    expect(textOf(await c.callTool({ name: 'run_terminal_command', arguments: { command: 'GO US' } }))).toContain('KOREA vs 10 SELECTED U.S. CASE STUDIES');
   });
   it('never exposes private research', async () => {
     const c = await client();

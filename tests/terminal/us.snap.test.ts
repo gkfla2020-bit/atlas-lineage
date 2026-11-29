@@ -24,10 +24,12 @@ function fieldBlock(text: string, label: string): string {
 describe('US companies in the terminal', () => {
   it('WHOIS Apple: 1998 name as filed, summary, CIK, evidence', () => {
     const r = run('WHOIS Apple');
-    expect(r.result.text).toContain('Apple Computer, Inc. · 미국 · 흥한 기업');
+    // v4: 이분법 대신 사건 단위 표기
+    expect(r.result.text).toContain('Apple Computer, Inc. · 미국 사례 10곳(선정) · ');
+    expect(r.result.text).not.toMatch(/흥한|망한|생존/);
     // 근거 사료 건수는 숫자를 박아 두지 않고, 2026 인스펙터의 사료 목록 수와 같은지 본다.
     const n = inspect(fixtureRepo, fixtureRepo.findCompany('Apple').match!.key)!.sources.length;
-    expect(lines(r.result.text)[1]).toMatch(new RegExp(`손바뀜 0회 \\| 28년 \\(1998-2026\\) \\| 결과 생존 \\| 근거 사료 ${n}건`));
+    expect(lines(r.result.text)[1]).toMatch(new RegExp(`손바뀜 0회 \\| 28년 \\(1998-2026\\) \\| 결과 존속 \\| 근거 사료 ${n}건`));
     expect(r.result.text).toContain('0000320193');
     expect(r.screen).toMatchSnapshot();
   });
@@ -73,7 +75,8 @@ describe('US companies in the terminal', () => {
     expect(t).toMatch(/2012-01-19 \[ENTITY\] Chapter 11/);
     expect(t).toMatch(/2013-09-03 \[ENTITY\] emerged \*owner change/);
     expect(t).toMatch(/2013-09-03 \[BUSINESS\] asset sale/);
-    expect(t).toContain('fate survived');
+    expect(t).toContain('fate exists');
+    expect(t).toContain('Chapter 11, 2012 · emerged 2013');
     expect(r.transcript).toMatchSnapshot();
   });
 
@@ -81,8 +84,8 @@ describe('US companies in the terminal', () => {
     const r = run('GO US');
     const t = r.result.text;
     expect(t).toMatch(/한국 · 대우그룹 계보 기록 18곳/);
-    expect(t).toMatch(/미국 · SEC EDGAR 비교군 10곳/);
-    expect(t).toMatch(/생존 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0/);
+    expect(t).toMatch(/미국 · 선정 사례 10곳, SEC EDGAR/);
+    expect(t).toMatch(/존속 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0/);
     for (const l of lines(t)) expect(displayWidth(l)).toBeLessThanOrEqual(79);
     expect(r.screen).toMatchSnapshot();
   });

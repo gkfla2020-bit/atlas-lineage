@@ -2,28 +2,28 @@
 
 exports[`US companies in the terminal > GO US compares both sides from the records and numbers the 10 companies 1`] = `
 "ATLAS> GO US
- 한국 vs 미국 :: 구조조정과 생존
+ 한국 vs 미국 사례 10곳(선정)
   한국 · 대우그룹 계보 기록 18곳
-    생존 0 · 합병 1 · 매각 12 · 청산 3 · 미확인 2
+    존속 0 · 합병 1 · 매각 12 · 청산 3 · 미확인 2
     평균 손바뀜 1.8회 · 마지막 기록까지 평균 15.8년
     사건 법인 71 / 사업 나감 14 / 인수 수집 안 함
-  미국 · SEC EDGAR 비교군 10곳
-    생존 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0
+  미국 · 선정 사례 10곳, SEC EDGAR
+    존속 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0
     평균 손바뀜 0.6회 · 마지막 기록까지 평균 20.7년
     사건 법인 30 / 사업 나감 5 / 인수 9
     번호 회사                       결과        손바뀜  햇수   사료
-  흥한 기업
-    01 Apple Inc.                   생존        0       28     8
-    02 Microsoft Corporation        생존        0       28     7
-    03 Amazon.com, Inc.             생존        0       27     7
-    04 Berkshire Hathaway Inc.      생존        0       28     7
-    05 Walmart Inc.                 생존        0       28     10
-  망한·해체 기업 (Chapter 11)
+  미국 · 파산보호 신청 기록 없음
+    01 Apple Inc.                   존속        0       28     8
+    02 Microsoft Corporation        존속        0       28     7
+    03 Amazon.com, Inc.             존속        0       27     7
+    04 Berkshire Hathaway Inc.      존속        0       28     7
+    05 Walmart Inc.                 존속        0       28     10
+  미국 · 파산보호 신청 기록 있음
     06 Enron Corp.                  청산        1       6      9
     07 WorldCom, Inc.               합병        2       8      11
     08 Lehman Brothers Holdings I… 청산        0       14     9
     09 Blockbuster Inc.             청산        2       13     7
-    10 Eastman Kodak Company        생존        1       27     10
+    10 Eastman Kodak Company        존속        1       27     10
   번호를 누르면 WHOIS. 결과 = 1998년 법인에 일어난 일
 ATLAS>"
 `;
@@ -31,10 +31,12 @@ ATLAS>"
 exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence with owner change, entity survives 1`] = `
 "ATLAS> LINEAGE Kodak
  LINEAGE :: Eastman Kodak Company  1998 -> 2026
-   SUMMARY  owner changes 1 | 27y (1998-2025) | fate survived | sources 10
+   SUMMARY  owner changes 1 | 27y (1998-2025) | fate exists | sources 10
             2026 entity exists: Eastman Kodak Company | events: entity 4 ·
             business 1
-  Eastman Kodak Company (US · failed / dissolved)
+  Eastman Kodak Company
+  (10 selected U.S. case studies · Chapter 11, 2012 · emerged 2013 · asset
+  sale 2013)
   +-- 1998-12-31 [ENTITY] 1998 baseline
   |     1998 baseline: consumer, professional and health imaging
   |     [sec-31235-000003123599000001] opened·unreviewed
@@ -51,8 +53,6 @@ exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence wit
   \`-- 2025-12-31 [ENTITY] latest state
         Latest: commercial print and advanced materials
         [sec-31235-000119312526104214] opened·unreviewed
-
-  [ENTITY] the 1998 company itself changed. [BUSINESS] a business moved between
  -- 1/2  [N]ext  [P]rev  [Q]uit --"
 `;
 
@@ -62,7 +62,9 @@ exports[`US companies in the terminal > LINEAGE Lehman separates [사업] asset 
    요약  손바뀜 0회 | 14년 (1998-2012) | 결과 청산 | 근거 사료 9건
          2026 법인 없음 · 지금: Lehman Brothers Holdings Inc. Plan Trust |
          사건: 법인 3 · 사업 1
-  Lehman Brothers Holdings Inc. (미국 · 망한·해체 기업)
+  Lehman Brothers Holdings Inc.
+  (미국 사례 10곳(선정) · 파산보호 신청(Chapter 11) 2008 · 자산 매각 2008 ·
+  회생계획 발효 2012)
   +-- 1998-11-30 [법인] 1998 기준
   |     1998 기준: 세계적 투자은행
   |     [sec-806085-000104746999007702] 열람·검수 전
@@ -79,18 +81,18 @@ exports[`US companies in the terminal > LINEAGE Lehman separates [사업] asset 
 
   [법인] 1998년 회사 자체가 바뀜 [사업] 사업이 회사 사이를 옮겨 감(매각, 또는
   이 회사가 인수) *손바뀜 = 인용한 공시가 지배권 이동을 밝힘
-  1.지금 어디에 2.주메뉴
-ATLAS>"
+ -- 1/2  [N]다음  [P]이전  [Q]그만 --"
 `;
 
 exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary, CIK, evidence 1`] = `
 "ATLAS> WHOIS Apple
  WHOIS :: Apple Inc. (AAPL)
-   요약  손바뀜 0회 | 28년 (1998-2026) | 결과 생존 | 근거 사료 8건
+   요약  손바뀜 0회 | 28년 (1998-2026) | 결과 존속 | 근거 사료 8건
          2026 법인 존속: Apple Inc. | 사건: 법인 3 · 사업 1
-  1998        Apple Computer, Inc. · 미국 · 흥한 기업
+  1998        Apple Computer, Inc. · 미국 사례 10곳(선정) · 사명 변경 2007 ·
+              인수 2014
               1998 기준: iMac(1998년 8월 출시)으로 교육·소비자 시장 공략
-  2026        Apple Inc. (생존)
+  2026        Apple Inc. (존속)
   직원 수     1998-09-25 6,658명 (정규직 · 임시·시간제 3,005명 별도) ->
               2026-09-26 약 167,000명 (상근 환산)
               [sec-320193-000104746998044981-emp,
@@ -107,6 +109,5 @@ exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary
               sec-320193-000119312514383437 외 5건
 
   연도별 흐름 1998 -> 2026
-  1998-09-25   [법인] 1998 기준: iMac(1998년 8월 출시)으로 교육·소비자 시장
  -- 1/2  [N]다음  [P]이전  [Q]그만 --"
 `;

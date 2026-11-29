@@ -47,7 +47,7 @@ merged** (see [docs/HANDOFF.md](docs/HANDOFF.md) and [docs/DEVLOG.md](docs/DEVLO
   step [ENTITY] (the company changed) or [BUSINESS] (a business moved elsewhere). WHOIS then shows
   the company information and a year-by-year flow 1998 → 2026, one line per step; LINEAGE shows
   the full tree with the source IDs of every step.
-- **Korea vs US.** Ten US companies (five that thrived, five that went through Chapter 11) traced
+- **10 selected U.S. case studies.** Ten US companies, labelled by event (Chapter 11 filing, emergence, spin-off, acquisition), traced
   from SEC EDGAR primary filings: 44 events and 85 sources; all 85 quotes were found in the
   filing text. US WHOIS adds headcount and revenue as filed and the major acquisitions and sales.
 - **1998 time machine TUI.** `TUI 1998` (or the chip) opens a second 1998 screen: a six-step year

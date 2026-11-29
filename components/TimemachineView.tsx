@@ -516,7 +516,7 @@ function Scene2026(a: SceneArgs) {
     <div className="tmw-scene">
       <div className="tmw-scene-head">
         <b>{t(lang, '물줄기 (부활의 흐름)', 'WATER PULSE (RESURRECTION FLOW)')}</b>
-        <span className="tmw-scene-sub">{t(lang, '1998 → 2026, 살아남은 다섯 회사', '1998 -> 2026, the five that survived')}</span>
+        <span className="tmw-scene-sub">{t(lang, '1998 → 2026, 2026년에도 기록이 이어지는 다섯 회사', '1998 -> 2026, five companies still on record in 2026')}</span>
       </div>
       <div className="tmw-pulse">
         <div className="tmw-axis">
@@ -600,7 +600,7 @@ function RightPanel(props: {
         )}
       </div>
       <div className="tmw-layer">
-        {head(3, { ko: '2026 파장 · 생존 카운터', en: '2026 FALLOUT / SURVIVAL COUNTER' })}
+        {head(3, { ko: '2026 파장 · 카운터', en: '2026 FALLOUT / COUNTER' })}
         <ul className="tmw-facts">
           {b.after.map((f, i) => (
             <FactLine key={i} text={textOf(f.text, lang)} sources={f.sources} repo={repo} onCommand={onCommand} />

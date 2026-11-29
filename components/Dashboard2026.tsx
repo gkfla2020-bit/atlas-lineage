@@ -140,7 +140,7 @@ export default function Dashboard2026({ lang, onFilm, focus }: Props) {
         <div className="kpi-card">
           <span className="kpi-k">{ko ? '대우 계보 기록' : 'Daewoo records'}</span>
           <b className="num">{kpi.krLineage}</b>
-          <span className="kpi-s">{ko ? `1998 → ${year} · 미국 비교 ${kpi.us}곳` : `1998 → ${year} · ${kpi.us} U.S. cases to compare`}</span>
+          <span className="kpi-s">{ko ? `1998 → ${year} · 미국 선정 사례 ${kpi.us}곳` : `1998 → ${year} · ${kpi.us} selected U.S. case studies`}</span>
         </div>
         <div className="kpi-card s-live">
           <span className="kpi-k">{ko ? '오늘도 이어짐' : 'Live in 2026'}</span>
@@ -188,11 +188,11 @@ export default function Dashboard2026({ lang, onFilm, focus }: Props) {
         </div>
         {country !== 'KR' && (
           <div className="rail-group">
-            <span className="rail-k">{ko ? '미국 결과' : 'US cohort'}</span>
+            <span className="rail-k">{ko ? '미국 사례' : 'U.S. cases'}</span>
             <div className="seg2" role="group">
               {(['all', 'thrived', 'failed'] as CohortF[]).map((c) => (
                 <button key={c} className={cohort === c ? 'on' : ''} aria-pressed={cohort === c} onClick={() => setCohort(c)}>
-                  {c === 'all' ? (ko ? '전체' : 'All') : c === 'thrived' ? (ko ? '흥함' : 'Thrived') : ko ? '망함' : 'Failed'}
+                  {c === 'all' ? (ko ? '전체' : 'All') : c === 'failed' ? (ko ? 'Chapter 11 있음' : 'Chapter 11 filed') : ko ? 'Chapter 11 없음' : 'No Chapter 11'}
                 </button>
               ))}
             </div>
