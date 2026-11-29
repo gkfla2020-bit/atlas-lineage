@@ -5,14 +5,14 @@ every step cited from the Seoul Economic Daily article of the time, and the five
 blank instead of guessed. It is a Kiroween 2026 entry (Resurrection category). Version 1 covers the
 Daewoo Group only. Built at Seoul Economic Daily, founded in 1960.
 
-**Status (2026-11-29): working prototype.** `npm run verify` passes (240 tests).
+**Status (2026-11-30): working prototype.** `npm run verify` passes (243 tests).
 
 | Screen | What it does |
 |---|---|
 | Question card | "Who owns Daewoo's old shipyard today?" answered step by step, each step with its article |
 | 1998 terminal | A real 80x25 character grid (CP949 widths) that dials in (`ATZ`, `ATDT 1998`, `CONNECT 2400`). Commands on real data: `TRACE`, `WHOIS`, `LINEAGE`, `SOURCE`, `STORY 1998/1999/2000`, `GO US`, `TO 2026`, `ASK`. The same session runs over SSH and telnet |
-| Signal view | One line (the Daewoo signal) splits into 18 lines and ends in four states: alive in 2026 (8), last seen earlier (3), ended (2), no record (5) |
-| 2026 arrival | A one-sentence headline, a state bar whose length is the count (click to filter), the lines of the chosen state and an "old name to today's name" list, then a one-line story per company with the article behind each step, a source ledger and gaps |
+| Signal view | One line (the Daewoo signal) splits into 18 lines and disperses by 2023; the names are not revealed here, the 2026 arrival does that |
+| 2026 arrival | A quiet opening, then one screen with all 18 pieces: a thin numeral (8 are still here), a fan that forks from one point into the four states and the pieces, a lifespan bar per piece (owner changes as rings, splits as forks), today's name, and the empty seats where the archive has no record. A row opens to its dated events with the article behind each. A 1998-to-2026 playback sweeps the chart. One layer down: the graph, the source ledger, the gaps and Ask |
 | Ask the archive | Answers about any of the 18 companies, a year or a date. **No language model and no outside knowledge**: it finds the company in the question and strings together the archive's own sentences, each with its source article. If the records do not cover it (a gap, a price, a prediction) it says so and why. A 12-question evaluation set runs as a test |
 
 Also: ten U.S. companies (five that thrived, five that went through Chapter 11) traced from SEC EDGAR filings
