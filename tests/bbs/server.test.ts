@@ -90,7 +90,7 @@ describe('BBS over SSH', () => {
 });
 
 describe('BBS STORY screen over SSH', () => {
-  it('shows the same story screen as the web terminal: timeline bar, signal map, 3 layers, source box', async () => {
+  it('shows the same act-1 story screen as the web terminal: timeline bar, workout affiliates, 3 layers, source box', async () => {
     const c = new ssh2.Client();
     await new Promise<void>((resolve, reject) => {
       c.on('ready', () => resolve()).on('error', reject).connect({ host: '127.0.0.1', port: bbs.sshPort, username: 'guest', password: '', readyTimeout: 8000, hostVerifier: () => true });
@@ -102,10 +102,10 @@ describe('BBS STORY screen over SSH', () => {
     ch.write('STORY 1999\r');
     await until(() => screen.text(), /\[>1999<\]/);
     const text = screen.text();
-    expect(text).toContain('SIGNAL MAP');
+    expect(text).toContain('12 AFFILIATES IN THIS EVENT');
     expect(text).toContain('3-LAYER STORY');
     expect(text).toMatch(/SOURCE sed-\d+/);
-    expect(text).toContain('===>');
+    expect(text).toContain('[W]');
     const closed = new Promise<void>((r) => ch.on('close', () => r()));
     ch.write('BYE\r');
     await closed;

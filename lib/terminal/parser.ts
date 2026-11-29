@@ -139,9 +139,9 @@ export function parse(line: string): Command {
     case 'STORY': {
       const n = Number(arg.trim());
       if (!arg.trim()) return { kind: 'STORY', year: null };
-      // 1-6은 시간선의 순서, 네 자리는 연도
-      const years = [1998, 1999, 2000, 2005, 2023, 2026];
-      if (Number.isInteger(n) && n >= 1 && n <= 6) return { kind: 'STORY', year: years[n - 1]! };
+      // 1-3은 1막(1998, 1999, 2000)의 순서, 네 자리는 연도
+      const years = [1998, 1999, 2000];
+      if (Number.isInteger(n) && n >= 1 && n <= 3) return { kind: 'STORY', year: years[n - 1]! };
       return { kind: 'STORY', year: Number.isInteger(n) ? n : -1 };
     }
     case 'CRT':
