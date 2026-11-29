@@ -923,3 +923,27 @@ a { color: inherit; }
   .es-title { grid-column: 2; -webkit-line-clamp: 4; }
   .es-film, .es-unv { grid-column: 2; }
 }
+
+/* dashboard v5c: the Ask tab is a feature, not a footnote */
+.insp-tabs button.ask { color: var(--d-cyan); font-weight: 700; }
+.insp-tabs button.ask::after { content: ' ✦'; font-size: 10px; }
+.insp-arch { color: var(--d-text); }
+.insp-arch > * { background: transparent; }
+.insp-arch .panel { padding: 12px 12px 16px; }
+.insp-arch .demo-note { color: #e3c58a; background: rgba(227,197,138,.08); border-color: rgba(227,197,138,.35); }
+.insp-arch .qchips button { background: #0c1528; border-color: #22324f; color: var(--d-text); }
+.insp-arch .qchips button:hover { border-color: var(--d-cyan); background: #10203a; }
+.insp-arch .qchips button.outside { color: var(--d-sub); }
+.insp-arch .qchips button.gap { background: rgba(255,179,102,.08); border-color: rgba(255,179,102,.5); color: #ffb366; }
+.insp-arch .ask-form input { background: #0c1528; border-color: #22324f; color: var(--d-text); }
+.insp-arch .ask-form button { background: var(--d-cyan); color: #04101c; }
+.insp-arch .q-bubble { background: #1b3a66; }
+.insp-arch .a-bubble { background: #0f1b33; color: var(--d-text); border: 1px solid #22324f; }
+.insp-arch .a-bubble.none { background: rgba(255,179,102,.08); border: 1px dashed rgba(255,179,102,.5); color: #ffb366; }
+.insp-arch .a-note { color: var(--d-sub); }
+.insp-arch .a-bubble.none .a-note { color: #ffb366; }
+.insp-arch .cite { background: rgba(62,232,255,.15); color: var(--d-cyan); }
+.insp-arch .cites li { border-top-color: #22324f; }
+.insp-arch .cites .cn { color: var(--d-cyan); }
+.insp-arch .cites a { color: var(--d-text); }
+.insp-arch .cites button { background: transparent; color: var(--d-cyan); border: 0; }
