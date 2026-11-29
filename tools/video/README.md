@@ -32,3 +32,11 @@ employees (see its LICENSE.md). This pipeline uses Playwright, ffmpeg and headle
 ## Scenes
 Defined in `scenes.json` (length, caption, narration). Keep the order in sync with
 `docs/design/storyboard/v2.md`.
+
+## How-to-use video (user flow, real movement)
+```
+node tools/video/guide.mjs                          # records the live site (default)
+BASE=http://127.0.0.1:3999 node tools/video/guide.mjs   # or a local server
+```
+Records one real walk through the product at 1920x1080 with a visible cursor, click rings and a step banner (English title, Korean line). No narration. Output: `out/video/atlas-lineage-how-to-use.mp4` (about 2 minutes) and `out/video/how-to-use-chapters.txt`.
+Steps: 1 open the link, 2 read the answer with its sources, 3 ask in the 1998 terminal, 4 step into 2026, 5 read one piece, 6 the same record the other way round, 7 filter by a number, 8 playback 1998 to 2026, 9 ask the archive (answer, gap refusal, out-of-scope refusal), 10 go deeper (graph and microfilm).
