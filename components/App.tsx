@@ -9,6 +9,7 @@ import Microfilm from './Microfilm';
 import MorphOverlay from './MorphOverlay';
 import SignalStory from './SignalStory';
 import CaseStory from './CaseStory';
+import Prologue from './Prologue';
 import type { GridSnapshot } from './Terminal1998';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
@@ -24,6 +25,7 @@ export default function App() {
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   const [morph, setMorph] = useState<GridSnapshot | null>(null);
   const [signal, setSignal] = useState(false);
+  const [prologue, setPrologue] = useState(false);
   const [caseOpen, setCaseOpen] = useState(false);
   const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
   const pendingSeq = useRef(0);
@@ -70,19 +72,33 @@ export default function App() {
     const qp = new URLSearchParams(window.location.search);
     if (qp.get('lang') === 'ko') setLang('ko'); // 검토용: ?lang=ko
     const c = qp.get('concept');
+    // 서막: 세션당 한 번, 기본 진입(?concept 없음)에서만. ?prologue=1 로 다시 보기, ?prologue=0 으로 끔. 움직임 줄이기면 생략.
+    let seenP = false;
+    try { seenP = window.sessionStorage.getItem('atlas.prologue.seen') === '1'; } catch { /* ignore */ }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = !reduce && (qp.get('prologue') === '1' || (c === null && qp.get('prologue') !== '0' && !seenP));
+    if (play) setPrologue(true);
+    let timer = 0;
     if (c === 'signal') setSignal(true);
     else if (c === 'case') setCaseOpen(true);
     else if (c === null) {
-      // 기본(깔때기): 처음 방문한 브라우저에는 질문 카드부터 보여준다. 닫으면 터미널. ?concept=terminal 은 카드 없이 터미널.
+      // 기본(깔때기): 처음 방문한 브라우저에는 질문 카드부터 보여준다(서막이 끝난 뒤). 닫으면 터미널. ?concept=terminal 은 카드 없이 터미널.
+      const markSeen = () => { try { window.localStorage.setItem('atlas.case.seen', '1'); } catch { /* ignore */ } };
+      const open = () => {
+        if (play) timer = window.setTimeout(() => { setCaseOpen(true); markSeen(); }, 3000);
+        else { setCaseOpen(true); markSeen(); }
+      };
       try {
-        if (!window.localStorage.getItem('atlas.case.seen')) {
-          setCaseOpen(true);
-          window.localStorage.setItem('atlas.case.seen', '1');
-        }
+        if (!window.localStorage.getItem('atlas.case.seen')) open();
       } catch {
-        setCaseOpen(true);
+        open();
       }
     }
+    return () => window.clearTimeout(timer);
+  }, []);
+  const endPrologue = useCallback(() => {
+    try { window.sessionStorage.setItem('atlas.prologue.seen', '1'); } catch { /* ignore */ }
+    setPrologue(false);
   }, []);
 
   useEffect(() => {
@@ -126,6 +142,7 @@ export default function App() {
         </div>
         {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} />}
       </main>
+      {prologue && <Prologue onDone={endPrologue} />}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
       {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}
       {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}

@@ -168,7 +168,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, onBack }: Prop
         </div>
         {onBack && (
           <button className="dh-back" onClick={onBack}>
-            ← {ko ? '정정 기사로' : 'Back to the correction'}
+            ← {ko ? '도착 화면으로' : 'Back to the arrival'}
           </button>
         )}
         <button className="dh-play" onClick={() => { setSelected(null); setYear(YEAR0); setPlaying(true); }}>
