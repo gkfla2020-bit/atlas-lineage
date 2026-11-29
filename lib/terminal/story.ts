@@ -8,6 +8,7 @@ import type { Lang } from '@/lib/types';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { affiliateById, bylineLabel, L, publisherLabel } from '@/lib/archive/load';
 import { buildBranches, countStates, isActive, STAGES, stageEvent, type Branch, type State } from '@/lib/story/model';
+import type { StoryPulse } from './pulse';
 import { displayWidth, padEndToWidth, truncateToWidth, wrapToWidth } from './format';
 import { t } from './format';
 
@@ -25,6 +26,8 @@ export const STORY_WIDTH = 79;
 const LW = 44;
 const RW = 32;
 const CONTENT_ROWS = 10;
+/** 연결선이 시작하는 칸: '|'(0) + 공백(1) + 이름(2-19) + 공백(20) */
+const PULSE_COL = 21;
 
 const STATE_COLOR: Record<State, string> = { live: CYAN, last: YELLOW, ended: RED, gap: WHITE };
 const CONN: Record<State, string> = { live: '===>', last: '--->', ended: '--x ', gap: '-.- ' };
@@ -64,7 +67,7 @@ function pickRows(act: Branch[], max: number): Branch[] {
   return act.filter((b) => picked.has(b)).slice(0, max);
 }
 
-function leftRows(branches: Branch[], year: string, lang: Lang): string[] {
+function leftRows(branches: Branch[], year: string, lang: Lang): { rows: string[]; meta: (Branch | null)[] } {
   const act = branches.filter((b) => isActive(b, year));
   const shown = pickRows(act, CONTENT_ROWS - 1);
   const rows = shown.map((b) => {
@@ -76,10 +79,11 @@ function leftRows(branches: Branch[], year: string, lang: Lang): string[] {
     const from = lang === 'en' ? compact(b.from) : b.from;
     return ` ${cell(from, 18)} ${paint(color, CONN[b.state])} ${paint(color, cell(tail, LW - 26))}`;
   });
-  if (act.length > shown.length) rows.push(` ${paint(WHITE, `+${act.length - shown.length} ${t(lang, 'more (see 1998 or 2026)', '더 있음')}`)}`);
+  const meta: (Branch | null)[] = shown.slice();
+  if (act.length > shown.length) { rows.push(` ${paint(WHITE, `+${act.length - shown.length} ${t(lang, 'more (see 1998 or 2026)', '더 있음')}`)}`); meta.push(null); }
   if (act.length === 0) rows.push(` ${t(lang, 'No branch has a record in this year.', '이 해에 기록이 있는 계열사가 없습니다.')}`);
-  while (rows.length < CONTENT_ROWS) rows.push('');
-  return rows;
+  while (rows.length < CONTENT_ROWS) { rows.push(''); meta.push(null); }
+  return { rows, meta };
 }
 
 /** "Korea Aerospace Industries (KAI)"처럼 괄호 안에 짧은 약칭이 있으면 약칭을 쓴다. */
@@ -128,7 +132,7 @@ export function stageIndex(year: number | null): number {
   return i;
 }
 
-export function storyPage(year: number | null, lang: Lang, cols: number, repo: ArchiveRepo = PublicRepo): { lines: string[]; menu?: string[] } {
+export function storyPage(year: number | null, lang: Lang, cols: number, repo: ArchiveRepo = PublicRepo): { lines: string[]; menu?: string[]; pulses?: StoryPulse[] } {
   const idx = stageIndex(year);
   const stages = STAGES.map((s) => s.year).join(', ');
   if (idx < 0) {
@@ -150,7 +154,11 @@ export function storyPage(year: number | null, lang: Lang, cols: number, repo: A
   lines.push(bar + dash(LW) + bar + dash(RW) + bar);
   lines.push(v + paint(YELLOW, cell(` ${t(lang, 'SIGNAL MAP', '신호 지도')} - ${st.year}`, LW)) + v + paint(YELLOW, cell(` ${t(lang, '3-LAYER STORY', '3층 이야기')}`, RW)) + v);
   lines.push(bar + dash(LW) + bar + dash(RW) + bar);
-  const left = leftRows(branches, st.year, lang);
+  const { rows: left, meta } = leftRows(branches, st.year, lang);
+  const pulses: StoryPulse[] = [];
+  meta.forEach((b, i) => {
+    if (b && (b.state === 'live' || b.state === 'last')) pulses.push({ row: lines.length + i, col: PULSE_COL, state: b.state, text: CONN[b.state] });
+  });
   const right = rightRows(ev, counts, lang);
   for (let i = 0; i < CONTENT_ROWS; i++) {
     lines.push(v + padVisible(left[i]!, LW) + v + padVisible(right[i]!, RW) + v);
@@ -175,7 +183,7 @@ export function storyPage(year: number | null, lang: Lang, cols: number, repo: A
   lines.push(
     ' ' + truncateToWidth(t(lang, '1-6 pick a year (1=1998 ... 6=2026)  |  TO 2026  |  GO MAIN', '1-6 연도 선택 (1=1998 ... 6=2026)  |  TO 2026  |  GO MAIN'), STORY_WIDTH - 1),
   );
-  return { lines, menu: STAGES.map((s) => `STORY ${s.year}`) };
+  return { lines, menu: STAGES.map((s) => `STORY ${s.year}`), pulses };
 }
 
 /** ANSI가 섞인 문자열을 보이는 폭 기준으로 채운다. */

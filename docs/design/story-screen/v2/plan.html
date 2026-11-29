@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  시안 기획서 틀. 복사해서 docs/design/<주제>/<버전>/plan.html 로 저장한다.
+  이미지는 같은 폴더의 before/, after/ (npm run shot 이 생성)를 상대 경로로 참조한다.
+  해당 없는 섹션은 지운다. 빈 섹션 금지. 문체는 docs/worklog/README.md 를 따른다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 기획서 · story-screen v2</title>
+<style>
+  :root { --bg:#f5f5f7; --ink:#2b2b2b; --sub:#888; --line:#d9d9de; --blue:#3a5bd9; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: Inter, "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height:1.6; }
+  .bar { height:10px; background:var(--blue); }
+  main { max-width:1080px; margin:0 auto; padding:72px 32px 96px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:14px; letter-spacing:.02em; }
+  h1 { font-size:56px; line-height:1.1; margin:8px 0 12px; color:var(--blue); font-weight:800; letter-spacing:-.02em; }
+  .lead { font-size:20px; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:14px; margin:0 0 56px; }
+  section { display:grid; grid-template-columns:200px 1fr; gap:32px; padding:36px 0; border-top:1px solid var(--line); }
+  section > h2 { margin:0; font-size:30px; line-height:1.1; font-weight:800; }
+  section > h2 small { display:block; color:var(--blue); font-weight:300; font-size:34px; margin-top:6px; }
+  .row { display:grid; grid-template-columns:96px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .pill { display:inline-block; height:26px; padding:0 14px; border-radius:13px; background:var(--blue); color:#fff;
+    font-size:12px; font-weight:700; line-height:26px; text-align:center; align-self:start; }
+  .row b { display:block; font-size:17px; }
+  .row div > span { color:#555; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ba figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .ba figcaption { padding:8px 12px; font-size:12px; font-weight:700; color:var(--blue); border-bottom:1px solid var(--line); }
+  .ba img { display:block; width:100%; height:auto; }
+  .mobile { display:grid; grid-template-columns:repeat(2, 180px); gap:16px; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  a { color:var(--blue); }
+  @media (max-width:760px){ section{grid-template-columns:1fr} .ba{grid-template-columns:1fr} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+
+  <div class="eyebrow">DESIGN PLAN · v1</div>
+  <h1>PC통신 이야기 화면 v2</h1>
+  <p class="lead">신호 지도의 연결선이 1998 쪽에서 오른쪽으로 자라나며 흐르게 함(웹 전용, 격자 글자만 바꿈)</p>
+  <p class="meta">브랜치 design/story-screen-v2 · 작성일 2026-11-29 · 이전 버전 <a href="../v1/plan.html">v1</a></p>
+
+  <section>
+    <h2>Problem<small>01</small></h2>
+    <div>
+      <div class="row"><span class="pill">문제</span><div><b>v1의 신호 지도는 정지 화면이라 "신호가 흐른다"는 핵심 장면이 빠져 있음</b><span>참고 목업의 음영 블록이 흐르는 신호선과 비교한 차이</span></div></div>
+      <div class="row"><span class="pill">목표</span><div><b>격자 구조와 SSH 호환을 깨지 않고 움직임을 더함</b><span>쪽 나눔, 칸 폭, 터미널 엔진은 그대로</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compare<small>02</small></h2>
+    <div>
+      <div class="ba">
+        <figure><figcaption>프레임 A (0.5초): 청록 선이 완성된 상태 ===&gt;</figcaption><img src="after/f500-desktop.png" alt="frame A"></figure>
+        <figure><figcaption>프레임 B (0.9초): 같은 선이 자라나는 중 =&gt;</figcaption><img src="after/f900-desktop.png" alt="frame B"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes<small>03</small></h2>
+    <div>
+      <table>
+        <tr><th>영역</th><th>Before</th><th>After</th></tr>
+        <tr><td>살아 있는 선(청록)</td><td>정지 `===>`</td><td>초당 약 3칸씩 `>`, `=>`, `==>`, `===>`로 자라고 잠시 멈춘 뒤 반복</td></tr>
+        <tr><td>마지막 확인 선(노랑)</td><td>정지 `--->`</td><td>절반 속도로 같은 방식</td></tr>
+        <tr><td>청산, 빈칸</td><td>정지</td><td>정지 유지(끊긴 것은 움직이지 않음)</td></tr>
+        <tr><td>SSH, telnet</td><td>같은 정지 화면</td><td>변화 없음(웹 전용 연출)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reference<small>04</small></h2>
+    <div>
+      <div class="row"><span class="pill">참고</span><div><b>PC통신 목업의 신호 흐름</b><span>음영 블록 막대 대신 격자 글자의 움직임으로 번역. 이유: 현재 격자 문자표에 음영 블록(░ ▓ █)이 없고, 글자 움직임은 SSH 화면 구조를 건드리지 않음</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decision<small>05</small></h2>
+    <div>
+      <div class="row"><span class="pill">가설</span><div><b>선이 자라나는 움직임이 있으면 방문자가 "신호가 오늘로 흐른다"를 설명 없이 이해함</b><span>기각 조건: 움직임을 보고도 연결선의 뜻을 묻거나, 움직임이 읽기를 방해한다는 반응</span></div></div>
+      <div class="row"><span class="pill">검증</span><div><b>테스트 229개 통과(신규 4개): 길이 유지, 연결선 칸(21-24)만 변경, 원본 격자 불변, 화면이 바뀌면 중지. 캡처 두 프레임으로 움직임 확인</b><span>접근성: 초당 3회 이하의 이동이며 깜빡임 아님, 동작 줄이기 설정이면 정지. 실제 사용자 반응과 미적 판단은 미검증. 한국어 화면의 움직임은 캡처하지 못함(미검증)</span></div></div>
+      <div class="row"><span class="pill">다음</span><div><b>v3 후보</b><span>음영 블록 계열 문자표 확장 검토, 2026 전환에서 같은 신호가 그래프로 이어지게(스펙 04), 시간선 방향키 이동</span></div></div>
+    </div>
+  </section>
+
+</main>
+<div class="bar"></div>
+</body>
+</html>

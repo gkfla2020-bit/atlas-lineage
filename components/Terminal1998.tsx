@@ -18,6 +18,7 @@ import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
 import { charsDue, readSpeed, SPEED_KEY, writeSpeed } from '@/lib/terminal/stream';
 import FirstScreenHero from './FirstScreenHero';
+import { patchPulses, type StoryPulse } from '@/lib/terminal/pulse';
 import type { Effect } from '@/lib/terminal/engine';
 
 interface Props {
@@ -69,6 +70,8 @@ export default function Terminal1998(props: Props) {
   const [booted, setBooted] = useState(false);
   const [fast, setFastState] = useState(false);
   const [streaming, setStreaming] = useState(false);
+  const pulses = useRef<StoryPulse[]>([]);
+  const reducedMotion = useRef(false);
   const [live, setLive] = useState('');
   const [privateOn, setPrivateOn] = useState(false);
   const [online, setOnline] = useState(0);
@@ -82,7 +85,13 @@ export default function Terminal1998(props: Props) {
     const m = metrics.current;
     const g = s.grid;
     const cursor = g.viewOffset === 0 && blinkOn.current && g.col < COLS && !s.busy ? { row: g.row, col: g.col } : null;
-    const ops = cellsToDrawOps(g.visibleRows(), propsRef.current.phosphor, m, cursor);
+    let rows = g.visibleRows();
+    if (pulses.current.length && g.viewOffset === 0 && !reducedMotion.current) {
+      const patched = patchPulses(rows, pulses.current, Date.now());
+      if (patched.ok) rows = patched.rows;
+      else pulses.current = []; // 화면이 바뀌었다: 연출 중지
+    }
+    const ops = cellsToDrawOps(rows, propsRef.current.phosphor, m, cursor);
     ctx.textBaseline = 'alphabetic';
     ctx.font = `${m.font}px ${FONT}`;
     const widths = glyphWidths.current;
@@ -207,6 +216,7 @@ export default function Terminal1998(props: Props) {
       for (const e of r.effects as Effect[]) {
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
+        if (e.type === 'story') pulses.current = e.pulses;
         if (e.type === 'crt') p.onCrt(e.on);
         if (e.type === 'microfilm') p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
@@ -243,6 +253,15 @@ export default function Terminal1998(props: Props) {
     },
     [finish],
   );
+
+  // 이야기 화면의 흐르는 신호: 약 3회/초로 다시 그린다. 동작 줄이기 설정이면 정지 화면.
+  useEffect(() => {
+    reducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const id = window.setInterval(() => {
+      if (pulses.current.length) dirty.current = true;
+    }, 320);
+    return () => window.clearInterval(id);
+  }, []);
 
   // 세션 + 접속 장면(ATZ → OK → ATDT 1998 → CONNECT 2400) + 주메뉴
   useEffect(() => {

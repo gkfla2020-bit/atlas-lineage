@@ -15,6 +15,7 @@ import { parse } from './parser';
 import { companySummary, help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
 import { companyRef, goTarget, mainMenu } from './navigation';
 import { storyPage } from './story';
+import type { StoryPulse } from './pulse';
 
 export { A };
 
@@ -23,6 +24,7 @@ export type Effect =
   | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
   | { type: 'lang'; lang: Lang }
   | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
+  | { type: 'story'; pulses: StoryPulse[] }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
   | { type: 'bye' }
@@ -290,7 +292,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         return out([]);
       case 'STORY': {
         const page = storyPage(c.year, lang, cols, repo);
-        if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'ansi' });
+        if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'ansi' }, { type: 'story', pulses: page.pulses ?? [] });
         return out(page.lines, page.menu);
       }
       case 'MODERN':
