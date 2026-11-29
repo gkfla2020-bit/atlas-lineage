@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  시안 기획서 틀. 복사해서 docs/design/<주제>/<버전>/plan.html 로 저장한다.
+  이미지는 같은 폴더의 before/, after/ (npm run shot 이 생성)를 상대 경로로 참조한다.
+  해당 없는 섹션은 지운다. 빈 섹션 금지. 문체는 docs/worklog/README.md 를 따른다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 기획서 · dashboard v1</title>
+<style>
+  :root { --bg:#f5f5f7; --ink:#2b2b2b; --sub:#888; --line:#d9d9de; --blue:#3a5bd9; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: Inter, "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height:1.6; }
+  .bar { height:10px; background:var(--blue); }
+  main { max-width:1080px; margin:0 auto; padding:72px 32px 96px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:14px; letter-spacing:.02em; }
+  h1 { font-size:56px; line-height:1.1; margin:8px 0 12px; color:var(--blue); font-weight:800; letter-spacing:-.02em; }
+  .lead { font-size:20px; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:14px; margin:0 0 56px; }
+  section { display:grid; grid-template-columns:200px 1fr; gap:32px; padding:36px 0; border-top:1px solid var(--line); }
+  section > h2 { margin:0; font-size:30px; line-height:1.1; font-weight:800; }
+  section > h2 small { display:block; color:var(--blue); font-weight:300; font-size:34px; margin-top:6px; }
+  .row { display:grid; grid-template-columns:96px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .pill { display:inline-block; height:26px; padding:0 14px; border-radius:13px; background:var(--blue); color:#fff;
+    font-size:12px; font-weight:700; line-height:26px; text-align:center; align-self:start; }
+  .row b { display:block; font-size:17px; }
+  .row div > span { color:#555; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ba figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .ba figcaption { padding:8px 12px; font-size:12px; font-weight:700; color:var(--blue); border-bottom:1px solid var(--line); }
+  .ba img { display:block; width:100%; height:auto; }
+  .mobile { display:grid; grid-template-columns:repeat(2, 180px); gap:16px; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  a { color:var(--blue); }
+  @media (max-width:760px){ section{grid-template-columns:1fr} .ba{grid-template-columns:1fr} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+
+  <div class="eyebrow">DESIGN PLAN · v1</div>
+  <h1>2026 대시보드 v1</h1>
+  <p class="lead">줌 버튼 겹침 해소, 모바일 집계 카드 압축, 간선 라벨 확대로 대시보드의 가독성을 높임</p>
+  <p class="meta">브랜치 design/dashboard-v1 · 작성일 2026-11-29 · 점검 기록 docs/design/audit/d0</p>
+
+  <section>
+    <h2>Problem<small>01</small></h2>
+    <div>
+      <div class="row"><span class="pill">문제</span><div><b>줌 버튼이 그래프 왼쪽 아래의 회사 이름을 가림</b><span>데스크톱 1440x900 캡처 기준</span></div></div>
+      <div class="row"><span class="pill">문제</span><div><b>모바일에서 집계 카드 6개가 3줄을 차지함</b><span>회사 목록과 근거 패널이 한참 아래에 있음</span></div></div>
+      <div class="row"><span class="pill">문제</span><div><b>선택한 계보의 간선 라벨이 읽기 어려움</b><span>줌 비율에 따라 글자 크기가 약 6px까지 작아짐</span></div></div>
+      <div class="row"><span class="pill">목표</span><div><b>정보는 그대로 두고 가독성만 개선</b><span>선택 로직은 건드리지 않음(스펙 04 범위)</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compare<small>02</small></h2>
+    <div>
+      <div class="ba">
+        <figure><figcaption>BEFORE (main)</figcaption><img src="before/dash-desktop.png" alt="before desktop"></figure>
+        <figure><figcaption>AFTER (이 시안)</figcaption><img src="after/dash-desktop.png" alt="after desktop"></figure>
+      </div>
+      <div class="ba" style="margin-top:16px">
+        <figure><figcaption>BEFORE · 모바일</figcaption><img src="before/dash-mobile.png" alt="before mobile" style="max-width:260px"></figure>
+        <figure><figcaption>AFTER · 모바일</figcaption><img src="after/dash-mobile.png" alt="after mobile" style="max-width:260px"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes<small>03</small></h2>
+    <div>
+      <table>
+        <tr><th>영역</th><th>Before</th><th>After</th></tr>
+        <tr><td>줌 버튼</td><td>그래프 왼쪽 아래(이름과 겹침)</td><td>왼쪽 위 빈 영역</td></tr>
+        <tr><td>모바일 집계 카드</td><td>2열 3줄, 보조 문구 포함</td><td>3열 2줄, 보조 문구 숨김, 숫자 20px</td></tr>
+        <tr><td>간선 라벨</td><td>10.5px</td><td>13px, 굵게</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reference<small>04</small></h2>
+    <div>
+      <div class="row"><span class="pill">점검</span><div><b>docs/design/audit/d0</b><span>시안 전 상태 캡처</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decision<small>05</small></h2>
+    <div>
+      <div class="row"><span class="pill">가설</span><div><b>줌 버튼 이동과 집계 카드 압축으로 첫 화면에서 보이는 내용이 늘어남</b><span>기각 조건: 줌 버튼을 찾지 못하는 사용자가 있음</span></div></div>
+      <div class="row"><span class="pill">검증</span><div><b>캡처로 확인(데스크톱, 모바일)</b><span>줌 버튼 겹침 해소와 모바일 집계 압축은 확인됨. 간선 라벨은 줌 비율 때문에 개선 폭이 작음(미해결). 실제 사용자 반응은 미검증</span></div></div>
+      <div class="row"><span class="pill">다음</span><div><b>후보</b><span>선택한 계보 줌 시 라벨 크기를 줌에 반비례로 보정, 미니맵 가시성</span></div></div>
+    </div>
+  </section>
+
+</main>
+<div class="bar"></div>
+</body>
+</html>

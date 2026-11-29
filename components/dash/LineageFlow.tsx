@@ -165,7 +165,7 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
       </ViewportPortal>
       <Background variant={BackgroundVariant.Dots} gap={26} size={1} color="#1c2a44" />
       <MiniMap pannable zoomable className="dash-minimap" style={{ width: 168, height: 104 }} nodeColor={(n) => ((n.data as LinData).onPath ? '#3ee8ff' : (n.data as LinData).country === 'US' ? '#4d7cff' : '#7b8bb0')} maskColor="rgba(10,17,32,.55)" bgColor="#0b1427" nodeStrokeWidth={6} nodeBorderRadius={4} />
-      <Controls showInteractive={false} position="bottom-left" />
+      <Controls showInteractive={false} position="top-left" />
     </ReactFlow>
   );
 }

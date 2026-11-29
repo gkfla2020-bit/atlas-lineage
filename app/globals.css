@@ -551,7 +551,7 @@ a { color: inherit; }
 .react-flow__edge.le-on path.react-flow__edge-path { stroke: var(--d-cyan); stroke-width: 2.4; filter: drop-shadow(0 0 4px rgba(62,232,255,.7)); }
 .react-flow__edge.le-on.le-business path.react-flow__edge-path { stroke: var(--d-violet); filter: drop-shadow(0 0 4px rgba(181,140,255,.7)); }
 .react-flow__edge.le-dim path.react-flow__edge-path { stroke: #19243a; }
-.le-label { fill: #e6edf7; font: 10.5px var(--d-mono); }
+.le-label { fill: #f3f7ff; font: 600 13px var(--d-mono); }
 .le-label-bg { fill: #0a1120; stroke: #23365a; }
 
 .insp { grid-area: insp; min-height: 0; display: flex; flex-direction: column; background: var(--d-panel); border: 1px solid var(--d-line); border-radius: 10px; overflow: hidden; }
@@ -632,7 +632,10 @@ a { color: inherit; }
 }
 @media (max-width: 720px) {
   .dash { display: flex; flex-direction: column; overflow: auto; height: auto; min-height: 100%; }
-  .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .kpi-card { padding: 7px 8px; }
+  .kpi-card b { font-size: 20px; }
+  .kpi-card .kpi-s { display: none; }
   .dash-graph { min-height: 0; }
   .dash-rail { max-height: 46vh; }
   .insp { min-height: 60vh; }
@@ -652,7 +655,7 @@ a { color: inherit; }
 .lf.far .ln-company .ln-label, .lf.far .ln-outcome .ln-label, .lf.far .ln-group .ln-label { font-size: calc(11.5px * var(--kz)); }
 .lf.far .ln-dot { width: calc(7px * var(--kz)); height: calc(7px * var(--kz)); }
 .lf.far .yr-tick { font-size: calc(11px * var(--kz)); }
-.lf.far .le-label { font-size: calc(10.5px * var(--kz)); }
+.lf.far .le-label { font-size: calc(13px * var(--kz)); }
 .pill-rv-approve { background: rgba(61,255,168,.12); color: #3dffa8; border: 1px solid rgba(61,255,168,.4); }
 .pill-rv-fix { background: rgba(255,209,102,.12); color: #ffd166; border: 1px solid rgba(255,209,102,.4); }
 .pill-rv-reject { background: rgba(255,107,136,.12); color: #ff9db1; border: 1px solid rgba(255,107,136,.4); }
