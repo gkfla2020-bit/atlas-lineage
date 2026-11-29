@@ -8,9 +8,9 @@ problem it caught. Every claim points to a committed file or a log entry in
 
 | Kiro feature | In this repository | Count |
 |---|---|---|
-| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist` | 3 specs |
-| Steering | `.kiro/steering/*.md` (4 always-on, 3 file-matched) | 7 files |
-| Agent hooks | `.kiro/hooks/*.json` (4 on file save, 2 before a tool runs) | 6 hooks |
+| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-terminal-to-dashboard-continuity` (requirements only so far) | 4 specs |
+| Steering | `.kiro/steering/*.md` (4 always-on, 4 file-matched) | 8 files |
+| Agent hooks | `.kiro/hooks/*.json` (5 on file save, 2 before a tool runs) | 7 hooks |
 | MCP | `.kiro/settings/mcp.json` → `scripts/mcp/lineage-mcp.ts` | 1 server, 6 tools |
 | Property-based testing | `fast-check` in `tests/terminal/cp949.test.ts`, `tests/terminal/parser.test.ts`, `tests/bbs/transport.test.ts` | 3 files |
 
@@ -23,6 +23,8 @@ Each spec has `requirements.md`, `design.md` and `tasks.md`.
   graph; the graph view, the terminal tree and the archivist read the same engine output.
 - **03 Grounded AI Archivist.** Answers only from the verified archive; an optional LLM answer
   must pass a citation guard first.
+- **04 Terminal to Dashboard Continuity.** Carries the company a visitor looked up in the terminal
+  into the 2026 dashboard. Requirements are written; design and tasks are not yet.
 
 What the specs decided before any code existed (examples from `docs/DEVLOG.md`):
 
@@ -44,12 +46,15 @@ person roles follow the source. Problems it caught during data work (DEVLOG, 202
 | The best KDB sentence was 31 words | 30-word excerpt rule (validator code `EXCERPT_LENGTH`) | A verbatim 29-word substring is stored |
 
 File-matched steering (`retro-ux-accessibility.md`, `multilingual-glossary.md`,
-`us-corpus-sources.md`) loads only when matching files are open, so the context stays small.
+`us-corpus-sources.md`, `design-copy-rules.md`) loads only when matching files are open, so the context
+stays small. `design-copy-rules.md` covers screen copy: event-and-year outcome labels, separate filing and
+event dates for SEC documents, no claims about the organization beyond the README.
 
 ## Hooks: checks that run without being asked
 
 | Hook | Trigger | Why it exists |
 |---|---|---|
+| Typecheck UI and engine code on save | After saving `components`, `app` or `lib` TypeScript | Reports a broken prop or data field when the file is saved, not at the next CI run |
 | Validate lineage JSON on save | After saving `data/groups/*.json` | Schema plus semantic checks: time order, succession cycles, mandatory Seoul Economic Daily sources, gaps |
 | Validate US corpus on save | After saving `data/global/*.json` | FY1998 baseline per company, quote length and hashes, owner-change counts |
 | Check i18n parity on save | After saving message catalogues or group files | Lists every key missing in an enabled locale |
