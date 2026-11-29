@@ -876,3 +876,9 @@ a { color: inherit; }
 .ln-outcome.st-gap .ln-label { color: #9aa0aa; }
 .ln.st-gap .ln-dot { background: #8a909a; }
 .dash-minimap { display: none; }
+
+/* dashboard v4: graph background matches the page, far-view group label stays inside its gutter, readable source chips */
+.dash-graph .react-flow { --xy-background-color: transparent; --xy-background-color-default: transparent; background: transparent !important; }
+.lf.far .ln-group .ln-label { font-size: calc(11.5px * min(var(--kz), 2.1)); }
+.lf.far .ln-group { max-width: calc(150px * min(var(--kz), 2.1)); }
+.doc-chip { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

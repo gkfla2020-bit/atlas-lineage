@@ -83,11 +83,15 @@ function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null
         let y = vp.y;
         if (zoom !== vp.zoom) y = vp.y + (b.y * vp.zoom + vp.y) * 0; // 아래에서 다시 계산
         const topAt = (yy: number) => b.y * zoom + yy;
-        if (zoom !== vp.zoom) y = 90 - b.y * zoom;
-        else if (topAt(y) > 130 && b.height * zoom + 140 < H) y = y - (topAt(y) - 90);
+        if (zoom !== vp.zoom) y = b.height * zoom + 140 < H ? Math.round((H - b.height * zoom) / 2 + 20 - b.y * zoom) : 90 - b.y * zoom;
+        else if (b.height * zoom + 140 < H) y = Math.round((H - b.height * zoom) / 2 + 20 - b.y * zoom); // 세로 가운데
         if (x !== vp.x || y !== vp.y || zoom !== vp.zoom) rf.setViewport({ x, y, zoom }, { duration: 250 });
       };
-      const after = () => window.setTimeout(tidy, 60);
+      // 축소하면 이름 상자가 커지므로(의미 확대) 한 번 더 맞춘다.
+      const after = () => {
+        window.setTimeout(tidy, 60);
+        window.setTimeout(tidy, 520);
+      };
       if (focus && focus.length) void rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.12, duration: 450, minZoom: 0.45, maxZoom: 1.15 }).then(after);
       else void rf.fitView({ padding: 0.06, duration: 350 }).then(after);
     }, 40);
@@ -157,7 +161,7 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
 
   const ticks = useMemo(() => {
     const t: number[] = [];
-    for (let y = YEAR0; y <= YEAR_END; y += 2) t.push(y);
+    for (let y = YEAR0; y <= YEAR_END; y += 4) t.push(y);
     return t;
   }, []);
   const maxY = Math.max(0, ...graph.nodes.map((n) => n.y)) + 60;
