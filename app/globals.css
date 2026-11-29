@@ -882,3 +882,32 @@ a { color: inherit; }
 .lf.far .ln-group .ln-label { font-size: calc(11.5px * min(var(--kz), 2.1)); }
 .lf.far .ln-group { max-width: calc(150px * min(var(--kz), 2.1)); }
 .doc-chip { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* dashboard v5: graph + one-line story of the selected company */
+.dash-graph { display: flex; flex-direction: column; }
+.dg-flow { position: relative; flex: 1 1 auto; min-height: 0; }
+.es { flex: 0 0 auto; border-top: 1px solid var(--d-line); background: #08101f; padding: 10px 14px 12px; min-height: 118px; max-height: 168px; overflow: auto; }
+.es-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 12.5px; color: var(--d-sub); }
+.es-head b { color: #fff; font-size: 13.5px; }
+.es-head em { font-style: normal; color: var(--d-cyan); }
+.es-row { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; overflow-x: auto; }
+.es-row li { position: relative; flex: 0 0 168px; padding: 0 10px 0 0; display: grid; grid-template-rows: auto auto auto; gap: 4px; }
+.es-row li::before { content: ''; position: absolute; left: 0; right: 0; top: 24px; height: 1px; background: #2a3c5e; }
+.es-row li.business::before { background: repeating-linear-gradient(90deg, #7b6bd6 0 4px, transparent 4px 8px); }
+.es-row li.unv::before { background: repeating-linear-gradient(90deg, #e3c58a 0 2px, transparent 2px 5px); }
+.es-date { font-size: 12px; color: var(--d-cyan); }
+.es-dot { width: 9px; height: 9px; border-radius: 50%; background: #0b1427; border: 2px solid var(--d-cyan); position: relative; z-index: 1; margin-top: 2px; }
+.es-row li.own .es-dot { background: var(--d-cyan); box-shadow: 0 0 8px rgba(62,232,255,.7); }
+.es-row li.business .es-dot { border-color: #7b6bd6; }
+.es-title { font-size: 12px; line-height: 1.35; color: var(--d-text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.es-film { justify-self: start; font-size: 11px; color: var(--d-cyan); background: transparent; border: 1px solid #23365a; border-radius: 999px; padding: 1px 8px; cursor: pointer; }
+.es-film:hover { border-color: var(--d-cyan); }
+.es-unv { font-size: 11px; color: #e3c58a; font-style: normal; }
+.es-empty { display: flex; flex-direction: column; gap: 4px; justify-content: center; min-height: 86px; font-size: 12.5px; color: var(--d-sub); }
+.es-empty b { color: var(--d-text); font-weight: 600; }
+@media (max-height: 800px) {
+  .es { min-height: 0; max-height: 120px; padding: 8px 12px 8px; }
+  .es-head { margin-bottom: 4px; }
+  .es-title { -webkit-line-clamp: 2; }
+  .es-row li { flex-basis: 150px; gap: 2px; }
+}
