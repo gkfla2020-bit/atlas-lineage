@@ -133,7 +133,7 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
               </p>
             )}
 
-            <h5>{ko ? '사건' : 'Events'}</h5>
+            <h5>{ko ? '사건별 근거' : 'Sources by event'}</h5>
             <ol className="insp-events">
               {data.events.map((e) => (
                 <li key={e.id} className={`${e.layer} ${e.verified ? '' : 'unv'}`}>

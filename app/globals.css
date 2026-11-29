@@ -911,3 +911,15 @@ a { color: inherit; }
   .es-title { -webkit-line-clamp: 2; }
   .es-row li { flex-basis: 150px; gap: 2px; }
 }
+
+/* dashboard v5b: on narrow screens the story row becomes a vertical list */
+@media (max-width: 720px) {
+  .es { max-height: none; overflow: visible; }
+  .es-row { flex-direction: column; overflow: visible; gap: 10px; }
+  .es-row li { flex: 0 0 auto; grid-template-columns: 70px 1fr; grid-template-rows: auto auto; padding: 0 0 0 14px; border-left: 2px solid #2a3c5e; gap: 2px 8px; }
+  .es-row li::before, .es-dot { display: none; }
+  .es-row li.own { border-left-color: var(--d-cyan); }
+  .es-row li.business { border-left-color: #7b6bd6; }
+  .es-title { grid-column: 2; -webkit-line-clamp: 4; }
+  .es-film, .es-unv { grid-column: 2; }
+}

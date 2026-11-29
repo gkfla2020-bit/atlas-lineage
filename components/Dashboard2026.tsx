@@ -214,7 +214,10 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
 
       <main className="dash-graph" aria-label={ko ? '계보 지식 그래프' : 'Lineage knowledge graph'}>
         {narrow ? (
-          <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 왼쪽 목록과 오른쪽 근거로 봅니다.' : 'On narrow screens, use the list and the evidence panel.'}</div>
+          <>
+            <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 목록에서 회사를 고르면 아래에 이야기가 나옵니다.' : 'On narrow screens, pick a company from the list and its story reads below.'}</div>
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} />
+          </>
         ) : (
           <>
             <div className="dg-flow">
