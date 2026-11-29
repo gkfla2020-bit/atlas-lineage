@@ -63,12 +63,13 @@ if [ "${1:-}" = "--detach" ]; then
 fi
 
 # Refuse to overwrite a name that already points somewhere else.
-EXISTING="$(aws route53 list-resource-record-sets --hosted-zone-id "$ZONE_ID" --query "ResourceRecordSets[?Name=='$DOMAIN.' && (Type=='A' || Type=='AAAA' || Type=='CNAME')].[Type, AliasTarget.DNSName, ResourceRecords[0].Value] | length(@)" --output text)"
-if [ "$EXISTING" != "0" ]; then
-  if aws route53 list-resource-record-sets --hosted-zone-id "$ZONE_ID" --query "ResourceRecordSets[?Name=='$DOMAIN.'].AliasTarget.DNSName" --output text | grep -qi "$CF_DOMAIN"; then
+# (Route 53 lists records in pages and --query runs once per page, so start at the name and read a few records as one page.)
+RECS="$(aws route53 list-resource-record-sets --hosted-zone-id "$ZONE_ID" --start-record-name "$DOMAIN" --max-items 20 --query "ResourceRecordSets[?Name=='$DOMAIN.' && (Type=='A' || Type=='AAAA' || Type=='CNAME')].[Type, AliasTarget.DNSName, ResourceRecords[0].Value]" --output text | grep -v '^None$' || true)"
+if [ -n "$(echo "$RECS" | tr -d '[:space:]')" ]; then
+  if echo "$RECS" | grep -qi "$CF_DOMAIN"; then
     echo "$DOMAIN already points at this distribution; continuing (idempotent)."
   else
-    echo "STOP: $DOMAIN already has a DNS record that is not this distribution. Nothing was changed."; exit 1
+    echo "STOP: $DOMAIN already has a DNS record that is not this distribution:"; echo "$RECS"; echo "Nothing was changed."; exit 1
   fi
 fi
 ask "Attach $DOMAIN to distribution $ID (adds the name + the issued wildcard certificate; creates alias A and AAAA records)?"
