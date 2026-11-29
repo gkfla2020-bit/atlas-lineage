@@ -67,7 +67,9 @@ export default function App() {
 
   // 첫 화면 시안 비교용: ?concept=signal(신호 지도 먼저) / ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
   useEffect(() => {
-    const c = new URLSearchParams(window.location.search).get('concept');
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.get('lang') === 'ko') setLang('ko'); // 검토용: ?lang=ko
+    const c = qp.get('concept');
     if (c === 'signal') setSignal(true);
     else if (c === 'case') setCaseOpen(true);
     else if (c === null) {
