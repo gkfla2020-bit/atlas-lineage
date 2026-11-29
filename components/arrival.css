@@ -254,3 +254,18 @@ html[lang='ko'] .ar-text, html[lang='ko'] .ar-howto { line-height: 1.55; word-br
   .ar-big b { font-size: 76px; }
   .arrival-in { padding-top: 6px; }
 }
+
+/* legend: what each mark means (always visible, in the empty lower left) */
+.ar-legend { margin: 0; padding: 10px 0 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 5px; }
+.ar-legend dt { font: 600 10.5px/1 var(--sans, system-ui), sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--mute2); margin-bottom: 2px; }
+.ar-lg { display: grid; grid-template-columns: 22px 1fr; align-items: center; }
+.ar-sym { margin: 0; text-align: center; font: 13px/1 var(--d-mono, ui-monospace, monospace); color: var(--ink); }
+.ar-sym.live { color: var(--sig); } .ar-sym.end { color: #ff7a70; } .ar-sym.gap, .ar-sym.pre, .ar-sym.tick { color: var(--mute2); }
+.ar-lgt { margin: 0; font-size: 12.5px; color: var(--mute); }
+.ar-lgn { margin: 6px 0 0; font-size: 12px; font-style: italic; color: var(--mute2); line-height: 1.45; }
+.ar-howto { display: none; }
+.ar-fork { opacity: .75; }
+@media (max-width: 900px) { .ar-legend { display: none; } }
+@media (max-height: 800px) { .ar-legend { gap: 2px; padding-top: 6px; } .ar-lgt { font-size: 11.5px; } .ar-lgn { display: none; } .ar-sym { font-size: 12px; } .ar-links { display: none; } }
+/* owner change = a small diamond, so it is not mistaken for the hollow circle that ends a "last known" line */
+.ar-own { width: 7px; height: 7px; margin-left: -3.5px; top: 3.5px; border-radius: 1px; transform: rotate(45deg); border-width: 1.5px; }

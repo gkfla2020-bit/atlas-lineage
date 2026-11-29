@@ -21,6 +21,15 @@ const HEAD: Record<State, { en: string; ko: string }> = {
 };
 /** Display-only shortening so the longest names fit one line; the full name stays in the tooltip. */
 const shortName = (s: string) => s.replace(/ Engineering$/, '').replace(/ aviation division$/, ' aviation');
+const LEGEND: { k: string; sym: string; en: string; ko: string }[] = [
+  { k: 'live', sym: '●', en: 'Confirmed in 2026: still here', ko: '2026년에 확인됨: 아직 여기에' },
+  { k: 'last', sym: '○', en: 'Last confirmed here, not since', ko: '여기까지만 확인됨, 이후는 모름' },
+  { k: 'end', sym: '✕', en: 'Wound up', ko: '청산으로 끝남' },
+  { k: 'gap', sym: '┄', en: 'No record after this point', ko: '이 뒤로는 기록 없음' },
+  { k: 'own', sym: '◇', en: 'Owner changed that year', ko: '그 해에 주인이 바뀜' },
+  { k: 'tick', sym: '╷', en: 'Another recorded event', ko: '그 밖의 기록된 사건' },
+  { k: 'pre', sym: '╌', en: 'Still part of its parent', ko: '아직 모회사의 일부' },
+];
 const Y0 = 1998, Y1 = 2026;
 const pos = (y: number) => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
 
@@ -58,6 +67,7 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk, onTermin
   const counts = useMemo(() => countStates(branches), [branches]);
   const total = branches.length;
   const [selected, setSelected] = useState<string | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
   const [filter, setFilter] = useState<State | null>(null);
   const insp = useMemo(() => (selected ? inspect(PublicRepo, selected) : null), [selected]);
   // First visit in a session (or ?intro=1): a short opening that starts once the terminal-to-2026 morph has finished.
@@ -187,7 +197,16 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk, onTermin
                 </button>
               ))}
             </div>
-            <p className="ar-howto">{ko ? '숫자는 추정이 아니라 아카이브에 기록된 건수입니다. 숫자를 누르면 걸러 보고, 이름을 누르면 그 기록을 읽습니다.' : 'These numbers are records in the archive, not estimates. Press a number to filter, a name to read its record.'}</p>
+            <dl className="ar-legend" aria-label={ko ? '기호 설명' : 'How to read the marks'}>
+              <dt>{ko ? '읽는 법' : 'How to read'}</dt>
+              {LEGEND.map((l) => (
+                <div key={l.k} className="ar-lg">
+                  <dd className={`ar-sym ${l.k}`} aria-hidden>{l.sym}</dd>
+                  <dd className="ar-lgt">{ko ? l.ko : l.en}</dd>
+                </div>
+              ))}
+              <dd className="ar-lgn">{ko ? '숫자를 누르면 걸러 보고, 이름을 누르면 기록을 읽습니다. 숫자는 추정이 아니라 아카이브에 기록된 건수입니다.' : 'Press a number to filter, a name to read its record. Counts are records in the archive, not estimates.'}</dd>
+            </dl>
             <div className="ar-links">
               <button onClick={onExplore}>{ko ? '그래프와 출처 더 파보기' : 'Explore the graph and sources'} <span aria-hidden>→</span></button>
               <button onClick={onAsk}>{ko ? '아카이브에 묻기' : 'Ask the archive'} <span aria-hidden>✦</span></button>
@@ -196,12 +215,12 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk, onTermin
           </aside>
           <main className="ar-main">
             <h1>
-              {ko ? <>1999년, 끝났다고들 했다.<br />{total}개 조각 가운데 <em>{counts.live}개가 아직 여기에 있다.</em></> : <>In 1999 it was said to be over.<br />Of its {total} pieces, <em>{counts.live} are still here.</em></>}
+              {ko ? <>1999년, 끝났다고들 했다.</> : <>In 1999 it was said to be over.</>}
             </h1>
             <p className="ar-dek">{ko ? '조각마다 당시 기사가 붙습니다. 기록이 없는 곳은 지어내지 않고 비워 둡니다.' : 'Each piece cites the article of the time. Where the archive has no record, we leave it blank.'}</p>
             <div className="ar-chart" key={filter ?? 'all'} ref={chartRef}>
               <Fan geo={geo} lead={intro ? 1.3 : 0} />
-              <Forks geo={geo} branches={branches} year={year} />
+              <Forks geo={geo} branches={branches} year={year} focus={hover ?? selected} />
               <div className="ar-root" aria-hidden><i /><span className="num">{ko ? '대우그룹 1998' : 'Daewoo Group 1998'}</span></div>
               <div className="ar-axisrow" aria-hidden>
                 <button className="ar-play" onClick={play} aria-label={ko ? '1998에서 2026까지 재생' : 'Play 1998 to 2026'}>
@@ -224,7 +243,7 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk, onTermin
                       : <em>{ko ? '행방 불명' : 'unknown'}</em>;
                     return (
                       <Fragment key={b.key}>
-                        <article data-key={b.key} className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
+                        <article data-key={b.key} onMouseEnter={() => setHover(b.key)} onMouseLeave={() => setHover(null)} className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
                           <button onClick={() => setSelected(selected === b.key ? null : b.key)} aria-expanded={selected === b.key}>
                             <span className="ar-name" title={b.from}>{shortName(b.from)}</span>
                             <span className={`ar-bar s-${st} ${running ? 'cut' : ''}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms`, clipPath: running ? `inset(-4px ${100 - cursor}% -4px 0)` : undefined }}>
@@ -293,14 +312,14 @@ function Fan({ geo, lead }: { geo: { h: number; groups: { st: State; y: number; 
 interface Geo { h: number; groups: { st: State; y: number; rows: number[] }[]; byKey: Record<string, number>; barL: number; barW: number }
 
 /** A piece that split off a parent leaves the parent's bar at the split year and lands on its own row. */
-function Forks({ geo, branches, year }: { geo: Geo; branches: ReturnType<typeof buildBranches>; year: number }) {
+function Forks({ geo, branches, year, focus }: { geo: Geo; branches: ReturnType<typeof buildBranches>; year: number; focus: string | null }) {
   if (!geo.barW) return null;
   const parents: { from: string; to: string; yr: number }[] = [];
   for (const c of PublicRepo.companiesIn('KR')) {
     const pid = c.affiliate?.parentId;
     if (!pid || !branches.some((b) => b.key === c.key)) continue;
     const sp = PublicRepo.findCompany(pid).match?.affiliate?.transitions.find((t) => t.type === 'split');
-    parents.push({ from: pid, to: c.key, yr: sp ? Number(sp.date.slice(0, 4)) : 2000 });
+    if (focus && (pid === focus || c.key === focus)) parents.push({ from: pid, to: c.key, yr: sp ? Number(sp.date.slice(0, 4)) : 2000 });
   }
   return (
     <svg className="ar-forks" width="100%" height={geo.h} aria-hidden>
