@@ -12,6 +12,7 @@ import ArchivistPanel from '../ArchivistPanel';
 type Tab = 'evidence' | 'archivist' | 'gaps';
 
 interface Props {
+  initialTab?: Tab;
   lang: Lang;
   data: Inspection | null;
   gapsAll: { id: string; text: string; country: 'KR' | 'US' }[];
@@ -76,9 +77,9 @@ function docLabel(s: SourceDoc | undefined, fallback: string, ko: boolean): stri
   return `${pub} ${s.published_at}`.trim();
 }
 
-export default function InspectorPanel({ lang, data, gapsAll, privateUnverified, onFilm }: Props) {
+export default function InspectorPanel({ initialTab, lang, data, gapsAll, privateUnverified, onFilm }: Props) {
   const ko = lang === 'ko';
-  const [tab, setTab] = useState<Tab>('evidence');
+  const [tab, setTab] = useState<Tab>(initialTab ?? 'evidence');
   const [focusDoc, setFocusDoc] = useState<string | null>(null);
   useEffect(() => setFocusDoc(null), [data?.key]);
 

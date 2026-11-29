@@ -983,3 +983,8 @@ a { color: inherit; }
   .dh-bar { height: auto; flex-wrap: wrap; }
   .dh-seg { flex: 1 1 45%; min-width: 0; }
 }
+
+/* explorer: back to the arrival layer */
+.dh-back { border: 1px solid var(--d-line); background: transparent; color: var(--d-text); border-radius: 999px; padding: 8px 14px; font-size: 12.5px; cursor: pointer; white-space: nowrap; justify-self: end; }
+.dh-back:hover { border-color: #fff; }
+@media (min-width: 721px) { .dash-hero { grid-template-columns: minmax(0, 1fr) auto auto; } }

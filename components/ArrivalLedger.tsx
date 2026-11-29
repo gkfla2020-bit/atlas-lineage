@@ -1,0 +1,185 @@
+'use client';
+/**
+ * 2026 arrival (act 3): a newspaper correction. "Daewoo was reported dead in 1999. Of its 18 pieces, 8 are alive."
+ * Poster numerals on the left, the 18 pieces as notices on the right, each with a 1998-to-2026 lifespan bar.
+ * The graph, source ledger and Ask live one layer down ("Explore"). Data comes from the same model as the signal view.
+ */
+import { Fragment, useEffect, useMemo, useState } from 'react';
+import type { Lang } from '@/lib/types';
+import { L } from '@/lib/archive/load';
+import { PublicRepo } from '@/lib/archive/repo';
+import { buildBranches, countStates, type State } from '@/lib/story/model';
+import { inspect } from '@/lib/graph/inspector';
+import './arrival.css';
+
+const STATES: State[] = ['live', 'last', 'ended', 'gap'];
+const HEAD: Record<State, { en: string; ko: string }> = {
+  live: { en: 'Survived', ko: '이어진 곳' },
+  last: { en: 'Last known', ko: '마지막으로 확인된 곳' },
+  ended: { en: 'Ended', ko: '끝난 곳' },
+  gap: { en: 'Whereabouts unknown', ko: '행방을 알 수 없는 곳' },
+};
+const Y0 = 1998, Y1 = 2026;
+const pos = (y: number) => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
+
+/** Counts up once so the first second has a beat. Respects reduced motion. */
+function useCount(target: number, ms = 900, delay = 0, active = true) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(target); return; }
+    const t0 = performance.now() + delay;
+    let raf = 0;
+    const tick = (t: number) => {
+      const p = Math.max(Math.min((t - t0) / ms, 1), 0);
+      setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms, delay, active]);
+  return n;
+}
+
+interface Props {
+  lang: Lang;
+  onFilm: (eventId: string) => void;
+  onExplore: () => void;
+  onAsk: () => void;
+}
+
+export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props) {
+  const ko = lang === 'ko';
+  const branches = useMemo(() => buildBranches(lang, PublicRepo, 60), [lang]);
+  const counts = useMemo(() => countStates(branches), [branches]);
+  const total = branches.length;
+  const [selected, setSelected] = useState<string | null>(null);
+  const [filter, setFilter] = useState<State | null>(null);
+  const insp = useMemo(() => (selected ? inspect(PublicRepo, selected) : null), [selected]);
+  // First visit in a session (or ?intro=1): a short opening that starts once the terminal-to-2026 morph has finished.
+  // The stem grows in the dark, forks into the 18 pieces, then the numeral and headline arrive. Click to skip.
+  const [phase, setPhase] = useState<'wait' | 'intro' | 'done'>('done');
+  useEffect(() => {
+    const force = new URLSearchParams(window.location.search).get('intro') === '1';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    try { seen = window.sessionStorage.getItem('atlas.arrival.seen') === '1'; window.sessionStorage.setItem('atlas.arrival.seen', '1'); } catch { /* ignore */ }
+    if ((!force && seen) || reduce) return;
+    setPhase('wait');
+    let n = 0;
+    let end = 0;
+    const poll = window.setInterval(() => {
+      n++;
+      if (!document.querySelector('.morph') || n > 80) {
+        window.clearInterval(poll);
+        setPhase('intro');
+        end = window.setTimeout(() => setPhase('done'), 5200);
+      }
+    }, 80);
+    return () => { window.clearInterval(poll); window.clearTimeout(end); };
+  }, []);
+  const intro = phase !== 'done';
+  const alive = useCount(counts.live, intro ? 1600 : 900, intro ? 1500 : 0, phase !== 'wait');
+  const base = intro ? 900 : 300;
+  const step = intro ? 90 : 45;
+
+  const notice = (b: (typeof branches)[number]) => {
+    const asOf = b.asOf ? b.asOf.slice(0, 7) : '';
+    if (b.state === 'live') return ko ? <>후계: <strong>{b.to}</strong>. {asOf} 확인.</> : <>Survived by <strong>{b.to}</strong>. Confirmed {asOf}.</>;
+    if (b.state === 'last') return ko ? <>마지막으로 알려진 이름은 <strong>{b.to}</strong>({asOf}). 이후 확인 없음.</> : <>Last known as <strong>{b.to}</strong> ({asOf}). Not re-confirmed since.</>;
+    if (b.state === 'ended') return ko ? <>{asOf} 청산. 이어받은 곳 없음.</> : <>Liquidated {asOf}. No successor.</>;
+    return ko ? <>행방을 알 수 없음. 기록이 없어 추측하지 않습니다.</> : <>Whereabouts unknown. The archive has no record, and we do not guess.</>;
+  };
+
+  return (
+    <div className={`arrival ${phase === 'wait' ? 'wait' : ''} ${phase === 'intro' ? 'intro' : ''}`} onClick={() => phase !== 'done' && setPhase('done')}>
+      {phase === 'intro' && <div className="ar-curtain" aria-hidden />}
+      <div className="arrival-in">
+        <div className="ar-mast">
+          <span>{ko ? '정정 · CORRECTION' : 'CORRECTION'}</span>
+          <span>{ko ? '서울경제신문 기록 원장 · 대우그룹 1998 → 2026' : 'Seoul Economic Daily record · Daewoo Group, 1998 to 2026'}</span>
+        </div>
+        <div className="ar-body">
+          <aside className="ar-poster">
+            <button className={`ar-big ${filter === 'live' ? 'on' : ''}`} aria-pressed={filter === 'live'} onClick={() => setFilter(filter === 'live' ? null : 'live')}>
+              <b className="num">{alive}</b>
+              <span>{ko ? `/ ${total}곳은 지금도 살아 있다` : `of ${total} are alive`}</span>
+            </button>
+            <div className="ar-small">
+              {(['last', 'ended', 'gap'] as State[]).map((st) => (
+                <button key={st} className={filter === st ? 'on' : ''} aria-pressed={filter === st} onClick={() => setFilter(filter === st ? null : st)}>
+                  <b className="num">{counts[st]}</b>
+                  <span>{ko ? HEAD[st].ko : HEAD[st].en}</span>
+                </button>
+              ))}
+            </div>
+            <p className="ar-howto">{ko ? '숫자는 추정이 아니라 아카이브에 기록된 건수입니다. 숫자를 누르면 걸러 보고, 이름을 누르면 그 기록을 읽습니다.' : 'These numbers are records in the archive, not estimates. Press a number to filter, a name to read its record.'}</p>
+            <div className="ar-links">
+              <button onClick={onExplore}>{ko ? '그래프와 출처 더 파보기' : 'Explore the graph and sources'} <span aria-hidden>→</span></button>
+              <button onClick={onAsk}>{ko ? '아카이브에 묻기' : 'Ask the archive'} <span aria-hidden>✦</span></button>
+            </div>
+            <p className="ar-stamp num">{ko ? '2026-11-29 기준 · 출처 56건 · 사건 62건' : 'As of 2026-11-29 · 56 sources · 62 events'}</p>
+          </aside>
+          <main className="ar-main">
+            <h1>
+              {ko ? <>정정: 대우는 1999년에 사망한 것으로 보도됐다. {total}개 조각 중 <em>{counts.live}개는 살아 있다.</em></> : <>Correction: Daewoo was reported dead in 1999. Of its {total} pieces, <em>{counts.live} are alive.</em></>}
+            </h1>
+            <p className="ar-dek">{ko ? '조각마다 당시 기사가 붙습니다. 기록이 없는 곳은 지어내지 않고 비워 둡니다.' : 'Each piece cites the article of the time. Where the archive has no record, we leave it blank.'}</p>
+            <div className="ar-chart" key={filter ?? 'all'}>
+              <div className="ar-root" aria-hidden><i /><span className="num">{ko ? '대우그룹 1998' : 'Daewoo Group 1998'}</span></div>
+              <div className="ar-axisrow" aria-hidden>
+                <span />
+                <span className="ar-axis num"><i style={{ left: 0 }}>1998</i><i style={{ left: `${pos(2010)}%` }}>2010</i><i style={{ right: 0 }}>2026</i></span>
+                <span />
+              </div>
+              {STATES.filter((st) => !filter || filter === st).map((st) => (
+                <section key={st} className={`ar-group s-${st}`}>
+                  <h2><span>{ko ? HEAD[st].ko : HEAD[st].en}</span><span className="num">{counts[st]}</span></h2>
+                  {branches.filter((b) => b.state === st).map((b, i) => {
+                    const end = st === 'live' ? 100 : st === 'gap' ? 0 : pos(Number((b.asOf ?? '2005').slice(0, 4)));
+                    const result =
+                      st === 'live' ? <><span className="ar-arrow">→</span> <strong>{b.to}</strong></>
+                      : st === 'last' ? <><strong>{b.to}</strong> <em>{b.asOf?.slice(0, 4)}</em></>
+                      : st === 'ended' ? <em>{ko ? `${b.asOf?.slice(0, 4)} 청산` : `liquidated ${b.asOf?.slice(0, 4)}`}</em>
+                      : <em>{ko ? '행방 불명' : 'unknown'}</em>;
+                    return (
+                      <Fragment key={b.key}>
+                        <article className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
+                          <button onClick={() => setSelected(selected === b.key ? null : b.key)} aria-expanded={selected === b.key}>
+                            <span className="ar-name">{b.from}</span>
+                            <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms` }}>
+                              <i className="ar-rest" style={{ left: `${end}%` }} />
+                              {end > 0 && <i className="ar-solid" style={{ width: `${end}%` }} />}
+                              {[...b.years].map(Number).filter((y) => y >= Y0 && y <= Y1).map((y) => <i key={y} className="ar-t" style={{ left: `${pos(y)}%` }} />)}
+                              <i className={`ar-mark s-${st}`} style={{ left: `${end}%` }}>{st === 'ended' ? '✕' : st === 'gap' ? '?' : ''}</i>
+                            </span>
+                            <span className="ar-result">{result}</span>
+                          </button>
+                          {selected === b.key && insp && (
+                            <div className="ar-detail">
+                              <p className="ar-text">{notice(b)}</p>
+                              <ol className="ar-story">
+                                {[...insp.events].sort((x, y) => x.date.localeCompare(y.date)).map((e) => (
+                                  <li key={e.id}>
+                                    <span className="num">{e.date.slice(0, 7)}</span> {L(e.title, lang)}
+                                    {!e.verified && <em> · {ko ? '미확인' : 'unverified'}</em>}
+                                    {e.publicEventId && <button className="ar-art" onClick={() => onFilm(e.publicEventId!)}>{ko ? '원문' : 'article'} ▸</button>}
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
+                        </article>
+                      </Fragment>
+                    );
+                  })}
+                </section>
+              ))}
+            </div>
+          </main>
+        </div>
+        <p className="ar-foot">{ko ? '투자 자문이 아닌 기록입니다. 근거가 없는 줄은 긋지 않았습니다.' : 'A record of cited articles, not investment advice. We draw no line we cannot source.'}</p>
+      </div>
+    </div>
+  );
+}
