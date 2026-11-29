@@ -15,6 +15,7 @@ import { inspect } from '@/lib/graph/inspector';
 import { companySummary } from '@/lib/terminal/commands';
 import { buildBranches, countStates } from '@/lib/story/model';
 import LineageFlow from './dash/LineageFlow';
+import EventStrip from './dash/EventStrip';
 import InspectorPanel from './dash/InspectorPanel';
 
 interface Props {
@@ -215,9 +216,14 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
         {narrow ? (
           <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 왼쪽 목록과 오른쪽 근거로 봅니다.' : 'On narrow screens, use the list and the evidence panel.'}</div>
         ) : (
-          <ReactFlowProvider>
-            <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} />
-          </ReactFlowProvider>
+          <>
+            <div className="dg-flow">
+              <ReactFlowProvider>
+                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} />
+              </ReactFlowProvider>
+            </div>
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} />
+          </>
         )}
       </main>
 

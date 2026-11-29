@@ -75,6 +75,8 @@ function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null
         // 가로: 왼쪽 회사 이름 열과 오른쪽 2026 이름이 잘리지 않게 한다. 내용이 화면보다 넓으면 알맞게 축소한다.
         let zoom = vp.zoom;
         if (b.width * zoom > W - 48) zoom = Math.max(0.3, (W - 48) / b.width);
+        const zoomH = (H - 100) / b.height; // 세로로도 넘치지 않게
+        if (zoom > zoomH) zoom = Math.max(0.16, zoomH);
         let x = vp.x;
         const left = b.x * zoom + (zoom === vp.zoom ? vp.x : 0);
         if (zoom !== vp.zoom) x = 24 - b.x * zoom;
@@ -149,7 +151,7 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
           type: 'smoothstep',
           animated: on,
           className: ['le', `le-${e.layer}`, e.verified ? '' : 'le-unv', on ? 'le-on' : '', path && !on ? 'le-dim' : ''].join(' '),
-          label: on ? `${e.date.slice(0, 7)} ${ko ? e.label.ko : e.label.en}` : undefined,
+          label: undefined, // 사건 설명은 그래프 아래 EventStrip이 읽기 쉽게 보여 준다
           labelClassName: 'le-label',
           labelBgClassName: 'le-label-bg',
           labelBgPadding: [4, 2] as [number, number],
