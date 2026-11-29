@@ -1,0 +1,41 @@
+'use client';
+
+import type { Lang } from '@/lib/types';
+
+interface Props {
+  lang: Lang;
+  /** 터미널 접속이 끝나기 전에는 눌러도 동작하지 않는다. */
+  ready: boolean;
+  onTrace: () => void;
+}
+
+/**
+ * 첫 화면 상단 띠(시안 first-screen v1).
+ * 낯선 방문자가 로그인·설명 없이 한 번의 클릭으로 체험을 시작하게 한다. 버튼은 공개 데이터로 답하는 LINEAGE Daewoo International(→ POSCO International)을 실행한다.
+ * 사건 표기는 데이터에 있는 사건 그대로: Enron Chapter 11(2001-12-02), 대우 계열사 워크아웃(1999-08-26).
+ */
+export default function FirstScreenHero({ lang, ready, onTrace }: Props) {
+  const ko = lang === 'ko';
+  return (
+    <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
+      <div className="hero1-copy">
+        <div className="hero1-eyebrow">ATLAS LINEAGE</div>
+        <h1 className="hero1-title">{ko ? '엔론과 대우, 무엇이 살아남았나' : 'What survived Enron and Daewoo?'}</h1>
+        <div className="hero1-cases" lang="en">
+          <span>Enron · Chapter 11, 2001</span>
+          <span className="hero1-x">×</span>
+          <span>Daewoo affiliates · creditor workout, 1999</span>
+        </div>
+      </div>
+      <div className="hero1-cta">
+        <button type="button" className="hero1-btn" disabled={!ready} onClick={onTrace}>
+          {ko ? '대우 추적하기' : 'Trace Daewoo'} <span aria-hidden>▸</span>
+        </button>
+        <div className="hero1-note">
+          {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다.' : 'One click. Every line cites its source.'}
+        </div>
+        <div className="hero1-by" lang="en">Built at Seoul Economic Daily, founded in 1960.</div>
+      </div>
+    </div>
+  );
+}

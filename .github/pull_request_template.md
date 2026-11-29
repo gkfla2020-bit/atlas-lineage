@@ -4,11 +4,11 @@
 
 ## Before / After
 
-<!-- npm run shot -- <주제> v<번호> 로 생성한 이미지를 아래에 넣음. 화면 변경이 없으면 이 섹션 삭제 -->
+<!-- npm run shot -- <주제> v<번호> 로 생성한 이미지를 아래에 넣음. 주소의 브랜치와 주제를 바꿔 씀(상대 경로는 PR 본문에서 보이지 않음). 화면 변경이 없으면 이 섹션 삭제 -->
 
 | Before (main) | After (이 시안) |
 |---|---|
-| ![before](docs/design/주제/v1/before/home-desktop.png) | ![after](docs/design/주제/v1/after/home-desktop.png) |
+| ![before](https://github.com/gkfla2020-bit/atlas-lineage/blob/design/주제-v1/docs/design/주제/v1/before/home-desktop.png?raw=true) | ![after](https://github.com/gkfla2020-bit/atlas-lineage/blob/design/주제-v1/docs/design/주제/v1/after/home-desktop.png?raw=true) |
 
 모바일: `docs/design/주제/v1/before/home-mobile.png`, `after/home-mobile.png`
 
@@ -20,7 +20,7 @@
 
 ## 기획서
 
-- [plan.html](docs/design/주제/v1/plan.html) (이전 버전: v0)
+- [plan.html](https://github.com/gkfla2020-bit/atlas-lineage/blob/design/주제-v1/docs/design/주제/v1/plan.html) (HTML 파일은 GitHub에서 코드로 보임. 내려받아 브라우저로 열면 렌더링됨)
 
 ## 확인
 
