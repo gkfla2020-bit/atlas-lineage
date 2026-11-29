@@ -14,10 +14,10 @@ import './arrival.css';
 
 const STATES: State[] = ['live', 'last', 'ended', 'gap'];
 const HEAD: Record<State, { en: string; ko: string }> = {
-  live: { en: 'Survived', ko: '이어진 곳' },
+  live: { en: 'Still here', ko: '아직 여기에' },
   last: { en: 'Last known', ko: '마지막으로 확인된 곳' },
   ended: { en: 'Ended', ko: '끝난 곳' },
-  gap: { en: 'Whereabouts unknown', ko: '행방을 알 수 없는 곳' },
+  gap: { en: 'Empty seats (no record)', ko: '빈자리 (기록 없음)' },
 };
 /** Display-only shortening so the longest names fit one line; the full name stays in the tooltip. */
 const shortName = (s: string) => s.replace(/ Engineering$/, '').replace(/ aviation division$/, ' aviation');
@@ -48,9 +48,11 @@ interface Props {
   onFilm: (eventId: string) => void;
   onExplore: () => void;
   onAsk: () => void;
+  /** Run a terminal command (switches to the 1998 terminal). */
+  onTerminal?: (cmd: string) => void;
 }
 
-export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props) {
+export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk, onTerminal }: Props) {
   const ko = lang === 'ko';
   const branches = useMemo(() => buildBranches(lang, PublicRepo, 60), [lang]);
   const counts = useMemo(() => countStates(branches), [branches]);
@@ -77,9 +79,12 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
       if (!document.querySelector('.morph') || n > 80) {
         window.clearInterval(poll);
         try { window.sessionStorage.setItem('atlas.arrival.seen', '1'); } catch { /* ignore */ }
-        setPhase('intro');
-        setPlayed(true);
-        end = window.setTimeout(() => setPhase('done'), 5200);
+        // a held beat of stillness (ma) between the transition and the opening
+        end = window.setTimeout(() => {
+          setPhase('intro');
+          setPlayed(true);
+          end = window.setTimeout(() => setPhase('done'), 7600);
+        }, 700);
       }
     }, 80);
     return () => { window.clearInterval(poll); window.clearTimeout(end); };
@@ -148,16 +153,16 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
     }
     return m;
   }, []);
-  const alive = useCount(counts.live, intro ? 1600 : 900, intro ? 1500 : 0, phase !== 'wait');
-  const base = intro ? 900 : 300;
+  const alive = useCount(counts.live, intro ? 1800 : 900, intro ? 3500 : 0, phase !== 'wait');
+  const base = intro ? 2000 : 300;
   const step = intro ? 90 : 45;
 
   const notice = (b: (typeof branches)[number]) => {
     const asOf = b.asOf ? b.asOf.slice(0, 7) : '';
-    if (b.state === 'live') return ko ? <>후계: <strong>{b.to}</strong>. {asOf} 확인.</> : <>Survived by <strong>{b.to}</strong>. Confirmed {asOf}.</>;
+    if (b.state === 'live') return ko ? <>지금은 <strong>{b.to}</strong>. {asOf} 확인.</> : <>Now <strong>{b.to}</strong>. Confirmed {asOf}.</>;
     if (b.state === 'last') return ko ? <>마지막으로 알려진 이름은 <strong>{b.to}</strong>({asOf}). 이후 확인 없음.</> : <>Last known as <strong>{b.to}</strong> ({asOf}). Not re-confirmed since.</>;
-    if (b.state === 'ended') return ko ? <>{asOf} 청산. 이어받은 곳 없음.</> : <>Liquidated {asOf}. No successor.</>;
-    return ko ? <>행방을 알 수 없음. 기록이 없어 추측하지 않습니다.</> : <>Whereabouts unknown. The archive has no record, and we do not guess.</>;
+    if (b.state === 'ended') return ko ? <>{asOf} 청산. 이어받은 곳은 없습니다.</> : <>Wound up {asOf}. No one took it over.</>;
+    return ko ? <>기록이 없습니다. 이 자리는 비워 둡니다.</> : <>No record. We leave this place empty.</>;
   };
 
   return (
@@ -165,14 +170,14 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
       {phase === 'intro' && !skipped && <div className="ar-curtain" aria-hidden />}
       <div className="arrival-in">
         <div className="ar-mast">
-          <span>{ko ? '정정 · CORRECTION' : 'CORRECTION'}</span>
+          <span>{ko ? '같은 기록, 지금의 읽기' : 'The same record, read today'}</span>
           <span>{ko ? '서울경제신문 기록 원장 · 대우그룹 1998 → 2026' : 'Seoul Economic Daily record · Daewoo Group, 1998 to 2026'}</span>
         </div>
         <div className="ar-body">
           <aside className="ar-poster">
             <button className={`ar-big ${filter === 'live' ? 'on' : ''}`} aria-pressed={filter === 'live'} onClick={() => setFilter(filter === 'live' ? null : 'live')}>
               <b className="num">{alive}</b>
-              <span>{ko ? `/ ${total}곳은 지금도 살아 있다` : `of ${total} are alive`}</span>
+              <span>{ko ? `/ ${total}곳이 아직 여기에 있다` : `of ${total} are still here`}</span>
             </button>
             <div className="ar-small">
               {(['last', 'ended', 'gap'] as State[]).map((st) => (
@@ -191,11 +196,11 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
           </aside>
           <main className="ar-main">
             <h1>
-              {ko ? <>정정: 대우는 1999년에 사망한 것으로 보도됐다. {total}개 조각 중 <em>{counts.live}개는 살아 있다.</em></> : <>Correction: Daewoo was reported dead in 1999. Of its {total} pieces, <em>{counts.live} are alive.</em></>}
+              {ko ? <>1999년, 끝났다고들 했다.<br />{total}개 조각 가운데 <em>{counts.live}개가 아직 여기에 있다.</em></> : <>In 1999 it was said to be over.<br />Of its {total} pieces, <em>{counts.live} are still here.</em></>}
             </h1>
             <p className="ar-dek">{ko ? '조각마다 당시 기사가 붙습니다. 기록이 없는 곳은 지어내지 않고 비워 둡니다.' : 'Each piece cites the article of the time. Where the archive has no record, we leave it blank.'}</p>
             <div className="ar-chart" key={filter ?? 'all'} ref={chartRef}>
-              <Fan geo={geo} />
+              <Fan geo={geo} lead={intro ? 1.3 : 0} />
               <Forks geo={geo} branches={branches} year={year} />
               <div className="ar-root" aria-hidden><i /><span className="num">{ko ? '대우그룹 1998' : 'Daewoo Group 1998'}</span></div>
               <div className="ar-axisrow" aria-hidden>
@@ -236,6 +241,7 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
                           {selected === b.key && insp && (
                             <div className="ar-detail">
                               <p className="ar-text">{notice(b)}</p>
+                              {onTerminal && <button className="ar-1998" onClick={() => onTerminal(`LINEAGE ${b.ref}`)}>{ko ? '1998의 방식으로 읽기' : 'Read it as 1998 would'} <span aria-hidden>▸</span></button>}
                               <ol className="ar-story">
                                 {[...insp.events].sort((x, y) => x.date.localeCompare(y.date)).map((e) => (
                                   <li key={e.id}>
@@ -265,7 +271,7 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
 const FAN_COLOR: Record<State, string> = { live: 'var(--sig)', last: 'var(--mute)', ended: 'var(--mute)', gap: 'var(--mute2)' };
 
 /** Root dot at the left centre; a thick curve to each state heading, then a thin curve to each piece. */
-function Fan({ geo }: { geo: { h: number; groups: { st: State; y: number; rows: number[] }[] } }) {
+function Fan({ geo, lead }: { geo: { h: number; groups: { st: State; y: number; rows: number[] }[] }; lead: number }) {
   if (!geo.groups.length || !geo.h) return null;
   const rootY = geo.h / 2, X0 = 12, X1 = 74, X2 = 118;
   let d = 0;
@@ -273,9 +279,9 @@ function Fan({ geo }: { geo: { h: number; groups: { st: State; y: number; rows: 
     <svg className="ar-fan" width={X2} height={geo.h} viewBox={`0 0 ${X2} ${geo.h}`} aria-hidden>
       {geo.groups.map((g) => (
         <g key={g.st} className={`s-${g.st}`}>
-          <path pathLength={1} className="ar-p1" style={{ animationDelay: `${0.2 + d++ * 0.12}s`, stroke: FAN_COLOR[g.st] }} d={`M${X0},${rootY} C${X1 * 0.7},${rootY} ${X1 * 0.5},${g.y} ${X1},${g.y}`} />
+          <path pathLength={1} className="ar-p1" style={{ animationDelay: `${lead + 0.2 + d++ * 0.12}s`, stroke: FAN_COLOR[g.st] }} d={`M${X0},${rootY} C${X1 * 0.7},${rootY} ${X1 * 0.5},${g.y} ${X1},${g.y}`} />
           {g.rows.map((ry, i) => (
-            <path key={i} pathLength={1} className="ar-p2" style={{ animationDelay: `${0.7 + d * 0.05 + i * 0.05}s`, stroke: FAN_COLOR[g.st] }} d={`M${X1},${g.y} C${(X1 + X2) / 2 + 8},${g.y} ${(X1 + X2) / 2 - 8},${ry} ${X2},${ry}`} />
+            <path key={i} pathLength={1} className="ar-p2" style={{ animationDelay: `${lead + 0.7 + d * 0.05 + i * 0.05}s`, stroke: FAN_COLOR[g.st] }} d={`M${X1},${g.y} C${(X1 + X2) / 2 + 8},${g.y} ${(X1 + X2) / 2 - 8},${ry} ${X2},${ry}`} />
           ))}
         </g>
       ))}

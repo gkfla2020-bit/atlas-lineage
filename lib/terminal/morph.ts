@@ -79,3 +79,8 @@ export function mixColor(a: [number, number, number], b: [number, number, number
   const c = a.map((v, i) => Math.round(v + (b[i]! - v) * k));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
+
+/** The first non-empty list of landing spots, in priority order (new arrival rows, then graph nodes, then list items). */
+export function pickTargets(groups: Rect[][]): Rect[] {
+  return groups.find((g) => g.length > 0) ?? [];
+}

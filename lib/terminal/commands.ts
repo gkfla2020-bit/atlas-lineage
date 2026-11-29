@@ -658,7 +658,7 @@ export function sourcePanel(docId: string, repo: ArchiveRepo, lang: Lang, cols: 
 
 export function toYear(year: number | null, raw: string, lang: Lang, cols: number): { lines: string[]; go: boolean } {
   if (year === 2026) {
-    return { lines: para(t(lang, 'Switching to the 2026 lineage view (graph rebuild arrives in Step 3).', '2026 계보 화면으로 전환합니다 (그래프 재구성은 Step 3)'), cols, ' '), go: true };
+    return { lines: para(t(lang, 'Opening 2026: the same record, read today.', '2026을 엽니다. 같은 기록을 지금의 눈으로 읽습니다.'), cols, ' '), go: true };
   }
   const shown = truncateToWidth(raw || '', 20);
   return {

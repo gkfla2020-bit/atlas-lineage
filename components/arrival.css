@@ -223,3 +223,34 @@ html[lang='ko'] .ar-text, html[lang='ko'] .ar-howto { line-height: 1.55; word-br
 .ar-forks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .ar-fork { fill: none; stroke: var(--mute); stroke-width: 1.4; stroke-dasharray: 3 3; transition: opacity .3s; }
 .ar-yr { font-style: normal !important; color: var(--mute2); font-size: 11px; }
+
+/* quiet voice (ma): a thin numeral in open space, fewer marks at once, slower opening */
+.ar-big b { font-weight: 200; font-size: clamp(84px, 11vh, 120px); line-height: 1; letter-spacing: 0; color: var(--sig); opacity: .92; }
+.ar-big span { font-size: 15px; margin-top: 8px; color: var(--mute); }
+.ar-big.on b { text-decoration: none; border-bottom: 1px solid var(--sig); display: inline-block; }
+.ar-small b { font-weight: 300; font-size: 34px; }
+.ar-poster { gap: 28px; padding-top: 24px; }
+.ar-howto, .ar-stamp { opacity: 0; transition: opacity .5s; }
+.ar-poster:hover .ar-howto, .ar-poster:hover .ar-stamp, .ar-poster:focus-within .ar-howto, .ar-poster:focus-within .ar-stamp { opacity: .85; }
+.ar-main h1 { font-weight: 500; line-height: 1.35; font-size: clamp(22px, 2vw, 30px); letter-spacing: .01em; }
+.ar-main h1 em { font-style: normal; }
+.ar-dek { display: none; }
+.ar-1998 { background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: 3px 0; margin: 2px 0 6px; font: 600 12.5px/1.2 var(--sans, system-ui), sans-serif; color: var(--ink); }
+.ar-1998:hover { color: var(--sig); border-color: var(--sig); }
+.ar-row .ar-result em { color: var(--mute2); }
+.s-gap .ar-result { opacity: .75; }
+/* opening, slower: black, one line, a held beat, the fork, then the sentence */
+.ar-curtain { animation-duration: 5.2s; }
+.arrival.intro .ar-group::before { animation-duration: 1.8s; animation-delay: 1.3s; }
+.arrival.intro .ar-group h2::before { animation-delay: 2.1s; }
+.arrival.intro .ar-group h2, .arrival.intro .ar-axisrow { animation: ar-fade 1.2s 2.2s both; }
+.arrival.intro .ar-big, .arrival.intro .ar-small, .arrival.intro .ar-links, .arrival.intro .ar-mast { animation: ar-rise 1.4s 3.8s both; }
+.arrival.intro .ar-main h1 { animation: ar-rise 1.8s 4.6s both; }
+.arrival.intro .ar-foot { animation: ar-fade 1.2s 5.6s both; }
+@media (max-height: 800px) {
+  .ar-main h1 { font-size: 19px; line-height: 1.25; margin-bottom: 2px; }
+  .ar-group h2 { padding-top: 1px; }
+  .ar-poster { padding-top: 6px; gap: 16px; }
+  .ar-big b { font-size: 76px; }
+  .arrival-in { padding-top: 6px; }
+}

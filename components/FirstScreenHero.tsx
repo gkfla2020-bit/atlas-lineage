@@ -50,7 +50,7 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }
           </button>
         </div>
         <div className="hero1-note">
-          {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다.' : 'One click. Every line cites its source.'}
+          {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'One click. Every line cites its source. The same record as 2026, read the way 1998 would.'}
         </div>
       </div>
       {compare && <SourceCompare lang={lang} onClose={() => setCompare(false)} />}
