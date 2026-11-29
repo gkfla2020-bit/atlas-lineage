@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import type { Lang } from '@/lib/types';
 import SourceCompare from './SourceCompare';
+import { tracePath } from '@/lib/archive/trace-path';
+import { L } from '@/lib/archive/load';
 
 interface Props {
   lang: Lang;
@@ -13,6 +15,8 @@ interface Props {
   onDial: () => void;
   /** 질문 카드 열기 */
   onCase: () => void;
+  /** 사건의 원문 출처(마이크로필름)를 연다 */
+  onFilm: (eventId: string) => void;
 }
 
 /**
@@ -20,17 +24,18 @@ interface Props {
  * 낯선 방문자가 로그인·설명 없이 한 번의 클릭으로 체험을 시작하게 한다. 버튼은 공개 데이터로 답하는 LINEAGE Daewoo International(→ POSCO International)을 실행한다.
  * 사건 표기는 데이터에 있는 사건 그대로: Enron Chapter 11(2001-12-02), 대우 계열사 워크아웃(1999-08-26).
  */
-export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }: Props) {
+export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, onFilm }: Props) {
   const ko = lang === 'ko';
   const [compare, setCompare] = useState(false);
+  const [traced, setTraced] = useState(false);
+  const path = traced ? tracePath(lang) : null;
   return (
     <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
       <div className="hero1-copy">
-        <h1 className="hero1-title">{ko ? '엔론과 대우, 무엇이 살아남았나' : 'What survived Enron and Daewoo?'}</h1>
+        <h1 className="hero1-title">{ko ? '엔론과 대우, 그 뒤 어디로 갔나' : 'Where did Enron and Daewoo go?'}</h1>
         <div className="hero1-cases" lang="en">
-          <span>Enron · Chapter 11, 2001</span>
-          <span className="hero1-x">×</span>
-          <span>Daewoo affiliates · creditor workout, 1999</span>
+          <span className="hero1-case">Enron · Chapter 11, 2001</span>
+          <span className="hero1-case">Daewoo affiliates · creditor workout, 1999</span>
         </div>
         <div className="hero1-by" lang="en">Built at Seoul Economic Daily, founded in 1960.</div>
       </div>
@@ -45,7 +50,7 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }
           <button type="button" className="hero1-link" onClick={() => setCompare(true)}>
             {ko ? '원문 나란히 보기' : 'Compare the sources'}
           </button>
-          <button type="button" className="hero1-btn" disabled={!ready} onClick={onTrace}>
+          <button type="button" className="hero1-btn" disabled={!ready} onClick={() => { setTraced(true); onTrace(); }}>
             {ko ? '대우 추적하기' : 'Trace Daewoo'} <span aria-hidden>▸</span>
           </button>
         </div>
@@ -53,6 +58,19 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }
           {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다.' : 'One click. Every line cites its source.'}
         </div>
       </div>
+      {path && (
+        <ol className="hero1-path" aria-label={L(path.headline, lang)}>
+          <li className="hero1-path-head" lang={ko ? 'ko' : 'en'}>{L(path.headline, lang)}</li>
+          {path.steps.map((st) => (
+            <li key={st.eventId} className="hero1-step">
+              <span className="hero1-step-date">{st.date}</span> <span>{L(st.title, lang)}</span>{' '}
+              <button type="button" className="hero1-src" onClick={() => onFilm(st.eventId)} title={st.sources.map((x) => `${x.publisher} ${x.publishedAt} · ${x.title}`).join('\n')}>
+                {st.sources.map((x) => x.id).join(', ')} ▸ {ko ? '원문' : 'source'}
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
       {compare && <SourceCompare lang={lang} onClose={() => setCompare(false)} />}
     </div>
   );

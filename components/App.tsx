@@ -72,17 +72,8 @@ export default function App() {
     const c = qp.get('concept');
     if (c === 'signal') setSignal(true);
     else if (c === 'case') setCaseOpen(true);
-    else if (c === null) {
-      // 기본(깔때기): 처음 방문한 브라우저에는 질문 카드부터 보여준다. 닫으면 터미널. ?concept=terminal 은 카드 없이 터미널.
-      try {
-        if (!window.localStorage.getItem('atlas.case.seen')) {
-          setCaseOpen(true);
-          window.localStorage.setItem('atlas.case.seen', '1');
-        }
-      } catch {
-        setCaseOpen(true);
-      }
-    }
+    // v4(2026-11-29): 기본 첫 화면은 두 사례(Enron · Daewoo)와 'Trace Daewoo'가 보이는 터미널. 질문 카드는
+    // 첫 화면의 'Who owns the shipyard?' 버튼이나 ?concept=case로 연다(첫 방문 자동 열기는 하지 않는다).
   }, []);
 
   useEffect(() => {

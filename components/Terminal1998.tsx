@@ -359,13 +359,13 @@ export default function Terminal1998(props: Props) {
 
   // 세션 + 접속 장면(ATZ → OK → ATDT 1998 → CONNECT 2400) + 주메뉴
   useEffect(() => {
-    // 첫 방문(저장된 속도 없음)은 모뎀 접속 연출을 건너뛴다. 이후에는 사용자가 고른 속도를 따른다.
-    const firstVisit = (() => {
-      try { return window.localStorage.getItem(SPEED_KEY) === null; } catch { return true; }
+    // v4(2026-11-29): 모뎀 접속 연출과 2400bps 로딩 없이 바로 주메뉴. 접속 장면은 'Dial 1998'(신호 화면)로만 본다.
+    // 부팅이 끝나면 사용자가 전에 고른 속도(2400bps)를 다시 적용한다.
+    const keepSlow = (() => {
+      try { return window.localStorage.getItem(SPEED_KEY) !== null && readSpeed(window.localStorage) !== 'fast'; } catch { return false; }
     })();
-    const startFast = firstVisit || readSpeed(window.localStorage) === 'fast';
-    setFastState(startFast);
-    const s = new TerminalSession({ lang: propsRef.current.lang, fast: startFast });
+    setFastState(true);
+    const s = new TerminalSession({ lang: propsRef.current.lang, fast: true });
     sessionRef.current = s;
     let cancelled = false;
     const wait = (ms: number) =>
@@ -380,15 +380,6 @@ export default function Terminal1998(props: Props) {
     const priv = fetchPrivateArchive();
     layout();
     (async () => {
-      for (const h of HANDSHAKE) {
-        s.print([h.text.startsWith('CONNECT') ? `\x1b[1m${h.text}\x1b[22m` : h.text]);
-        dirty.current = true;
-        await whenDrained();
-        if (cancelled) return;
-        await wait(h.wait);
-        if (cancelled) return;
-      }
-      s.print(['']);
       const data = await Promise.race([priv, new Promise<null>((r) => window.setTimeout(() => r(null), s.fast ? 300 : 0))]);
       if (cancelled) return;
       if (data) {
@@ -399,6 +390,10 @@ export default function Terminal1998(props: Props) {
       s.boot(todayKst());
       dirty.current = true;
       bootingRef.current = false;
+      if (keepSlow) {
+        s.fast = false;
+        setFastState(false);
+      }
       setBooted(true);
       inputRef.current?.focus();
       if (!data) {
@@ -604,7 +599,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
-      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
+      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onFilm={props.onFilm} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">
