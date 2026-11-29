@@ -40,7 +40,8 @@ npm run dev
 
 Open http://127.0.0.1:3998 (the dev server binds to loopback only). Node 20.9 or later.
 
-`npm test` runs the tests and `npm run typecheck` checks the types.
+`npm test` runs the tests and `npm run typecheck` checks the types. `npm run verify` runs the
+same checks as CI. Branch names and the PR flow: [docs/BRANCHING.md](docs/BRANCHING.md).
 
 ## Folder structure
 
