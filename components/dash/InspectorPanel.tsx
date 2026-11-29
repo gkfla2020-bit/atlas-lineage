@@ -3,6 +3,7 @@
  * 오른쪽 인스펙터: 요약(손바뀜·햇수·결과·근거 사료) → [법인]/[사업] 사건 → 1차 사료 카드.
  * 숫자는 터미널 WHOIS와 같은 함수(lib/graph/inspector.ts → companySummary)에서 온다.
  */
+import { secLabel } from '@/lib/archive/sec-label';
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import type { SourceDoc } from '@/lib/archive/archive-types';
@@ -46,7 +47,7 @@ function SourceCard({ s, lang, focus }: { s: SourceDoc; lang: Lang; focus: boole
         <dt>{ko ? '발행' : 'Publisher'}</dt>
         <dd>{[s.publisher, s.byline].filter(Boolean).join(' · ')}</dd>
         <dt>{ko ? '발행일' : 'Published'}</dt>
-        <dd className="num">{s.published_at}{sec.form ? ` · Form ${sec.form}` : ''}</dd>
+        <dd className="num">{sec.form ? secLabel(sec, lang) : s.published_at}</dd>
         <dt>{ko ? '열람일' : 'Retrieved'}</dt>
         <dd className="num">{s.retrieved_at ?? (ko ? '미기록' : 'not recorded')}</dd>
         {s.url && (

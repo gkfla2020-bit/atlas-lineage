@@ -2,6 +2,7 @@
  * 메인 명령 6개: HELP, TRACE <수>, WHOIS, LINEAGE, SOURCE, TO 2026.
  * 데이터는 모두 ArchiveRepo에서 온다. 없는 값은 지어내지 않고 `미확인`/`미수록`으로 보인다.
  */
+import { secLabel } from '@/lib/archive/sec-label';
 import type { Lang, Localized } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
@@ -222,7 +223,8 @@ function sourceList(list: SourceDoc[], lang: Lang, cols: number): string[] {
   if (list.length === 0) return para(t(lang, '(none)', '(없음)'), cols, '    ');
   const out: string[] = [];
   for (const s of list) {
-    out.push(...para(`- ${s.doc_id}  ${s.published_at}  ${s.publisher}`, cols, '    '));
+    const secDoc = s as SourceDoc & { form?: string; period?: string; filed?: string };
+    out.push(...para(`- ${s.doc_id}  ${secDoc.form ? secLabel(secDoc, lang) : s.published_at}  ${s.publisher}`, cols, '    '));
     out.push(...para(s.title, cols, '      '));
   }
   return out;
@@ -647,8 +649,8 @@ export function sourcePanel(docId: string, repo: ArchiveRepo, lang: Lang, cols: 
           ? t(lang, 'basis: fetched from SEC, quote matched', '근거: SEC에서 받아 발췌 대조')
           : '';
   out.push(...field(t(lang, 'RETRIEVED', '열람일'), s.retrieved_at ? `${s.retrieved_at}  (${basis})` : lb('unverified', lang), cols));
-  const sec = s as SourceDoc & { form?: string; accession?: string; cik?: string; period?: string };
-  if (sec.form) out.push(...field('SEC', `Form ${sec.form} · CIK ${sec.cik} · ${sec.accession} · ${t(lang, 'period', '기간')} ${sec.period}`, cols));
+  const sec = s as SourceDoc & { form?: string; accession?: string; cik?: string; period?: string; filed?: string };
+  if (sec.form) out.push(...field('SEC', `${secLabel(sec, lang)} · CIK ${sec.cik} · ${sec.accession}`, cols));
   out.push(...field(t(lang, 'PAGE HASH', '원문 해시'), s.source_hash ? `sha256 ${s.source_hash.slice(0, 12)}…` : lb('pendingHash', lang), cols));
   if (s.source_hash) out.push(`  ${' '.repeat(LW)}${A.d(s.source_hash)}`);
   const st =

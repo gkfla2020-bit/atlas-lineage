@@ -100,7 +100,9 @@ describe('US companies in the terminal', () => {
 
   it('SOURCE on a SEC filing shows form, CIK, accession and the original hash', () => {
     const t = run('SOURCE sec-1024401-000102440101500046').result.text;
-    expect(t).toContain('Form 8-K · CIK 0001024401 · 0001024401-01-500046');
+    // v4: 보고 기준일과 제출일을 따로 적는다(design-copy-rules 3항)
+    expect(t).toContain('8-K · 보고 기준일 2001-12-02 · 제출 2001-12-17 · CIK');
+    expect(t).toContain('0001024401 · 0001024401-01-500046');
     expect(t).toMatch(/원문 해시\s+sha256 [0-9a-f]{12}…/);
     expect(t).toContain('근거: SEC에서 받아 발췌 대조');
   });
