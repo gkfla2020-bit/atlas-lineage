@@ -11,9 +11,11 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const out = resolve(root, 'docs/design/storyboard/frames');
 mkdirSync(out, { recursive: true });
+// 이미 떠 있는 개발 서버를 쓰려면 BASE=http://127.0.0.1:3999 node scripts/storyboard.mjs
+// (같은 폴더에서는 개발 서버를 둘 띄울 수 없다.) 없으면 스스로 3995 포트에 띄웠다가 내린다.
 const PORT = 3995;
-const base = `http://127.0.0.1:${PORT}`;
-const srv = spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true });
+const base = process.env.BASE ?? `http://127.0.0.1:${PORT}`;
+const srv = process.env.BASE ? null : spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true });
 const up = async () => { try { return (await fetch(base)).ok; } catch { return false; } };
 for (let i = 0; i < 120 && !(await up()); i++) await new Promise((r) => setTimeout(r, 500));
 
@@ -33,23 +35,20 @@ try {
     await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
   };
 
-  // S1 첫 화면(질문 카드), 이어서 터미널 첫 화면과 "Trace Daewoo" 한 번으로 근거까지 걸리는 시간
+  // S1 질문 카드 → S2 카드의 "See the other 17 lines"(벨) → S3 신호 지도 → S4 선 클릭 → 계보 → 원문
+  const tLoad = Date.now();
   await page.goto(`${base}/?concept=case`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(5500);
+  await page.waitForSelector('.cs-answer.on', { timeout: 12000 });
+  log.push(`S1 질문 카드: 열린 뒤 답(Hanwha Ocean)이 보이기까지 ${(Date.now() - tLoad) / 1000}s`);
+  await page.waitForTimeout(600);
   await shot('s1-case');
-  await page.goto(`${base}/?concept=terminal`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1500);
-  await shot('s1-first-screen');
   let t0 = Date.now();
-  await page.getByRole('button', { name: /Trace Daewoo/ }).click();
-  await page.waitForFunction(() => /LINEAGE ::/.test(document.body.innerText) || [...document.querySelectorAll('[aria-live]')].some((e) => /LINEAGE ::/.test(e.textContent || '')), null, { timeout: 8000 }).catch(() => {});
-  log.push(`S1 Trace Daewoo: 클릭 1회, 결과 표시까지 ${(Date.now() - t0) / 1000}s, 출처 ID 포함=${/sed-|en-20/.test(await live())}`);
-
-  // S2~S4 Dial 1998 → 신호 → 선 클릭 → 계보
-  await page.getByText('Dial 1998').first().click();
+  await page.getByText(/See the other 17 lines/).click();
   await page.waitForTimeout(500);
   await shot('s2-dial-ring');
-  await page.waitForTimeout(3800);
+  await page.waitForSelector('.sg-branch.click', { timeout: 8000 });
+  log.push(`S2 카드 → 신호 지도 완성: 벨 포함 ${(Date.now() - t0) / 1000}s, 클릭 1회`);
+  await page.waitForTimeout(500);
   await shot('s3-signal-map');
   t0 = Date.now();
   const tgt = page.locator('.sg-branch .sg-to', { hasText: 'Hanwha Ocean' }).first();
@@ -61,6 +60,16 @@ try {
   await page.waitForTimeout(1200);
   await shot('s4b-microfilm');
   await page.keyboard.press('Escape');
+  log.push(`S1→S4 카드에서 원문 기사까지 클릭 3회(카드 CTA, 선, 번호 2), 합계 ${(Date.now() - tLoad) / 1000}s(대기 포함)`);
+
+  // 터미널 첫 화면과 "Trace Daewoo" 한 번으로 근거까지 걸리는 시간
+  await page.goto(`${base}/?concept=terminal`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1500);
+  await shot('s1-first-screen');
+  t0 = Date.now();
+  await page.getByRole('button', { name: /Trace Daewoo/ }).click();
+  await page.waitForFunction(() => [...document.querySelectorAll('[aria-live]')].some((e) => /LINEAGE ::/.test(e.textContent || '')), null, { timeout: 8000 }).catch(() => {});
+  log.push(`터미널 Trace Daewoo: 클릭 1회, 결과 표시까지 ${(Date.now() - t0) / 1000}s, 출처 ID 포함=${/sed-|en-20/.test(await live())}`);
 
   // S5 원문 대조
   await page.getByText('Compare the sources').first().click();
@@ -88,6 +97,6 @@ try {
   log.push('ERROR ' + String(e).slice(0, 300));
 } finally {
   await b.close();
-  try { process.kill(-srv.pid, 'SIGTERM'); } catch {}
+  if (srv) { try { process.kill(-srv.pid, 'SIGTERM'); } catch {} }
 }
 console.log(log.join('\n'));
