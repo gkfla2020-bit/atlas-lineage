@@ -6,6 +6,7 @@ PC-communication terminal (amber or green phosphor, typed commands) and through 
 lineage graph whose year slider moves from 1998 to today. Every fact links to a Seoul
 Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026 entry
 (Resurrection category). Version 1 covers the Daewoo Group only.
+Built at Seoul Economic Daily, founded in 1960.
 
 **Status (2026-11-23): prototype, Step 2.**
 
