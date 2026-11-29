@@ -29,7 +29,7 @@ Economic Daily article, shown in a microfilm-style viewer. It is a Kiroween 2026
 - **Kiro MCP server.** `.kiro/settings/mcp.json` starts `lineage-archive` (validate, search, trace,
   gaps, i18n, run a terminal command), read-only and public data only.
 
-See [docs/DEVLOG.md](docs/DEVLOG.md) and [docs/source-access-check.md](docs/source-access-check.md).
+See [docs/DEVLOG.md](docs/DEVLOG.md), [docs/kiro/README.md](docs/kiro/README.md) (how Kiro specs, steering, hooks and MCP shaped the project) and [docs/source-access-check.md](docs/source-access-check.md).
 
 ## Run it locally
 
