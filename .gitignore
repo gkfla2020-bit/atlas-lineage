@@ -32,3 +32,4 @@ Thumbs.db
 # internal documents and private research never enter this repo (see docs/DEVLOG.md)
 *.docx
 /private/
+/assets/
