@@ -1,0 +1,47 @@
+# Deploying the working URL (static site on S3 + CloudFront)
+
+The web app needs no server: `npm run build:static` produces a folder of HTML, JS and CSS (`site/`, about 1.3 MB, 28 files). The SSH and telnet terminal (`npm run bbs`) is a separate process and is **not** part of this deployment; judges reach the same engine through the web terminal.
+
+## 1. Build
+```
+npm ci
+npm run build:static
+```
+- Output: `site/` (git-ignored). The script moves the one server route (`app/api/private-archive`, local development only) aside during the build, then scans `site/` for private-research markers and fails if it finds any.
+- Needs Node 20.9 or later. Run `npm run verify` first (typecheck, tests, data checks, private-material check, build).
+
+## 2. Upload
+Upload the **contents** of `site/` to the bucket root (not the folder itself). Nothing else is needed; there is no backend, database or secret.
+
+## 3. CloudFront settings
+| Setting | Value |
+|---|---|
+| Default root object | `index.html` |
+| HTML (`/`, `index.html`) | Cache about 300 s (matches the ATLAS operating rule), so a fix can go live in minutes |
+| `/_next/static/*` | Cache 1 year, immutable (file names carry a content hash) |
+| Response headers policy | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` (the app sets these itself when run as a server; a static host cannot) |
+| Unknown paths | A 404 is fine. The app asks `/api/private-archive` once and accepts only a JSON answer; a 404 (or an HTML fallback) means "public data only" |
+| Compression | On (gzip and brotli) |
+
+## 4. Domain and certificate
+- Proposed name: `al.sedaily.ai` (DNS state unverified on 2026-11-30). Any name works; the app uses relative paths and needs no base path.
+- ACM certificate in `us-east-1` for CloudFront; CNAME or alias from the chosen name to the distribution.
+
+## 5. Judging requirements to keep
+- The URL must stay open and free of login until judging ends (Devpost rules; confirm the exact date in the official rules).
+- Do not put the SSH host key, `.env` files or the `private/` folder anywhere near the bucket.
+
+## 6. After a deploy, check
+| Check | Expect |
+|---|---|
+| Open `/` in a new window | Black prologue, then the question card |
+| `?concept=terminal` then the "2026 NOW" tab | The arrival with 18 rows |
+| Arrival, "Ask the archive", click the first example | An answer with a source link |
+| Browser network tab | Only one 404: `/api/private-archive` (expected) |
+| `view-source` or search the bundle for `ATLAS_PRIVATE_DIR` | No match |
+
+## 7. Rollback
+Keep the previous `site/` folder (or a bucket version). Re-upload it and invalidate `/index.html` and `/`.
+
+## Note
+This repository is an independent work. Hosting it on company infrastructure and under a company domain is a decision for the team and the director; the steps above are what the deployment itself needs.

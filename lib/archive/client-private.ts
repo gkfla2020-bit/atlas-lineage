@@ -13,7 +13,8 @@ let repo: ArchiveRepo | null = null;
 export function fetchPrivateArchive(): Promise<PrivateArchive | null> {
   if (!pending) {
     pending = fetch('/api/private-archive', { cache: 'no-store' })
-      .then((r) => (r.ok ? (r.json() as Promise<PrivateArchive>) : null))
+      // a static host may answer unknown paths with index.html and status 200: only accept real JSON
+      .then((r) => (r.ok && (r.headers.get('content-type') ?? '').includes('json') ? (r.json() as Promise<PrivateArchive>) : null))
       .catch(() => null);
   }
   return pending;

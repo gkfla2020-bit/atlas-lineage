@@ -33,3 +33,7 @@ Thumbs.db
 *.docx
 /private/
 /assets/
+
+# static export (npm run build:static)
+/site/
+/.api-aside/
