@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Typecheck UI and engine code on save",
+      "description": "When a component, app route or library file is saved, runs the TypeScript check so a design change that breaks a prop or a data field is reported to the agent immediately instead of at the next CI run.",
+      "trigger": "PostFileSave",
+      "matcher": "(components|app|lib)[\\\\/].+\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent typecheck"
+      },
+      "timeout": 90
+    }
+  ]
+}
