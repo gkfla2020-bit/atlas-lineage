@@ -19,6 +19,7 @@ import type { Effect } from './effects';
 import type { Hotspot, TmState } from '@/lib/timemachine/screen';
 import { tmApply, tmEnter, type TmRunCtx } from '@/lib/timemachine/tui';
 import type { TmYear } from '@/lib/timemachine/model';
+import { storyPage } from './story';
 
 export { A };
 
@@ -257,8 +258,11 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         if (!f.match) return out(lines);
         const other = c.kind === 'WHOIS' ? 'LINEAGE' : 'WHOIS';
         const firstDoc = c.kind === 'WHOIS' ? companySummary(f.match, repo).evidenceDocs[0] : undefined;
-        const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), 'GO MAIN'];
-        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), t(lang, 'main menu', '주메뉴')];
+        // 계보에서는 가장 최근 사건의 원문 기사를 마이크로필름 판독기로 바로 열 수 있다(READ).
+        const affId = f.match.affiliate?.id;
+        const latest = c.kind === 'LINEAGE' && affId ? events.filter((e) => e.affiliateIds.includes(affId)).sort((x, y) => y.date.localeCompare(x.date))[0] : undefined;
+        const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), ...(latest ? [`READ ${latest.id}`] : []), 'GO MAIN'];
+        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), ...(latest ? [t(lang, 'original article', '원문 기사')] : []), t(lang, 'main menu', '주메뉴')];
         lines.push(...para(labels.map((l, i) => `${i + 1}.${l}`).join('  '), cols, '  ', A.hi));
         return out(lines, menu);
       }
@@ -331,6 +335,14 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'CLS':
         effects.push({ type: 'clear' });
         return out([]);
+      case 'SIGNAL':
+        effects.push({ type: 'signal' });
+        return out([t(lang, ' SIGNAL: opening the signal view (web version). On SSH or telnet, use STORY.', ' SIGNAL: 신호 화면을 엽니다(웹 버전). SSH, telnet에서는 STORY를 쓰세요.')]);
+      case 'STORY': {
+        const page = storyPage(c.year, lang, cols, repo);
+        if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'ansi' });
+        return out(page.lines, page.menu);
+      }
       case 'MODERN':
         effects.push({ type: 'mode', mode: 'modern', year: 2026, requestedAt: (ctx.now ?? Date.now)() });
         return out([t(lang, ' Switching to the 2026 view.', ' 2026 화면으로 전환합니다.')]);

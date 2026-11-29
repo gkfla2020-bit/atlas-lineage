@@ -7,6 +7,7 @@ lineage graph whose year slider moves from 1998 to today. Every fact links to a 
 source (a Seoul Economic Daily article, an article by a BigKinds-listed news outlet or an
 official record), shown in a microfilm-style viewer. It is a Kiroween 2026 entry
 (Resurrection category). Version 1 covers the Daewoo Group only.
+Built at Seoul Economic Daily, founded in 1960.
 
 **Submitted by Seoul Economic Daily (Organization).**
 
@@ -65,9 +66,7 @@ merged** (see [docs/HANDOFF.md](docs/HANDOFF.md) and [docs/DEVLOG.md](docs/DEVLO
 - **Kiro MCP server.** `.kiro/settings/mcp.json` starts `lineage-archive` (validate, search, trace,
   gaps, i18n, run a terminal command), read-only and public data only.
 
-How Kiro was used to build this repository: [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) (written on
-the handoff branch before the merge; it is to be rewritten from the merged tree, spec 05 task 11.1).
-See also [docs/source-access-check.md](docs/source-access-check.md).
+See [docs/DEVLOG.md](docs/DEVLOG.md), [docs/kiro/README.md](docs/kiro/README.md) (how Kiro specs, steering, hooks and MCP shaped the project) and [docs/source-access-check.md](docs/source-access-check.md).
 
 ## Run it locally
 
@@ -78,9 +77,10 @@ npm run dev
 
 Open http://127.0.0.1:3998 (the dev server binds to loopback only). Node 20.9 or later.
 
-`npm test` runs the tests and `npm run typecheck` checks the types. `npm run check:public` checks
-that no internal material is tracked or unignored; `npm run check:private` checks that no private
-research record is in the repository.
+`npm test` runs the tests and `npm run typecheck` checks the types. `npm run verify` runs the
+same checks as CI. `npm run check:public` checks that no internal material is tracked or
+unignored; `npm run check:private` checks that no private research record is in the repository.
+Branch names and the PR flow: [docs/BRANCHING.md](docs/BRANCHING.md).
 
 ## Folder structure
 

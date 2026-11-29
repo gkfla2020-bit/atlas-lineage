@@ -9,7 +9,9 @@ export type Effect =
   | { type: 'clear' }
   | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
   | { type: 'lang'; lang: Lang }
-  | { type: 'color'; theme: 'amber' | 'green' }
+  | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
+  /** 신호(SIGNAL) 화면을 연다(main, 2026-11-29). */
+  | { type: 'signal' }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
   | { type: 'bye' }

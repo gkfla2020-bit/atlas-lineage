@@ -29,7 +29,9 @@ export type Command =
   | { kind: 'ASK'; q: string }
   | { kind: 'GAPS' }
   | { kind: 'LANG'; lang: 'en' | 'ko' }
-  | { kind: 'COLOR'; theme: 'amber' | 'green' }
+  | { kind: 'COLOR'; theme: 'amber' | 'green' | 'ansi' }
+  | { kind: 'STORY'; year: number | null }
+  | { kind: 'SIGNAL' }
   | { kind: 'CRT'; on: boolean }
   | { kind: 'CLS' }
   | { kind: 'MODERN' }
@@ -37,7 +39,7 @@ export type Command =
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'SPEED', 'TUI', 'LANG', 'COLOR', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -138,7 +140,17 @@ export function parse(line: string): Command {
     case 'LANG':
       return { kind: 'LANG', lang: /^k/i.test(arg) || arg.startsWith('한') ? 'ko' : 'en' };
     case 'COLOR':
-      return { kind: 'COLOR', theme: /^g/i.test(arg) ? 'green' : 'amber' };
+      return { kind: 'COLOR', theme: /^g/i.test(arg) ? 'green' : /^(an|pc)/i.test(arg) ? 'ansi' : 'amber' };
+    case 'SIGNAL':
+      return { kind: 'SIGNAL' };
+    case 'STORY': {
+      const n = Number(arg.trim());
+      if (!arg.trim()) return { kind: 'STORY', year: null };
+      // 1-3은 1막(1998, 1999, 2000)의 순서, 네 자리는 연도
+      const years = [1998, 1999, 2000];
+      if (Number.isInteger(n) && n >= 1 && n <= 3) return { kind: 'STORY', year: years[n - 1]! };
+      return { kind: 'STORY', year: Number.isInteger(n) ? n : -1 };
+    }
     case 'CRT':
       return { kind: 'CRT', on: !/^off/i.test(arg) };
     case 'CLS':

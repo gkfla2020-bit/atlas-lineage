@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  시안 기획서 틀. 복사해서 docs/design/<주제>/<버전>/plan.html 로 저장한다.
+  이미지는 같은 폴더의 before/, after/ (npm run shot 이 생성)를 상대 경로로 참조한다.
+  해당 없는 섹션은 지운다. 빈 섹션 금지. 문체는 docs/worklog/README.md 를 따른다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 기획서 · story-screen v1</title>
+<style>
+  :root { --bg:#f5f5f7; --ink:#2b2b2b; --sub:#888; --line:#d9d9de; --blue:#3a5bd9; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: Inter, "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height:1.6; }
+  .bar { height:10px; background:var(--blue); }
+  main { max-width:1080px; margin:0 auto; padding:72px 32px 96px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:14px; letter-spacing:.02em; }
+  h1 { font-size:56px; line-height:1.1; margin:8px 0 12px; color:var(--blue); font-weight:800; letter-spacing:-.02em; }
+  .lead { font-size:20px; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:14px; margin:0 0 56px; }
+  section { display:grid; grid-template-columns:200px 1fr; gap:32px; padding:36px 0; border-top:1px solid var(--line); }
+  section > h2 { margin:0; font-size:30px; line-height:1.1; font-weight:800; }
+  section > h2 small { display:block; color:var(--blue); font-weight:300; font-size:34px; margin-top:6px; }
+  .row { display:grid; grid-template-columns:96px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .pill { display:inline-block; height:26px; padding:0 14px; border-radius:13px; background:var(--blue); color:#fff;
+    font-size:12px; font-weight:700; line-height:26px; text-align:center; align-self:start; }
+  .row b { display:block; font-size:17px; }
+  .row div > span { color:#555; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ba figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .ba figcaption { padding:8px 12px; font-size:12px; font-weight:700; color:var(--blue); border-bottom:1px solid var(--line); }
+  .ba img { display:block; width:100%; height:auto; }
+  .mobile { display:grid; grid-template-columns:repeat(2, 180px); gap:16px; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  a { color:var(--blue); }
+  @media (max-width:760px){ section{grid-template-columns:1fr} .ba{grid-template-columns:1fr} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+
+  <div class="eyebrow">DESIGN PLAN · v1</div>
+  <h1>PC통신 이야기 화면 v1</h1>
+  <p class="lead">1998 터미널 안에서 `STORY` 명령으로 연도 막대, 신호 지도, 3층 이야기, 기사 박스를 한 화면에 보여줌. 웹, SSH, telnet이 같은 화면을 받음</p>
+  <p class="meta">브랜치 design/story-screen-v1 · 작성일 2026-11-29 · 기준 <a href="../../story/README.md">story/README.md</a>, 참고 목업(디자인 담당 제공)</p>
+
+  <section>
+    <h2>Problem<small>01</small></h2>
+    <div>
+      <div class="row"><span class="pill">문제</span><div><b>1998 터미널은 명령을 아는 사람만 이야기에 도달함</b><span>메뉴와 프롬프트뿐이라 대우의 흐름(시간, 사건, 결과)이 한 화면에 모이지 않음</span></div></div>
+      <div class="row"><span class="pill">문제</span><div><b>호박색 한 가지로는 신호의 상태(살아 있음, 끊김, 빈칸)를 구분하기 어려움</b><span>기존 팔레트는 밝기 차이로 8색을 대신함</span></div></div>
+      <div class="row"><span class="pill">목표</span><div><b>PC통신 목업의 룩을 실제 터미널 엔진 위에 구현</b><span>HTML 창이 아니라 같은 엔진이 만드는 80x25 텍스트로, SSH 접속에서도 동일하게 보이게 함</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compare<small>02</small></h2>
+    <div>
+      <div class="ba">
+        <figure><figcaption>BEFORE (main): 메뉴와 프롬프트</figcaption><img src="before/home-desktop.png" alt="before desktop"></figure>
+        <figure><figcaption>AFTER: STORY 1999</figcaption><img src="after/story-desktop.png" alt="story screen"></figure>
+      </div>
+      <div class="ba" style="margin-top:16px">
+        <figure><figcaption>모바일</figcaption><img src="after/story-mobile.png" alt="story mobile" style="max-width:260px"></figure>
+        <figure><figcaption>상단 바의 ANSI 색 모드</figcaption><img src="after/home-desktop.png" alt="home with ansi toggle"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes<small>03</small></h2>
+    <div>
+      <table>
+        <tr><th>영역</th><th>Before</th><th>After</th></tr>
+        <tr><td>명령</td><td>없음</td><td>`STORY [연도]`. 1-6 번호로 연도 선택. 하단 빠른 명령에 `STORY 1999` 추가</td></tr>
+        <tr><td>화면</td><td>-</td><td>22줄 한 화면(쪽 나눔 없음): 연도 막대 `[1998]----[>1999<]----...`, 신호 지도, [1. 사건] [2. 관련 계열사] [3. 신호 현황], 기사 인용 박스</td></tr>
+        <tr><td>색</td><td>호박색, 초록</td><td>세 번째 색 모드 ANSI(청록, 노랑, 초록, 빨강). STORY가 자동으로 전환. 상단 바 토글로 되돌림</td></tr>
+        <tr><td>신호 지도 행</td><td>-</td><td>상태별 연결선: `===>` 살아 있음(청록), `--->` 마지막 확인(노랑), `--x` 청산(빨강), `-.-` [GAP](흰색). 네 상태가 모두 보이도록 대표 행을 고름</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reference<small>04</small></h2>
+    <div>
+      <div class="row"><span class="pill">참고</span><div><b>PC통신 목업 10장과 조사 기록</b><span>연도 막대, 3층 패널, 하단 기사 박스, 키 안내줄을 가져옴. 문구와 수치는 쓰지 않고 아카이브 데이터로 채움. 조사: <a href="../../_references/2026-11-29-pc-communication-and-1998-terminals.md">_references</a></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decision<small>05</small></h2>
+    <div>
+      <div class="row"><span class="pill">가설</span><div><b>한 화면에 사건, 신호, 기사를 모으면 방문자가 명령을 몰라도 이야기를 이해함</b><span>기각 조건: 방문자가 STORY 칩을 누르지 않거나, 화면을 보고 상태 표기(===&gt;, --x, [GAP])의 뜻을 묻는 경우</span></div></div>
+      <div class="row"><span class="pill">검증</span><div><b>테스트 225개 통과(신규 23개): 연도 6개 x 영어·한국어가 한 화면(22줄)과 폭 79칸 이내, 네 상태 표시, 실제 SSH 접속에서 같은 화면</b><span>웹 화면은 캡처로 확인. 실제 사용자 반응, 하이텔·천리안 실제 화면과의 유사성은 미검증. 모바일은 글자가 작음</span></div></div>
+      <div class="row"><span class="pill">다음</span><div><b>v2 후보</b><span>신호선 애니메이션(캔버스) 겹치기, `TO 2026` 전환에서 같은 회사 유지, 한국어 화면에서 칸 정렬 점검, 하이텔 화면 색 구성 확인 후 조정</span></div></div>
+    </div>
+  </section>
+
+</main>
+<div class="bar"></div>
+</body>
+</html>

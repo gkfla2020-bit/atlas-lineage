@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  시안 기획서 틀. 복사해서 docs/design/<주제>/<버전>/plan.html 로 저장한다.
+  이미지는 같은 폴더의 before/, after/ (npm run shot 이 생성)를 상대 경로로 참조한다.
+  해당 없는 섹션은 지운다. 빈 섹션 금지. 문체는 docs/worklog/README.md 를 따른다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 기획서 · first-screen v2</title>
+<style>
+  :root { --bg:#f5f5f7; --ink:#2b2b2b; --sub:#888; --line:#d9d9de; --blue:#3a5bd9; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: Inter, "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height:1.6; }
+  .bar { height:10px; background:var(--blue); }
+  main { max-width:1080px; margin:0 auto; padding:72px 32px 96px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:14px; letter-spacing:.02em; }
+  h1 { font-size:56px; line-height:1.1; margin:8px 0 12px; color:var(--blue); font-weight:800; letter-spacing:-.02em; }
+  .lead { font-size:20px; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:14px; margin:0 0 56px; }
+  section { display:grid; grid-template-columns:200px 1fr; gap:32px; padding:36px 0; border-top:1px solid var(--line); }
+  section > h2 { margin:0; font-size:30px; line-height:1.1; font-weight:800; }
+  section > h2 small { display:block; color:var(--blue); font-weight:300; font-size:34px; margin-top:6px; }
+  .row { display:grid; grid-template-columns:96px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .pill { display:inline-block; height:26px; padding:0 14px; border-radius:13px; background:var(--blue); color:#fff;
+    font-size:12px; font-weight:700; line-height:26px; text-align:center; align-self:start; }
+  .row b { display:block; font-size:17px; }
+  .row div > span { color:#555; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ba figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .ba figcaption { padding:8px 12px; font-size:12px; font-weight:700; color:var(--blue); border-bottom:1px solid var(--line); }
+  .ba img { display:block; width:100%; height:auto; }
+  .mobile { display:grid; grid-template-columns:repeat(2, 180px); gap:16px; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  a { color:var(--blue); }
+  @media (max-width:760px){ section{grid-template-columns:1fr} .ba{grid-template-columns:1fr} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+
+  <div class="eyebrow">DESIGN PLAN · v1</div>
+  <h1>첫 화면 v2</h1>
+  <p class="lead">소개 띠 높이를 줄여 터미널 크기를 되찾고, 한국어 화면을 확인함</p>
+  <p class="meta">브랜치 design/first-screen-v2 · 작성일 2026-11-29 · 이전 버전 <a href="../v1/plan.html">v1</a></p>
+
+  <section>
+    <h2>Problem<small>01</small></h2>
+    <div>
+      <div class="row"><span class="pill">문제</span><div><b>v1 소개 띠(약 95px)가 터미널을 축소함</b><span>80x25 글자 격자가 작아져 터미널의 존재감이 줄어듦. v1 기획서에 적은 한계임</span></div></div>
+      <div class="row"><span class="pill">문제</span><div><b>소개 띠의 조직 문구가 규칙과 어긋남</b><span>"founded in 1960" 문구가 README에 없어 새로 추가한 steering 규칙 4(조직 주장은 README에 있는 것만)와 맞지 않음</span></div></div>
+      <div class="row"><span class="pill">목표</span><div><b>띠 높이 축소와 한국어 화면 확인</b><span>정보는 그대로 두고 배치만 바꿈</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Compare<small>02</small></h2>
+    <div>
+      <div class="ba">
+        <figure><figcaption>BEFORE (v1, main)</figcaption><img src="before/home-desktop.png" alt="before desktop"></figure>
+        <figure><figcaption>AFTER (v2)</figcaption><img src="after/home-desktop.png" alt="after desktop"></figure>
+      </div>
+      <div class="ba" style="margin-top:16px">
+        <figure><figcaption>AFTER · 한국어 화면</figcaption><img src="after/ko-desktop.png" alt="after korean desktop"></figure>
+        <figure><figcaption>AFTER · 모바일</figcaption><img src="after/home-mobile.png" alt="after mobile" style="max-width:260px"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes<small>03</small></h2>
+    <div>
+      <table>
+        <tr><th>영역</th><th>Before</th><th>After</th></tr>
+        <tr><td>띠 높이</td><td>약 95px(4줄)</td><td>약 70px. 작은 라벨(ATLAS LINEAGE) 제거, 출처 문구를 왼쪽 열로 이동, 링크와 버튼을 한 줄에 배치</td></tr>
+        <tr><td>터미널 영역</td><td>축소됨</td><td>25px가량 회복</td></tr>
+        <tr><td>조직 문구</td><td>README에 없음</td><td>README에 "Built at Seoul Economic Daily, founded in 1960." 추가(steering 규칙과 일치)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reference<small>04</small></h2>
+    <div>
+      <div class="row"><span class="pill">규칙</span><div><b>.kiro/steering/design-copy-rules.md</b><span>화면 카피 규칙 4: 조직 주장은 README나 제품 steering에 이미 있는 것만 사용</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decision<small>05</small></h2>
+    <div>
+      <div class="row"><span class="pill">가설</span><div><b>띠 높이를 줄여도 전달력은 유지되고 터미널이 커짐</b><span>기각 조건: 첫 방문자가 Trace Daewoo 버튼을 찾지 못함</span></div></div>
+      <div class="row"><span class="pill">검증</span><div><b>캡처로 확인(데스크톱, 모바일, 한국어)</b><span>한국어로 전환하면 소개 띠와 상태 줄은 번역되나 터미널 본문(메뉴)은 영어로 남음. 접속 시점에 만든 화면이라 기존 동작으로 보이며 이번 시안에서 고치지 않음(추정). 실제 사용자 반응은 미검증</span></div></div>
+      <div class="row"><span class="pill">다음</span><div><b>후보</b><span>언어 전환 시 터미널 본문 갱신 여부 결정</span></div></div>
+    </div>
+  </section>
+
+</main>
+<div class="bar"></div>
+</body>
+</html>

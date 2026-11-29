@@ -16,7 +16,8 @@ import { todayKst } from '@/lib/lineage/dates';
 import { COLS, ROWS } from '@/lib/terminal/grid';
 import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
-import { charsDue, readSpeed, writeSpeed } from '@/lib/terminal/stream';
+import { charsDue, readSpeed, SPEED_KEY, writeSpeed } from '@/lib/terminal/stream';
+import FirstScreenHero from './FirstScreenHero';
 import type { Effect } from '@/lib/terminal/engine';
 import { clockFor, type TmState } from '@/lib/timemachine/screen';
 import { playCue } from '@/lib/timemachine/sound';
@@ -33,6 +34,13 @@ interface Props {
   onPhosphor: (p: Theme) => void;
   onModern: (snapshot?: GridSnapshot) => void;
   onFilm: (eventId: string) => void;
+  /** 신호 화면 열기(앱 수준) */
+  onSignal: () => void;
+  /** 질문 카드(Who owns the shipyard) 열기 */
+  onCase: () => void;
+  /** 다른 화면이 터미널에 시킨 명령(예: 신호 화면에서 갈래를 누름) */
+  pending: { id: number; text: string } | null;
+  onPendingDone: (id: number) => void;
 }
 
 /** TO 2026 모핑용: 지금 화면에 보이는 글자 칸의 화면 좌표. */
@@ -48,7 +56,7 @@ const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas,
 const LINE = 1.2;
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
-const CHIPS = ['GO MAIN', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TO 2026'];
+const CHIPS = ['GO MAIN', 'STORY 1999', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
 
 
 export default function Terminal1998(props: Props) {
@@ -96,7 +104,8 @@ export default function Terminal1998(props: Props) {
     const m = metrics.current;
     const g = s.grid;
     const cursor = g.viewOffset === 0 && blinkOn.current && g.col < COLS && !s.busy ? { row: g.row, col: g.col } : null;
-    const ops = cellsToDrawOps(g.visibleRows(), propsRef.current.phosphor, m, cursor);
+    const rows = g.visibleRows();
+    const ops = cellsToDrawOps(rows, propsRef.current.phosphor, m, cursor);
     ctx.textBaseline = 'alphabetic';
     ctx.font = `${m.font}px ${FONT}`;
     const widths = glyphWidths.current;
@@ -223,6 +232,7 @@ export default function Terminal1998(props: Props) {
       for (const e of r.effects as Effect[]) {
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
+        if (e.type === 'signal') p.onSignal();
         if (e.type === 'crt') p.onCrt(e.on);
         if (e.type === 'microfilm') p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
@@ -339,9 +349,21 @@ export default function Terminal1998(props: Props) {
     [finish],
   );
 
+  // 다른 화면(신호 화면)이 시킨 명령은 터미널이 보이고 접속이 끝난 뒤 실행한다.
+  const { pending, onPendingDone } = props;
+  useEffect(() => {
+    if (!pending || !visible || !booted) return;
+    runChip(pending.text);
+    onPendingDone(pending.id);
+  }, [pending, visible, booted, runChip, onPendingDone]);
+
   // 세션 + 접속 장면(ATZ → OK → ATDT 1998 → CONNECT 2400) + 주메뉴
   useEffect(() => {
-    const startFast = readSpeed(window.localStorage) === 'fast';
+    // 첫 방문(저장된 속도 없음)은 모뎀 접속 연출을 건너뛴다. 이후에는 사용자가 고른 속도를 따른다.
+    const firstVisit = (() => {
+      try { return window.localStorage.getItem(SPEED_KEY) === null; } catch { return true; }
+    })();
+    const startFast = firstVisit || readSpeed(window.localStorage) === 'fast';
     setFastState(startFast);
     const s = new TerminalSession({ lang: propsRef.current.lang, fast: startFast });
     sessionRef.current = s;
@@ -582,6 +604,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
+      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">

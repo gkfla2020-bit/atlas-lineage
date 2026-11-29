@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS Lineage 데모 스토리보드 v1</title>
+<style>
+:root { --bg:#f5f5f7; --ink:#2b2b2b; --sub:#888; --line:#d9d9de; --blue:#3a5bd9; --card:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height:1.55; }
+.bar { height:10px; background:var(--blue); }
+main { max-width:1180px; margin:0 auto; padding:64px 32px 96px; }
+.eyebrow { color:var(--blue); font-weight:700; font-size:14px; }
+h1 { font-size:48px; line-height:1.1; margin:6px 0 10px; color:var(--blue); font-weight:800; letter-spacing:-.02em; }
+.lead { font-size:19px; margin:0 0 4px; }
+.meta { color:var(--sub); font-size:14px; margin:0 0 28px; }
+.rules { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 24px; }
+.rules div { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; font-size:13.5px; }
+.rules b { display:block; color:var(--blue); margin-bottom:4px; }
+.timeline { display:flex; height:30px; border-radius:6px; overflow:hidden; border:1px solid var(--line); margin:0 0 32px; }
+.timeline span { display:grid; place-items:center; font-size:11px; font-weight:700; color:#fff; background:var(--blue); border-right:1px solid #fff6; }
+.timeline span:nth-child(even) { background:#5a77e6; }
+.scene { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin:0 0 18px; }
+.shots { display:grid; gap:8px; align-content:start; }
+.shots img { width:100%; border-radius:6px; border:1px solid var(--line); display:block; }
+.ph { display:grid; place-items:center; min-height:200px; background:#111; color:#aaa; border-radius:6px; font-size:14px; }
+.sid { display:flex; gap:10px; align-items:center; color:var(--sub); font-size:14px; }
+.sid b { color:var(--ink); }
+.pill { display:inline-block; height:24px; padding:0 12px; border-radius:12px; background:var(--blue); color:#fff; font-size:12px; font-weight:700; line-height:24px; }
+h2 { margin:6px 0 4px; font-size:24px; }
+h4 { margin:12px 0 2px; font-size:12px; color:var(--blue); letter-spacing:.04em; }
+ol { margin:0; padding-left:20px; font-size:14px; }
+p { margin:0; font-size:14px; }
+.nar { font-size:16px; font-weight:600; }
+.cap { font-family: ui-monospace, Menlo, monospace; background:#f0f1f5; display:inline-block; padding:2px 8px; border-radius:4px; }
+.note { color:#555; }
+table { width:100%; border-collapse:collapse; font-size:14px; background:var(--card); border:1px solid var(--line); }
+th,td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--sub); font-size:12px; }
+h3 { font-size:20px; margin:34px 0 10px; }
+@media (max-width:860px){ .scene{grid-template-columns:1fr} .rules{grid-template-columns:1fr} h1{font-size:34px} }
+</style></head><body>
+<div class="bar"></div>
+<main>
+  <div class="eyebrow">DEMO STORYBOARD · v1</div>
+  <h1>ATLAS Lineage 데모 영상 스토리보드</h1>
+  <p class="lead">대우의 신호는 오늘까지 이어졌는가: 문제 → 신호 → 근거 → 거절 → 지도 → Kiro, 총 2:55</p>
+  <p class="meta">작성일 2026-11-29 · 장면 이미지는 실제 제품을 <code>node scripts/storyboard.mjs</code>로 캡처한 것 · 논증 순서 기준 <a href="../story/README.md">docs/design/story/README.md</a></p>
+
+  <div class="rules">
+    <div><b>영상 규정(Devpost 개요 원문)</b>3분 미만, 공개 YouTube, 프로젝트가 만들어진 기기에서 실제 동작을 보여줄 것, 저작권 음악과 제3자 상표 금지</div>
+    <div><b>심사 항목과 장면</b>Impact: S1, S3 / Technological Implementation: S9 / Design: S3, S7, S8 / Innovation: S4, S5 / Presentation: 전체 흐름</div>
+    <div><b>길이 배분</b>총 175초(상한 180초). Kiro 장면 35초(약 20%)</div>
+  </div>
+  <div class="timeline"><span style="width:5.714285714285714%" title="S1 10s">S1</span><span style="width:8.571428571428571%" title="S2 15s">S2</span><span style="width:11.428571428571429%" title="S3 20s">S3</span><span style="width:14.285714285714285%" title="S4 25s">S4</span><span style="width:11.428571428571429%" title="S5 20s">S5</span><span style="width:8.571428571428571%" title="S6 15s">S6</span><span style="width:8.571428571428571%" title="S7 15s">S7</span><span style="width:8.571428571428571%" title="S8 15s">S8</span><span style="width:20.0%" title="S9 35s">S9</span><span style="width:2.857142857142857%" title="S10 5s">S10</span></div>
+  
+  <section class="scene">
+    <div class="shots"><img src="frames/s1-case.png" alt="S1 question card"><img src="frames/s1-first-screen.png" alt="S1 terminal landing after closing the card"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S1</span><b>0:00-0:10</b> · 10초</div>
+      <h2>문제 제기: 첫 화면</h2>
+      <h4>화면 동작</h4><ol><li>URL을 열면(로그인 없음) 질문 카드 &quot;Who owns Daewoo&#x27;s old shipyard today?&quot;: 단계가 한 장씩 나타나 4~5초 뒤 답 &quot;Hanwha Ocean&quot;. 카드를 닫으면 터미널 첫 화면(소개 띠 &quot;What survived Enron and Daewoo?&quot;)</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“In 1999, Korea&#x27;s second-largest business group came apart. Where did its pieces go?”</p>
+      <h4>자막</h4><p class="cap">What survived Enron and Daewoo?</p>
+      <h4>근거</h4><p>대우조선해양 계열사 기록(1998 → 1999 KDB 지원 → 2000 분할 → 2001 워크아웃 졸업 → 2015 KDB 지원 → 2023-05-23 한화 인수). 단계마다 서울경제 기사 출처. 답: Hanwha Ocean, 2026-10 확인, 손바뀜 2회, 출처 3건</p>
+      <h4>주의</h4><p class="note">첫 10초 안에 질문과 답이 한 화면에 있음(평가 Impact, Presentation). 일부 단계의 출처는 회고 기사(2026년 기사)이며 화면에 기사 날짜를 그대로 표기함. 카드는 처음 방문한 브라우저에서만 자동으로 열림(녹화 시 ?concept=case로 고정)</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><img src="frames/s2-dial-ring.png" alt="S2 s2-dial-ring"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S2</span><b>0:10-0:25</b> · 15초</div>
+      <h2>1998 전화를 건다</h2>
+      <h4>화면 동작</h4><ol><li>S1 카드에서 &quot;See the other 17 lines&quot; 클릭 → 수화기 벨(합성음) → 선 하나가 그려지고 18갈래로 갈라짐(터미널 소개 띠의 &quot;Dial 1998&quot;로도 같은 장면)</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“Dial 1998. One line: Daewoo. And it splits.”</p>
+      <h4>자막</h4><p class="cap">Dial 1998</p>
+      <h4>근거</h4><p>합성 벨소리(저작권 음원 없음). 연출 총 3.2초, 건너뛰기 가능. 리허설: 카드 클릭 → 지도 완성까지 약 5.4초(벨, 선 그리기 포함)</p>
+      <h4>주의</h4><p class="note">소리를 켠 상태로 녹화. 벨 소리가 내레이션과 겹치지 않게 내레이션은 벨 직후에 시작</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><img src="frames/s3-signal-map.png" alt="S3 s3-signal-map"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S3</span><b>0:25-0:45</b> · 20초</div>
+      <h2>신호는 오늘까지 이어졌는가</h2>
+      <h4>화면 동작</h4><ol><li>2026 단계의 신호 지도: 18개 갈래</li><li>청록 8, 노랑 3, 붉은 × 2, 회색 점선 5를 차례로 가리킴(마우스 또는 커서 이동)</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“Eighteen records. Eight still carry a signal in 2026. Five end in a gap. We don&#x27;t draw a line we can&#x27;t source.”</p>
+      <h4>자막</h4><p class="cap">8 live · 3 last seen · 2 ended · 5 gap</p>
+      <h4>근거</h4><p>아카이브 계산값 8/3/2/5(테스트로 고정). 청산 2건은 2005-06</p>
+      <h4>주의</h4><p class="note">이 화면이 영상의 핵심 이미지. 정지 컷 2~3초를 확보</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><img src="frames/s4-lineage.png" alt="S4 s4-lineage"><img src="frames/s4b-microfilm.png" alt="S4 s4b-microfilm"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S4</span><b>0:45-1:10</b> · 25초</div>
+      <h2>선을 누르면 근거가 나온다</h2>
+      <h4>화면 동작</h4><ol><li>&quot;Hanwha Ocean&quot; 선 클릭 → 계보(1998 → 2026, 단계마다 출처 ID)</li><li>계보 하단의 "2.original article"을 번호 `2`로 선택 → 마이크로필름 판독기에 서울경제 원문 기사(200자 이내 발췌, 원문 링크)</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“Click a line, and every step cites a Seoul Economic Daily article. Open the original.”</p>
+      <h4>자막</h4><p class="cap">Every line cites its source</p>
+      <h4>근거</h4><p>LINEAGE #6(대우조선해양 → 한화오션), 사건 2023-05-23, 기사 입력일 2023-05-24, 발췌 83자</p>
+      <h4>주의</h4><p class="note">신호 선 클릭에서 계보까지 1.4초(리허설 측정). 원문 기사는 번호 2 한 번으로 열림(v2에서 연결). 신호 화면에는 "Click a line" 안내 표시</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><img src="frames/s5-compare.png" alt="S5 s5-compare"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S5</span><b>1:10-1:30</b> · 20초</div>
+      <h2>같은 원칙을 미국 공시에도</h2>
+      <h4>화면 동작</h4><ol><li>&quot;Compare the sources&quot; 클릭 → SEC 8-K(Enron)와 서울경제 기사를 나란히</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“The same discipline holds for U.S. filings: Enron&#x27;s SEC 8-K beside a Seoul Economic Daily report.”</p>
+      <h4>자막</h4><p class="cap">SEC 8-K · Seoul Economic Daily</p>
+      <h4>근거</h4><p>Enron 8-K(사건 2001-12-02 Chapter 11, 제출 2001-12-17) 인용 183자 / 서울경제 1999-08-27 기사 인용 99자</p>
+      <h4>주의</h4><p class="note">두 사건의 성격이 다름(미국 법원 신청 vs 한국 채권단 선정). 내레이션은 &quot;비교&quot;가 아니라 &quot;같은 근거 원칙&quot;으로 표현</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><img src="frames/s6-refusal.png" alt="S6 s6-refusal"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S6</span><b>1:30-1:45</b> · 15초</div>
+      <h2>증명하지 못하면 거절한다</h2>
+      <h4>화면 동작</h4><ol><li>`TRACE 9999` 실행 → &quot;NOT IN ARCHIVE&quot;, 확인한 출처 목록</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“Ask for something it can&#x27;t prove, and it says so.”</p>
+      <h4>자막</h4><p class="cap">NOT IN ARCHIVE</p>
+      <h4>근거</h4><p>&quot;no record of the Daewoo Group having 9999 affiliates. Recorded count: 37 (KFTC 1998-04-15)&quot;</p>
+      <h4>주의</h4><p class="note">아카이브가 지어내지 않는다는 증명 장면. 하단 &quot;Sources checked&quot;까지 보이게</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><img src="frames/s7-story.png" alt="S7 s7-story"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S7</span><b>1:45-2:00</b> · 15초</div>
+      <h2>같은 엔진이 실제 SSH로</h2>
+      <h4>화면 동작</h4><ol><li>웹의 `STORY 1999` 화면(PC통신 룩)</li><li>이어서 별도 터미널 창에서 `ssh -p 1998 guest@127.0.0.1` 접속 후 `STORY 1999`(사용자 녹화 필요)</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“The same engine answers over a real SSH connection, the way the PC-communication services of 1998 spoke.”</p>
+      <h4>자막</h4><p class="cap">ssh -p 1998 guest@127.0.0.1</p>
+      <h4>근거</h4><p>웹과 SSH가 같은 화면을 받는 것은 테스트로 확인됨(tests/bbs/server.test.ts)</p>
+      <h4>주의</h4><p class="note">&quot;1998 PC통신과 같은 방식&quot;이라는 표현은 조사 근거(하이텔 텍스트 서비스는 VT100 기반)에 한정해 &quot;spoke&quot;로만 씀. 하이텔, 천리안 이름과 로고는 쓰지 않음</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><img src="frames/s8a-morph.png" alt="S8 s8a-morph"><img src="frames/s8b-dashboard.png" alt="S8 s8b-dashboard"></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S8</span><b>2:00-2:15</b> · 15초</div>
+      <h2>2026으로 건너간다</h2>
+      <h4>화면 동작</h4><ol><li>&quot;TO 2026&quot; 클릭 → 글자가 노드로 모이는 전환(약 3초) → 2026 대시보드</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“Then step into 2026, where the same records become a map.”</p>
+      <h4>자막</h4><p class="cap">TO 2026</p>
+      <h4>근거</h4><p>전환은 현재 화면 글자를 그래프 노드로 모으는 연출. 도착 화면의 선택 회사 유지는 스펙 04(Kiro 실험) 구현 후 반영</p>
+      <h4>주의</h4><p class="note">스펙 04가 구현되면 &quot;보던 회사가 그대로 선택됨&quot;을 이 장면에서 보여줄 수 있음</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><div class="ph">사용자 녹화 필요</div></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S9</span><b>2:15-2:50</b> · 35초</div>
+      <h2>Kiro가 한 일</h2>
+      <h4>화면 동작</h4><ol><li>Kiro IDE에서 `.kiro` 폴더(스펙, 스티어링, 훅, MCP)를 보여줌(사용자 녹화 필요)</li><li>실제 차단 사례 1건을 화면으로: 스티어링이 &quot;확인하지 않은 URL 인용&quot;이나 &quot;기사에 없는 후계 추정&quot;을 막은 순간, 또는 저장 시 훅의 검증 결과</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“Kiro kept this archive honest. Steering rules stopped us from citing links we never fetched and from naming a successor no article states. Hooks validate every data save, and an MCP server lets the agent query the archive. Four specs, eight steering files, seven hooks.”</p>
+      <h4>자막</h4><p class="cap">Specs · Steering · Hooks · MCP · Property tests</p>
+      <h4>근거</h4><p>docs/kiro/README.md의 기록만 사용(스펙 4, 스티어링 8, 훅 7, MCP 도구 6, PBT 3파일). 차단 사례는 docs/DEVLOG.md 2026-11-20 항목</p>
+      <h4>주의</h4><p class="note">이 장면의 화면 녹화는 Kiro에서 실제로 수행한 것만 사용(사용자 제공). 평가 항목 Technological Implementation이 영상 길이의 약 20%를 차지하도록 35초 배정</p>
+    </div>
+  </section>
+  <section class="scene">
+    <div class="shots"><div class="ph">문구 카드</div></div>
+    <div class="info">
+      <div class="sid"><span class="pill">S10</span><b>2:50-2:55</b> · 5초</div>
+      <h2>마무리</h2>
+      <h4>화면 동작</h4><ol><li>검정 바탕 문구 카드 + 공개 URL(미정)</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“ATLAS Lineage. Daewoo ended. The signal didn&#x27;t.”</p>
+      <h4>자막</h4><p class="cap">ATLAS Lineage · [public URL]</p>
+      <h4>근거</h4><p>-</p>
+      <h4>주의</h4><p class="note">URL은 공개 배포가 확정된 뒤 입력. 마지막 문장은 은유이며 사실 주장이 아니므로 자막에 &quot;Seoul Economic Daily archive&quot;를 함께 표기</p>
+    </div>
+  </section>
+
+  <h3>리허설 결과 (실제 제품, 첫 방문자 흐름)</h3>
+  <table>
+    <tr><th>흐름</th><th>측정</th><th>판단</th></tr>
+    <tr><td>첫 화면 → Trace Daewoo → 출처 ID가 있는 계보</td><td>클릭 1회, 0.14초</td><td>30초 테스트 기준에 충분. 단 사람이 결과를 읽는 시간은 별도</td></tr>
+    <tr><td>질문 카드 → "See the other 17 lines" → 신호 선 → 계보 → 번호 2(원문)</td><td>클릭 3회, 카드 4.3초 + 지도 5.4초 + 계보 1.4초 + 원문 1.2초(대기 포함 약 14초)</td><td>영상 S1~S4 흐름을 그대로 재현함. 카드 답까지 4.3초가 첫 10초 훅 안에 들어옴</td></tr>
+    <tr><td>마이크로필름 판독기까지</td><td>계보 결과에서 번호 2 선택(v2 개선 후). 이전에는 READ 명령 직접 입력</td><td>해결: 흐름이 신호 선 → 계보 → 원문으로 3동작에 이어짐</td></tr>
+    <tr><td>TO 2026 → 대시보드</td><td>약 3.5초</td><td>정상. 보던 회사가 이어지지 않음(스펙 04 대기)</td></tr>
+  </table>
+
+  <h3>사용자 준비물과 열린 항목</h3>
+  <table>
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>Kiro 장면(S9) 녹화</td><td>Kiro IDE에서 실제로 수행한 것만. `.kiro` 폴더, 차단 사례 또는 훅 실행 결과. 어느 표면(IDE, CLI, Web, Crew)인지도 알려주세요</td></tr>
+    <tr><td>실제 SSH 녹화(S7)</td><td>별도 터미널 창에서 `npm run bbs` 후 `ssh -p 1998 guest@127.0.0.1`</td></tr>
+    <tr><td>공개 URL(S10)</td><td>배포가 정해지면 입력</td></tr>
+    <tr><td>내레이션</td><td>영어 대본(위)을 기준으로 직접 녹음 또는 확인. 제가 지은 문장은 모두 아카이브 사실에 근거하도록 점검함</td></tr>
+    <tr><td>스펙 04(선택 회사 유지)</td><td>구현되면 S8을 "같은 회사가 이어진다"로 교체</td></tr>
+  </table>
+</main>
+<div class="bar"></div>
+</body></html>

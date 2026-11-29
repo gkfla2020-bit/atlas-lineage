@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
 import Dashboard2026 from './Dashboard2026';
 import Microfilm from './Microfilm';
 import MorphOverlay from './MorphOverlay';
+import SignalStory from './SignalStory';
+import CaseStory from './CaseStory';
 import type { GridSnapshot } from './Terminal1998';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
@@ -18,9 +20,13 @@ export default function App() {
   const [switching, setSwitching] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
   const [crt, setCrt] = useState(true);
-  const [phosphor, setPhosphor] = useState<'amber' | 'green'>('amber');
+  const [phosphor, setPhosphor] = useState<'amber' | 'green' | 'ansi'>('amber');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   const [morph, setMorph] = useState<GridSnapshot | null>(null);
+  const [signal, setSignal] = useState(false);
+  const [caseOpen, setCaseOpen] = useState(false);
+  const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
+  const pendingSeq = useRef(0);
 
   const switchMode = useCallback(
     (m: Mode) => {
@@ -44,6 +50,41 @@ export default function App() {
     [mode, switchMode],
   );
 
+  /** 신호 화면에서 시킨 터미널 명령: 터미널이 아니면 먼저 터미널로 돌아온다. */
+  const runInTerminal = useCallback(
+    (text: string) => {
+      setSignal(false);
+      if (mode !== 'terminal') switchMode('terminal');
+      setPending({ id: ++pendingSeq.current, text });
+    },
+    [mode, switchMode],
+  );
+  const openModern = useCallback(() => {
+    setSignal(false);
+    if (mode !== 'modern') toModern();
+  }, [mode, toModern]);
+  const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
+
+  // 첫 화면 시안 비교용: ?concept=signal(신호 지도 먼저) / ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
+  useEffect(() => {
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.get('lang') === 'ko') setLang('ko'); // 검토용: ?lang=ko
+    const c = qp.get('concept');
+    if (c === 'signal') setSignal(true);
+    else if (c === 'case') setCaseOpen(true);
+    else if (c === null) {
+      // 기본(깔때기): 처음 방문한 브라우저에는 질문 카드부터 보여준다. 닫으면 터미널. ?concept=terminal 은 카드 없이 터미널.
+      try {
+        if (!window.localStorage.getItem('atlas.case.seen')) {
+          setCaseOpen(true);
+          window.localStorage.setItem('atlas.case.seen', '1');
+        }
+      } catch {
+        setCaseOpen(true);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -62,6 +103,7 @@ export default function App() {
         onLang={setLang}
         onCrt={setCrt}
         onPhosphor={setPhosphor}
+        onSignal={() => setSignal(true)}
       />
       <main className={`stage ${switching ? (shown === mode ? 'stage-in' : 'stage-out') : ''}`}>
         <div className={shown === 'terminal' ? 'pane' : 'pane hidden'}>
@@ -76,10 +118,16 @@ export default function App() {
             onPhosphor={setPhosphor}
             onModern={toModern}
             onFilm={openFilm}
+            onSignal={() => setSignal(true)}
+            onCase={() => setCaseOpen(true)}
+            pending={pending}
+            onPendingDone={onPendingDone}
           />
         </div>
         {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} />}
       </main>
+      {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
+      {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}
       {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}
       {film && (
         <Microfilm
