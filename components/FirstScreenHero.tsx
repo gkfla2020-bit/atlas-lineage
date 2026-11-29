@@ -22,25 +22,26 @@ export default function FirstScreenHero({ lang, ready, onTrace }: Props) {
   return (
     <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
       <div className="hero1-copy">
-        <div className="hero1-eyebrow">ATLAS LINEAGE</div>
         <h1 className="hero1-title">{ko ? '엔론과 대우, 무엇이 살아남았나' : 'What survived Enron and Daewoo?'}</h1>
         <div className="hero1-cases" lang="en">
           <span>Enron · Chapter 11, 2001</span>
           <span className="hero1-x">×</span>
           <span>Daewoo affiliates · creditor workout, 1999</span>
         </div>
+        <div className="hero1-by" lang="en">Built at Seoul Economic Daily, founded in 1960.</div>
       </div>
       <div className="hero1-cta">
-        <button type="button" className="hero1-btn" disabled={!ready} onClick={onTrace}>
-          {ko ? '대우 추적하기' : 'Trace Daewoo'} <span aria-hidden>▸</span>
-        </button>
-        <button type="button" className="hero1-link" onClick={() => setCompare(true)}>
-          {ko ? '원문 나란히 보기' : 'Compare the sources'} <span aria-hidden>▸</span>
-        </button>
+        <div className="hero1-actions">
+          <button type="button" className="hero1-link" onClick={() => setCompare(true)}>
+            {ko ? '원문 나란히 보기' : 'Compare the sources'}
+          </button>
+          <button type="button" className="hero1-btn" disabled={!ready} onClick={onTrace}>
+            {ko ? '대우 추적하기' : 'Trace Daewoo'} <span aria-hidden>▸</span>
+          </button>
+        </div>
         <div className="hero1-note">
           {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다.' : 'One click. Every line cites its source.'}
         </div>
-        <div className="hero1-by" lang="en">Built at Seoul Economic Daily, founded in 1960.</div>
       </div>
       {compare && <SourceCompare lang={lang} onClose={() => setCompare(false)} />}
     </div>
