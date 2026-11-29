@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Deploys the static site to a NEW private S3 bucket behind a NEW CloudFront distribution (default *.cloudfront.net name).
 # It creates only new resources, changes no DNS, and touches nothing that exists. Run it yourself: it asks before it creates anything.
-#   bash scripts/deploy-aws.sh            create (or update) the site
-#   bash scripts/deploy-aws.sh --destroy  remove the distribution and the bucket again
+#   bash scripts/deploy-aws.sh            create (or update) the site; asks first (YES=1 answers it)
+#   YES=delete bash scripts/deploy-aws.sh --destroy   remove the distribution and the bucket again
 # Needs: aws CLI with permissions for S3 and CloudFront, Node 20.9+, npm ci already run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -15,7 +15,8 @@ echo "AWS identity: $(aws sts get-caller-identity --query Arn --output text)"
 echo "Bucket: $BUCKET ($REGION)"
 
 if [ "${1:-}" = "--destroy" ]; then
-  read -r -p "Delete the CloudFront distribution and the bucket $BUCKET? (type 'delete') " a
+  a="${YES:-}"
+  [ "$a" = "delete" ] || { read -r -p "Delete the CloudFront distribution and the bucket $BUCKET? (type 'delete') " a || a=""; }
   [ "$a" = "delete" ] || { echo "cancelled"; exit 1; }
   if [ -f "$STATE" ]; then
     ID="$(python3 -c "import json;print(json.load(open('$STATE'))['id'])")"
@@ -32,8 +33,10 @@ if [ "${1:-}" = "--destroy" ]; then
   echo "removed"; exit 0
 fi
 
-read -r -p "Create/update bucket $BUCKET and a CloudFront distribution in account $ACCOUNT? (y/N) " a
-[ "$a" = "y" ] || { echo "cancelled"; exit 1; }
+# Without a terminal (for example when started from an assistant session) the question cannot be answered: use YES=1.
+a="${YES:-}"
+[ "$a" = "1" ] || [ "$a" = "y" ] || { read -r -p "Create/update bucket $BUCKET and a CloudFront distribution in account $ACCOUNT? (y/N) " a || a=""; }
+[ "$a" = "y" ] || [ "$a" = "1" ] || { echo "cancelled (no answer received; use: YES=1 bash scripts/deploy-aws.sh)"; exit 1; }
 
 npm run build:static
 
