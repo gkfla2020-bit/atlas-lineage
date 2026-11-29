@@ -7,7 +7,7 @@ import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
 import { padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
 import { children, stateAt, TRANSITION_LABEL, YEAR_MAX } from '@/lib/mock/lineage-state';
-import { ask, PREPARED } from '@/lib/mock/archivist';
+import { ask, PREPARED } from '@/lib/archivist/compose';
 import { yearOf } from '@/lib/lineage/dates';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { A, header, para, rule, t } from './format';
@@ -167,16 +167,18 @@ function read(arg: string, lang: Lang, cols: number, effects: Effect[]): string[
 }
 
 function askLines(q: string, lang: Lang, cols: number): string[] {
-  const out = [...header(t(lang, 'AI ARCHIVIST :: DEMO (prepared answers, no live model)', 'AI 아키비스트 :: 시연 (준비된 답변, 실제 모델 없음)'), cols)];
+  const out = [...header(t(lang, 'ASK THE ARCHIVE :: records only (no language model)', '아카이브에 묻기 :: 기록만 사용 (언어 모델 없음)'), cols)];
   if (!q) {
-    out.push(...para(t(lang, 'Usage: ASK <question>. Prepared questions:', '사용법: ASK <질문>. 준비된 질문:'), cols, '  '));
+    out.push(...para(t(lang, 'Usage: ASK <question>. Name a company or a year. Examples:', '사용법: ASK <질문>. 회사 이름이나 연도를 넣으세요. 예:'), cols, '  '));
     for (const p of PREPARED) out.push(...para(`ASK ${L(p.question, lang)}`, cols, '    ', A.b));
+    out.push(...para('ASK ' + t(lang, 'Where is Daewoo Shipbuilding now?', '대우조선해양은 지금 어디에?'), cols, '    ', A.b));
     return out;
   }
   out.push(...para(`Q. ${q}`, cols, '  ', A.b));
   const ans = ask(q, lang);
   if (!ans.matched) {
     out.push(...para(`A. ${ans.text}`, cols, '  ', A.hi));
+    for (const n of ans.notes ?? []) out.push(...para(n, cols, '     ', A.d));
     return out;
   }
   ans.sentences.forEach((s, i) => {
@@ -184,6 +186,7 @@ function askLines(q: string, lang: Lang, cols: number): string[] {
     out.push(...para(`${i === 0 ? 'A.' : '  '} ${s.text} ${mark}`, cols, '  '));
     if (s.editorNote) out.push(...para(`${t(lang, "* Editor's note: ", '* 편집자 주: ')}${s.editorNote}`, cols, '     ', A.hi));
   });
+  for (const n of ans.notes ?? []) out.push(...para(n, cols, '     ', A.d));
   out.push('');
   ans.sentences.forEach((s, i) => {
     out.push(...para(`[${i + 1}] ${s.source.publishedAt} · ${s.source.title} · ${publisherLabel(s.source, lang)}   READ ${s.eventNo}`, cols, '  ', A.d));

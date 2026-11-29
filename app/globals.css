@@ -858,3 +858,8 @@ a { color: inherit; }
 .kpi-card.s-ended b { color: #ff7a70; }
 .kpi-card.s-gap b { color: #9aa0aa; }
 .kpi-card .kpi-k { letter-spacing: .6px; }
+
+/* ask-the-archive: notes under answers and refusals */
+.a-note { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #475569; }
+.a-bubble.none .a-note { color: #9a3412; font-weight: 400; }
+.qchips button.gap { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
