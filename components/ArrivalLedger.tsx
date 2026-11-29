@@ -85,6 +85,22 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
     return () => { window.clearInterval(poll); window.clearTimeout(end); };
   }, []);
   const intro = played || phase === 'wait';
+  // Playback: the cursor moves 1998 to 2026; each bar draws up to the cursor and a name appears when its last recorded change is reached.
+  const [year, setYear] = useState(Y1);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => {
+      setYear((y) => {
+        if (y >= Y1) { window.clearInterval(id); setPlaying(false); return Y1; }
+        return y + 1;
+      });
+    }, 360);
+    return () => window.clearInterval(id);
+  }, [playing]);
+  const play = () => { if (phase !== 'done') { setSkipped(true); setPhase('done'); } if (year >= Y1) setYear(Y0); setPlaying((p) => !p); };
+  const cursor = pos(year);
+  const running = year < Y1;
   const alive = useCount(counts.live, intro ? 1600 : 900, intro ? 1500 : 0, phase !== 'wait');
   const base = intro ? 900 : 300;
   const step = intro ? 90 : 45;
@@ -134,15 +150,19 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
             <div className="ar-chart" key={filter ?? 'all'}>
               <div className="ar-root" aria-hidden><i /><span className="num">{ko ? '대우그룹 1998' : 'Daewoo Group 1998'}</span></div>
               <div className="ar-axisrow" aria-hidden>
-                <span />
+                <button className="ar-play" onClick={play} aria-label={ko ? '1998에서 2026까지 재생' : 'Play 1998 to 2026'}>
+                  {playing ? '❚❚' : '▶'} <span>{ko ? '1998 → 2026 재생' : 'Watch 1998 → 2026'}</span>
+                </button>
                 <span className="ar-axis num"><i style={{ left: 0 }}>1998</i><i style={{ left: `${pos(2010)}%` }}>2010</i><i style={{ right: 0 }}>2026</i></span>
-                <span />
+                <span className={`ar-year num ${running ? 'on' : ''}`}>{running ? year : ''}</span>
               </div>
               {STATES.filter((st) => !filter || filter === st).map((st) => (
                 <section key={st} className={`ar-group s-${st}`}>
                   <h2><span>{ko ? HEAD[st].ko : HEAD[st].en}</span><span className="num">{counts[st]}</span></h2>
                   {branches.filter((b) => b.state === st).map((b, i) => {
                     const end = st === 'live' ? 100 : st === 'gap' ? 0 : pos(Number((b.asOf ?? '2005').slice(0, 4)));
+                    const last = Math.max(0, ...[...b.years].map(Number).filter((y) => y >= Y0 && y <= Y1));
+                    const shown = !running || year >= last;
                     const result =
                       st === 'live' ? <><span className="ar-arrow">→</span> <strong>{b.to}</strong></>
                       : st === 'last' ? <><strong>{b.to}</strong> <em>{b.asOf?.slice(0, 4)}</em></>
@@ -153,13 +173,14 @@ export default function ArrivalLedger({ lang, onFilm, onExplore, onAsk }: Props)
                         <article className={`ar-row ${selected === b.key ? 'open' : ''}`} style={{ animationDelay: `${base + i * step}ms` }}>
                           <button onClick={() => setSelected(selected === b.key ? null : b.key)} aria-expanded={selected === b.key}>
                             <span className="ar-name" title={b.from}>{shortName(b.from)}</span>
-                            <span className={`ar-bar s-${st}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms` }}>
+                            <span className={`ar-bar s-${st} ${running ? 'cut' : ''}`} aria-hidden style={{ animationDelay: `${base + 150 + i * step}ms`, clipPath: running ? `inset(-4px ${100 - cursor}% -4px 0)` : undefined }}>
                               <i className="ar-rest" style={{ left: `${end}%` }} />
                               {end > 0 && <i className="ar-solid" style={{ width: `${end}%` }} />}
                               {[...b.years].map(Number).filter((y) => y >= Y0 && y <= Y1).map((y) => <i key={y} className="ar-t" style={{ left: `${pos(y)}%` }} />)}
                               <i className={`ar-mark s-${st}`} style={{ left: `${end}%` }}>{st === 'ended' ? '✕' : st === 'gap' ? '?' : ''}</i>
+                              {running && <i className="ar-now" style={{ left: `${cursor}%` }} />}
                             </span>
-                            <span className="ar-result">{result}</span>
+                            <span className="ar-result" style={{ opacity: shown ? 1 : 0.12 }}>{result}</span>
                           </button>
                           {selected === b.key && insp && (
                             <div className="ar-detail">
