@@ -8,11 +8,11 @@ interface Props {
   mode: Mode;
   lang: Lang;
   crt: boolean;
-  phosphor: 'amber' | 'green';
+  phosphor: 'amber' | 'green' | 'ansi';
   onMode: (m: Mode) => void;
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
-  onPhosphor: (p: 'amber' | 'green') => void;
+  onPhosphor: (p: 'amber' | 'green' | 'ansi') => void;
 }
 
 export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCrt, onPhosphor }: Props) {
@@ -59,10 +59,10 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
             </button>
             <button
               className="tool"
-              onClick={() => onPhosphor(phosphor === 'amber' ? 'green' : 'amber')}
+              onClick={() => onPhosphor(phosphor === 'amber' ? 'green' : phosphor === 'green' ? 'ansi' : 'amber')}
               title={ko ? '화면 색' : 'Phosphor colour'}
             >
-              <span className={`swatch ${phosphor}`} /> {phosphor === 'amber' ? 'AMBER' : 'GREEN'}
+              <span className={`swatch ${phosphor}`} /> {phosphor === 'amber' ? 'AMBER' : phosphor === 'green' ? 'GREEN' : 'ANSI'}
             </button>
           </>
         )}

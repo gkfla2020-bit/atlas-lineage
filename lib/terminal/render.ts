@@ -5,11 +5,13 @@
 import type { Cell, Color } from './grid';
 import { COLS, ROWS } from './grid';
 
-export type Theme = 'amber' | 'green';
+export type Theme = 'amber' | 'green' | 'ansi';
 
 /** 8색 팔레트. 형광 단말기라 색상 대신 같은 계열의 밝기 차이로 8색을 나눈다. */
 export const PALETTES: Record<Theme, readonly string[]> = {
   amber: ['#0d0802', '#ff7a4d', '#e0a24a', '#ffe3a1', '#c7862c', '#ff9f73', '#ffc861', '#ffb43a'],
+  /** PC통신 ANSI 8색. 이야기 화면(STORY)이 쓴다. */
+  ansi: ['#000000', '#ff5f56', '#5af78e', '#f3e55c', '#5c8dff', '#ff6ac1', '#3ee8ff', '#e6e6e6'],
   green: ['#020d06', '#b8ff6a', '#29d978', '#c8ffe0', '#1fae63', '#8affd0', '#8affbb', '#3dff8f'],
 };
 

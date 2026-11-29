@@ -2,9 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
-import { PublicRepo } from '@/lib/archive/repo';
-import { summarizeAffiliate } from '@/lib/archive/summary';
-import { affiliateById, bylineLabel, eventById, events, L, publisherLabel } from '@/lib/archive/load';
+import { affiliateById, bylineLabel, L, publisherLabel } from '@/lib/archive/load';
+import { buildBranches, countStates, isActive, short, stageEvent, STAGES, type State } from '@/lib/story/model';
 
 /**
  * 신호 화면(시안 signal v1).
@@ -15,56 +14,7 @@ import { affiliateById, bylineLabel, eventById, events, L, publisherLabel } from
  *   ended = 청산으로 끝남(끊김 표시)
  *   gap   = 후계 기록 없음(점선, 지어낸 연결선 없음)
  */
-type State = 'live' | 'last' | 'ended' | 'gap';
-interface Branch {
-  key: string;
-  state: State;
-  from: string;
-  to: string;
-  asOf: string | null;
-  years: Set<string>;
-}
-
-const STAGES: { year: string; prefer: string | null }[] = [
-  { year: '1998', prefer: 'evt-1998-peak' },
-  { year: '1999', prefer: 'evt-1999-08-26-workout' },
-  { year: '2000', prefer: 'evt-2000-04-group-dissolved' },
-  { year: '2005', prefer: 'evt-2005-04-29-doosan-infracore' },
-  { year: '2023', prefer: 'evt-2023-05-23-hanwha-ocean' },
-  { year: '2026', prefer: null },
-];
-const ORDER: State[] = ['live', 'last', 'ended', 'gap'];
 const SOUND_KEY = 'atlas.sound';
-
-const short = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-
-function buildBranches(lang: Lang): Branch[] {
-  const out: Branch[] = [];
-  for (const c of PublicRepo.companies()) {
-    if (!c.affiliate) continue;
-    const sum = summarizeAffiliate(c.affiliate, [], 0);
-    const nowName = sum.now.name ? L(sum.now.name, lang) : null;
-    let state: State = 'gap';
-    if (sum.now.state === 'exists') state = 'live';
-    else if (sum.now.state === 'gone') state = 'ended';
-    else if (nowName) state = 'last';
-    out.push({
-      key: c.key,
-      state,
-      from: short(((lang === 'ko' ? c.name_ko : c.name_en) ?? c.name_en ?? c.name_ko ?? c.key).replace(/\s*\(.*\)\s*$/, ''), 24),
-      to: nowName ?? '',
-      asOf: sum.now.asOf,
-      years: new Set(c.affiliate.transitions.map((t) => t.date.slice(0, 4))),
-    });
-  }
-  return out.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state));
-}
-
-function stageEvent(year: string, prefer: string | null) {
-  if (prefer && eventById.get(prefer)) return eventById.get(prefer)!;
-  const inYear = events.filter((e) => e.date.startsWith(year));
-  return inYear.find((e) => e.key) ?? inYear[0] ?? null;
-}
 
 /** 합성음 벨소리. 외부 음원을 쓰지 않는다. */
 function playRing(ctx: AudioContext) {
@@ -94,11 +44,7 @@ interface Props {
 export default function SignalStory({ lang, onClose }: Props) {
   const ko = lang === 'ko';
   const branches = useMemo(() => buildBranches(lang), [lang]);
-  const counts = useMemo(() => {
-    const c: Record<State, number> = { live: 0, last: 0, ended: 0, gap: 0 };
-    for (const b of branches) c[b.state]++;
-    return c;
-  }, [branches]);
+  const counts = useMemo(() => countStates(branches), [branches]);
 
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [phase, setPhase] = useState<'ring' | 'draw' | 'live'>(reduced ? 'live' : 'ring');
@@ -173,7 +119,6 @@ export default function SignalStory({ lang, onClose }: Props) {
   const st = STAGES[stage]!;
   const ev = stageEvent(st.year, st.prefer);
   const src = ev?.sourceArticle;
-  const allActive = st.year === '1998' || st.year === '2026';
 
   const rowY = (i: number) => 38 + i * 28;
   const endX: Record<State, number> = { live: 560, last: 560, ended: 430, gap: 360 };
@@ -236,7 +181,7 @@ export default function SignalStory({ lang, onClose }: Props) {
               {branches.map((b, i) => {
                 const y = rowY(i);
                 const x2 = endX[b.state];
-                const active = allActive || b.years.has(st.year);
+                const active = isActive(b, st.year);
                 const d = `M210,280 V${y} H${x2}`;
                 return (
                   <g key={b.key} className={`sg-branch ${b.state} ${active ? '' : 'dim'}`} style={{ ['--i' as string]: i }}>

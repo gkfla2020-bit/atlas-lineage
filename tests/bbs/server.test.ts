@@ -88,3 +88,27 @@ describe('BBS over SSH', () => {
     c.end();
   });
 });
+
+describe('BBS STORY screen over SSH', () => {
+  it('shows the same story screen as the web terminal: timeline bar, signal map, 3 layers, source box', async () => {
+    const c = new ssh2.Client();
+    await new Promise<void>((resolve, reject) => {
+      c.on('ready', () => resolve()).on('error', reject).connect({ host: '127.0.0.1', port: bbs.sshPort, username: 'guest', password: '', readyTimeout: 8000, hostVerifier: () => true });
+    });
+    const screen = new VtScreen();
+    const ch = await new Promise<ssh2.ClientChannel>((resolve, reject) => c.shell({ cols: 80, rows: 25, term: 'xterm-256color' }, (err, s) => (err ? reject(err) : resolve(s))));
+    ch.on('data', (d: Buffer) => screen.feed(d.toString('utf8')));
+    await until(() => screen.text(), /ATLAS> *$/m);
+    ch.write('STORY 1999\r');
+    await until(() => screen.text(), /\[>1999<\]/);
+    const text = screen.text();
+    expect(text).toContain('SIGNAL MAP');
+    expect(text).toContain('3-LAYER STORY');
+    expect(text).toMatch(/SOURCE sed-\d+/);
+    expect(text).toContain('===>');
+    const closed = new Promise<void>((r) => ch.on('close', () => r()));
+    ch.write('BYE\r');
+    await closed;
+    c.end();
+  });
+});

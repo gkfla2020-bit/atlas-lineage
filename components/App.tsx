@@ -18,7 +18,7 @@ export default function App() {
   const [switching, setSwitching] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
   const [crt, setCrt] = useState(true);
-  const [phosphor, setPhosphor] = useState<'amber' | 'green'>('amber');
+  const [phosphor, setPhosphor] = useState<'amber' | 'green' | 'ansi'>('amber');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   const [morph, setMorph] = useState<GridSnapshot | null>(null);
 
