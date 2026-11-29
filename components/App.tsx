@@ -8,6 +8,7 @@ import Dashboard2026 from './Dashboard2026';
 import Microfilm from './Microfilm';
 import MorphOverlay from './MorphOverlay';
 import SignalStory from './SignalStory';
+import CaseStory from './CaseStory';
 import type { GridSnapshot } from './Terminal1998';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
@@ -23,6 +24,7 @@ export default function App() {
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   const [morph, setMorph] = useState<GridSnapshot | null>(null);
   const [signal, setSignal] = useState(false);
+  const [caseOpen, setCaseOpen] = useState(false);
   const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
   const pendingSeq = useRef(0);
 
@@ -62,6 +64,13 @@ export default function App() {
     if (mode !== 'modern') toModern();
   }, [mode, toModern]);
   const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
+
+  // 첫 화면 시안 비교용: ?concept=signal(신호 지도 먼저) / ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get('concept');
+    if (c === 'signal') setSignal(true);
+    if (c === 'case') setCaseOpen(true);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -103,6 +112,7 @@ export default function App() {
         </div>
         {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} />}
       </main>
+      {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
       {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}
       {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}
       {film && (
