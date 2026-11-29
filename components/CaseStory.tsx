@@ -39,7 +39,7 @@ export default function CaseStory({ lang, onClose, onSignal, onRun }: Props) {
 
   useEffect(() => {
     if (shown >= total) return;
-    const id = window.setTimeout(() => setShown((n) => n + 1), shown === 0 ? 900 : 1100);
+    const id = window.setTimeout(() => setShown((n) => n + 1), shown === 0 ? 500 : 650);
     return () => window.clearTimeout(id);
   }, [shown, total]);
 
@@ -111,6 +111,9 @@ export default function CaseStory({ lang, onClose, onSignal, onRun }: Props) {
               {ko ? '원문 기사 읽기 ▸' : 'Read the original article ▸'}
             </button>
           )}
+          <button type="button" className="film-close" onClick={(e) => { e.stopPropagation(); onClose(); }}>
+            {ko ? '터미널로 직접 묻기 ▸' : 'Ask the terminal yourself ▸'}
+          </button>
           <button type="button" className="film-close" onClick={(e) => { e.stopPropagation(); onSignal(); }}>
             {ko ? '나머지 17곳 보기 ▸' : 'See the other 17 lines ▸'}
           </button>

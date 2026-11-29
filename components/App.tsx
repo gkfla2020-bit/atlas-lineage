@@ -69,7 +69,18 @@ export default function App() {
   useEffect(() => {
     const c = new URLSearchParams(window.location.search).get('concept');
     if (c === 'signal') setSignal(true);
-    if (c === 'case') setCaseOpen(true);
+    else if (c === 'case') setCaseOpen(true);
+    else if (c === null) {
+      // 기본(깔때기): 처음 방문한 브라우저에는 질문 카드부터 보여준다. 닫으면 터미널. ?concept=terminal 은 카드 없이 터미널.
+      try {
+        if (!window.localStorage.getItem('atlas.case.seen')) {
+          setCaseOpen(true);
+          window.localStorage.setItem('atlas.case.seen', '1');
+        }
+      } catch {
+        setCaseOpen(true);
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -106,6 +117,7 @@ export default function App() {
             onModern={toModern}
             onFilm={openFilm}
             onSignal={() => setSignal(true)}
+            onCase={() => setCaseOpen(true)}
             pending={pending}
             onPendingDone={onPendingDone}
           />
