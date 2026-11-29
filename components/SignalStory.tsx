@@ -39,9 +39,13 @@ function playRing(ctx: AudioContext) {
 interface Props {
   lang: Lang;
   onClose: () => void;
+  /** 터미널에서 명령을 실행하고 이 창을 닫는다(예: LINEAGE #6, STORY 1999) */
+  onRun: (cmd: string) => void;
+  /** 2026 대시보드를 열고 이 창을 닫는다 */
+  onModern: () => void;
 }
 
-export default function SignalStory({ lang, onClose }: Props) {
+export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
   const ko = lang === 'ko';
   const branches = useMemo(() => buildBranches(lang), [lang]);
   const counts = useMemo(() => countStates(branches), [branches]);
@@ -184,7 +188,25 @@ export default function SignalStory({ lang, onClose }: Props) {
                 const active = isActive(b, st.year);
                 const d = `M210,280 V${y} H${x2}`;
                 return (
-                  <g key={b.key} className={`sg-branch ${b.state} ${active ? '' : 'dim'}`} style={{ ['--i' as string]: i }}>
+                  <g
+                    key={b.key}
+                    className={`sg-branch ${b.state} ${active ? '' : 'dim'} ${phase === 'live' ? 'click' : ''}`}
+                    style={{ ['--i' as string]: i }}
+                    role={phase === 'live' ? 'button' : undefined}
+                    tabIndex={phase === 'live' ? 0 : undefined}
+                    aria-label={phase === 'live' ? `${b.from} → ${b.state === 'live' || b.state === 'last' ? b.to : b.state}` : undefined}
+                    onClick={(e) => {
+                      if (phase !== 'live') return;
+                      e.stopPropagation();
+                      onRun(`LINEAGE ${b.ref}`);
+                    }}
+                    onKeyDown={(e) => {
+                      if (phase === 'live' && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        onRun(`LINEAGE ${b.ref}`);
+                      }
+                    }}
+                  >
                     <path d={d} className="sg-line base" pathLength={1} />
                     {(b.state === 'live' || b.state === 'last') && phase === 'live' && <path d={d} className="sg-line pulse" />}
                     <text x="218" y={y - 5} className="sg-from">{b.from}</text>
@@ -260,6 +282,15 @@ export default function SignalStory({ lang, onClose }: Props) {
           ) : (
             <div className="sg-src-title">{ko ? '이 단계에 연결된 기사 없음' : 'No article linked to this stage'}</div>
           )}
+        </div>
+        <div className="sg-actions">
+          <span className="sg-hint">{ko ? '선을 누르면 그 계열사의 계보와 출처로 이동' : 'Click a line to open that company’s lineage and sources'}</span>
+          <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onRun(`STORY ${st.year}`); }}>
+            {ko ? `이야기 화면 ${st.year} ▸` : `Story screen ${st.year} ▸`}
+          </button>
+          <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(); }}>
+            {ko ? '2026 지도 ▸' : '2026 map ▸'}
+          </button>
         </div>
         <div className="sg-keys">← → {ko ? '연도' : 'Year'} · Esc {ko ? '닫기' : 'Close'}</div>
       </div>

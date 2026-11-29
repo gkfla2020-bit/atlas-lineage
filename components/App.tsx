@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
 import Dashboard2026 from './Dashboard2026';
 import Microfilm from './Microfilm';
 import MorphOverlay from './MorphOverlay';
+import SignalStory from './SignalStory';
 import type { GridSnapshot } from './Terminal1998';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
@@ -21,6 +22,9 @@ export default function App() {
   const [phosphor, setPhosphor] = useState<'amber' | 'green' | 'ansi'>('amber');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   const [morph, setMorph] = useState<GridSnapshot | null>(null);
+  const [signal, setSignal] = useState(false);
+  const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
+  const pendingSeq = useRef(0);
 
   const switchMode = useCallback(
     (m: Mode) => {
@@ -44,6 +48,21 @@ export default function App() {
     [mode, switchMode],
   );
 
+  /** 신호 화면에서 시킨 터미널 명령: 터미널이 아니면 먼저 터미널로 돌아온다. */
+  const runInTerminal = useCallback(
+    (text: string) => {
+      setSignal(false);
+      if (mode !== 'terminal') switchMode('terminal');
+      setPending({ id: ++pendingSeq.current, text });
+    },
+    [mode, switchMode],
+  );
+  const openModern = useCallback(() => {
+    setSignal(false);
+    if (mode !== 'modern') toModern();
+  }, [mode, toModern]);
+  const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
+
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
@@ -62,6 +81,7 @@ export default function App() {
         onLang={setLang}
         onCrt={setCrt}
         onPhosphor={setPhosphor}
+        onSignal={() => setSignal(true)}
       />
       <main className={`stage ${switching ? (shown === mode ? 'stage-in' : 'stage-out') : ''}`}>
         <div className={shown === 'terminal' ? 'pane' : 'pane hidden'}>
@@ -76,10 +96,14 @@ export default function App() {
             onPhosphor={setPhosphor}
             onModern={toModern}
             onFilm={openFilm}
+            onSignal={() => setSignal(true)}
+            pending={pending}
+            onPendingDone={onPendingDone}
           />
         </div>
         {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} />}
       </main>
+      {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}
       {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}
       {film && (
         <Microfilm

@@ -10,11 +10,14 @@ import type { Lang } from '@/lib/types';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { summarizeAffiliate } from '@/lib/archive/summary';
 import { eventById, events, L } from '@/lib/archive/load';
+import { companyRef } from '@/lib/terminal/navigation';
 
 export type State = 'live' | 'last' | 'ended' | 'gap';
 
 export interface Branch {
   key: string;
+  /** 터미널 명령에 쓰는 회사 참조(예: LINEAGE #6) */
+  ref: string;
   state: State;
   /** 1998년 이름(짧게) */
   from: string;
@@ -51,6 +54,7 @@ export function buildBranches(lang: Lang, repo: ArchiveRepo = PublicRepo, fromMa
     const raw = ((lang === 'ko' ? c.name_ko : c.name_en) ?? c.name_en ?? c.name_ko ?? c.key).replace(/\s*\(.*\)\s*$/, '');
     out.push({
       key: c.key,
+      ref: companyRef(c),
       state,
       from: short(raw, fromMax),
       to: nowName ?? '',

@@ -52,3 +52,22 @@ describe('STORY screen', () => {
     expect(idx.screen).toContain('[>2026<]');
   });
 });
+
+describe('SIGNAL command and the flow between screens', () => {
+  it('SIGNAL asks the web page to open the signal view and tells SSH users to use STORY', () => {
+    const r = run('SIGNAL', { repo: PublicRepo, lang: 'en' });
+    expect(r.result.effects).toContainEqual({ type: 'signal' });
+    expect(r.result.text).toContain('STORY');
+  });
+
+  it('the story screen points to SIGNAL, and every signal branch can open its own LINEAGE page', async () => {
+    const text = storyPage(1999, 'en', 80, PublicRepo).lines.map(plain).join('\n');
+    expect(text).toContain('SIGNAL');
+    const { buildBranches } = await import('@/lib/story/model');
+    for (const b of buildBranches('en', PublicRepo)) {
+      expect(PublicRepo.findCompany(b.ref).match, b.key).not.toBeNull();
+      const r = run(`LINEAGE ${b.ref}`, { repo: PublicRepo, lang: 'en' });
+      expect(r.result.text, b.key).toContain('LINEAGE ::');
+    }
+  });
+});

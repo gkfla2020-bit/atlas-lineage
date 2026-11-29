@@ -25,6 +25,7 @@ export type Effect =
   | { type: 'lang'; lang: Lang }
   | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
   | { type: 'story'; pulses: StoryPulse[] }
+  | { type: 'signal' }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
   | { type: 'bye' }
@@ -290,6 +291,9 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'CLS':
         effects.push({ type: 'clear' });
         return out([]);
+      case 'SIGNAL':
+        effects.push({ type: 'signal' });
+        return out([t(lang, ' SIGNAL: opening the signal view (web version). On SSH or telnet, use STORY.', ' SIGNAL: 신호 화면을 엽니다(웹 버전). SSH, telnet에서는 STORY를 쓰세요.')]);
       case 'STORY': {
         const page = storyPage(c.year, lang, cols, repo);
         if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'ansi' }, { type: 'story', pulses: page.pulses ?? [] });

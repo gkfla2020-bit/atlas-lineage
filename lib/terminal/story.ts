@@ -181,7 +181,7 @@ export function storyPage(year: number | null, lang: Lang, cols: number, repo: A
   }
   lines.push(bar + dash(STORY_WIDTH - 2) + bar);
   lines.push(
-    ' ' + truncateToWidth(t(lang, '1-6 pick a year (1=1998 ... 6=2026)  |  TO 2026  |  GO MAIN', '1-6 연도 선택 (1=1998 ... 6=2026)  |  TO 2026  |  GO MAIN'), STORY_WIDTH - 1),
+    ' ' + truncateToWidth(t(lang, '1-6 pick a year  |  SIGNAL  |  TO 2026  |  GO MAIN', '1-6 연도 선택  |  SIGNAL  |  TO 2026  |  GO MAIN'), STORY_WIDTH - 1),
   );
   return { lines, menu: STAGES.map((s) => `STORY ${s.year}`), pulses };
 }

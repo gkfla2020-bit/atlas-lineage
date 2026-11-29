@@ -29,6 +29,7 @@ export type Command =
   | { kind: 'LANG'; lang: 'en' | 'ko' }
   | { kind: 'COLOR'; theme: 'amber' | 'green' | 'ansi' }
   | { kind: 'STORY'; year: number | null }
+  | { kind: 'SIGNAL' }
   | { kind: 'CRT'; on: boolean }
   | { kind: 'CLS' }
   | { kind: 'MODERN' }
@@ -36,7 +37,7 @@ export type Command =
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'SPEED', 'LANG', 'COLOR', 'STORY', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'SPEED', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -133,6 +134,8 @@ export function parse(line: string): Command {
       return { kind: 'LANG', lang: /^k/i.test(arg) || arg.startsWith('한') ? 'ko' : 'en' };
     case 'COLOR':
       return { kind: 'COLOR', theme: /^g/i.test(arg) ? 'green' : /^(an|pc)/i.test(arg) ? 'ansi' : 'amber' };
+    case 'SIGNAL':
+      return { kind: 'SIGNAL' };
     case 'STORY': {
       const n = Number(arg.trim());
       if (!arg.trim()) return { kind: 'STORY', year: null };

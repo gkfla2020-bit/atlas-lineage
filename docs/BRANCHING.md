@@ -40,7 +40,8 @@ git switch -c design/hero-v2 origin/main
 ```
 npm install        # 처음 한 번, 의존성이 바뀌면 다시 (npm ci 도 가능)
 npm run dev        # http://127.0.0.1:3998
-npm run verify     # CI와 같은 순서의 전체 검증
+npm run verify:fast # 타입 검사와 테스트만(약 9초). 수정하면서 자주 돌림
+npm run verify      # CI와 같은 전체 검증(약 35초)
 ```
 
 시안 둘을 동시에 띄워 비교할 때는 브랜치별 작업 폴더(worktree)를 저장소 밖에 만들고 포트를 다르게 함.
@@ -55,8 +56,8 @@ npx next dev -H 127.0.0.1 -p 3999
 
 ## CI가 확인하는 것
 
-순서: typecheck → 단위 테스트 → 데이터 검증 → i18n 점검 → `.gitignore` 가드 → 비공개 자료 점검 → 빌드.
-`npm run verify`가 같은 순서로 돌림.
+작업 3개를 병렬로 돌림: `typecheck`, `test`(단위 테스트, 데이터 검증, i18n, `.gitignore` 가드, 비공개 자료 점검), `build`.
+`npm run verify`가 같은 항목을 한 번에 돌리고, `npm run verify:fast`는 타입 검사와 테스트만 돌림.
 
 - 문서만 바꾼 PR도 CI가 돎. `check:private`가 문서 내용까지 검사하기 때문임.
 - draft PR은 건너뜀. 리뷰 준비가 되면 Ready for review로 바꿈.

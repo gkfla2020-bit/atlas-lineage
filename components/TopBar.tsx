@@ -13,9 +13,10 @@ interface Props {
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
   onPhosphor: (p: 'amber' | 'green' | 'ansi') => void;
+  onSignal: () => void;
 }
 
-export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCrt, onPhosphor }: Props) {
+export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCrt, onPhosphor, onSignal }: Props) {
   const ko = lang === 'ko';
   return (
     <header className={`topbar topbar-${mode}`}>
@@ -52,6 +53,9 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
       </div>
 
       <div className="top-tools">
+        <button className="tool tool-signal" onClick={onSignal} title={ko ? '1998 전화선에서 갈라지는 신호' : 'The 1998 line and where its signals went'}>
+          {ko ? '신호' : 'SIGNAL'}
+        </button>
         {mode === 'terminal' && (
           <>
             <button className="tool" onClick={() => onCrt(!crt)} aria-pressed={crt} title="CRT">
