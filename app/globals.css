@@ -994,3 +994,12 @@ a { color: inherit; }
 .sg-q { fill: #9fb3c8; opacity: .7; }
 .sg-li.veil .sg-li-arrow, .sg-li.veil .sg-li-to { color: #9fb3c8; }
 .sg-stage.sg-next { color: #3ee8ff; }
+
+/* prologue: black, a line that grows from the centre, a small year, then it lifts */
+@keyframes pl-grow { from { transform: scaleX(0); opacity: .2; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes pl-year { from { opacity: 0; } to { opacity: .7; } }
+@keyframes pl-lift { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+.prologue { position: fixed; inset: 0; z-index: 400; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: pointer; animation: pl-lift .9s 2.4s ease-in both; }
+.pl-line { display: block; width: min(520px, 62vw); height: 1px; background: linear-gradient(90deg, transparent, #f2e6c8 20%, #f2e6c8 80%, transparent); transform-origin: center; animation: pl-grow 1.5s .9s cubic-bezier(.2,.7,.2,1) both; }
+.pl-year { font: 12px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .5em; color: #f2e6c8; animation: pl-year 1s 2s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .prologue { display: none; } }
