@@ -181,3 +181,11 @@
 .arrival.wait .arrival-in { opacity: 0; }
 .arrival.wait * { animation: none !important; }
 .arrival.skip * { animation: none !important; }
+
+/* details: wider names on wide windows, wider page on large screens */
+.arrival-in { max-width: min(1480px, 94vw); }
+.ar-axisrow, .ar-row > button { grid-template-columns: clamp(250px, 19vw, 330px) minmax(0, 1fr) clamp(230px, 17vw, 300px); }
+@media (max-width: 900px) { .ar-axisrow, .ar-row > button { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ar-axisrow { grid-template-columns: 1fr; } }
+html[lang='ko'] .ar-row .ar-name { font-variant: normal; letter-spacing: 0; font-size: 13px; }
+html[lang='ko'] .ar-main h1 { line-height: 1.3; word-break: keep-all; }
+html[lang='ko'] .ar-text, html[lang='ko'] .ar-howto { line-height: 1.55; word-break: keep-all; }
