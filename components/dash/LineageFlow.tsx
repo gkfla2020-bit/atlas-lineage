@@ -10,7 +10,6 @@ import {
   BackgroundVariant,
   Controls,
   Handle,
-  MiniMap,
   Position,
   ReactFlow,
   ViewportPortal,
@@ -28,13 +27,15 @@ export interface LinData extends Record<string, unknown> {
   kind: GNode['kind'];
   country: GNode['country'];
   fate?: string;
+  /** 이야기 화면과 같은 분류(오늘도 이어짐, 마지막 확인만, 청산, 후계 기록 없음). 없으면 미국 비교군 */
+  state?: 'live' | 'last' | 'ended' | 'gap';
   dim: boolean;
   sel: boolean;
   onPath: boolean;
 }
 
 const LinNode = memo(function LinNode({ data }: NodeProps<Node<LinData>>) {
-  const cls = ['ln', `ln-${data.kind}`, `ln-${data.country}`, data.fate ? `fate-${data.fate}` : '', data.dim ? 'dim' : '', data.sel ? 'sel' : '', data.onPath ? 'on' : ''].join(' ');
+  const cls = ['ln', `ln-${data.kind}`, `ln-${data.country}`, data.fate ? `fate-${data.fate}` : '', data.state ? `st-${data.state}` : '', data.dim ? 'dim' : '', data.sel ? 'sel' : '', data.onPath ? 'on' : ''].join(' ');
   return (
     <div className={cls} title={data.label}>
       <Handle type="target" position={Position.Left} className="ln-h" isConnectable={false} />
@@ -54,6 +55,8 @@ interface Props {
   onSelect: (nodeId: string | null) => void;
   year: number;
   fitKey: string;
+  /** 회사 키 → 신호 상태(한국 대우 계열사) */
+  stateByKey?: Record<string, 'live' | 'last' | 'ended' | 'gap'>;
 }
 
 /** 고른 회사가 있으면 그 계보 경로에 맞춰 읽을 수 있는 크기로 확대하고, 없으면 전체를 보인다. */
@@ -62,8 +65,18 @@ function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null
   const focusKey = focus ? focus.join('|') : '';
   useEffect(() => {
     const id = window.setTimeout(() => {
-      if (focus && focus.length) rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.12, duration: 450, minZoom: 0.45, maxZoom: 1.15 });
-      else rf.fitView({ padding: 0.06, duration: 350 });
+      // 맞춘 뒤, 내용이 위에서 떠 있으면(선택 계열사가 위쪽 줄일 때) 맨 위 줄이 위쪽에 붙게 시점을 올린다.
+      const tidy = () => {
+        const el = document.querySelector('.dash-graph .react-flow') as HTMLElement | null;
+        if (!el) return;
+        const vp = rf.getViewport();
+        const b = rf.getNodesBounds(rf.getNodes());
+        const top = b.y * vp.zoom + vp.y;
+        if (top > 130 && b.height * vp.zoom + 140 < el.clientHeight) rf.setViewport({ x: vp.x, y: vp.y - (top - 90), zoom: vp.zoom }, { duration: 250 });
+      };
+      const after = () => window.setTimeout(tidy, 60);
+      if (focus && focus.length) void rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.12, duration: 450, minZoom: 0.45, maxZoom: 1.15 }).then(after);
+      else void rf.fitView({ padding: 0.06, duration: 350 }).then(after);
     }, 40);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,7 +90,7 @@ export function semanticZoom(zoom: number): { far: boolean; kz: number } {
   return { far: z < 0.72, kz: Math.max(1, Math.min(3, 12 / (11.5 * z))) };
 }
 
-export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey }: Props) {
+export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey, stateByKey }: Props) {
   const ko = lang === 'ko';
   const zoom = useStore((st) => st.transform[2]);
   const sz = semanticZoom(zoom);
@@ -99,12 +112,13 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
           kind: n.kind,
           country: n.country,
           fate: n.fate,
+          state: n.country === 'KR' && n.companyKey ? stateByKey?.[n.companyKey] : undefined,
           dim: !!path && !path.nodes.has(n.id),
           sel: n.id === selected,
           onPath: !!path && path.nodes.has(n.id),
         },
       })),
-    [graph, path, selected, ko],
+    [graph, path, selected, ko, stateByKey],
   );
 
   const edges: Edge[] = useMemo(
@@ -164,8 +178,7 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
         <div className="yr-now" style={{ transform: `translate(${X0 + (year - YEAR0 + 0.999) * PX_YEAR}px, -50px)`, height: maxY + 60 }} aria-hidden />
       </ViewportPortal>
       <Background variant={BackgroundVariant.Dots} gap={26} size={1} color="#1c2a44" />
-      <MiniMap pannable zoomable className="dash-minimap" style={{ width: 168, height: 104 }} nodeColor={(n) => ((n.data as LinData).onPath ? '#3ee8ff' : (n.data as LinData).country === 'US' ? '#4d7cff' : '#7b8bb0')} maskColor="rgba(10,17,32,.55)" bgColor="#0b1427" nodeStrokeWidth={6} nodeBorderRadius={4} />
-      <Controls showInteractive={false} position="top-left" />
+      <Controls showInteractive={false} position="bottom-left" />
     </ReactFlow>
   );
 }
