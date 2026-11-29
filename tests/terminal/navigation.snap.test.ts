@@ -153,7 +153,7 @@ describe('summary header and entity/business tags', () => {
   it('WHOIS starts with owner changes, years, fate, source count', () => {
     const t = stripAnsi(run('WHOIS 대우조선해양').result.text).split('\n');
     expect(t[1]).toMatch(/요약\s+손바뀜 2회 \| 25년 \(1998-2023\) \| 결과 매각 \| 근거 사료 \d+건/);
-    expect(t[2]).toContain('2026 법인 존속: 한화오션');
+    expect(t[2]).toContain('2026 아직 여기에: 한화오션');
   });
 
   it('LINEAGE tags each step [법인] or [사업]; a split shell shows business branches', () => {

@@ -32,7 +32,7 @@ exports[`LINEAGE > roster company with an unverified event shows 미확인 1`] =
 "ATLAS> LINEAGE 가상계열사 04
  LINEAGE :: 가상계열사 04  1998 -> 2026
    요약  손바뀜 1회 | 5년 (1998-2003) | 결과 생존 | 근거 사료 3건
-         2026 법인 존속 | 사건: 법인 2 · 사업 0
+         2026 아직 여기에 | 사건: 법인 2 · 사업 0
   가상계열사 04 (1998)
 
   리서치 기록 (2건, 로컬 전용):
@@ -116,7 +116,7 @@ exports[`WHOIS > English alias finds the same company 1`] = `
 "ATLAS> WHOIS DSME
  WHOIS :: Daewoo Shipbuilding & Marine Engineering (DSME)
    SUMMARY  owner changes 2 | 25y (1998-2023) | fate sold | sources 3
-         2026 entity exists: Hanwha Ocean | events: entity 4 · business 1
+         2026 still here: Hanwha Ocean | events: entity 4 · business 1
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        Hanwha Ocean / Hanwha Group
   AS OF       current (2026-10-05)
@@ -200,7 +200,7 @@ exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence 
 "ATLAS> WHOIS 대우조선해양
  WHOIS :: 대우조선해양
    요약  손바뀜 2회 | 25년 (1998-2023) | 결과 매각 | 근거 사료 3건
-         2026 법인 존속: 한화오션 | 사건: 법인 4 · 사업 1
+         2026 아직 여기에: 한화오션 | 사건: 법인 4 · 사업 1
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        한화오션 / 한화그룹
   기준        현재 (2026-10-05 기준)
@@ -228,7 +228,7 @@ exports[`WHOIS year-by-year flow > 대우조선해양: company info, then one li
 "ATLAS> WHOIS 대우조선해양
  WHOIS :: 대우조선해양
    요약  손바뀜 2회 | 25년 (1998-2023) | 결과 매각 | 근거 사료 3건
-         2026 법인 존속: 한화오션 | 사건: 법인 4 · 사업 1
+         2026 아직 여기에: 한화오션 | 사건: 법인 4 · 사업 1
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        한화오션 / 한화그룹
   기준        현재 (2026-10-05 기준)

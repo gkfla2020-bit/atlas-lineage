@@ -243,7 +243,7 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
   const nowName = s.now.name ? L(s.now.name, lang) : null;
   const now =
     s.now.state === 'exists'
-      ? t(lang, `entity exists${nowName ? `: ${nowName}` : ''}`, `법인 존속${nowName ? `: ${nowName}` : ''}`)
+      ? t(lang, `still here${nowName ? `: ${nowName}` : ''}`, `아직 여기에${nowName ? `: ${nowName}` : ''}`)
       : s.now.state === 'gone'
         ? t(lang, `no entity${nowName ? ` · now: ${nowName}` : ''}`, `법인 없음${nowName ? ` · 지금: ${nowName}` : ''}`)
         : t(lang, `entity ${un}`, `법인 ${un}`);
@@ -309,7 +309,7 @@ const flowStyle = (e: Pick<ArchiveEvent, 'verified' | 'review'> | null) => (e &&
 /** 갈래 회사의 지금 상태. 현재로 확인되지 않은 이름은 확인한 날짜와 함께만 쓴다. */
 function nowText(s: CompanySummary, lang: Lang): string {
   const name = s.now.name ? L(s.now.name, lang) : null;
-  if (s.now.state === 'exists') return `2026 ${name ?? t(lang, 'entity exists', '법인 존속')}`;
+  if (s.now.state === 'exists') return `2026 ${name ?? t(lang, 'still here', '아직 여기에')}`;
   if (s.now.state === 'gone') return `2026 ${t(lang, 'no entity', '법인 없음')}`;
   if (name && s.now.asOf) return t(lang, `${s.now.asOf} ${name} (later unverified)`, `${s.now.asOf} ${name} (이후 미확인)`);
   return `2026 ${lb('unverified', lang)}`;
