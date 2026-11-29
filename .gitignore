@@ -37,3 +37,4 @@ Thumbs.db
 # static export (npm run build:static)
 /site/
 /.api-aside/
+/.deploy-aws.json
