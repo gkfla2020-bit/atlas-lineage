@@ -858,3 +858,16 @@ a { color: inherit; }
 .kpi-card.s-ended b { color: #ff7a70; }
 .kpi-card.s-gap b { color: #9aa0aa; }
 .kpi-card .kpi-k { letter-spacing: .6px; }
+
+/* dashboard v3: 2026 outcome nodes use the signal-state colours */
+.ln-outcome.st-live { border-color: rgba(62,232,255,.8); background: linear-gradient(90deg, rgba(62,232,255,.2), #0c1528); }
+.ln-outcome.st-live .ln-label { color: #eafcff; }
+.ln.st-live .ln-dot { background: #3ee8ff; box-shadow: 0 0 10px rgba(62,232,255,.8); }
+.ln-outcome.st-last { border-color: rgba(227,197,138,.75); background: linear-gradient(90deg, rgba(227,197,138,.16), #0c1528); }
+.ln.st-last .ln-dot { background: #e3c58a; }
+.ln-outcome.st-ended { border-color: rgba(255,122,112,.75); background: linear-gradient(90deg, rgba(255,122,112,.16), #0c1528); }
+.ln.st-ended .ln-dot { background: #ff7a70; }
+.ln-outcome.st-gap { border-color: rgba(138,144,154,.6); border-style: dashed; background: #0c1528; }
+.ln-outcome.st-gap .ln-label { color: #9aa0aa; }
+.ln.st-gap .ln-dot { background: #8a909a; }
+.dash-minimap { display: none; }

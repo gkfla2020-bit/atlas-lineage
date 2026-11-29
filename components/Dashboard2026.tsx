@@ -45,7 +45,7 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
   const [repo, setRepo] = useState<ArchiveRepo>(PublicRepo);
   const [year, setYear] = useState(YEAR_END);
   const [playing, setPlaying] = useState(false);
-  const [country, setCountry] = useState<CountryF>('ALL');
+  const [country, setCountry] = useState<CountryF>('KR');
   const [cohort, setCohort] = useState<CohortF>('all');
   const [selected, setSelected] = useState<string | null>('o:daewoo-shipbuilding');
   const timer = useRef<number | null>(null);
@@ -100,7 +100,9 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
   }, [repo]);
 
   // 이야기 화면(신호 지도)과 같은 분류와 같은 숫자: lib/story/model.ts
-  const sig = useMemo(() => countStates(buildBranches('en', repo)), [repo]);
+  const branchesAll = useMemo(() => buildBranches('en', repo), [repo]);
+  const sig = useMemo(() => countStates(branchesAll), [branchesAll]);
+  const stateByKey = useMemo(() => Object.fromEntries(branchesAll.map((b) => [b.key, b.state])), [branchesAll]);
 
   const gapsAll = useMemo(
     () => [
@@ -214,7 +216,7 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
           <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 왼쪽 목록과 오른쪽 근거로 봅니다.' : 'On narrow screens, use the list and the evidence panel.'}</div>
         ) : (
           <ReactFlowProvider>
-            <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} />
+            <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} />
           </ReactFlowProvider>
         )}
       </main>
