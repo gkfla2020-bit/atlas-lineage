@@ -16,7 +16,8 @@ import { todayKst } from '@/lib/lineage/dates';
 import { COLS, ROWS } from '@/lib/terminal/grid';
 import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
-import { charsDue, readSpeed, writeSpeed } from '@/lib/terminal/stream';
+import { charsDue, readSpeed, SPEED_KEY, writeSpeed } from '@/lib/terminal/stream';
+import FirstScreenHero from './FirstScreenHero';
 import type { Effect } from '@/lib/terminal/engine';
 
 interface Props {
@@ -245,7 +246,11 @@ export default function Terminal1998(props: Props) {
 
   // 세션 + 접속 장면(ATZ → OK → ATDT 1998 → CONNECT 2400) + 주메뉴
   useEffect(() => {
-    const startFast = readSpeed(window.localStorage) === 'fast';
+    // 첫 방문(저장된 속도 없음)은 모뎀 접속 연출을 건너뛴다. 이후에는 사용자가 고른 속도를 따른다.
+    const firstVisit = (() => {
+      try { return window.localStorage.getItem(SPEED_KEY) === null; } catch { return true; }
+    })();
+    const startFast = firstVisit || readSpeed(window.localStorage) === 'fast';
     setFastState(startFast);
     const s = new TerminalSession({ lang: propsRef.current.lang, fast: startFast });
     sessionRef.current = s;
@@ -438,6 +443,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
+      <FirstScreenHero lang={lang} ready={booted} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">

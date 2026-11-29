@@ -40,16 +40,38 @@ async function up(url: string): Promise<boolean> {
   try { return (await fetch(url)).ok; } catch { return false; }
 }
 
-async function startDev(cwd: string, port: number): Promise<string> {
-  const url = `http://127.0.0.1:${port}`;
-  if (await up(url)) return url; // 이미 떠 있으면 재사용
-  const p = spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', String(port)], { cwd, stdio: 'ignore', detached: true });
-  children.push(p);
-  for (let i = 0; i < 120; i++) {
-    if (await up(url)) return url;
-    await new Promise((r) => setTimeout(r, 500));
+/** 해당 포트에서 듣고 있는 프로세스의 작업 폴더. 없으면 null. */
+function listenerCwd(port: number): string | null {
+  try {
+    const pid = execFileSync('lsof', ['-ti', `tcp:${port}`, '-sTCP:LISTEN'], { encoding: 'utf8' }).split('\n')[0];
+    if (!pid) return null;
+    const out = execFileSync('lsof', ['-a', '-p', pid, '-d', 'cwd', '-Fn'], { encoding: 'utf8' });
+    return out.split('\n').find((l) => l.startsWith('n'))?.slice(1) ?? null;
+  } catch {
+    return null;
   }
-  throw new Error(`개발 서버가 60초 안에 뜨지 않음: ${cwd}`);
+}
+
+/**
+ * 개발 서버를 띄운다. 같은 폴더의 서버가 이미 떠 있으면 재사용하고,
+ * 다른 폴더의 서버가 그 포트를 쓰고 있으면(다른 체크아웃) 다음 포트로 넘어간다.
+ */
+async function startDev(cwd: string, basePort: number): Promise<string> {
+  for (let port = basePort; port < basePort + 10; port++) {
+    const url = `http://127.0.0.1:${port}`;
+    if (await up(url)) {
+      if (listenerCwd(port) === cwd) return url;
+      continue;
+    }
+    const p = spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', String(port)], { cwd, stdio: 'ignore', detached: true });
+    children.push(p);
+    for (let i = 0; i < 120; i++) {
+      if (await up(url)) return url;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    throw new Error(`개발 서버가 60초 안에 뜨지 않음: ${cwd}`);
+  }
+  throw new Error('쓸 수 있는 포트를 찾지 못함');
 }
 
 async function capture(base: string, outDir: string): Promise<string[]> {
