@@ -807,3 +807,5 @@ a { color: inherit; }
 .sg-branch.click:focus-visible { outline: none; }
 .sg-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .sg-hint { margin-right: auto; font-size: 12px; color: #9a927c; }
+
+.sg-click-hint { position: absolute; top: 8px; right: 12px; z-index: 1; font-size: 12px; color: #3ee8ff; border: 1px solid #1d6b7a; background: rgba(3,8,10,.85); padding: 2px 8px; pointer-events: none; }
