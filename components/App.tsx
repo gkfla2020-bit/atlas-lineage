@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
-import Dashboard2026 from './Dashboard2026';
+import Modern2026 from './Modern2026';
 import Microfilm from './Microfilm';
 import MorphOverlay from './MorphOverlay';
 import SignalStory from './SignalStory';
@@ -124,7 +124,7 @@ export default function App() {
             onPendingDone={onPendingDone}
           />
         </div>
-        {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} />}
+        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} />}
       </main>
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
       {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}

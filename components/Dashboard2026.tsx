@@ -28,6 +28,9 @@ import InspectorPanel from './dash/InspectorPanel';
 interface Props {
   lang: Lang;
   onFilm: (eventId: string, sourceIndex?: number) => void;
+  initialTab?: 'evidence' | 'archivist' | 'gaps';
+  /** Back to the arrival layer */
+  onBack?: () => void;
 }
 
 type CountryF = Country | 'ALL';
@@ -47,7 +50,7 @@ function useNarrow() {
   return narrow;
 }
 
-export default function Dashboard2026({ lang, onFilm }: Props) {
+export default function Dashboard2026({ lang, onFilm, initialTab, onBack }: Props) {
   const ko = lang === 'ko';
   const narrow = useNarrow();
   const [repo, setRepo] = useState<ArchiveRepo>(PublicRepo);
@@ -162,6 +165,11 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
               : `Every line cites an article · ${kpi.events} events · ${kpi.opened}/${kpi.sources} sources opened · ${gapsAll.length + privateUnverified} gaps recorded · a record, not investment advice`}
           </p>
         </div>
+        {onBack && (
+          <button className="dh-back" onClick={onBack}>
+            ← {ko ? '정정 기사로' : 'Back to the correction'}
+          </button>
+        )}
         <button className="dh-play" onClick={() => { setSelected(null); setYear(YEAR0); setPlaying(true); }}>
           ▶ {ko ? '1998 → 2026 재생' : 'Watch 1998 → 2026'}
         </button>
@@ -244,7 +252,7 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
         )}
       </main>
 
-      <InspectorPanel lang={lang} data={insp} gapsAll={gapsAll} privateUnverified={privateUnverified} onFilm={(id) => onFilm(id)} />
+      <InspectorPanel initialTab={initialTab} lang={lang} data={insp} gapsAll={gapsAll} privateUnverified={privateUnverified} onFilm={(id) => onFilm(id)} />
 
       <footer className="dash-time">
         <button className="play" onClick={() => (year >= YEAR_END && !playing ? (setYear(YEAR0), setPlaying(true)) : setPlaying((p) => !p))} aria-label={playing ? 'Pause' : 'Play 1998 to 2026'}>
