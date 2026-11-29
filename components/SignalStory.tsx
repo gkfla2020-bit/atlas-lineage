@@ -265,13 +265,13 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
             </section>
             <section className="sg-box">
               <h3>[2. {ko ? '관련 계열사' : 'AFFILIATES'}]</h3>
-              <div className="sg-list">
+              <div className="sg-aff">
                 {ev && ev.affiliateIds.length > 0
                   ? ev.affiliateIds
                       .slice(0, 5)
                       .map((id) => short((ko ? affiliateById.get(id)?.name.ko : affiliateById.get(id)?.name.en) ?? id, 30))
                       .join(' · ') + (ev.affiliateIds.length > 5 ? ` +${ev.affiliateIds.length - 5}` : '')
-                  : ko ? '지정되지 않음' : 'Not specified'}
+                  : ko ? '특정 회사가 아닌 그룹 전체에 관한 사건' : 'About the group as a whole, not one company'}
               </div>
             </section>
             <section className="sg-box">

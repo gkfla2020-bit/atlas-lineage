@@ -767,7 +767,7 @@ a { color: inherit; }
 .sg-box h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: 1px; color: #6bf19a; font-weight: 700; }
 .sg-date { color: #f2c47a; font-size: 12.5px; }
 .sg-ev { font-size: 14px; line-height: 1.4; color: #f5ead2; }
-.sg-list { font-size: 12px; line-height: 1.5; color: #cdbf9f; }
+.sg-aff { font-size: 12px; line-height: 1.5; color: #cdbf9f; }
 .sg-count { list-style: none; margin: 0; padding: 0; font-size: 12.5px; display: grid; gap: 3px; }
 .sg-count b { display: inline-block; min-width: 22px; font-size: 16px; }
 .sg-count .live b { color: #3ee8ff; } .sg-count .last b { color: #e3c58a; } .sg-count .ended b { color: #ff7a70; } .sg-count .gap b { color: #9aa0aa; }

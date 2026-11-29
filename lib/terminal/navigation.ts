@@ -23,7 +23,7 @@ interface MenuItem {
 }
 
 export const MAIN_MENU: MenuItem[] = [
-  { code: 'DAEWOO', cmd: 'TRACE 37', en: 'Daewoo Group 1998: the 37 affiliates', ko: '대우그룹 1998: 계열사 37곳' },
+  { code: 'DAEWOO', cmd: 'TRACE 37', en: 'Daewoo Group 1998: 37 on the KFTC list', ko: '대우그룹 1998: 공정위 지정 37곳' },
   { code: 'WHOIS', cmd: 'GO WHOIS', en: 'Where is it now? (pick a company)', ko: '지금 어디에? (회사 고르기)' },
   { code: 'LINEAGE', cmd: 'GO LINEAGE', en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026' },
   { code: 'SOURCE', cmd: 'GO SOURCE', en: 'Primary sources', ko: '근거 사료' },
