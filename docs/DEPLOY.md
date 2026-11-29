@@ -47,3 +47,14 @@ Keep the previous `site/` folder (or a bucket version). Re-upload it and invalid
 
 ## Note
 This repository is an independent work. Hosting it on company infrastructure and under a company domain is a decision for the team and the director; the steps above are what the deployment itself needs.
+
+## Current deployment (2026-11-30)
+| Item | Value |
+|---|---|
+| URL | https://d2bj9wyw7f27vv.cloudfront.net/ |
+| Bucket | `atlas-lineage-demo-887078546492` (ap-northeast-2, private; direct access answers 403) |
+| Distribution | `E98P1RADL4EZ2` (default name, no custom domain yet) |
+| Made by | `scripts/deploy-aws.sh` |
+| Update | `YES=1 bash scripts/deploy-aws.sh` again (re-uploads and invalidates `/` and `/index.html`) |
+| Remove | `YES=delete bash scripts/deploy-aws.sh --destroy` |
+| Checked | title, question card, terminal command, 18-row arrival and Ask answer work in a browser; HTTP redirects to HTTPS; security headers present; one expected 404 (`/api/private-archive`) |
