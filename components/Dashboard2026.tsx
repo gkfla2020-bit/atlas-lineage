@@ -106,7 +106,7 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
 
   const gapsAll = useMemo(
     () => [
-      ...repo.group.gaps.map((g) => ({ id: g.id, text: `${g.id} · ${L(g.subject, lang)}`, country: 'KR' as const })),
+      ...repo.group.gaps.map((g) => ({ id: g.id, text: L(g.subject, lang), country: 'KR' as const })),
       ...repo.corpus.companies.flatMap((c) => c.gaps.map((t, i) => ({ id: `${c.id}-gap-${i}`, text: `${c.name} · ${t}`, country: 'US' as const }))),
     ],
     [repo, lang],
