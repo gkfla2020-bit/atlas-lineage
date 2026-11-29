@@ -86,7 +86,7 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
     <aside className="insp" aria-label={ko ? '근거 인스펙터' : 'Evidence inspector'}>
       <div className="insp-tabs" role="tablist">
         {(['evidence', 'archivist', 'gaps'] as Tab[]).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
+          <button key={t} role="tab" aria-selected={tab === t} className={`${tab === t ? 'on' : ''} ${t === 'archivist' ? 'ask' : ''}`} onClick={() => setTab(t)}>
             {t === 'evidence' ? (ko ? '근거' : 'Evidence') : t === 'archivist' ? (ko ? '아카이브에 묻기' : 'Ask') : `${ko ? '미확인' : 'Gaps'} ${gapsAll.length + privateUnverified}`}
           </button>
         ))}
