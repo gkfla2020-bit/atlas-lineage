@@ -214,3 +214,12 @@ html[lang='ko'] .ar-text, html[lang='ko'] .ar-howto { line-height: 1.55; word-br
 }
 @media (max-width: 900px) { .ar-fan { display: none; } }
 .arrival.skip .ar-fan path, .arrival.wait .ar-fan path { animation: none !important; }
+
+/* real structure: pre-split segment (inside the parent), owner-change rings, fork curves between parent and child */
+.ar-pre { position: absolute; left: 0; top: 6.5px; height: 0; border-top: 1.5px dashed var(--mute2); opacity: .8; }
+.ar-bar.s-live .ar-pre { border-color: var(--sig); opacity: .6; }
+.ar-own { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); z-index: 1; }
+.ar-bar.s-live .ar-own { border-color: var(--sig); }
+.ar-forks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ar-fork { fill: none; stroke: var(--mute); stroke-width: 1.4; stroke-dasharray: 3 3; transition: opacity .3s; }
+.ar-yr { font-style: normal !important; color: var(--mute2); font-size: 11px; }
