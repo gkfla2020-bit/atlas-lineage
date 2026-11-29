@@ -28,7 +28,9 @@ git switch -c design/hero-v2 origin/main
 
 ## 시안 작업
 
-- 시안 하나는 브랜치 하나, PR 하나로 둠. PR 본문에 Before/After 스크린샷을 붙임.
+- 시안 작업 순서, 캡처(`npm run shot`), 기획서 틀은 [docs/design/README.md](design/README.md)를 따름.
+
+- 시안 하나는 브랜치 하나, PR 하나로 둠. PR 본문에 Before/After 이미지와 기획서 링크를 넣음.
 - 채택하지 않은 시안 PR은 닫고 브랜치를 삭제함. 필요하면 PR 본문에 사유를 남김.
 - 병합된 브랜치는 삭제함.
 - 같은 파일을 여러 시안이 건드리면 충돌하므로, 병합 전 `git fetch` 후 최신 `origin/main`을 반영함.

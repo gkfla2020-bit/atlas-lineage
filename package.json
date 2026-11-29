@@ -27,7 +27,8 @@
     "test:private": "vitest run --config vitest.private.config.ts",
     "import:research": "tsx tools/import-research.ts",
     "migrate:sources": "tsx scripts/migrate-sources.ts",
-    "review": "tsx tools/review.ts"
+    "review": "tsx tools/review.ts",
+    "shot": "tsx scripts/shot.ts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",
@@ -46,6 +47,7 @@
     "@types/ssh2": "1.15.6",
     "fast-check": "4.10.3",
     "ignore": "7.0.16",
+    "playwright": "1.65.1",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
