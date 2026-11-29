@@ -28,6 +28,9 @@ English and Korean.
 
 See [docs/DEVLOG.md](docs/DEVLOG.md), [docs/kiro/README.md](docs/kiro/README.md) (how Kiro specs, steering, hooks and MCP shaped the project; it also records where Claude Code was used instead) and [docs/source-access-check.md](docs/source-access-check.md). Design decisions with before/after images: [docs/design](docs/design).
 
+## Working URL
+https://d2bj9wyw7f27vv.cloudfront.net/ (static site on S3 + CloudFront; the SSH and telnet terminal is separate and local). The name is temporary: a company domain can be pointed at the same distribution later (docs/DEPLOY.md).
+
 ## Run it locally
 
 ```
