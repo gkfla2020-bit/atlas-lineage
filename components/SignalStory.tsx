@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { affiliateById, bylineLabel, L, publisherLabel } from '@/lib/archive/load';
-import { buildBranches, countStates, isActive, short, stageEvent, STAGES, type State } from '@/lib/story/model';
+import { buildBranches, isActive, short, stageEvent, STAGES as ALL_STAGES, type State } from '@/lib/story/model';
+
+/** Act 2 ends in 2023, before today: the lines disperse but the names are not revealed. Today's names belong to the 2026 arrival (act 3). */
+const STAGES = ALL_STAGES.filter((s) => s.year !== '2026');
 
 /**
  * 신호 화면(시안 signal v1).
@@ -48,7 +51,6 @@ interface Props {
 export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
   const ko = lang === 'ko';
   const branches = useMemo(() => buildBranches(lang), [lang]);
-  const counts = useMemo(() => countStates(branches), [branches]);
 
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [phase, setPhase] = useState<'ring' | 'draw' | 'live'>(reduced ? 'live' : 'ring');
@@ -125,7 +127,7 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
   const src = ev?.sourceArticle;
 
   const rowY = (i: number) => 38 + i * 28;
-  const endX: Record<State, number> = { live: 560, last: 560, ended: 430, gap: 360 };
+  const endX: Record<State, number> = { live: 560, last: 560, ended: 560, gap: 560 };
 
   return (
     <div className="film-backdrop retro" onClick={onClose} role="dialog" aria-modal aria-label="Signal view">
@@ -145,6 +147,7 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
                   {i === stage ? `[>${s.year}<]` : `[${s.year}]`}
                 </button>
                 {i < STAGES.length - 1 && <span className="sg-dash" aria-hidden>----</span>}
+                {i === STAGES.length - 1 && <><span className="sg-dash" aria-hidden>----&gt;</span><button type="button" className="sg-stage sg-next" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(); }}>{ko ? '[2026 지금 ▸]' : '[2026 NOW ▸]'}</button></>}
               </span>
             ))}
           </div>
@@ -191,11 +194,11 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
                 return (
                   <g
                     key={b.key}
-                    className={`sg-branch ${b.state} ${active ? '' : 'dim'} ${phase === 'live' ? 'click' : ''}`}
+                    className={`sg-branch veil ${active ? '' : 'dim'} ${phase === 'live' ? 'click' : ''}`}
                     style={{ ['--i' as string]: i }}
                     role={phase === 'live' ? 'button' : undefined}
                     tabIndex={phase === 'live' ? 0 : undefined}
-                    aria-label={phase === 'live' ? `${b.from} → ${b.state === 'live' || b.state === 'last' ? b.to : b.state}` : undefined}
+                    aria-label={phase === 'live' ? b.from : undefined}
                     onClick={(e) => {
                       if (phase !== 'live') return;
                       e.stopPropagation();
@@ -209,24 +212,8 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
                     }}
                   >
                     <path d={d} className="sg-line base" pathLength={1} />
-                    {(b.state === 'live' || b.state === 'last') && phase === 'live' && <path d={d} className="sg-line pulse" />}
                     <text x="218" y={y - 5} className="sg-from">{b.from}</text>
-                    {b.state === 'ended' && (
-                      <>
-                        <text x={x2 + 2} y={y + 4} className="sg-x">×</text>
-                        <text x={x2 + 16} y={y + 4} className="sg-to">{ko ? '청산 종료' : 'ended'} {b.asOf?.slice(0, 7)}</text>
-                      </>
-                    )}
-                    {b.state === 'gap' && <text x={x2 + 10} y={y + 4} className="sg-to sg-gap">[GAP] {ko ? '검증된 후계 기록 없음' : 'no verified successor'}</text>}
-                    {(b.state === 'live' || b.state === 'last') && (
-                      <text x={x2 + 12} y={y + 4} className="sg-to">
-                        {b.to}
-                        <tspan className="sg-asof">
-                          {' '}
-                          {b.state === 'live' ? `· ${b.asOf?.slice(0, 7) ?? ''}` : `· ${ko ? '마지막 확인' : 'last verified'} ${b.asOf?.slice(0, 4) ?? ''}`}
-                        </tspan>
-                      </text>
-                    )}
+                    <circle cx={x2 + 6} cy={y} r="2.2" className="sg-q" />
                   </g>
                 );
               })}
@@ -234,17 +221,11 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
             {/* 좁은 화면: 지도 대신 계열사별 목록(1998 이름 → 오늘 이름). 누르면 그 계열사의 계보로 이동 */}
             <ul className="sg-list" aria-label={ko ? '계열사별 신호' : 'Signals by affiliate'}>
               {branches.map((b) => (
-                <li key={b.key} className={`sg-li ${b.state} ${isActive(b, st.year) ? '' : 'dim'}`}>
+                <li key={b.key} className={`sg-li veil ${isActive(b, st.year) ? '' : 'dim'}`}>
                   <button type="button" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onRun(`LINEAGE ${b.ref}`); }}>
                     <span className="sg-li-from">{b.from}</span>
-                    <span className="sg-li-arrow" aria-hidden>{b.state === 'live' ? '===>' : b.state === 'last' ? '--->' : b.state === 'ended' ? '--x' : '-.-'}</span>
-                    <span className="sg-li-to">
-                      {b.state === 'live' || b.state === 'last'
-                        ? `${b.to}${b.state === 'last' ? ` (${ko ? '마지막 확인' : 'last verified'} ${b.asOf?.slice(0, 4) ?? ''})` : ''}`
-                        : b.state === 'ended'
-                          ? `${ko ? '청산' : 'ended'} ${b.asOf?.slice(0, 7) ?? ''}`
-                          : `[GAP] ${ko ? '후계 기록 없음' : 'no verified successor'}`}
-                    </span>
+                    <span className="sg-li-arrow" aria-hidden>{'--->'}</span>
+                    <span className="sg-li-to">…</span>
                   </button>
                 </li>
               ))}
@@ -275,13 +256,11 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
               </div>
             </section>
             <section className="sg-box">
-              <h3>[3. {ko ? '신호 현황' : 'SIGNAL COUNTER'}]</h3>
-              <ul className="sg-count">
-                <li className="live"><b>{counts.live}</b> {ko ? '2026년에도 확인됨' : 'live in 2026 (verified)'}</li>
-                <li className="last"><b>{counts.last}</b> {ko ? '마지막 확인 시점만 있음' : 'last verified earlier'}</li>
-                <li className="ended"><b>{counts.ended}</b> {ko ? '청산으로 끝남' : 'ended (liquidated)'}</li>
-                <li className="gap"><b>{counts.gap}</b> {ko ? '후계 기록 없음(빈칸)' : 'no record (gap)'}</li>
-              </ul>
+              <h3>[3. {ko ? '다음' : 'NEXT'}]</h3>
+              <div className="sg-list">{ko ? '이 선들은 지금 어디에 있을까. 이름이 있는 곳도, 비어 있는 자리도 있습니다.' : 'Where is each of these lines today? Some have a name. Some are empty seats.'}</div>
+              <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(); }}>
+                {ko ? '2026 지금 ▸' : '2026 NOW ▸'}
+              </button>
             </section>
           </aside>
         </div>
@@ -310,7 +289,7 @@ export default function SignalStory({ lang, onClose, onRun, onModern }: Props) {
             </button>
           )}
           <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(); }}>
-            {ko ? '2026 지도 ▸' : '2026 map ▸'}
+            {ko ? '2026 지금 ▸' : '2026 NOW ▸'}
           </button>
         </div>
         <div className="sg-keys">← → {ko ? '연도' : 'Year'} · Esc {ko ? '닫기' : 'Close'}</div>

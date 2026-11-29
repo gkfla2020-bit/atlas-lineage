@@ -16,10 +16,10 @@ import { companySummary } from '@/lib/terminal/commands';
 import { buildBranches, countStates } from '@/lib/story/model';
 
 const STATE_LABEL = {
-  live: { en: 'alive in 2026', ko: '2026년에도 이어짐' },
-  last: { en: 'last seen earlier', ko: '마지막 확인만' },
-  ended: { en: 'ended', ko: '청산으로 끝남' },
-  gap: { en: 'no record, left blank', ko: '기록 없음, 비워 둠' },
+  live: { en: 'still here', ko: '아직 여기에' },
+  last: { en: 'last known', ko: '마지막 확인' },
+  ended: { en: 'ended', ko: '끝남' },
+  gap: { en: 'empty seat (no record)', ko: '빈자리 (기록 없음)' },
 } as const;
 import LineageFlow from './dash/LineageFlow';
 import EventStrip from './dash/EventStrip';
@@ -115,9 +115,10 @@ export default function Dashboard2026({ lang, onFilm, initialTab, onBack }: Prop
   const branchesAll = useMemo(() => buildBranches('en', repo), [repo]);
   const sig = useMemo(() => countStates(branchesAll), [branchesAll]);
   const total = branchesAll.length;
+  const branchesLang = useMemo(() => buildBranches(lang, repo), [lang, repo]);
   const group = useMemo(
-    () => (stateFilter ? { state: stateFilter, items: branchesAll.filter((b) => b.state === stateFilter).map((b) => ({ key: b.key, from: b.from, to: b.to, asOf: b.asOf })) } : null),
-    [stateFilter, branchesAll],
+    () => (stateFilter ? { state: stateFilter, items: branchesLang.filter((b) => b.state === stateFilter).map((b) => ({ key: b.key, from: b.from, to: b.to, asOf: b.asOf })) } : null),
+    [stateFilter, branchesLang],
   );
   const stateByKey = useMemo(() => Object.fromEntries(branchesAll.map((b) => [b.key, b.state])), [branchesAll]);
 
@@ -156,8 +157,8 @@ export default function Dashboard2026({ lang, onFilm, initialTab, onBack }: Prop
         <div className="dh-copy">
           <h1>
             {ko
-              ? `대우는 1999년에 해체됐다. ${total}개 조각 중 ${sig.live}곳은 지금도 살아 있다.`
-              : `Daewoo was declared dead in 1999. ${sig.live} of its ${total} pieces are still alive.`}
+              ? `1999년, 끝났다고들 했다. ${total}개 조각 가운데 ${sig.live}개가 아직 여기에 있다.`
+              : `In 1999 it was said to be over. Of its ${total} pieces, ${sig.live} are still here.`}
           </h1>
           <p className="dh-meta num">
             {ko

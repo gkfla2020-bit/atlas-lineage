@@ -38,6 +38,10 @@ language. Japanese and Chinese are added after the core features are complete.
 | acquisition / merger / split / rename | acquisition / merger / split / rename | 인수 / 합병 / 분할 / 사명 변경 | 買収 / 合併 / 分割 / 社名変更 | 收购 / 合并 / 分拆 / 更名 |
 | successor (company) | successor | 승계 법인 | 承継法人 | 承继法人 |
 | archive gap (unverified item) | archive gap | 미확인 항목 | 未確認項目 | 未核实项目 |
+| state: confirmed in 2026 | still here | 아직 여기에 | — | — |
+| state: only the last confirmed name is known | last known | 마지막 확인 | — | — |
+| state: wound up | ended | 끝남 | — | — |
+| state: no record of what became of it | empty seat (no record) | 빈자리 (기록 없음) | — | — |
 
 ## Names used in the Daewoo archive
 

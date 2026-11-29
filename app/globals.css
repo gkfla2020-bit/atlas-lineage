@@ -988,3 +988,9 @@ a { color: inherit; }
 .dh-back { border: 1px solid var(--d-line); background: transparent; color: var(--d-text); border-radius: 999px; padding: 8px 14px; font-size: 12.5px; cursor: pointer; white-space: nowrap; justify-self: end; }
 .dh-back:hover { border-color: #fff; }
 @media (min-width: 721px) { .dash-hero { grid-template-columns: minmax(0, 1fr) auto auto; } }
+
+/* signal view ends in 2023: the lines disperse, names are not revealed (they belong to the 2026 arrival) */
+.sg-branch.veil .base { stroke: #9fb3c8; stroke-width: 1.5; opacity: .85; }
+.sg-q { fill: #9fb3c8; opacity: .7; }
+.sg-li.veil .sg-li-arrow, .sg-li.veil .sg-li-to { color: #9fb3c8; }
+.sg-stage.sg-next { color: #3ee8ff; }
