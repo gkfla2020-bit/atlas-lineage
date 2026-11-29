@@ -33,8 +33,11 @@ try {
     await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
   };
 
-  // S1 첫 화면, 그리고 "Trace Daewoo" 한 번으로 근거까지 걸리는 시간
-  await page.goto(base, { waitUntil: 'networkidle' });
+  // S1 첫 화면(질문 카드), 이어서 터미널 첫 화면과 "Trace Daewoo" 한 번으로 근거까지 걸리는 시간
+  await page.goto(`${base}/?concept=case`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(5500);
+  await shot('s1-case');
+  await page.goto(`${base}/?concept=terminal`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
   await shot('s1-first-screen');
   let t0 = Date.now();

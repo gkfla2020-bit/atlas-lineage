@@ -34,6 +34,8 @@ interface Props {
   onFilm: (eventId: string) => void;
   /** 신호 화면 열기(앱 수준) */
   onSignal: () => void;
+  /** 질문 카드(Who owns the shipyard) 열기 */
+  onCase: () => void;
   /** 다른 화면이 터미널에 시킨 명령(예: 신호 화면에서 갈래를 누름) */
   pending: { id: number; text: string } | null;
   onPendingDone: (id: number) => void;
@@ -476,7 +478,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
-      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
+      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">
