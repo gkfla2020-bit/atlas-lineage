@@ -1,0 +1,221 @@
+{
+  "opening": {
+    "affiliates": 41,
+    "rankText": "second-largest",
+    "workout": 12,
+    "workoutDate": "1999-08-26"
+  },
+  "generated": "tools/remotion/dump-data.ts",
+  "branches": [
+    {
+      "from": "Daewoo International",
+      "to": "POSCO International",
+      "state": "live",
+      "asOf": "2026-11-19"
+    },
+    {
+      "from": "Daewoo E&C",
+      "to": "Daewoo E&C",
+      "state": "live",
+      "asOf": "2026-08-06"
+    },
+    {
+      "from": "Daewoo Heavy Industries aviation divisi…",
+      "to": "Korea Aerospace Industries (KAI)",
+      "state": "live",
+      "asOf": "2026-08-20"
+    },
+    {
+      "from": "Daewoo Shipbuilding & Marine Engineering",
+      "to": "Hanwha Ocean",
+      "state": "live",
+      "asOf": "2026-10-05"
+    },
+    {
+      "from": "Daewoo Motor",
+      "to": "GM Korea",
+      "state": "live",
+      "asOf": "2026-04-10"
+    },
+    {
+      "from": "Daewoo Securities",
+      "to": "Mirae Asset Securities",
+      "state": "live",
+      "asOf": "2026-04-01"
+    },
+    {
+      "from": "Ssangyong Motor",
+      "to": "KG Mobility",
+      "state": "live",
+      "asOf": "2026-08-03"
+    },
+    {
+      "from": "Diners Club Korea",
+      "to": "Hyundai Card",
+      "state": "live",
+      "asOf": "2026-11-18"
+    },
+    {
+      "from": "Daewoo Comprehensive Machinery",
+      "to": "Hyundai Doosan Infracore",
+      "state": "last",
+      "asOf": "2021"
+    },
+    {
+      "from": "Daewoo Electronics",
+      "to": "Winia Daewoo",
+      "state": "last",
+      "asOf": "2019-12-10"
+    },
+    {
+      "from": "Orion Electric",
+      "to": "Orion Electric",
+      "state": "last",
+      "asOf": "2005-04"
+    },
+    {
+      "from": "Daewoo Corporation",
+      "to": "",
+      "state": "ended",
+      "asOf": "2005-06-13"
+    },
+    {
+      "from": "Daewoo Heavy Industries",
+      "to": "",
+      "state": "ended",
+      "asOf": "2005-06-13"
+    },
+    {
+      "from": "Daewoo Telecom",
+      "to": "",
+      "state": "gap",
+      "asOf": null
+    },
+    {
+      "from": "Daewoo Motor Sales",
+      "to": "",
+      "state": "gap",
+      "asOf": null
+    },
+    {
+      "from": "Daewoo Capital",
+      "to": "",
+      "state": "gap",
+      "asOf": null
+    },
+    {
+      "from": "Kyungnam Enterprises",
+      "to": "",
+      "state": "gap",
+      "asOf": null
+    },
+    {
+      "from": "Daewoo Electronic Components",
+      "to": "",
+      "state": "gap",
+      "asOf": null
+    }
+  ],
+  "counts": {
+    "live": 8,
+    "last": 3,
+    "ended": 2,
+    "gap": 5
+  },
+  "chain": {
+    "name": "Daewoo Shipbuilding & Marine Engineering (DSME)",
+    "steps": [
+      {
+        "date": "1999",
+        "title": "KDB support makes the state bank a shipyard shareholder",
+        "ownerChange": true,
+        "source": "Seoul Economic Daily (English edition) 2026-10-05",
+        "reporter": "No byline on page",
+        "articleTitle": "Budget Office Urges KDB to Speed Up Sale of HMM Stake",
+        "excerpt": "acquired its stake in Hanwha Ocean, formerly Daewoo Shipbuilding & Marine Engineering, through financial support during the 1999 breakup of the Daewoo Group and the 2015 accounting fraud scandal"
+      },
+      {
+        "date": "2000",
+        "title": "Daewoo Heavy Industries' split is approved",
+        "ownerChange": false,
+        "source": "Seoul Economic Daily 2000-06-27",
+        "reporter": "임석훈 기자",
+        "articleTitle": "대우重 분할확정 8월 새법인 출범",
+        "excerpt": "대우중공업은 27일 임시 주주총회를 열고 조선해양부문과 종합기계부문으로 회사를 분할하는 안을 승인했다."
+      },
+      {
+        "date": "2001-08-23",
+        "title": "Daewoo Shipbuilding is first out of the workout",
+        "ownerChange": false,
+        "source": "Yonhap News Agency via Seoul Economic Daily 2005-06-13",
+        "reporter": "No byline on page",
+        "articleTitle": "[김우중 귀국] 대우 계열사들의 그룹 해체 '前'과 '後'",
+        "excerpt": "2002년 8월 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다."
+      },
+      {
+        "date": "2015",
+        "title": "Accounting fraud scandal at the shipyard; KDB support deepens",
+        "ownerChange": false,
+        "source": "Seoul Economic Daily (English edition) 2026-10-05",
+        "reporter": "No byline on page",
+        "articleTitle": "Budget Office Urges KDB to Speed Up Sale of HMM Stake",
+        "excerpt": "acquired its stake in Hanwha Ocean, formerly Daewoo Shipbuilding & Marine Engineering, through financial support during the 1999 breakup of the Daewoo Group and the 2015 accounting fraud scandal"
+      },
+      {
+        "date": "2023-05-23",
+        "title": "Hanwha completes its takeover; DSME becomes Hanwha Ocean",
+        "ownerChange": true,
+        "source": "Seoul Economic Daily 2023-05-24",
+        "reporter": "박호현 기자",
+        "articleTitle": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+        "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다."
+      }
+    ],
+    "today": "Hanwha Ocean",
+    "asOf": "2026-10-05",
+    "ownerChanges": 2,
+    "sources": 3,
+    "originalCard": {
+      "publisher": "Seoul Economic Daily 2023-05-24",
+      "reporter": "박호현 기자",
+      "headline": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+      "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+      "chars": 83
+    }
+  },
+  "compare": {
+    "us": {
+      "event": "2001-12-02 · Filed for Chapter 11",
+      "company": "Enron Corp.",
+      "form": "8-K",
+      "filed": "2001-12-17",
+      "quote": "On December 2, 2001, Enron Corp. (the \"Company\") and certain other subsidiaries of the Company (collectively, the \"Debtors\") each filed voluntary petitions for relief under chapter 11",
+      "chars": 183
+    },
+    "kr": {
+      "event": "1999-08-26 · Creditors place 12 Daewoo affiliates under workout",
+      "headline": "[대우 워크아웃] 채권행사 3개월 유예",
+      "published": "1999-08-27",
+      "reporter": "김영기 기자",
+      "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+      "chars": 99
+    }
+  },
+  "refusal": [
+    " TRACE 9999 :: NOT IN ARCHIVE",
+    "  NOT IN ARCHIVE :: no record of the Daewoo Group having 9999 affiliates.",
+    "  Recorded count: 37 (KFTC designation of 1998-04-15). TRACE 41 answers with",
+    "  the same 37-company list and a note.",
+    "  Sources checked:",
+    "    - sed-12499840 2019-12-10 서울경제",
+    "      [김우중 대우 회장 별세]재계 곳곳에 남아있는 대우그룹의 흔적"
+  ],
+  "kiro": {
+    "specs": 4,
+    "steering": 8,
+    "hooks": 7,
+    "mcpServers": 1,
+    "mcpTools": 6,
+    "propertyTestFiles": 3
+  }
+}

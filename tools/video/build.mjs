@@ -6,7 +6,7 @@
  * 결과: out/video/atlas-lineage-demo-draft.mp4 (최종은 atlas-lineage-demo.mp4), out/video/requirements.json
  *
  * 교체 가능한 사용자 자료(있으면 우선 사용):
- *   assets/video/S7.mp4        실제 터미널 SSH 접속 녹화
+ *   assets/video/S6.mp4        실제 터미널 SSH 접속 녹화
  *   assets/video/S9.mp4        Kiro 화면 녹화
  *   assets/narration/S1.wav 등  사람 내레이션(wav, m4a, mp3, aiff). 없으면 macOS 합성 음성(초안 전용)
  *   assets/video/url.txt       공개 URL 한 줄(마지막 카드에 표시)
@@ -65,19 +65,39 @@ try {
   const type = async (text) => { await page.locator('textarea').first().focus(); await page.keyboard.type(text, { delay: 70 }); await page.keyboard.press('Enter'); };
 
   const actions = {
-    S1: async () => { await page.goto(`${base}/?concept=case`, { waitUntil: 'networkidle' }); },
+    // S1: the default entry with the prologue (black, one line, 1998) and then the question card.
+    S1: async () => { await page.goto(`${base}/?prologue=1`, { waitUntil: 'networkidle' }); },
     S2: async () => { await clickLoc(page.getByText(/See the other 17 lines/)); },
     S3: async () => { await page.waitForSelector('.sg-branch.click', { timeout: 9000 }); await page.mouse.move(520, 300, { steps: 30 }); },
     S4: async () => {
       await page.waitForTimeout(2500);
-      await clickLoc(page.locator('.sg-branch .sg-to', { hasText: 'Hanwha Ocean' }).first());
+      // the signal view ends in 2023 with the names veiled: pick the shipyard's line by its 1998 name
+      await clickLoc(page.locator('.sg-branch', { hasText: 'Daewoo Shipbuilding' }).first());
       await page.waitForTimeout(3500);
       await type('2');
     },
     S5: async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(600); await clickLoc(page.getByText('Compare the sources').first()); },
-    S6: async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(700); await type('TRACE 9999'); },
-    S7: async () => { await clickLoc(page.getByRole('button', { name: 'STORY 1999' })); },
-    S8: async () => { await clickLoc(page.getByRole('button', { name: 'TO 2026' })); },
+    // S6: the breakup screen on the web (the real SSH recording replaces it: assets/video/S6.mp4)
+    S6: async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(700); await clickLoc(page.getByRole('button', { name: 'STORY 1999' })); },
+    // S7: TO 2026, the transition, the opening (silent), then the "no record" filter and one opened row
+    S7: async () => {
+      await clickLoc(page.getByRole('button', { name: 'TO 2026' }));
+      await page.waitForSelector('.arrival.intro', { timeout: 9000 }).catch(() => {});
+      await page.waitForTimeout(8200);
+      await clickLoc(page.locator('.ar-small button').nth(2));
+      await page.waitForTimeout(2000);
+      await clickLoc(page.locator('.ar-small button').nth(2));
+      await page.waitForTimeout(1200);
+      await clickLoc(page.locator('.ar-row > button').nth(3));
+    },
+    // S8: Ask the archive: a cited answer, then a refusal with its reason
+    S8: async () => {
+      await clickLoc(page.locator('.ar-links button').nth(1));
+      await page.waitForTimeout(1500);
+      await clickLoc(page.getByRole('button', { name: /Where is Daewoo Shipbuilding now/ }));
+      await page.waitForTimeout(6000);
+      await clickLoc(page.getByRole('button', { name: /Telecom now/ }));
+    },
   };
   const offsets = {};
   let lead = 0;
@@ -89,7 +109,7 @@ try {
       await page.waitForSelector('.cs-answer.on', { timeout: 12000 });
       lead = (Date.now() - created) / 1000 - 0.1; // 첫 장면 내용이 준비된 시점 이전은 잘라낸다
       // 답이 나타난 순간부터 S1 길이를 센다. 카드 등장 연출(약 4.4초)은 S1 안에 포함되도록 조금 되감는다.
-      lead = Math.max(0, lead - 4.6);
+      lead = Math.max(0, lead - 7.6);
     } else {
       await actions[sc.id]();
     }
@@ -97,7 +117,7 @@ try {
     const rest = sc.seconds - spent - (sc.id === 'S1' ? 0 : 0);
     if (sc.id !== 'S1' && rest < 0) log(`경고: ${sc.id} 동작이 장면 길이를 ${(-rest).toFixed(1)}초 넘김`);
     if (sc.id === 'S1') {
-      await page.waitForTimeout(Math.max(0, (sc.seconds - 4.6) * 1000));
+      await page.waitForTimeout(Math.max(0, (sc.seconds - 7.6) * 1000));
     } else if (rest > 0) await page.waitForTimeout(rest * 1000);
     offsets[sc.id] = elapsed;
     elapsed += sc.seconds;
@@ -125,7 +145,7 @@ try {
 <div class="catch">Stopped us from naming a successor no article states<small>steering rule: never infer a successor</small></div>
 <div class="catch">Kept a "founder" claim out of the data: articles say "the late Chairman" or "former Chairman"<small>steering rule: roles follow the source</small></div>
 <div class="catch">Held every excerpt to 200 characters<small>validator + save hook</small></div></div></div></div>`,
-    close: () => `<style>${baseCss} body{background:#050403;display:flex;align-items:center;justify-content:center;text-align:center} h1{font-size:96px;margin:0;color:#ffb43a} p{font-size:44px;margin:26px 0 0;color:#e8dcc4} small{display:block;margin-top:46px;font-size:26px;color:#9a927c}</style><div><h1>ATLAS Lineage</h1><p>Daewoo ended. The signal didn't.</p><small>Built at Seoul Economic Daily · Kiroween 2026 · Resurrection</small><small>${url || 'public URL: pending'}</small></div>`,
+    close: () => `<style>${baseCss} body{background:#050403;display:flex;align-items:center;justify-content:center;text-align:center} h1{font-size:96px;margin:0;color:#ffb43a} p{font-size:44px;margin:26px 0 0;color:#e8dcc4} small{display:block;margin-top:46px;font-size:26px;color:#9a927c}</style><div><h1>ATLAS Lineage</h1><p>What remains after a name disappears.</p><small>Built at Seoul Economic Daily · Kiroween 2026 · Resurrection</small><small>${url || 'public URL: pending'}</small></div>`,
   };
   const png = async (name, html, transparent) => { await sp.setContent(html); await sp.screenshot({ path: join(work, name), omitBackground: !!transparent }); return join(work, name); };
   if (!url) pending.push('public URL (assets/video/url.txt)');
@@ -166,11 +186,12 @@ try {
       vlabel = 'v1'; idx++;
     }
     inputs.push('-i', narr);
-    filter += `;[${idx}:a]adelay=600|600,apad,atrim=0:${dur},aresample=48000,aformat=channel_layouts=stereo[a]`;
+    const dl = Math.round((sc.delay ?? 0.6) * 1000);
+    filter += `;[${idx}:a]adelay=${dl}|${dl},apad,atrim=0:${dur},aresample=48000,aformat=channel_layouts=stereo[a]`;
     const seg = join(work, `${sc.id}.mp4`);
     ff([...inputs, '-filter_complex', filter, '-map', `[${vlabel}]`, '-map', '[a]', '-t', String(dur), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-r', String(FPS), seg]);
-    segs.push({ id: sc.id, seg, dur, ndur, slotOk: ndur + 0.6 <= dur, kind: srcKind });
-    log(`${sc.id}: ${dur}s  내레이션 ${ndur.toFixed(1)}s ${ndur + 0.6 <= dur ? 'ok' : '장면보다 김'}  (${srcKind})`);
+    segs.push({ id: sc.id, seg, dur, ndur, slotOk: ndur + (sc.delay ?? 0.6) <= dur, kind: srcKind });
+    log(`${sc.id}: ${dur}s  내레이션 ${ndur.toFixed(1)}s ${ndur + (sc.delay ?? 0.6) <= dur ? 'ok' : '장면보다 김'}  (${srcKind})`);
   }
   const list = join(work, 'list.txt');
   writeFileSync(list, segs.map((s) => `file '${s.seg}'`).join('\n'));

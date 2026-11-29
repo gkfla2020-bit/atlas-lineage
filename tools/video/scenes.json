@@ -1,15 +1,15 @@
 {
-  "_comment": "데모 영상 장면 정의. seconds는 장면 길이, narration은 영어 대본(초안), caption은 화면 하단 자막. docs/design/storyboard/storyboard.html과 같은 순서.",
+  "_comment": "Demo video scenes, v2 (docs/design/storyboard/v2.md). seconds = scene length, narration = English script (draft), caption = lower-third text, delay = seconds of silence before the narration starts (the prologue and the opening are silent).",
   "scenes": [
-    { "id": "S1", "seconds": 9, "kind": "rec", "caption": "Where did Daewoo's pieces go?", "narration": "In 1999, Korea's second-largest business group came apart. Where did its pieces go?" },
+    { "id": "S1", "seconds": 11, "kind": "rec", "delay": 3.4, "caption": "In 1999 it was said to be over.", "narration": "In 1999, it was said to be over. Where did its pieces go?" },
     { "id": "S2", "seconds": 12, "kind": "rec", "caption": "Dial 1998", "narration": "Dial 1998. One line: Daewoo. And it splits." },
-    { "id": "S3", "seconds": 16, "kind": "rec", "caption": "8 live · 3 last seen · 2 ended · 5 gap. No line without a source.", "narration": "Eighteen records. Eight still carry a signal in 2026. Five end in a gap. We don't draw a line we can't source." },
-    { "id": "S4", "seconds": 22, "kind": "rec", "caption": "Every step cites a Seoul Economic Daily article", "narration": "Click a line, and every step cites a Seoul Economic Daily article. Open the original." },
-    { "id": "S5", "seconds": 14, "kind": "rec", "caption": "Same rule for U.S. SEC filings", "narration": "The same discipline holds for U.S. filings: Enron's SEC 8-K beside a Seoul Economic Daily report." },
-    { "id": "S6", "seconds": 12, "kind": "rec", "caption": "Not in the archive? It says so.", "narration": "Ask for something it can't prove, and it says so." },
-    { "id": "S7", "seconds": 12, "kind": "rec", "asset": "S7", "caption": "Same engine: web, SSH and telnet", "narration": "The same engine answers over a real SSH connection, the way the PC-communication services of 1998 spoke." },
-    { "id": "S8", "seconds": 12, "kind": "rec", "caption": "Step into 2026", "narration": "Then step into 2026, where the same records become a map." },
-    { "id": "S9", "seconds": 40, "kind": "card", "asset": "S9", "card": "kiro", "caption": "", "narration": "Kiro kept this archive honest. Four specs fixed the requirements before any code. Eight steering files stopped us from citing links we never fetched, and from naming a successor no article states. Seven hooks validate every data save. An MCP server lets the agent query the archive, and property-based tests hammer the terminal's input. All of it lives in the repository's dot-kiro folder." },
-    { "id": "S10", "seconds": 6, "kind": "card", "card": "close", "caption": "", "narration": "ATLAS Lineage. Daewoo ended. The signal didn't." }
+    { "id": "S3", "seconds": 14, "kind": "rec", "caption": "Eighteen records. No names yet.", "narration": "Eighteen records. By 2023 the lines have scattered, and none of them carries a name yet." },
+    { "id": "S4", "seconds": 20, "kind": "rec", "caption": "Every step cites a Seoul Economic Daily article", "narration": "Pick a line, and every step cites a Seoul Economic Daily article. Open the original." },
+    { "id": "S5", "seconds": 10, "kind": "rec", "caption": "Same rule for U.S. SEC filings", "narration": "The same discipline holds for U.S. filings." },
+    { "id": "S6", "seconds": 15, "kind": "rec", "asset": "S6", "caption": "Same engine: web, SSH and telnet", "narration": "The same engine answers over a real SSH connection, the way the PC-communication services of 1998 spoke." },
+    { "id": "S7", "seconds": 24, "kind": "rec", "delay": 11.8, "caption": "8 of 18 still here · 5 empty seats", "narration": "2026. Of the eighteen, eight are still here. Five places are empty: there is no record. Pick one, and every step cites its article." },
+    { "id": "S8", "seconds": 20, "kind": "rec", "caption": "No language model · every sentence cited", "narration": "Ask a question, and every sentence cites its article. Ask what the records cannot show, and it says why." },
+    { "id": "S9", "seconds": 36, "kind": "card", "asset": "S9", "card": "kiro", "caption": "", "narration": "Kiro kept this archive honest. Four specs fixed the requirements before any code. Eight steering files stopped us from citing links we never fetched, and from naming a successor no article states. Seven hooks validate every data save. An MCP server lets the agent query the archive, and property-based tests hammer the terminal's input. All of it lives in the repository's dot-kiro folder." },
+    { "id": "S10", "seconds": 6, "kind": "card", "card": "close", "caption": "", "narration": "ATLAS Lineage. What remains." }
   ]
 }

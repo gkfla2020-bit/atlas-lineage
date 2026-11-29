@@ -20,7 +20,7 @@ Output: `out/video/atlas-lineage-demo-draft.mp4` and `out/video/requirements.jso
 ## Replace the placeholders (all optional until `--final`)
 | File | Purpose |
 |---|---|
-| `assets/video/S7.mp4` | Real terminal recording: `ssh -p 1998 guest@127.0.0.1`, then `STORY 1999` |
+| `assets/video/S6.mp4` | Real terminal recording: `ssh -p 1998 guest@127.0.0.1`, then `STORY 1999` |
 | `assets/video/S9.mp4` | Kiro screen recording (what Kiro did) |
 | `assets/narration/S1.wav` ... `S10.wav` | Human narration (wav, m4a, mp3 or aiff). Without it the draft uses a macOS synthetic voice |
 | `assets/video/url.txt` | The public URL shown on the closing card |
@@ -31,4 +31,4 @@ employees (see its LICENSE.md). This pipeline uses Playwright, ffmpeg and headle
 
 ## Scenes
 Defined in `scenes.json` (length, caption, narration). Keep the order in sync with
-`docs/design/storyboard/storyboard.html`.
+`docs/design/storyboard/v2.md`.
