@@ -16,9 +16,12 @@ import { companySummary } from '@/lib/terminal/commands';
 import { buildBranches, countStates } from '@/lib/story/model';
 import LineageFlow from './dash/LineageFlow';
 import InspectorPanel from './dash/InspectorPanel';
+import { focusNodeId } from '@/lib/graph/focus';
 
 interface Props {
   lang: Lang;
+  /** 터미널에서 마지막으로 조회한 회사 key(없으면 기본 선택) */
+  focus?: string | null;
   onFilm: (eventId: string, sourceIndex?: number) => void;
 }
 
@@ -39,7 +42,7 @@ function useNarrow() {
   return narrow;
 }
 
-export default function Dashboard2026({ lang, onFilm }: Props) {
+export default function Dashboard2026({ lang, onFilm, focus }: Props) {
   const ko = lang === 'ko';
   const narrow = useNarrow();
   const [repo, setRepo] = useState<ArchiveRepo>(PublicRepo);
@@ -75,6 +78,14 @@ export default function Dashboard2026({ lang, onFilm }: Props) {
   }, [playing]);
 
   const graph = useMemo(() => buildGraph(repo, { year, country, cohort: country === 'KR' ? 'all' : cohort }), [repo, year, country, cohort]);
+  // spec 04: 터미널에서 본 회사를 한 번 선택한다(그 회사가 그래프에 없으면 기본 선택 그대로).
+  const focusApplied = useRef<string | null>(null);
+  useEffect(() => {
+    if (!focus || focusApplied.current === focus) return;
+    const id = focusNodeId(graph.nodes, focus);
+    focusApplied.current = focus;
+    if (id) setSelected(id);
+  }, [focus, graph]);
   const nodeById = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph]);
   const selNode = selected ? nodeById.get(selected) : undefined;
   const companyKey = selNode?.companyKey ?? (selected?.startsWith('c:') ? selected.slice(2) : null);

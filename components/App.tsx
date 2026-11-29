@@ -25,6 +25,8 @@ export default function App() {
   const [morph, setMorph] = useState<GridSnapshot | null>(null);
   const [signal, setSignal] = useState(false);
   const [caseOpen, setCaseOpen] = useState(false);
+  // 터미널에서 마지막으로 조회한 회사. TO 2026·상단 전환 모두 이 회사를 선택한 채로 연다(spec 04).
+  const [focus, setFocus] = useState<string | null>(null);
   const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
   const pendingSeq = useRef(0);
 
@@ -108,6 +110,7 @@ export default function App() {
             onCrt={setCrt}
             onPhosphor={setPhosphor}
             onModern={toModern}
+            onFocus={setFocus}
             onFilm={openFilm}
             onSignal={() => setSignal(true)}
             onCase={() => setCaseOpen(true)}
@@ -115,7 +118,7 @@ export default function App() {
             onPendingDone={onPendingDone}
           />
         </div>
-        {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} />}
+        {shown === 'modern' && <Dashboard2026 lang={lang} onFilm={openFilm} focus={focus} />}
       </main>
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
       {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}

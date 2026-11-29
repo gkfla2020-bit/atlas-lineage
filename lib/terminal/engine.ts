@@ -256,6 +256,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
         if (!f.match && f.candidates.length > 1) return out(lines, f.candidates.map((x) => `${c.kind} ${companyRef(x)}`));
         if (!f.match) return out(lines);
+        effects.push({ type: 'focus', company: f.match.key });
         const other = c.kind === 'WHOIS' ? 'LINEAGE' : 'WHOIS';
         const firstDoc = c.kind === 'WHOIS' ? companySummary(f.match, repo).evidenceDocs[0] : undefined;
         // 계보에서는 가장 최근 사건의 원문 기사를 마이크로필름 판독기로 바로 열 수 있다(READ).
@@ -266,8 +267,12 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         lines.push(...para(labels.map((l, i) => `${i + 1}.${l}`).join('  '), cols, '  ', A.hi));
         return out(lines, menu);
       }
-      case 'SOURCE':
+      case 'SOURCE': {
+        // 출처를 근거로 쓰는 회사가 하나뿐이면 그 회사를 '방금 본 회사'로 둔다.
+        const users = [...repo.companiesIn('KR'), ...repo.companiesIn('US')].filter((co) => companySummary(co, repo).evidenceDocs.includes(c.docId));
+        if (users.length === 1) effects.push({ type: 'focus', company: users[0]!.key });
         return out(sourcePanel(c.docId, repo, lang, cols));
+      }
       case 'TO': {
         const r = toYear(c.year, c.raw, lang, cols);
         if (r.go) effects.push({ type: 'mode', mode: 'modern', year: 2026, requestedAt: (ctx.now ?? Date.now)() });

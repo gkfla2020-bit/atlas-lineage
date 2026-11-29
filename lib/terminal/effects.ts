@@ -12,6 +12,8 @@ export type Effect =
   | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
   /** 신호(SIGNAL) 화면을 연다(main, 2026-11-29). */
   | { type: 'signal' }
+  /** 방금 조회한 회사(WHOIS · LINEAGE · SOURCE). TO 2026에서 그 회사를 선택한 채로 연다(spec 04, v4). */
+  | { type: 'focus'; company: string }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
   | { type: 'bye' }

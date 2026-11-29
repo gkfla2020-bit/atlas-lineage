@@ -34,6 +34,8 @@ interface Props {
   onPhosphor: (p: Theme) => void;
   onModern: (snapshot?: GridSnapshot) => void;
   onFilm: (eventId: string) => void;
+  /** 방금 조회한 회사(TO 2026에서 그대로 선택) */
+  onFocus?: (companyKey: string) => void;
   /** 신호 화면 열기(앱 수준) */
   onSignal: () => void;
   /** 질문 카드(Who owns the shipyard) 열기 */
@@ -236,6 +238,7 @@ export default function Terminal1998(props: Props) {
         if (e.type === 'crt') p.onCrt(e.on);
         if (e.type === 'microfilm') p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
+        if (e.type === 'focus') p.onFocus?.(e.company);
         if (e.type === 'mode') p.onModern(snapshot());
         // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
         if (e.type === 'tui') setTui(e.on);
