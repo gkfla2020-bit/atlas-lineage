@@ -59,6 +59,8 @@ const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas,
 /** VER 3: 1990년대 DOS 한글 8×16 비트맵을 옮긴 Neo둥근모 Code(spec 07, SIL OFL 1.1, frontend/public/fonts/neodgm/). */
 const FONT_DOT = `"NeoDunggeunmo Code", ${FONT}`;
 const LINE = 1.2;
+/** BYE: how long `NO CARRIER` stays before the board answers again. */
+const BYE_HOLD_MS = 2500;
 /** VER 3에서 실제 키보드의 기능키(F2는 따로, 어디서나 속도 전환). */
 const FKEY_CODES: Partial<Record<string, FKey>> = { F1: 'F1', F3: 'F3', F4: 'F4', F5: 'F5', F6: 'F6', F10: 'F10' };
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
@@ -369,12 +371,15 @@ export default function Terminal1998(props: Props) {
           }
         }
         if (e.type === 'bye') {
-          const s = sessionRef.current;
-          if (s) {
-            s.grid.clear();
-            s.boot(todayKst());
-            dirty.current = true;
-          }
+          // Hold `NO CARRIER` on screen before the board answers again, so the hang-up is seen (the story's last line).
+          window.setTimeout(() => {
+            const s = sessionRef.current;
+            if (s) {
+              s.grid.clear();
+              s.boot(todayKst());
+              dirty.current = true;
+            }
+          }, BYE_HOLD_MS);
         }
       }
       const s2 = sessionRef.current;
