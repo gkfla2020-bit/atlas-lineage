@@ -118,6 +118,8 @@ export default function Terminal1998(props: Props) {
   const reducedMotion = useRef(false);
   const soundRef = useRef(false);
   const [ver, setVer] = useState<TermVersion>('2');
+  /** The terminal switch is for the team too: `?term=` shows it. */
+  const [showTermSwitch, setShowTermSwitch] = useState(false);
   const verRef = useRef<TermVersion>('2');
   verRef.current = ver;
   /** Reading room (VER 2): the source the last command called up. */
@@ -542,7 +544,7 @@ export default function Terminal1998(props: Props) {
 
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get('term');
-    if (isTermVersion(fromUrl)) setVer(fromUrl);
+    if (isTermVersion(fromUrl)) { setVer(fromUrl); setShowTermSwitch(true); }
   }, []);
   useEffect(() => {
     const id = window.setTimeout(() => layout(), 40);
@@ -724,7 +726,7 @@ export default function Terminal1998(props: Props) {
     </div>
   );
 
-  const termSwitch = (
+  const termSwitch = !showTermSwitch ? null : (
     <nav className="lv-switch term-switch" aria-label={ko ? '단말기 화면 버전' : 'Terminal version'}>
       <span>{ko ? '단말기' : 'Terminal'}</span>
       {TERM_VERSIONS.map((v) => <button key={v.id} type="button" aria-pressed={ver === v.id} className={ver === v.id ? 'on' : ''} onClick={() => pickVer(v.id)}><b>VER {v.id}</b>{ko ? v.ko : v.en}</button>)}

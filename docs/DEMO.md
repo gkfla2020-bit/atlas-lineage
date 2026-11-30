@@ -8,15 +8,31 @@ research record IDs and must not be filmed.
 ## 30-second web path (no login)
 
 1. Open https://al.sedaily.ai/ (or http://127.0.0.1:3998 from the production build). The first
-   screen shows `Enron · Chapter 11, 2001` and `Daewoo affiliates · creditor workout, 1999` side by
-   side; there is no modem intro.
-2. `Trace Daewoo` → the terminal runs `ARTICLES Daewoo International`: the trading arm's events in
+   screen is the 1998 terminal as a CRT, with its functions on the F-key row inside the bezel; there
+   is no modem intro. (`?term=1` brings back the earlier frame with the case banner.)
+2. `F4 Trace` → the terminal runs `PATH Daewoo International`: the trading arm's events in
    Seoul Economic Daily articles, in date order, ending with the 2026 status.
 3. A number → the article's full text in the terminal (`FULL <source id>`). A Yonhap step shows our
    own summary. `READ <no>` opens the same source in the microfilm reader.
 4. `GO US` → 10 selected U.S. case studies, labelled by event. `SOURCE` on a filing shows the
    fiscal year and the filing date apart (`FY1998 10-K · filed …`, `8-K · report date … · filed …`).
 5. `WHOIS Apple` → `TO 2026` → the graph opens with Apple selected.
+
+## 3-minute judge path (web, no login)
+
+The whole story in one line of clicks. Visitors see the latest design only; the team adds
+`?ver=1|2|3|4` (2026 screens) or `?term=1|2` (terminal) to the address to bring back the version switch.
+
+| Step | Click | What it proves |
+|---|---|---|
+| 1 | Open the site → `F3 Reading` | The terminal calls up a 1999-08-27 Seoul Economic Daily story; the reading room shows it like that day's paper, excerpt verbatim with its character count |
+| 2 | `F5 2026` | The lineage world: today's groups above ground (10 named because they hold a Daewoo piece), the vanished group below, the U.S. comparison across the sea, the 1998 gate |
+| 3 | `3 Vanished groups` | The Daewoo stratum, two verbatim excerpts (founded 1967; 41 affiliates, rank 2 in 1998) |
+| 4 | The lit `Hanwha Group` district → `Open in the time machine city` | The city with Hanwha Ocean selected |
+| 5 | `▶` | 1998 → 2026: each year's recorded transitions happen to the buildings; at 2026 every building moves to the group it belongs to now |
+| 6 | `Walk into floor 8` | Inside the building: the elevator lists the company's 8 events; the desk holds the 2023-05-23 article; the cabinet holds the other sources |
+| 7 | Elevator `3` → a door (`Daewoo Heavy Industries →`) | The same 2000-06-27 record seen from the company it split from |
+| 8 | `Open on the microfilm viewer` → Esc → breadcrumb `World` | The original source, then back out to the world |
 
 ## Video 0:45–1:15: spec and Crew → a real block → the screen result once
 

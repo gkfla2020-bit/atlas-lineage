@@ -5,11 +5,12 @@ import type { Lang } from '@/lib/types';
 import { PublicRepo } from '@/lib/archive/repo';
 import type { GlobalSource } from '@/lib/archive/global';
 import { buildBotanicalModel } from '@/lib/botanical/model';
-import { ATLAS_GROUP_COUNT, CAMERAS, WORLD, cameraFor, layoutWorld, tweenViewBox, type Realm, type ViewBox } from '@/lib/botanical/world';
+import { ATLAS_GROUP_COUNT, CAMERAS, WORLD, cameraFor, labelSides, layoutWorld, tweenViewBox, type Realm, type ViewBox } from '@/lib/botanical/world';
 import { STATE_LABEL } from './BotanicalCanvas';
 import './archive-city.css';
 import './time-city.css';
 import './lineage-world.css';
+import './ink-tone.css';
 
 interface Props {
   lang: Lang;
@@ -79,6 +80,8 @@ export default function LineageWorld({ lang, onExplore, onAsk, onTerminal, onSel
   const ko = lang === 'ko';
   const model = useMemo(() => buildBotanicalModel(lang, PublicRepo), [lang]);
   const world = useMemo(() => layoutWorld(model, PublicRepo, lang), [model, lang]);
+  // Names at 15 world units: Hangul about one em per character, Latin about 0.55 em.
+  const sides = useMemo(() => labelSides(world.districts, (t) => [...t].reduce((w, ch) => w + (/[\u3131-\uD79D]/.test(ch) ? 15 : 8.4), 0)), [world]);
   const [realm, setRealm] = useState<Realm>('world');
   const [selection, setSelection] = useState<Selection>(null);
   const [view, setView] = useState<ViewBox>(CAMERAS.world);
@@ -133,10 +136,10 @@ export default function LineageWorld({ lang, onExplore, onAsk, onTerminal, onSel
   };
 
   return (
-    <div className="archive-city lineage-world">
+    <div className="archive-city lineage-world tone-ink">
       <header className="ac-head">
         <div>
-          <div className="ac-kicker">ATLAS LINEAGE · WORLD · {ko ? '하나의 지도, 네 개의 영역' : 'one map, four realms'}</div>
+          <div className="ac-kicker">{ko ? '세계 · 하나의 지도, 네 개의 영역' : 'World · one map, four realms'}</div>
           <h1>{ko ? '지상에는 오늘의 그룹이, 지하에는 사라진 그룹이 있다.' : 'Today’s groups above ground, the vanished ones below.'}</h1>
           <p>{ko ? '1998 관문으로 들어가 지층을 따라 오르면 오늘의 기업집단이 나오고, 바다 건너에는 같은 시기 미국 회사들의 결말이 있습니다. 영역을 누르면 카메라가 그곳으로 갑니다.' : 'Enter through the 1998 gate, climb the strata to today’s business groups, and cross the sea to the outcomes of US companies from the same years. Pick a realm and the camera goes there.'}</p>
         </div>
@@ -186,9 +189,9 @@ export default function LineageWorld({ lang, onExplore, onAsk, onTerminal, onSel
               })}
             </g>
             <g className="lw-names" aria-hidden>
-              {world.districts.map((d) => <text key={d.id} x={d.x} y={d.y + 20} textAnchor="middle" className={selectedDistrict?.id === d.id ? 'on' : ''}>{d.group}</text>)}
+              {world.districts.map((d) => <text key={d.id} x={d.x} y={sides.get(d.id) === 'above' ? d.y - 78 : d.y + 20} textAnchor="middle" className={selectedDistrict?.id === d.id ? 'on' : ''}>{d.group}</text>)}
             </g>
-            <text x={korea.top.x} y={korea.top.y - 18} textAnchor="middle" className="lw-title teal">{ko ? `KOREA · 2026 · ATLAS ${ATLAS_GROUP_COUNT} 기업집단` : `KOREA · 2026 · ${ATLAS_GROUP_COUNT} ATLAS GROUPS`}</text>
+            <text x={korea.top.x} y={korea.top.y - 18} textAnchor="middle" className="lw-title teal">{ko ? `오늘의 기업집단 · ATLAS ${ATLAS_GROUP_COUNT}` : `Groups today · ATLAS ${ATLAS_GROUP_COUNT}`}</text>
             <text x={korea.top.x} y={korea.top.y - 4} textAnchor="middle" className="lw-small">{ko ? `불빛 = 대우의 조각이 있는 그룹 ${world.districts.length}곳 · 나머지는 이름을 붙이지 않음` : `Light = the ${world.districts.length} groups holding a Daewoo piece · the rest stay unnamed`}</text>
 
             {/* sea */}
@@ -204,7 +207,7 @@ export default function LineageWorld({ lang, onExplore, onAsk, onTerminal, onSel
                 {c.standing ? <Prism x={c.x} y={c.y} bw={11} h={40} ratio={uratio} className={c.cohort === 'thrived' ? 'us-up' : 'us-mid'} /> : <path className="lw-x" d={`M${c.x - 7} ${c.y - 4}L${c.x + 7} ${c.y + 4}M${c.x + 7} ${c.y - 4}L${c.x - 7} ${c.y + 4}`} />}
                 <text x={c.x + 14} y={c.y + 4} className="lw-num">{index + 1}</text>
               </g>)}
-              <text x={us.top.x} y={us.top.y - 84} textAnchor="middle" className="lw-title amber">{ko ? `USA · SEC EDGAR 비교 대륙 · ${us.lots.length}개사` : `USA · SEC EDGAR COMPARISON · ${us.lots.length}`}</text>
+              <text x={us.top.x} y={us.top.y - 84} textAnchor="middle" className="lw-title amber">{ko ? `미국 비교 · SEC 공시 ${us.lots.length}개사` : `US comparison · ${us.lots.length} SEC filers`}</text>
               <text x={us.top.x} y={us.top.y - 70} textAnchor="middle" className="lw-small">{ko ? '같은 1998에서 출발 · 결말은 공시의 사건과 연도로' : 'Same 1998 start · outcomes by the filed event and year'}</text>
               <text x={1450} y={712} className="lw-small">{ko ? '번호 · 회사 · 결말을 정한 사건' : 'No. · company · deciding event'}</text>
               {us.lots.map((c, index) => {
@@ -224,7 +227,7 @@ export default function LineageWorld({ lang, onExplore, onAsk, onTerminal, onSel
               <path className="body-r" d={`M${gate.x + 10} ${gate.y - 110}L${gate.x + 70} ${gate.y - 140}L${gate.x + 70} ${gate.y - 24}L${gate.x + 10} ${gate.y + 6}Z`} />
               <path className="screen" d={`M${gate.x - 60} ${gate.y - 136}L${gate.x + 2} ${gate.y - 105}L${gate.x + 2} ${gate.y - 22}L${gate.x - 60} ${gate.y - 52}Z`} />
               {['ATLAS-BBS', '1998', 'GO 2026_'].map((t, i) => <text key={t} x={gate.x - 54} y={gate.y - 108 + i * 18} className="crt" transform={`rotate(26 ${gate.x - 54} ${gate.y - 108 + i * 18})`}>{t}</text>)}
-              <text x={gate.x} y={gate.y + 128} textAnchor="middle" className="lw-title crtc">{ko ? '1998 관문 · 터미널' : '1998 GATE · TERMINAL'}</text>
+              <text x={gate.x} y={gate.y + 128} textAnchor="middle" className="lw-title crtc">{ko ? '1998 관문 · 터미널' : '1998 gate · terminal'}</text>
               <text x={gate.x} y={gate.y + 144} textAnchor="middle" className="lw-small">{ko ? '웹 · SSH · 텔넷이 같은 입구' : 'Web, SSH and telnet share this door'}</text>
             </g>
             <path className="lw-tunnel" d={`M${gate.x + 40} ${gate.y - 40}C${gate.x + 260} ${gate.y - 60} ${chamberCenter.x - 200} ${chamberCenter.y + 60} ${chamberCenter.x} ${chamberCenter.y}`} aria-hidden />

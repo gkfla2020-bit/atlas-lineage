@@ -146,6 +146,28 @@ export function cameraFor(realm: Realm, withPanel: boolean): ViewBox {
   return withPanel && realm !== 'world' ? [x, y, w / PANEL_SHARE, h] : [x, y, w, h];
 }
 
+/**
+ * Which district names go above their building instead of below, so no two names overlap.
+ * `width` estimates a label's width in world units; names are 18 units tall.
+ */
+export function labelSides(districts: Pick<WorldDistrict, 'id' | 'x' | 'y' | 'group'>[], width: (text: string) => number): Map<string, 'below' | 'above'> {
+  const placed: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  const sides = new Map<string, 'below' | 'above'>();
+  const box = (d: (typeof districts)[number], side: 'below' | 'above') => {
+    const w = width(d.group) / 2 + 4;
+    const y = side === 'below' ? d.y + 20 : d.y - 78;
+    return { x0: d.x - w, x1: d.x + w, y0: y - 14, y1: y + 4 };
+  };
+  const hits = (b: ReturnType<typeof box>) => placed.some((p) => b.x0 < p.x1 && p.x0 < b.x1 && b.y0 < p.y1 && p.y0 < b.y1);
+  for (const d of [...districts].sort((a, b) => a.y - b.y || a.x - b.x)) {
+    const below = box(d, 'below');
+    const side = hits(below) && !hits(box(d, 'above')) ? 'above' : 'below';
+    sides.set(d.id, side);
+    placed.push(box(d, side));
+  }
+  return sides;
+}
+
 /** Linear camera tween between two view boxes; t in 0..1 with ease-in-out. */
 export function tweenViewBox(from: ViewBox, to: ViewBox, t: number): ViewBox {
   const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
