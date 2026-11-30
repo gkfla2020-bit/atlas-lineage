@@ -587,3 +587,8 @@ the user one final time before the public repository is created.
 - Added `backend/bbs/limits.ts` with the proposed product-owner defaults, IPv4 and IPv6-/64 address keys, global and per-key concurrency limits, a sliding one-minute admission window, idempotent release, bounded inactive-entry eviction, and numeric-only statistics. The module has no logging or file writes.
 - Proof: `tests/bbs/limits.test.ts` covers address normalization, concurrent caps, the sliding minute, expiry, fixed table size, numeric-only stats and the fixed refusal line. `npm run typecheck` passed; the limits suite passed 6/6 tests.
 - `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; no allowed file in task 5.2 can change them.
+
+## 2026-11-30: spec 05 task 5.3 — admission at transport accept
+- `backend/bbs/index.ts` creates one admission controller shared by SSH and telnet. `backend/bbs/ssh.ts` admits from ssh2's pre-authentication connection callback and closes a refused client before handlers or a session exist. `backend/bbs/telnet.ts` admits at TCP accept and sends the one fixed refusal line before negotiation; both transports release exactly once on close or error.
+- Proof: `tests/bbs/admission.test.ts` holds one telnet connection against a global limit of one, observes the exact second-telnet refusal, observes SSH refusal before ready, then proves that release permits SSH. `npm run typecheck` passed; admission, server and limits suites passed 11/11 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.3 changes no deploy file.

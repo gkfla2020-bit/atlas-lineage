@@ -83,7 +83,7 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
     hook point and for a handshake timeout option; write the finding into the DEVLOG line
   - [x] 5.2 `backend/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
     sliding minute and the fixed table (design, "New: `backend/bbs/limits.ts`") — `backend/bbs/limits.ts`; `tests/bbs/limits.test.ts` proves IPv4/IPv6 keys, global and per-address caps, sliding-minute expiry, idempotent release, fixed-table eviction, numeric-only stats and the fixed refusal line; typecheck and 6/6 tests pass; defaults are marked as proposed for product-owner confirmation
-  - [ ] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line
+  - [x] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line — `backend/bbs/{index,ssh,telnet}.ts` share one admission controller and count before SSH authentication or telnet session creation; `tests/bbs/admission.test.ts` proves the cross-transport global cap, exact telnet refusal, SSH pre-auth refusal and release; typecheck and 11 focused BBS tests pass
   - [ ] 5.4 Time to reach the shell, the cap on connections before the shell, the total session
     timer
   - [ ] 5.5 Root guard in `index.ts` (`process.getuid?.() === 0` prints one line, exit 1)

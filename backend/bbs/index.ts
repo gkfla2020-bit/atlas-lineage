@@ -13,8 +13,7 @@ import { resolve } from 'node:path';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { startSsh } from './ssh';
 import { startTelnet } from './telnet';
-
-export const MAX_SESSIONS = 32;
+import { createAdmission, DEFAULT_LIMITS, type Limits } from './limits';
 
 export interface BbsOptions {
   host?: string;
@@ -24,21 +23,23 @@ export interface BbsOptions {
   webUrl?: string;
   keyDir?: string;
   repo?: ArchiveRepo;
+  limits?: Limits;
+  admissionNow?: () => number;
 }
 
 export async function startBbs(o: BbsOptions = {}) {
   const host = o.host ?? '127.0.0.1';
   const repo = o.repo ?? PublicRepo;
   const base = { repo, fast: o.fast ?? false, webUrl: o.webUrl, lang: 'en' as const };
-  const limits = { maxSessions: MAX_SESSIONS, active: new Set<unknown>() };
-  const ssh = await startSsh(o.sshPort ?? 1998, host, o.keyDir ?? resolve(process.cwd(), '.bbs'), base, limits);
-  const telnet = await startTelnet(o.telnetPort ?? 2323, host, base, limits);
+  const admission = createAdmission(o.limits ?? DEFAULT_LIMITS, o.admissionNow);
+  const ssh = await startSsh(o.sshPort ?? 1998, host, o.keyDir ?? resolve(process.cwd(), '.bbs'), base, admission);
+  const telnet = await startTelnet(o.telnetPort ?? 2323, host, base, admission);
   const addr = (s: { address(): unknown }) => (s.address() as { port: number }).port;
   return {
     host,
     sshPort: addr(ssh),
     telnetPort: addr(telnet),
-    sessions: () => limits.active.size,
+    sessions: () => admission.stats().active,
     close: () => Promise.all([new Promise((r) => ssh.close(() => r(null))), new Promise((r) => telnet.close(() => r(null)))]),
   };
 }

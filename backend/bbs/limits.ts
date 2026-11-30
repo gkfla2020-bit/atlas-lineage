@@ -72,10 +72,12 @@ function assertLimits(limits: Limits): void {
   }
 }
 
-export function createAdmission(limits: Limits, now: () => number = Date.now): {
+export interface AdmissionController {
   admit(address: string): Admission;
   stats(): { active: number; tracked: number };
-} {
+}
+
+export function createAdmission(limits: Limits, now: () => number = Date.now): AdmissionController {
   assertLimits(limits);
   const entries = new Map<string, Entry>();
   let active = 0;
