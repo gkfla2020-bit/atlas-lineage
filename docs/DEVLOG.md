@@ -647,3 +647,8 @@ the user one final time before the public repository is created.
 - **NO CARRIER.** On the 1999 screen (workout of 12 affiliates, 1999-08-26) the last line is `NO CARRIER  ATDT 2026 to redial`: the collapse is not explained, the line just drops (storyline act 2). 1998 and 2000 keep the old hint line. No sound.
 - **ATDT 2026 is a real command** and means the same as `TO 2026` and F5. `ATDT` or `ATDT 1998` still plays the first connect sound.
 - Plan: `docs/design/narrative/pc-tongsin-storyline.md` (PR #123). The drop is per screen, not a session state: going back to `STORY 1998` shows the connected hint again.
+## 2026-11-30: F5 redials 2026 (storyline step 1)
+- **What was wrong.** F5 played the connect sound with the number 1998 while going to 2026, and it did so from a screen that was already connected, behind a phone icon that did not match the PC tongsin screen.
+- **Now.** The overlay is the DOS-blue screen with modem words: `ATH0`, `NO CARRIER`, `ATDT 2026`, then `CONNECT 2400` when the sound ends. The dialled tones are 2-0-2-6 (`modemSegments('2026', { hangup: true })` adds a hang-up click and shifts the dial by 450 ms). The number is the destination year. The lines are the modem's standard replies, not a claim about any real network (`design-copy-rules.md` 5).
+- **Checked.** `tests/terminal/modem.test.ts` (digits 2-0-2-6, hang-up lead, non-digits ignored). A Playwright run rendered the player offline and measured 697+1336 Hz (2), 941+1336 Hz (0), 770+1477 Hz (6), no 852 Hz (9); the overlay closed at 8.4 s. Not checked: how it sounds through real speakers.
+- Plan: `docs/design/narrative/pc-tongsin-storyline.md` (PR #123), act 3.

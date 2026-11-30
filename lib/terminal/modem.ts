@@ -35,14 +35,16 @@ export const DIAL_NUMBER = '1998';
 const DTMF_ON = 90;
 const DTMF_OFF = 70;
 
-function build(): ModemSegment[] {
+function build(number: string): ModemSegment[] {
   const s: ModemSegment[] = [];
   // 1. 발신음
   s.push({ kind: 'tone', at: 0, dur: 800, freqs: [350, 440], gain: 0.05 });
-  // 2. DTMF 1998
+  // 2. DTMF: 누른 번호(처음 접속은 1998, 다시 걸기는 2026)
   let t = 950;
-  for (const d of DIAL_NUMBER) {
-    s.push({ kind: 'tone', at: t, dur: DTMF_ON, freqs: [...DTMF[d]!], gain: 0.05 });
+  for (const d of number) {
+    const pair = DTMF[d];
+    if (!pair) continue;
+    s.push({ kind: 'tone', at: t, dur: DTMF_ON, freqs: [...pair], gain: 0.05 });
     t += DTMF_ON + DTMF_OFF;
   }
   // 3. 교환기 릴레이
@@ -69,10 +71,28 @@ function build(): ModemSegment[] {
   return s;
 }
 
-export const MODEM_SEGMENTS: readonly ModemSegment[] = build();
+/** 번호 입력 앞의 수화기 내려놓는 딸깍과 잠깐의 침묵(다시 걸기). */
+export const HANGUP_LEAD_MS = 450;
+
+/**
+ * 접속음 악보. number는 거는 번호(숫자만 소리가 난다). hangup이면 맨 앞에 끊는 딸깍을 넣고
+ * 나머지를 뒤로 민다(이미 접속한 상태에서 다시 거는 경우).
+ */
+export function modemSegments(number: string = DIAL_NUMBER, opts: { hangup?: boolean } = {}): ModemSegment[] {
+  const base = build(number);
+  if (!opts.hangup) return base;
+  return [{ kind: 'click', at: 0, gain: 0.06 }, ...base.map((g) => ({ ...g, at: g.at + HANGUP_LEAD_MS }) as ModemSegment)];
+}
 
 /** 마지막 소리가 끝나는 시각(ms). */
-export const MODEM_SOUND_END_MS = Math.max(...MODEM_SEGMENTS.map((g) => (g.kind === 'click' ? g.at + 10 : g.at + g.dur)));
+export function modemEndMs(segments: readonly ModemSegment[]): number {
+  return Math.max(...segments.map((g) => (g.kind === 'click' ? g.at + 10 : g.at + g.dur)));
+}
+
+/** 처음 접속(번호 1998)의 악보. */
+export const MODEM_SEGMENTS: readonly ModemSegment[] = modemSegments();
+
+export const MODEM_SOUND_END_MS = modemEndMs(MODEM_SEGMENTS);
 /** 스피커가 꺼진 뒤 CONNECT가 나오기까지(ms). */
 export const MODEM_CONNECT_DELAY_MS = 250;
 export const MODEM_TOTAL_MS = MODEM_SOUND_END_MS + MODEM_CONNECT_DELAY_MS;
