@@ -34,6 +34,21 @@ describe('en.sedaily.com sitemap index', () => {
     expect(matchTopics('blockbuster-musicals-crowd-korean-stages-this-winter')).not.toContain('blockbuster');
     expect(matchTopics('ssangyong-ec-wins-238-billion-won-busan-rebuilding')).not.toContain('kg-mobility');
     expect(matchTopics('woori-financial-capital-aims-to-become-ai-leading')).toContain('woori-financial-capital');
+    // 2026-11-30 (#100): Green Apple Awards, apple festivals and cider are not Apple Inc.; a pork breed and
+    // 'Korean Berkshire' plans are not Berkshire Hathaway; Korea Aerospace University/Administration are not KAI;
+    // Jungheung (Daewoo E&C's owner) is not the name of Daewoo E&C.
+    for (const s of ['Seongnam Wins Top Honor at Green Apple Awards in London', "AI Can't Taste the Apple, Says 'Macross' Creator", 'Doctors Warn Against Taking Apple Cider Vinegar', 'cheongsong-apple-festival-opens-nov-4-for-20th-edition', 'compound-in-apple-peel-restores-memory-in-mice-korean', 'apple-and-pear-prices-fall-in-korea'])
+      expect(matchTopics(s)).not.toContain('apple');
+    for (const s of ['No Brand Burger Launches Berkshire K Black Pork Menu Items', "Mirae Asset Life Pursues 'Korean Berkshire' Model", "Chinese Parents Pay Millions to Raise 'Little Warren Buffetts'"])
+      expect(matchTopics(s)).not.toContain('berkshire');
+    expect(matchTopics('hyundai-rotem-partners-with-korea-aerospace-university-on')).not.toContain('kai');
+    expect(matchTopics('korea-aerospace-administration-opens-bidding-for-second')).not.toContain('kai');
+    expect(matchTopics('Jungheung, SK Ecoplant Open Unit Sales for 1,575-Home Gwangju Complex')).not.toContain('daewoo-enc');
+    // the real companies still match
+    expect(matchTopics('Apple Faces Record $43 Million Fine in Korea Over AI Ad Claims')).toContain('apple');
+    expect(matchTopics('Buffett Steps Down as Berkshire Chairman After 56 Years')).toContain('berkshire');
+    expect(matchTopics('korea-aerospace-posts-earnings-shock-brokerages-cut-targets')).toContain('kai');
+    expect(matchTopics('Daewoo E&C Wins Yeouido Hwarang Apartment Rebuilding Project')).toContain('daewoo-enc');
     expect(matchTopics('posco-international-completes-us-shale-gas-field')).toContain('posco-international');
   });
   it('parses the sitemap formats', () => {

@@ -12,6 +12,8 @@ let repo: ArchiveRepo | null = null;
 
 export function fetchPrivateArchive(): Promise<PrivateArchive | null> {
   if (!pending) {
+    // production(빌드·배포본)에서는 서버 쪽 경로가 항상 404를 내므로 묻지 않는다(콘솔 오류 없이 공개 데이터만).
+    if (process.env.NODE_ENV === 'production') return (pending = Promise.resolve(null));
     pending = fetch('/api/private-archive', { cache: 'no-store' })
       // a static host may answer unknown paths with index.html and status 200: only accept real JSON
       .then((r) => (r.ok && (r.headers.get('content-type') ?? '').includes('json') ? (r.json() as Promise<PrivateArchive>) : null))

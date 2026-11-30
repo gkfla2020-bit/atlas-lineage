@@ -22,11 +22,11 @@ Upload the **contents** of `site/` to the bucket root (not the folder itself). N
 | HTML (`/`, `index.html`) | Cache about 300 s (matches the ATLAS operating rule), so a fix can go live in minutes |
 | `/_next/static/*` | Cache 1 year, immutable (file names carry a content hash) |
 | Response headers policy | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` (the app sets these itself when run as a server; a static host cannot) |
-| Unknown paths | A 404 is fine. The app asks `/api/private-archive` once and accepts only a JSON answer; a 404 (or an HTML fallback) means "public data only" |
+| Unknown paths | A 404 is fine. The production build never asks `/api/private-archive` (that route exists only for a development server with private data) |
 | Compression | On (gzip and brotli) |
 
 ## 4. Domain and certificate
-- Proposed name: `al.sedaily.ai` (DNS state unverified on 2026-11-30). Any name works; the app uses relative paths and needs no base path.
+- Name: `al.sedaily.ai` (Route 53 alias records to the distribution, checked 2026-11-30). The app uses relative paths and needs no base path.
 - ACM certificate in `us-east-1` for CloudFront; CNAME or alias from the chosen name to the distribution.
 
 ## 5. Judging requirements to keep
@@ -36,10 +36,10 @@ Upload the **contents** of `site/` to the bucket root (not the folder itself). N
 ## 6. After a deploy, check
 | Check | Expect |
 |---|---|
-| Open `/` in a new window | Black prologue, then the question card |
+| Open `/` in a new window | The question, the two cases and `Trace Daewoo`, then the terminal main menu (the black prologue only with `?prologue=1`) |
 | `?concept=terminal` then the "2026 NOW" tab | The arrival with 18 rows |
 | Arrival, "Ask the archive", click the first example | An answer with a source link |
-| Browser network tab | Only one 404: `/api/private-archive` (expected) |
+| Browser network tab | No failed request. The static build does not ask `/api/private-archive` (only a development server can have private data) |
 | `view-source` or search the bundle for `ATLAS_PRIVATE_DIR` | No match |
 
 ## 7. Rollback
@@ -51,13 +51,13 @@ This repository is an independent work. Hosting it on company infrastructure and
 ## Current deployment (2026-11-30)
 | Item | Value |
 |---|---|
-| URL | https://d2bj9wyw7f27vv.cloudfront.net/ |
+| URL | https://al.sedaily.ai/ (also https://d2bj9wyw7f27vv.cloudfront.net/) |
 | Bucket | `atlas-lineage-demo-887078546492` (ap-northeast-2, private; direct access answers 403) |
-| Distribution | `E98P1RADL4EZ2` (default name, no custom domain yet) |
+| Distribution | `E98P1RADL4EZ2`, alias `al.sedaily.ai`, certificate `*.sedaily.ai`; `/api/*` goes to the Ask function |
 | Made by | `scripts/deploy/first-setup.sh` |
-| Update | `YES=1 npm run deploy:front` (builds, uploads, invalidates `/` and `/index.html`; needs `.deploy-aws.json`, which is git-ignored, so copy it when deploying from another folder or worktree) |
+| Update | `npx tsx tools/fetch-fulltext.ts && YES=1 npm run deploy:front`. Run the fetch first: the upload mirrors `site/`, so a build without `frontend/public/fulltext/` removes the full texts from the site (#95) (builds, uploads, invalidates `/` and `/index.html`; needs `.deploy-aws.json`, which is git-ignored, so copy it when deploying from another folder or worktree) |
 | Remove | `YES=delete bash scripts/deploy/first-setup.sh --destroy` |
-| Checked | title, question card, terminal command, 18-row arrival and Ask answer work in a browser; HTTP redirects to HTTPS; security headers present; one expected 404 (`/api/private-archive`) |
+| Checked | title, first screen, terminal command, 2026 arrival, explorer article list with full text, and an Ask answer work in a browser; HTTP redirects to HTTPS; security headers present; one expected 404 (`/api/private-archive`) |
 
 ## Custom domain (al.sedaily.ai)
 `YES=1 bash scripts/deploy/attach-domain.sh` points `al.sedaily.ai` at the distribution. It adds the name and the already issued `*.sedaily.ai` certificate (us-east-1) to this one distribution and creates two alias records (A, AAAA) in the `sedaily.ai` Route 53 zone. It stops without changing anything if the name already has a record that is not this distribution. `--detach` undoes it (the certificate is left alone). Run on 2026-11-30 (the first run exposed a certificate-lookup bug, fixed in this change). Checked before writing the script: the zone `sedaily.ai` is in this AWS account, the wildcard certificate is ISSUED, and `al.sedaily.ai` had no record.

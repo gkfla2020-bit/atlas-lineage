@@ -445,7 +445,9 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         // 영문판 기사를 터미널에 글자로(결재: 앱에서만). 사이트맵 색인에 있는 주소만. 글은 웹 터미널이 파일에서 읽어 찍는다.
         if (!inSitemapIndex(c.url)) return out(para(t(lang, 'TEXT <address>: an en.sedaily.com article from NEWS or PATH.', 'TEXT <주소>: NEWS·PATH에 나온 en.sedaily.com 기사.'), cols, ' '));
         const a = EN_INDEX.items.find((x) => x.url === c.url)!;
-        effects.push({ type: 'fulltext', sourceId: enArticleKey(c.url), withTitle: true });
+        // 아카이브가 출처로 인용한 기사는 그 출처 번호로 전문이 저장돼 있다(tools/fetch-fulltext.ts).
+        const cited = daewoo.sources.find((x) => x.url === c.url && !x.wire);
+        effects.push({ type: 'fulltext', sourceId: cited ? cited.id : enArticleKey(c.url), withTitle: true });
         return out([...header(t(lang, `ARTICLE :: Seoul Economic Daily English · ${a.publishedAt ?? ''}`, `기사 :: 서울경제 영문판 · ${a.publishedAt ?? ''}`), cols), ...para(a.url, cols, '  ', A.d)]);
       }
       case 'FULL': {

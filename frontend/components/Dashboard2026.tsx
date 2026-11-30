@@ -145,7 +145,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
     setSelected(out ? out.id : `c:${c.key}`);
   };
 
-  const fitKey = `${country}|${cohort}|${narrow}`;
+  const fitKey = `${country}|${cohort}|${narrow}|${railOpen}`; // the company list narrows the graph: fit again (#103)
 
   return (
     <div className={`dash ${narrow ? 'narrow' : ''} ${!railOpen && !narrow ? 'rail-closed' : ''}`}>
@@ -207,7 +207,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
         </ul>
       </nav>}
 
-      <main className="dash-graph" aria-label={ko ? '계보 지식 그래프' : 'Lineage knowledge graph'}>
+      <section className="dash-graph" aria-label={ko ? '계보 지식 그래프' : 'Lineage knowledge graph'}>
         {narrow ? (
           <>
             <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 목록에서 회사를 고르면 아래에 이야기가 나옵니다.' : 'On narrow screens, pick a company from the list and its story reads below.'}</div>
@@ -223,7 +223,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
             <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
           </>
         )}
-      </main>
+      </section>
 
       <InspectorPanel initialTab={initialTab} lang={lang} data={insp} gapsAll={gapsAll} privateUnverified={privateUnverified} onFilm={(id, i) => onFilm(id, i)} />
 
