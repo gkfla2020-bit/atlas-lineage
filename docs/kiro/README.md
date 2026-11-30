@@ -111,6 +111,22 @@ The same terminal command engine answers through MCP, the browser, SSH and telne
 
 Counts of Kiro specs, hooks and steering above come from the files in `.kiro/`.
 
+## Design iterations on the 2026 arrival and the terminal (2026-11-30)
+
+PRs #97, #104, #105, #107, #109, #110, #112 and #113 (#111 closed), deployed as `bac6234`. The
+dated account is `docs/worklog/2026-11/2026-11-30-arrival-versions-and-terminal-trim.md`.
+
+| Problem | How the Kiro setup handled it | File that proves it |
+|---|---|---|
+| The screens looked machine-made | The tells were counted before anything was changed: 163 boxed panels, 58 gradients, 68 cyan uses, 80 glows, 32 sub-12px texts, 14 letter-spaced kickers. The fix followed the steering palettes (`retro-ux-accessibility.md`: amber `#FFB000` on `#120C00` for 1998, accent `#7D97F0` for 2026) | `docs/design/botanical-lineage/v8/floor-interior-and-tone-study.html`, `frontend/components/botanical/ink-tone.css` |
+| Bold redesigns were risky to try on the live screens | Each design shipped as a version behind `?ver=1-4` / `?term=1-2`. Visitors see only the latest version, so versions could be compared side by side and rewritten freely | `frontend/components/Modern2026.tsx`, `frontend/components/Terminal1998.tsx` |
+| Every UI PR needs before/after evidence, and `design-copy-rules.md` rule 7 forbids hand-edited captures | `scripts/shot.ts` was fixed to start `next dev frontend` and to reuse a running server from its lock. Each UI PR body embeds its `npm run shot` captures | `scripts/shot.ts`, `docs/design/*/v*/after/` |
+| A floor room or reading room may show a verbatim excerpt only where `journalism-grounding.md` allows it | One function decides this for every screen: non-wire Seoul Economic Daily articles and SEC filings only | `lib/terminal/reading.ts` (`isQuotable`), `tests/terminal-reading.test.ts` |
+| The case card said "verified 2026-10" for a record's as-of date | `journalism-grounding.md` ("The `verified` field") says an opened page is not a verified one. The label became "as of" | `frontend/components/CaseStory.tsx` (PR #112) |
+| The world map had to stay readable at 102 lots, with names that never collide | The layout, label sides, camera and floors are pure functions with tests, outside the React components | `lib/botanical/{world,room,city,timecity}.ts`; 22 tests in `tests/botanical/{world,room,city,timecity}.test.ts` |
+| SIGNAL and the TO 2026 morph had outlived their role | The decision came from evidence. `docs/DEMO.md` already skipped SIGNAL, and a capture showed the morph collapsing into one cyan block on the VER 4 world. Both were removed (+243 -1024 lines); the only unique part, the 1998 phone ring, was kept | `frontend/components/DialRing.tsx`, PR #112 |
+| The stacked PR #113 got no CI, because the workflow runs only for PRs into `main` | The same workflow was started by `workflow_dispatch` on the branch, and ran again after the base moved to `main` | `.github/workflows/ci.yml`; runs 46395309929 and 46396176165 |
+
 ## Reproduce
 
 ```

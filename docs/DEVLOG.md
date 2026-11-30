@@ -607,3 +607,10 @@ the user one final time before the public repository is created.
 - Added `tests/bbs/limits-properties.test.ts`. P2 generates up to 200 connect/close steps across eight address keys, checks the global and per-address invariants after every step, and releases all accepted handles to require final active count zero. P3 generates up to 120 arrival deltas for one IPv6-/64 key and compares every result with an independent rolling-minute oracle.
 - Proof: fast-check ran 200 cases for each property. `npm run typecheck` passed; the property and unit limit suites passed 8/8 tests.
 - `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.9 changes no deploy file.
+
+## 2026-11-30: design iterations — what the steering caught
+- `journalism-grounding.md`, "The `verified` field": the case card printed "2026-10 확인 / verified" for a record's as-of date. It now reads "기준 / as of" (PR #112).
+- `journalism-grounding.md`, excerpt rules: the floor room and the reading room share one gate, `isQuotable` in `lib/terminal/reading.ts`. Only non-wire Seoul Economic Daily articles and SEC filings show an excerpt; `tests/terminal-reading.test.ts` covers it (PR #107).
+- `retro-ux-accessibility.md`, palettes: the SIGNAL restyle, the phone ring and the keycaps use amber `#FFB000` on `#120C00`. The keycap labels measure 10.0:1 and the F-numbers 7.1:1, replacing the `opacity .75` patch from #103 (PR #113).
+- `design-copy-rules.md`, rule 7: captures come only from `npm run shot`. `scripts/shot.ts` now starts `next dev frontend` and reuses a running server (PR #97).
+- Full account: `docs/worklog/2026-11/2026-11-30-arrival-versions-and-terminal-trim.md` and `docs/kiro/README.md`, "Design iterations".
