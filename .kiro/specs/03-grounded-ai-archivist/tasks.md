@@ -20,7 +20,7 @@
 - [ ] 4. API endpoint and limits (revised: Lambda, see design "Revision 2026-11-30")
   - [x] 4.1 `server/api/ask.ts` (Lambda entry) and `server/api/handle.ts`: validation, rate limit, token budget, compiler fallback. Cache and the model path are not wired yet (need tasks 1, 3, 5)
   - [x] 4.2 Tests: 429 + Retry-After, 500-character limit, fallback when the model path fails or is rejected (`tests/archivist/handle.test.ts`)
-  - [ ] 4.3 `scripts/deploy/back-setup.sh` and `back.sh`: bundle, create or update the function, reserved concurrency, CloudFront `/api/*` behavior, budget alert
+  - [ ] 4.3 `scripts/deploy/back-setup.sh` and `back.sh`. Frame written and dry-run only (prints the plan, creates nothing without `YES=1`): role, function, reserved concurrency, Function URL, budget alert. Still open: run it, add the CloudFront `/api/*` behavior
   - _Requirements: 4.1–4.4_
 - [ ] 5. Cache
   - [ ] 5.1 `scripts/build-cache.ts` → `data/cache/answers.json` (16 questions × en/ko)

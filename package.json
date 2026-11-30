@@ -29,7 +29,8 @@
     "review": "tsx tools/review.ts",
     "shot": "tsx scripts/shot.ts",
     "build:static": "node scripts/build-static.mjs",
-    "deploy:front": "bash scripts/deploy/front.sh"
+    "deploy:front": "bash scripts/deploy/front.sh",
+    "deploy:back": "bash scripts/deploy/back.sh"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",
