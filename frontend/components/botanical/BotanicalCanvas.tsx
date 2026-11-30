@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { PublicRepo } from '@/lib/archive/repo';
 import { layoutBotanical, yearToY, type BotanicalPathLayout } from '@/lib/botanical/layout';
-import { buildBotanicalModel, type BotanicalPathState } from '@/lib/botanical/model';
+import { buildBotanicalModel, type BotanicalEvent, type BotanicalPathState } from '@/lib/botanical/model';
 import './botanical.css';
 
 const STATE_LABEL: Record<BotanicalPathState, { en: string; ko: string }> = {
@@ -43,6 +43,41 @@ function marker(path: BotanicalPathLayout, selected: boolean) {
   return <circle cx={path.x} cy={path.stopY} r="4.5" className={`bt-state bt-gap${cls}`} />;
 }
 
+function shortEventTitle(title: string, max = 34) {
+  return title.length > max ? `${title.slice(0, max - 1)}…` : title;
+}
+
+const EVENT_KIND_LABEL = {
+  split: { en: 'SPLIT', ko: '분할' },
+  acquisition: { en: 'NEW OWNER', ko: '인수' },
+  rename: { en: 'RENAME', ko: '사명 변경' },
+  support: { en: 'SUPPORT / WORKOUT', ko: '지원·워크아웃' },
+  ended: { en: 'ENDED', ko: '종료' },
+  record: { en: 'RECORD', ko: '기록' },
+} as const;
+
+type EventKind = keyof typeof EVENT_KIND_LABEL;
+
+function eventKind(type: string): EventKind {
+  if (['split', 'big-deal', 'separation'].includes(type)) return 'split';
+  if (['acquisition', 'acquired', 'acquisition-decision', 'merger', 'merged', 'sale'].includes(type)) return 'acquisition';
+  if (['rename', 'renamed', 'launch'].includes(type)) return 'rename';
+  if (['creditor-support', 'creditor-control', 'workout', 'workout-exit', 'approval'].includes(type)) return 'support';
+  if (['liquidation', 'default', 'breakup', 'death'].includes(type)) return 'ended';
+  return 'record';
+}
+
+function eventMarker(event: BotanicalEvent, x: number, y: number, selected: boolean) {
+  const kind = eventKind(event.type);
+  const cls = `bt-event-mark kind-${kind} ${event.key ? 'key' : ''} ${selected ? 'is-selected' : ''}`;
+  if (kind === 'split') return <path d={`M${x} ${y - 5}V${y - 1}M${x} ${y - 1}L${x - 5} ${y + 4}M${x} ${y - 1}L${x + 5} ${y + 4}`} className={cls} />;
+  if (kind === 'acquisition') return <rect x={x - 4} y={y - 4} width="8" height="8" transform={`rotate(45 ${x} ${y})`} className={cls} />;
+  if (kind === 'rename') return <rect x={x - 5} y={y - 3.5} width="10" height="7" rx="2" className={cls} />;
+  if (kind === 'support') return <><circle cx={x} cy={y} r="5" className={cls} /><circle cx={x} cy={y} r="2" className={`${cls} inner`} /></>;
+  if (kind === 'ended') return <path d={`M${x - 5} ${y - 5}L${x + 5} ${y + 5}M${x + 5} ${y - 5}L${x - 5} ${y + 5}`} className={cls} />;
+  return <circle cx={x} cy={y} r={event.key || selected ? 4 : 2.8} className={cls} />;
+}
+
 export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerminal, initialCompanyKey }: Props) {
   const ko = lang === 'ko';
   const stateLabel = (state: BotanicalPathState) => STATE_LABEL[state][ko ? 'ko' : 'en'];
@@ -74,8 +109,27 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
   const selected = model.paths.find((path) => path.key === selectedKey) ?? model.paths[0]!;
   const selectedLayout = layout.paths.find((path) => path.key === selected.key)!;
   const selectedEvents = selected.eventIds.map((id) => PublicRepo.publicEvent(id)).filter((event) => event !== null).sort((a, b) => a.date.localeCompare(b.date));
+  const selectedLabelY = useMemo(() => {
+    const positions = new Map<string, number>();
+    let previous = Number.NEGATIVE_INFINITY;
+    for (const event of layout.events.filter((item) => item.points.some((point) => point.companyKey === selected.key)).sort((a, b) => a.y - b.y)) {
+      const y = Math.max(event.y - 11, previous + 48);
+      positions.set(event.id, y);
+      previous = y;
+    }
+    return positions;
+  }, [layout.events, selected.key]);
   const visibleY = yearToY(year + 0.9, layout.mode);
   const families = [...new Map(layout.paths.map((path) => [path.familyKey, path.familyX])).entries()];
+  const familyGroups = useMemo(() => {
+    const groups = new Map<string, typeof layout.paths>();
+    for (const path of layout.paths) groups.set(path.familyKey, [...(groups.get(path.familyKey) ?? []), path]);
+    return [...groups.entries()].flatMap(([key, paths]) => {
+      if (paths.length < 2) return [];
+      const parent = layout.paths.find((path) => path.key === key);
+      return [{ key, label: parent?.from ?? key, minX: Math.min(...paths.map((path) => path.x)), maxX: Math.max(...paths.map((path) => path.x)) }];
+    });
+  }, [layout.paths]);
   const statusOrder: BotanicalPathState[] = ['live', 'last', 'ended', 'gap'];
 
   const play = () => {
@@ -85,22 +139,23 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
   };
 
   return (
-    <div className={`botanical ${narrow ? 'narrow' : ''}`}>
+    <div className={`botanical bt-relief has-selection ${narrow ? 'narrow' : ''}`}>
       <header className="bt-head">
         <div className="bt-kicker">ATLAS LINEAGE · ROOT MAP · 2026</div>
         <h1>{ko ? '열여덟 갈래의 현재.' : 'Where eighteen paths stand today.'}</h1>
-        <p>{ko ? '여덟 줄기는 지금도 이어집니다. 기록이 끊긴 곳에는 연결선을 만들지 않았습니다.' : 'Eight paths are still here. Where the archive stops, we draw no lineage.'}</p>
+        <p>{ko ? `${model.counts.live}개 줄기는 지금도 이어집니다. 기록이 끊긴 곳에는 연결선을 만들지 않았습니다.` : `${model.counts.live} paths are still here. Where the archive stops, we draw no lineage.`}</p>
       </header>
 
-      <section className="bt-selected" aria-live="polite">
-        <b>{ko ? '선택 경로' : 'Selected path'} · {stateLabel(selected.state)}</b>
-        <strong>{selected.from}{selected.to ? ` → ${selected.to}` : ''}</strong>
-        <span>{selected.eventIds.length} {ko ? '사건' : 'events'} · {selected.sourceIds.length} {ko ? '인용 근거' : 'citations'} · {selected.asOf ?? selected.recordThrough}</span>
-        <div className="bt-source-ids">{selected.sourceIds.join(' · ') || (ko ? '후계 근거 없음' : 'No successor source')}</div>
-      </section>
-
-      <div className="bt-counts" aria-label={ko ? '상태별 경로 수' : 'Path counts by state'}>
-        {statusOrder.map((state) => <button key={state} className={`s-${state}`} onClick={() => setSelectedKey(model.paths.find((path) => path.state === state)!.key)}><b>{model.counts[state]}</b>{stateLabel(state)}</button>)}
+      <div className="bt-sticky">
+        <section className="bt-selected" aria-live="polite">
+          <b>{ko ? '선택 경로' : 'Selected path'} · {stateLabel(selected.state)}</b>
+          <strong>{selected.from}{selected.to ? ` → ${selected.to}` : ''}</strong>
+          <span>{selected.eventIds.length} {ko ? '사건' : 'events'} · {selected.sourceIds.length} {ko ? '인용 근거' : 'citations'} · {selected.asOf ?? selected.recordThrough}</span>
+        </section>
+        <div className="bt-sticky-year"><span>{ko ? '현재 위치' : 'Current year'}</span><b className="num">{year}</b></div>
+        <div className="bt-counts" aria-label={ko ? '상태별 경로 수' : 'Path counts by state'}>
+          {statusOrder.map((state) => <button key={state} className={`s-${state}`} onClick={() => setSelectedKey(model.paths.find((path) => path.state === state)!.key)}><b>{model.counts[state]}</b>{stateLabel(state)}</button>)}
+        </div>
       </div>
 
       <div className="bt-map-wrap">
@@ -108,10 +163,21 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
           <g aria-hidden>
             {[1998, 1999, 2000, 2005, 2010, 2015, 2020, 2023, 2026].map((tick) => {
               const y = yearToY(tick, layout.mode);
-              return <g key={tick}><line x1={narrow ? 20 : 60} y1={y} x2={layout.dimensions.width - (narrow ? 15 : 60)} y2={y} className="bt-strata" /><text x={narrow ? 8 : 65} y={y - 7} className="bt-year">{tick}</text></g>;
+              const startX = narrow ? 20 : 280;
+              const endX = layout.dimensions.width - (narrow ? 15 : 60);
+              return <g key={tick}>
+                {!narrow && <path d={`M${startX} ${y}H${endX}L${endX + 24} ${y - 12}H${startX + 24}Z`} className="bt-strata-plane" />}
+                <line x1={startX} y1={y} x2={endX} y2={y} className="bt-strata" />
+                <text x={narrow ? 8 : 284} y={y - 7} className="bt-year">{tick}</text>
+              </g>;
             })}
           </g>
 
+          {!narrow && <g className="bt-prehistory">
+            <circle cx={layout.dimensions.rootX} cy={yearToY(1967, layout.mode)} r="6" />
+            <line x1={layout.dimensions.rootX} y1={yearToY(1967, layout.mode) + 6} x2={layout.dimensions.rootX} y2={layout.dimensions.rootY - 13} />
+            <text x={layout.dimensions.rootX + 12} y={yearToY(1967, layout.mode) - 1}>DAEWOO INDUSTRIAL · 1967</text>
+          </g>}
           <g className="bt-origin">
             <circle cx={layout.dimensions.rootX} cy={layout.dimensions.rootY} r={narrow ? 12 : 13} />
             <circle cx={layout.dimensions.rootX} cy={layout.dimensions.rootY} r="2.5" className="bt-origin-core" />
@@ -129,6 +195,11 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
             return <path key={`fork-${path.key}`} d={`M${path.familyX} ${layout.dimensions.familyY} C${path.familyX} ${layout.dimensions.trackY - 14} ${path.x} ${layout.dimensions.trackY - 10} ${path.x} ${layout.dimensions.trackY}`} className={`bt-fork ${on ? 'is-selected' : ''}`} />;
           })}
 
+          {year >= 2000 && !narrow && familyGroups.map((group) => <g key={`family-label-${group.key}`} className="bt-family-group">
+            <path d={`M${group.minX} ${layout.dimensions.trackY - 7}V${layout.dimensions.trackY - 13}H${group.maxX}V${layout.dimensions.trackY - 7}`} />
+            <text x={(group.minX + group.maxX) / 2} y={layout.dimensions.trackY - 18} textAnchor="middle">{group.label} · {ko ? '분기' : 'split family'}</text>
+          </g>)}
+
           {layout.paths.map((path) => {
             const end = Math.min(path.stopY, visibleY);
             if (end <= layout.dimensions.trackY || year < 2000) return null;
@@ -141,9 +212,30 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
 
           {year >= 2000 && <path d={`M${layout.dimensions.rootX} ${layout.dimensions.trackY} V${Math.min(visibleY, yearToY(2026, layout.mode))}`} className="bt-context" aria-hidden />}
 
-          {layout.events.filter((event) => event.year <= year).map((event) => <g key={event.id} className="bt-event"><title>{event.date} · {event.type} · {event.sourceIds.join(', ')}</title>{event.points.map((point, index) => {
+          {layout.events.filter((event) => event.year <= year).map((event) => <g key={event.id} className={`bt-event ${event.companyKeys.length === 0 ? 'is-context' : ''} ${event.points.some((point) => point.companyKey === selected.key) ? 'is-selected-event' : ''}`}><title>{event.date} · {lang === 'ko' ? event.title.ko : event.title.en} · {event.sourceIds.join(', ')}</title>{event.points.map((point, index) => {
             const on = point.companyKey === selected.key;
-            return <g key={`${point.companyKey ?? 'context'}-${index}`}><circle cx={point.x} cy={point.y} r={event.key ? 3 : 2} className={`${event.key ? 'key' : ''} ${point.companyKey ? '' : 'context'} ${on ? 'is-selected' : ''}`} /><line x1={point.x} y1={point.y + 3} x2={point.x} y2={point.y + 6} className={on ? 'is-selected' : ''} /></g>;
+            const showLabel = !narrow && (on || (!point.companyKey && event.key));
+            const selectedRail = on && !narrow;
+            const labelLeft = !selectedRail && point.x > layout.dimensions.width - 310;
+            const labelX = selectedRail ? 66 : point.x + (labelLeft ? -10 : 10);
+            const labelY = on ? (selectedLabelY.get(event.id) ?? point.y - 11) : point.y - 11;
+            const anchor = selectedRail ? 'start' : (labelLeft ? 'end' : 'start');
+            const title = lang === 'ko' ? event.title.ko : event.title.en;
+            const kind = eventKind(event.type);
+            const kindLabel = EVENT_KIND_LABEL[kind][ko ? 'ko' : 'en'];
+            const source = PublicRepo.source(event.sourceIds[0] ?? '');
+            const sourceLabel = source ? `${source.publisher} · ${source.published_at}` : (event.sourceIds[0] ?? '');
+            return <g key={`${point.companyKey ?? 'context'}-${index}`} className={showLabel ? 'bt-event-labelled' : undefined} role={showLabel ? 'button' : undefined} tabIndex={showLabel ? 0 : undefined} onClick={showLabel ? () => onFilm(event.id) : undefined} onKeyDown={showLabel ? (keyEvent) => { if (keyEvent.key === 'Enter' || keyEvent.key === ' ') { keyEvent.preventDefault(); onFilm(event.id); } } : undefined}>
+              {eventMarker(event, point.x, point.y, on)}
+              <line x1={point.x} y1={point.y + 5} x2={point.x} y2={point.y + 9} className={on ? 'is-selected' : ''} />
+              {selectedRail && <rect x="54" y={labelY - 18} width="222" height="43" rx="2" className="bt-event-annotation-bg" />}
+              {showLabel && (selectedRail || Math.abs(labelY - (point.y - 11)) > 1) && <line x1={point.x + (labelLeft ? -5 : 5)} y1={point.y} x2={selectedRail ? 276 : labelX} y2={labelY + 2} className="bt-event-leader" />}
+              {showLabel && <text x={labelX} y={labelY} textAnchor={anchor} className={on ? 'is-selected' : 'context'}>
+                <tspan x={labelX} className="date">{event.date} · {kindLabel}</tspan>
+                <tspan x={labelX} dy="12" className="title">{shortEventTitle(title)}</tspan>
+                <tspan x={labelX} dy="10" className="source">{sourceLabel}</tspan>
+              </text>}
+            </g>;
           })}</g>)}
 
           {layout.paths.map((path) => {
@@ -151,7 +243,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
             if (!reached) return null;
             const on = selected.key === path.key;
             const label = narrow ? String(path.no ?? path.index + 1).padStart(2, '0') : (path.to || path.from);
-            return <g key={`end-${path.key}`} className="bt-end" data-path={path.key}>
+            return <g key={`end-${path.key}`} className={`bt-end ${on ? 'is-selected' : ''}`} data-path={path.key}>
               {marker(path, on)}
               <line x1={path.x} y1={path.stopY + 6} x2={path.x} y2={path.labelY - 11} className="bt-guide" />
               <text x={path.x} y={path.labelY} textAnchor="middle" className={`${on ? 'is-selected' : ''}`} role="button" tabIndex={0} onClick={() => setSelectedKey(path.key)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedKey(path.key); } }}>{label}</text>

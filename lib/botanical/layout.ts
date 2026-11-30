@@ -42,14 +42,14 @@ export interface BotanicalLayout {
 
 const DESKTOP: BotanicalDimensions = {
   width: 1440,
-  height: 900,
+  height: 1160,
   rootX: 720,
-  rootY: 200,
-  familyY: 270,
-  trackY: 305,
-  xMin: 80,
+  rootY: 180,
+  familyY: 260,
+  trackY: 330,
+  xMin: 300,
   xMax: 1365,
-  labelRows: [782, 812],
+  labelRows: [1095, 1125],
 };
 
 const MOBILE: BotanicalDimensions = {
@@ -65,7 +65,7 @@ const MOBILE: BotanicalDimensions = {
 };
 
 const KNOTS: Record<BotanicalLayoutMode, [number, number][]> = {
-  desktop: [[1967, 132], [1978, 155], [1983, 172], [1998, 200], [1999, 250], [2000, 305], [2005, 390], [2010, 470], [2015, 545], [2020, 625], [2023, 690], [2026.99, 745]],
+  desktop: [[1967, 90], [1978, 120], [1983, 140], [1998, 180], [1999, 250], [2000, 330], [2005, 470], [2010, 610], [2015, 750], [2020, 890], [2023, 980], [2026.99, 1060]],
   mobile: [[1998, 92], [2000, 150], [2005, 230], [2010, 310], [2015, 390], [2020, 470], [2026.99, 550]],
 };
 
