@@ -16,7 +16,7 @@ function git(args) {
   return execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
 
-const kinds = ['SRC', 'EVT', 'ENT', 'REL', 'OPN', 'CNF'].join('|');
+const kinds = ['SRC', 'EVT', 'ENT', 'REL', 'OPN', 'CNF', 'CON', 'UIC'].join('|');
 const RULES = [
   { name: 'research-id', re: new RegExp('\\bA[1-5][a-zR]*-(?:' + kinds + ')-\\d{4}\\b') },
   { name: 'private-dir', re: new RegExp(['atlas', 'lineage', 'private'].join('-'), 'i') },

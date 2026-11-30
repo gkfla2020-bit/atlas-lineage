@@ -1,0 +1,181 @@
+{
+  "status": "draft",
+  "basis": "Team review report of 2026-11-24 (문영광, checked by 우승호), slide 04 mapping draft, with the reply of 문영광 of 2026-11-25 applied (문영광 11/25 회신 반영): rename and merger are separate axes, alliance is taken out of rename, state (internal status: resignation, accounting fraud, delisting) and legal (decisions imposed from outside: Supreme Court, FTC, National Assembly) are separate axes. Each event type is kept as its subtype. On 2026-11-27 the ten types added on the teammates branch feat/1998-tui-visual-upgrade were placed in the same axes as in that branch (acquired, divested: ownership; rehabilitation: restructuring; big-deal-collapse: split; bankruptcy: liquidation; renamed: rename; merged: merger; declaration, resignation, delisted: state). alliance stays its own axis, as in the reply; that branch had put it in rename and kept an empty other axis.",
+  "openQuestions": [
+    "Final check by 우승호 is still open, so the axes stay a draft.",
+    "Screens, counts, colours and the legend do not use the axes yet. The reply of 2026-11-25 proposes that screens show the six display groups below instead of all nine axes."
+  ],
+  "groups": [
+    {
+      "id": "ownership",
+      "name": {
+        "en": "ownership",
+        "ko": "소유"
+      }
+    },
+    {
+      "id": "restructuring",
+      "name": {
+        "en": "restructuring",
+        "ko": "구조조정"
+      }
+    },
+    {
+      "id": "split",
+      "name": {
+        "en": "split",
+        "ko": "분할"
+      }
+    },
+    {
+      "id": "liquidation",
+      "name": {
+        "en": "liquidation",
+        "ko": "청산"
+      }
+    },
+    {
+      "id": "rename-merger",
+      "name": {
+        "en": "rename · merger",
+        "ko": "사명·합병"
+      }
+    },
+    {
+      "id": "state-legal",
+      "name": {
+        "en": "state · legal",
+        "ko": "상태·법적"
+      }
+    }
+  ],
+  "axes": [
+    {
+      "id": "ownership",
+      "group": "ownership",
+      "daewoo": [
+        "acquisition",
+        "acquisition-decision",
+        "sale",
+        "sale-failed",
+        "acquired",
+        "divested"
+      ],
+      "us": [
+        "asset_sale",
+        "acquisition"
+      ]
+    },
+    {
+      "id": "restructuring",
+      "group": "restructuring",
+      "daewoo": [
+        "workout",
+        "workout-exit",
+        "creditor-support",
+        "creditor-control",
+        "default",
+        "self-rescue",
+        "rehabilitation"
+      ],
+      "us": [
+        "chapter11",
+        "plan_effective",
+        "emergence"
+      ]
+    },
+    {
+      "id": "split",
+      "group": "split",
+      "daewoo": [
+        "split",
+        "separation",
+        "breakup",
+        "big-deal",
+        "big-deal-collapse"
+      ],
+      "us": [
+        "split_off"
+      ]
+    },
+    {
+      "id": "liquidation",
+      "group": "liquidation",
+      "daewoo": [
+        "liquidation",
+        "bankruptcy"
+      ],
+      "us": [
+        "liquidation"
+      ]
+    },
+    {
+      "id": "rename",
+      "group": "rename-merger",
+      "daewoo": [
+        "rename",
+        "renamed"
+      ],
+      "us": [
+        "rename"
+      ]
+    },
+    {
+      "id": "merger",
+      "group": "rename-merger",
+      "daewoo": [
+        "merger",
+        "merged"
+      ],
+      "us": [
+        "merger"
+      ]
+    },
+    {
+      "id": "alliance",
+      "group": "rename-merger",
+      "daewoo": [
+        "alliance"
+      ],
+      "us": []
+    },
+    {
+      "id": "state",
+      "group": "state-legal",
+      "daewoo": [
+        "founding",
+        "launch",
+        "milestone",
+        "status-report",
+        "return",
+        "scandal",
+        "death",
+        "declaration",
+        "resignation",
+        "delisted"
+      ],
+      "us": [
+        "baseline",
+        "current_state"
+      ]
+    },
+    {
+      "id": "legal",
+      "group": "state-legal",
+      "daewoo": [
+        "court-ruling",
+        "approval",
+        "legislation"
+      ],
+      "us": []
+    }
+  ],
+  "notInReport": [
+    {
+      "set": "us",
+      "type": "acquisition",
+      "axis": "ownership",
+      "note": "Added to us-corpus.json on 2026-11-25, after the report. Placed with the Daewoo type of the same name; a person confirms it with the axes."
+    }
+  ]
+}

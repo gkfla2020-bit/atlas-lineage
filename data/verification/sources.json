@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-30",
+  "rule": "excerpt found verbatim after NFC and whitespace collapse",
+  "records": [
+    {
+      "id": "en-2026-04-01-mirae-brands",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "b68e9371beb46fb463c26975f9bbb4e5965d854cffbbf628c045063979901dee"
+    },
+    {
+      "id": "en-2026-04-10-gm-korea",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "031eb54fa76569cc5d19459f891ad6a9e24ee32354a244b54410f74861492ef8"
+    },
+    {
+      "id": "en-2026-04-28-age-of-banks",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "3e3080487125d1447b40b362d125480cca843b6c5c3bdefcc74942d7d802d983"
+    },
+    {
+      "id": "en-2026-04-28-ftc-hanwha-dsme",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "d31ebabb81f4417f51d7794a76c37bc37b2834fcfeaf7c532138d3aa76d3e84a"
+    },
+    {
+      "id": "en-2026-08-03-kg-mobility",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "57b116749c435dd50de1e1f3f6c9ecbe653f4e74f2b49bb84617dfff163ec9d7"
+    },
+    {
+      "id": "en-2026-08-06-daewoo-enc-ceo",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "baa2378272540df08ffb827146a7ad5026d7e8c0255f4ffeba67565a70f292a7"
+    },
+    {
+      "id": "en-2026-08-07-posco-holdings",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "fe91fbbd31acc56f591f84307c94351b197bf436af95637a25872183dd629dc5"
+    },
+    {
+      "id": "en-2026-08-20-kai-ownership",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "bebde433c076a8658cdd1636abc3f321f76f27e76404eaffea56bd6a2150bed8"
+    },
+    {
+      "id": "en-2026-09-06-daewoo-forfeiture",
+      "excerptCheck": "일치",
+      "excerpts": 7,
+      "matched": 7,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "deb4613ab4d70bd9106199a36294fdcfe6f26bf44e9178492a178792ee283503"
+    },
+    {
+      "id": "en-2026-09-30-dayyani",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "95ee28826b784b2f2ade2dc63ac25efaf8a231f1465f8d8b944d87404eb733ec"
+    },
+    {
+      "id": "en-2026-10-05-kdb-stakes",
+      "excerptCheck": "일치",
+      "excerpts": 5,
+      "matched": 5,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "b4a4b88484eede19e77190d708d184cb54aceeec2ddf64ff3974aeff641bde25"
+    },
+    {
+      "id": "en-2026-11-18-hyundai-card",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "eaf7c826c5429ee3101ffc36358b83cb1ca7a02838f72bb442306a6bd3642397"
+    },
+    {
+      "id": "en-2026-11-19-posco-intl",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "62faff8ddb4ed0d88649c73815ec9c009b793e919017dabb67f5b13fd88ef420"
+    },
+    {
+      "id": "sed-10084258",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "29c2da57b1b1263bad5659fdabe3f1788c3f10fcb51cee362a1eb306ab1c86a3"
+    },
+    {
+      "id": "sed-10095095",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "c26fb2f622fa147775b5b4706420e30c42055bdca4873b938c11835b1df8b669"
+    },
+    {
+      "id": "sed-10097618",
+      "excerptCheck": "일치",
+      "excerpts": 6,
+      "matched": 6,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "189e7336d23d6507d7f66ca38079df95d9159c8963b09b4df500433d033d15c6"
+    },
+    {
+      "id": "sed-10097943",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "f5197d7d31a214baa62d3397389ca2239f3c7b89a4827ed62e2bbdf9d46b7eb2"
+    },
+    {
+      "id": "sed-10099961",
+      "excerptCheck": "일치",
+      "excerpts": 16,
+      "matched": 16,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "24c124e7fa9ccc43d45ea09d8cc4b781bbb399c8aa78f969038c9e7bb58b5738"
+    },
+    {
+      "id": "sed-10104455",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "84ffd49f5ac90d4d59658bb73cce71ad3e8016a02f21c6afddc9028d89308896"
+    },
+    {
+      "id": "sed-10139653",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "7f3f228b5243e624d268199e218d8d9088daea85aef74314c921697d94da0784"
+    },
+    {
+      "id": "sed-10144107",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "d3c6357bb5bb9fdffb833973850de2f5583bc4c06cb12a3a3072944b88a4726b"
+    },
+    {
+      "id": "sed-10148886",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "a8ae0d529315af4144d2fc3c6ad02a9290134eb57d3d62bc9c0d6f44265a7bd1"
+    },
+    {
+      "id": "sed-10154148",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "85957a69401d6b947c6a5f49427246029385a159f0e741950756fefd8bb4fc85"
+    },
+    {
+      "id": "sed-10157013",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "af32708bb7ed73ce40d26aa6ea8615470540dbc7be16122adba2fdef394444cd"
+    },
+    {
+      "id": "sed-10157061",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "42613f4e949b976d8b8ad40fcd979f1abf00124dc24660c0c2c2625b677a70d3"
+    },
+    {
+      "id": "sed-10191284",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "afd9cc8b1e95f76b09c1ca98bba8d774a4ee732cc60a30818e45e25e859ac10d"
+    },
+    {
+      "id": "sed-10251557",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "c9505b64131b17cd1bbe67465b976ac0b18b022059fabd8fffe9667c56aa271e"
+    },
+    {
+      "id": "sed-10256784",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "1b379daaeaf15f6719a569d571907d0f667bae0171d81ac12f4a743d63f8e373"
+    },
+    {
+      "id": "sed-10435004",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "6f9e2fcb066e911e8f7d4344e01ad456a3fa3d1e93ecdfa4d4933d03717c35d8"
+    },
+    {
+      "id": "sed-10445219",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "788ae83d0b0847133ad3fb96e11aecf3f539588462a59e218d2c36240769afff"
+    },
+    {
+      "id": "sed-10467620",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "6d8d39f9fb4fe03953dcb9497ecca9fdb79e9f8efa4a00c62f9d1515ca3f61b9"
+    },
+    {
+      "id": "sed-10561334",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "db8e6298f6e0fec7fccbe4b8670f7b23223d4828c83cbc380b26115688d75fd6"
+    },
+    {
+      "id": "sed-10565880",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "2b2789018c25bb8ab1dc0a4f72aa1decb6e53c034351c2d11d32fdf1e1f22190"
+    },
+    {
+      "id": "sed-10715695",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "e951036c3437658a3fe021efcc5cebd979ea2e47e1ce00d0c25e7ddb940c4fe9"
+    },
+    {
+      "id": "sed-10806440",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "41abafc02b54fc9ffac77e479dcb7f096c9ae67f6b4b91dd2d15d600da145e90"
+    },
+    {
+      "id": "sed-10811876",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "942b0349161c54a609ed562aeb4e359ba050ae6ad3a7a306cea4e5c3fed7c37c"
+    },
+    {
+      "id": "sed-10812450",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "a4d3e8389a1a6286ddda000ea5996727bbadd38f526d161ccb3b4c1e5c0c9177"
+    },
+    {
+      "id": "sed-10827577",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "d2a714cdfead2dad9fcf37345c776af497d9fb40d0b6a0a8fb920e652370faab"
+    },
+    {
+      "id": "sed-10843236",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "e4b2d86e49425197d6bd8396436588bd8a190cbaf2f615edb038ea35c654877e"
+    },
+    {
+      "id": "sed-10854376",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "1fe7adb301c2c82ad2f2c652ff11b175e445aebcb8b62d91c525e44362eecd3a"
+    },
+    {
+      "id": "sed-10956212",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "be952ee21c8a02065cd53c2b3b37284738d43e757ac036f3456cf35e8b842d13"
+    },
+    {
+      "id": "sed-10996549",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "1851b4754c691c9d967d98c036663ade50783d7b519cb4da2276ede61656ba64"
+    },
+    {
+      "id": "sed-11265481",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "0ebae81dbdef233a95ecfb9fafdccca00ca1329353bae7514211de2522b073c4"
+    },
+    {
+      "id": "sed-11358939",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "d6f7686f97702132560791aacfc9ce8b53329d4b50c6e80d5ac5011567bdbdeb"
+    },
+    {
+      "id": "sed-11366224",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "9ca849f65322b661979dfa797177aa4dc1fe8689f6b9facf774c916c6cba489d"
+    },
+    {
+      "id": "sed-11403528",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "d12129ca89e40f60214c5c587542fd3abc6e7ac9a362693c5563e99613bfa5aa"
+    },
+    {
+      "id": "sed-11499665",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "6750157ac847eea0cb10d67547c17811691a7b4fda7fa35761592f517d8b1ce2"
+    },
+    {
+      "id": "sed-11621837",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "8f50c61d1e5aa8ce4c8e55aa991688d91bf828deb5031c0738e8ba52f5517c64"
+    },
+    {
+      "id": "sed-11808852",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "79dd9909f5ea8e15037bd703818b1b21ec8b5f43266083dcedf48042372e573a"
+    },
+    {
+      "id": "sed-12499840",
+      "excerptCheck": "일치",
+      "excerpts": 8,
+      "matched": 8,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "38312ed499d3ecaf065deb63bb8fe96cac96f81bf6e22858d5a3978e8dabfa5d"
+    },
+    {
+      "id": "sed-12500036",
+      "excerptCheck": "일치",
+      "excerpts": 5,
+      "matched": 5,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "8698cec5f78419a725566dd95dddd19811fe6c6a4d4b1ac75b8d54201136c56c"
+    },
+    {
+      "id": "sed-12500623",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "6206e6e81727c214331a49825a4d27ad92a3ad12068c93977bea466abb9a65ba"
+    },
+    {
+      "id": "sed-12500837",
+      "excerptCheck": "일치",
+      "excerpts": 4,
+      "matched": 4,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "8cb4fffb4c797f60e84baa42832489e4f976ae0cc89845d85c9a163de53c3a72"
+    },
+    {
+      "id": "sed-12866314",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "ab1a8f494f877a004202f74347b12a5f2354d6d9df56d69fd0c828e9f777ee7f"
+    },
+    {
+      "id": "sed-12883104",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "e5792097148469263353dbc05b872a3c4158d18c248a9e7a3f8faa4b5195ad3c"
+    },
+    {
+      "id": "sed-12976991",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "ddfc0d631a35d7b3e1472e803aeda16b1a7136e9bdc411422022b3af18d6c9d9"
+    },
+    {
+      "id": "sed-13005053",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "67c3a93864f712f6241cf39b3ff6baa5b3746a5e45972f1a36e6d0be0072882e"
+    },
+    {
+      "id": "sed-13139989",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "5fb7f5b83d057b8f9bb920e1c6176b90f683deeaa0e766f2d12f607dca20b2aa"
+    },
+    {
+      "id": "sed-13182381",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "9baf2ba1a83a6ea6243fef599c6e72281d940052e9ca1068834e21c878129cc1"
+    },
+    {
+      "id": "sed-13224617",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "f4689e426af1594f1f883c2c6174b554e2250c98b248c65dd9226ed9339ea830"
+    },
+    {
+      "id": "sed-13425247",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "4fd301341a4985ae599ed4e4d99ca1e0eaf09cad5bd12b6c9dbfa39ebca5e5c1"
+    },
+    {
+      "id": "sed-13427847",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "6f42575a937b2030666c213ee28f79c6c0decfee058369661264324ec5ba8a86"
+    },
+    {
+      "id": "sed-13469849",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "75aa6959bbe6bf771762755282b45fe58be76f306b9f9daeb27b9f83934b37ff"
+    },
+    {
+      "id": "sed-13491045",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "1c6d5635f8afbce65fa29ef35290351fe2e72c2a5c66d588c71b39d190023e86"
+    },
+    {
+      "id": "sed-13519714",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "95c5563227dd930cd4bf22599a9c488332cd3f0e2d8eb216fed1b55c7a4a0f91"
+    },
+    {
+      "id": "sed-13624008",
+      "excerptCheck": "일치",
+      "excerpts": 3,
+      "matched": 3,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "a56d2f0f548eb1a4feea7d0a2f26828ca91cfa6486db64971d6d8cd54523bd7e"
+    },
+    {
+      "id": "sed-13626911",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "f1e6a93ff0e19f89fa421b67545e02acdf9bd1fcdc1809207197a10bc03c2a2a"
+    },
+    {
+      "id": "sed-13657978",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "aea7f414cb5276a080fdfb744dd29c539ec7bc946e0749fedd83c800233488eb"
+    },
+    {
+      "id": "sed-13670716",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "40bf68a94d79872809840bb2f711476320352285b925f786ced9846dd668c1cf"
+    },
+    {
+      "id": "sed-13680252",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "d81fda60749a1ba72c15fcd537c5541162d6040fd8b8d69135a9a869985d277f"
+    },
+    {
+      "id": "sed-13769465",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "36adb4a357efe9543d59915b3fc7d55016ca58dd983addbf733fe04995a8c369"
+    },
+    {
+      "id": "sed-13781837",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "572dce19fe302ab5f7f6bb899ace53ce2d9e6ad7282d767ce0ead26d4a7f290b"
+    },
+    {
+      "id": "sed-14082627",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "9bd02e4cd10b8d79aa75b2ab50a5c36bd097672f81186def729b659f8f98faa5"
+    },
+    {
+      "id": "sed-14118369",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "078b28c90f07013cba9fa49d32035eb919524b488ab8b5bfc7b6657ed6a01d51"
+    },
+    {
+      "id": "sed-20003383",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "3c861fe44cb97fad7ff73c8b6acdc5a3db66ab6f13fbce877b5e36ffe6ebcc38"
+    },
+    {
+      "id": "sed-20073648",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "f1ba01024fd903ef783e8f60fa3f1bbde3c54f68e471e136bb38a59955c7c0ad"
+    },
+    {
+      "id": "sed-20085591",
+      "excerptCheck": "일치",
+      "excerpts": 1,
+      "matched": 1,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "0b1f8308ebb009b99026a84a6ec34416d78bd82483364ed241facb3bfa6cd1fc"
+    },
+    {
+      "id": "sed-20110409",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "일치",
+      "dateCheck": "일치",
+      "bodyHash": "4df62d6e2a5b1501d892495a5075c0652b2228ade187a6a5aed6bb07f794b7e0"
+    },
+    {
+      "id": "sed-notice-831710",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "불일치",
+      "dateCheck": "일치",
+      "bodyHash": "9864e626f4965df9da8af827995613cad725f1a579714913164d390e723c6fb6"
+    },
+    {
+      "id": "sed-notice-863816",
+      "excerptCheck": "일치",
+      "excerpts": 2,
+      "matched": 2,
+      "titleCheck": "불일치",
+      "dateCheck": "일치",
+      "bodyHash": "d1e77745f22dac179d6fb12597c0a066ced68305a1c04a3c456ca90515d1e629"
+    }
+  ]
+}

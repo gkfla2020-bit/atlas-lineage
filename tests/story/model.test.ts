@@ -9,8 +9,9 @@ describe('story model (signal map)', () => {
     expect(branches).toHaveLength(18);
   });
 
-  it('classifies branches as recorded: 8 live, 3 last verified, 2 ended, 5 gap', () => {
-    expect(countStates(branches)).toEqual({ live: 8, last: 3, ended: 2, gap: 5 });
+  // 2026-11-29: 팀 검수 데이터(11/24, 2026년 귀착 8곳)를 합친 뒤의 수
+  it('classifies branches as recorded: 12 live, 2 last verified, 2 ended, 2 gap', () => {
+    expect(countStates(branches)).toEqual({ live: 12, last: 2, ended: 2, gap: 2 });
   });
 
   it('never draws a successor for a gap or an ended branch', () => {

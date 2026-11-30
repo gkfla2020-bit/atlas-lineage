@@ -3,6 +3,11 @@ import { createRepo, PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { daewoo } from '@/lib/archive/load';
 import { TerminalSession } from '@/lib/terminal/session';
 import { FIXTURE } from '../fixtures/private-archive.fixture';
+import { todayKst } from '@/lib/lineage/dates';
+
+/** 시험용 고정 시각. 접속 화면의 날짜는 이 시각에서 계산한다(날짜를 글자로 박아 두지 않는다). */
+export const FIXED_NOW = Date.parse('2026-11-23T03:00:00Z');
+export const FIXED_TODAY = todayKst(new Date(FIXED_NOW));
 
 export const fixtureRepo: ArchiveRepo = createRepo(daewoo, FIXTURE);
 export const publicRepo: ArchiveRepo = PublicRepo;

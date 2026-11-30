@@ -15,10 +15,11 @@ const ANSWER: { q: string; mustInclude: RegExp }[] = [
   { q: 'What happened to Daewoo Corporation?', mustInclude: /liquidat/i },
   { q: 'What penalty did the Supreme Court order in 2005?', mustInclude: /trillion|won|penalt/i },
   { q: 'Who set up the company the group started from?', mustInclude: /1967|Kim/i },
+  // 2026-11-30: the team review data (merged 2026-11-27) records Daewoo Capital's path (Aju Capital, Woori), so this is no longer a refuse case.
+  { q: 'Where is Daewoo Capital now?', mustInclude: /Aju|Woori/i },
 ];
 const REFUSE = [
   'Where is Daewoo Telecom now?',
-  'Where is Daewoo Capital now?',
   "What is Hanwha Ocean's market value?",
   'Will the penalties ever be collected?',
   'Which company bought Daewoo Motor Sales?',

@@ -28,6 +28,30 @@ export interface Metrics {
   baseline: number;
 }
 
+/**
+ * 괘선 글자(KS X 1001 선그리기). 글꼴의 `─`는 글자 폭보다 짧게 그려져 칸 사이가 끊긴다.
+ * 1998 화면처럼 선이 이어지도록 글자 대신 칸 안에 얇은 사각형으로 긋는다.
+ */
+interface BoxArms {
+  up?: boolean;
+  down?: boolean;
+  left?: boolean;
+  right?: boolean;
+}
+export const BOX_ARMS: Readonly<Record<string, BoxArms>> = {
+  '─': { left: true, right: true },
+  '│': { up: true, down: true },
+  '┌': { right: true, down: true },
+  '┐': { left: true, down: true },
+  '└': { right: true, up: true },
+  '┘': { left: true, up: true },
+  '├': { up: true, down: true, right: true },
+  '┤': { up: true, down: true, left: true },
+  '┬': { left: true, right: true, down: true },
+  '┴': { left: true, right: true, up: true },
+  '┼': { up: true, down: true, left: true, right: true },
+};
+
 export function cellsToDrawOps(rows: Cell[][], theme: Theme, m: Metrics, cursor: { row: number; col: number } | null): DrawOp[] {
   const pal = PALETTES[theme];
   const ops: DrawOp[] = [{ op: 'rect', x: 0, y: 0, w: COLS * m.cellW, h: ROWS * m.cellH, color: pal[0]! }];
@@ -59,7 +83,18 @@ export function cellsToDrawOps(rows: Cell[][], theme: Theme, m: Metrics, cursor:
           run = { x, w, color };
         }
       } else flush();
-      if (cell.ch !== ' ' && cell.ch !== '') fgOps.push({ op: 'text', x, y: y + m.baseline, ch: cell.ch, maxWidth: w, wide, color: pal[fg]! });
+      const arms = BOX_ARMS[cell.ch];
+      if (arms) {
+        // 괘선: 칸 경계까지 닿는 얇은 사각형. 이웃 칸의 선과 정확히 만난다.
+        const t = Math.max(1, Math.round(m.cellH * 0.09));
+        const midY = y + Math.round((m.cellH - t) / 2);
+        const midX = x + Math.round((w - t) / 2);
+        if (arms.left) fgOps.push({ op: 'rect', x, y: midY, w: w / 2 + t / 2, h: t, color: pal[fg]! });
+        if (arms.right) fgOps.push({ op: 'rect', x: x + w / 2 - t / 2, y: midY, w: w / 2 + t / 2, h: t, color: pal[fg]! });
+        if (arms.up) fgOps.push({ op: 'rect', x: midX, y, w: t, h: m.cellH / 2 + t / 2, color: pal[fg]! });
+        if (arms.down) fgOps.push({ op: 'rect', x: midX, y: y + m.cellH / 2 - t / 2, w: t, h: m.cellH / 2 + t / 2, color: pal[fg]! });
+      } else if (cell.ch !== ' ' && cell.ch !== '')
+        fgOps.push({ op: 'text', x, y: y + m.baseline, ch: cell.ch, maxWidth: w, wide, color: pal[fg]! });
       if (cell.underline) fgOps.push({ op: 'line', x, y: y + m.cellH - 2, w, color: pal[fg]! });
     }
     flush();
@@ -77,7 +112,9 @@ export function cellsToDrawOps(rows: Cell[][], theme: Theme, m: Metrics, cursor:
  */
 export function fitWide(glyphW: number, boxW: number, cellW: number): { dx: number; scaleX: number } {
   if (!(glyphW > 0)) return { dx: 0, scaleX: 1 };
-  if (glyphW >= cellW * 1.2) {
+  // 한글·한자 글리프는 글꼴에 따라 한 칸 폭의 0.9~1.2배다. 0.9배부터 늘려 두 칸을 채운다.
+  // 그보다 좁은 기호(·, ㈜ 일부 글꼴)는 늘리지 않고 가운데에 둔다.
+  if (glyphW >= cellW * 0.9) {
     const scaleX = Math.min(1.8, (boxW * 0.94) / glyphW);
     return { dx: (boxW - glyphW * scaleX) / 2, scaleX };
   }

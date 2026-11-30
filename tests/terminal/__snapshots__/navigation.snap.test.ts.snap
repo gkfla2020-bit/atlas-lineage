@@ -44,7 +44,7 @@ exports[`GO and the main menu > boot shows banner + main menu on one 25-line scr
    2. 지금 어디에? (회사 고르기)                    GO WHOIS
    3. 계보 나무 1998 -> 2026                        GO LINEAGE
    4. 근거 사료                                     GO SOURCE
-   5. 한국-미국 구조조정·생존 비교                 GO US
+   5. 한국 vs 미국 사례 10곳                        GO US
    6. 2026 지식 그래프 열기                         GO 2026
    7. 명령어 전체                                   GO HELP
   1번부터 시작하세요. 번호를 누르거나 GO <코드>. GO MAIN = 이 메뉴

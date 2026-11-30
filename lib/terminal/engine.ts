@@ -3,32 +3,29 @@
  * a numbered menu (number -> command). Isomorphic (no DOM), so web, tests and the later
  * SSH/telnet adapters share it (spec 01, D1).
  */
+import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor, inSitemapIndex } from '@/lib/archive/en-articles';
+import { TRACE_AFFILIATE, tracePath } from '@/lib/archive/trace-path';
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
-import { padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
+import { displayWidth, padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
 import { children, stateAt, TRANSITION_LABEL, YEAR_MAX } from '@/lib/mock/lineage-state';
 import { ask, PREPARED } from '@/lib/archivist/compose';
 import { yearOf } from '@/lib/lineage/dates';
+import { todayKst } from '@/lib/lineage/dates';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { A, header, para, rule, t } from './format';
 import { parse } from './parser';
 import { companySummary, help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
 import { companyRef, goTarget, mainMenu } from './navigation';
+import type { Effect } from './effects';
+import type { Hotspot, TmState } from '@/lib/timemachine/screen';
+import { tmApply, tmEnter, type TmRunCtx } from '@/lib/timemachine/tui';
+import type { TmYear } from '@/lib/timemachine/model';
 import { storyPage } from './story';
 
 export { A };
 
-export type Effect =
-  | { type: 'clear' }
-  | { type: 'company-context'; companyKey: string }
-  | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
-  | { type: 'lang'; lang: Lang }
-  | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
-  | { type: 'signal' }
-  | { type: 'crt'; on: boolean }
-  | { type: 'microfilm'; eventId: string }
-  | { type: 'bye' }
-  | { type: 'speed'; fast: boolean | null };
+export type { Effect };
 
 export interface EngineContext {
   lang: Lang;
@@ -37,6 +34,12 @@ export interface EngineContext {
   repo?: ArchiveRepo;
   /** 시각 함수(테스트에서 고정). */
   now?: () => number;
+  /** 접속 로그에 남는 시스템 날짜(YYYY-MM-DD). */
+  today?: string;
+  /** 열려 있는 1998 타임머신 TUI 상태(없으면 꺼짐). */
+  tm?: TmState | null;
+  /** 타임머신 사운드 설정(화면을 오갔다 돌아와도 유지). */
+  tmSound?: boolean;
 }
 
 export interface EngineOutput {
@@ -44,6 +47,10 @@ export interface EngineOutput {
   effects: Effect[];
   /** 번호 선택: menu[i]는 번호 i+1을 눌렀을 때 실행할 명령 */
   menu?: string[];
+  /** 타임머신 화면의 클릭 영역(화면 기준 행·열). */
+  hotspots?: Hotspot[];
+  /** 타임머신 상태. `null`이면 타임머신을 나간다(없으면 그대로). */
+  tm?: TmState | null;
 }
 
 const T = {
@@ -115,16 +122,22 @@ function traceGroup(lang: Lang, cols: number): string[] {
   out.push('');
   out.push(`  ${A.hi(A.b(L(daewoo.name, lang).toUpperCase()))}`);
   const roots = affiliates.filter((a) => !a.parentId);
+  // 회사 이름과 지금 상태가 한 줄(80칸)에 안 들어가면 상태를 다음 줄로 넘기고 나무 선은 이어 그린다.
+  const treeLine = (head: string, cont: string, name: string, now: string, style: (s: string) => string) => {
+    if (displayWidth(head) + displayWidth(`${name}  ${now}`) <= cols - 1) return void out.push(`${head}${name}  ${style(now)}`);
+    out.push(head + name);
+    for (const l of wrapToWidth(now, Math.max(12, cols - 1 - displayWidth(cont)))) out.push(cont + style(l));
+  };
   roots.forEach((r, i) => {
     const lastRoot = i === roots.length - 1;
     const kids = children(r.id);
-    const head = `  ${lastRoot ? '`--' : '+--'} `;
-    const lineText = kids.length ? `${L(r.name, lang)}  ${A.d(nowLine(r, lang))}` : `${L(r.name, lang)}  ${r.successor ? A.b(nowLine(r, lang)) : A.d(nowLine(r, lang))}`;
-    out.push(head + lineText);
+    const bar = lastRoot ? ' ' : '|';
+    const style = kids.length || !r.successor ? A.d : A.b;
+    treeLine(`  ${lastRoot ? '`--' : '+--'} `, `  ${bar}   `, L(r.name, lang), nowLine(r, lang), style);
     kids.forEach((k, j) => {
       const lastKid = j === kids.length - 1;
       const pre = `  ${lastRoot ? '    ' : '|   '} ${lastKid ? '`--' : '+--'} `;
-      out.push(pre + `${L(k.name, lang)}  ${k.successor ? A.b(nowLine(k, lang)) : A.d(nowLine(k, lang))}`);
+      treeLine(pre, `  ${bar}    ${lastKid ? ' ' : '|'}   `, L(k.name, lang), nowLine(k, lang), k.successor ? A.b : A.d);
     });
   });
   out.push('');
@@ -142,29 +155,39 @@ function eventLines(year: number, lang: Lang, cols: number): string[] {
   }
   for (const e of list) {
     const no = eventNo.get(e.id)!;
-    out.push(`  ${A.b(`[#${String(no).padStart(2, '0')}]`)} ${A.b(padEndToWidth(e.date, 10))} ${e.key ? A.hi('*') : ' '} ${L(e.title, lang)}`);
+    const tag = `[#${String(no).padStart(2, '0')}]`;
+    const head = `  ${A.b(tag)} ${A.b(padEndToWidth(e.date, 10))} ${e.key ? A.hi('*') : ' '} `;
+    // 제목이 80칸을 넘으면 제목 첫 글자 칸에 맞춰 다음 줄로 넘긴다.
+    const cont = ' '.repeat(displayWidth(`  ${tag} ${padEndToWidth(e.date, 10)} * `));
+    wrapToWidth(L(e.title, lang), Math.max(12, cols - 1 - cont.length)).forEach((l, i) => out.push((i === 0 ? head : cont) + l));
     out.push(...para(L(e.summary, lang), cols, '                  '));
     out.push(...para(`${shortSource(e.sourceArticle, lang)}   READ ${no}`, cols, '                  ', A.d));
   }
   return out;
 }
 
-function read(arg: string, lang: Lang, cols: number, effects: Effect[]): string[] {
+function read(argIn: string, lang: Lang, cols: number, effects: Effect[]): string[] {
+  // 'READ <no> TEXT': 출처 글을 터미널에만 보여 준다(마이크로필름 창을 열지 않는다, PATH의 번호가 쓴다).
+  const textOnly = /\s+TEXT$/i.test(argIn);
+  const arg = argIn.replace(/\s+TEXT$/i, '');
   const n = Number(arg.replace('#', ''));
   const e = Number.isInteger(n) ? events[n - 1] : events.find((x) => x.id === arg);
   if (!e) return para(t(lang, `No event #${arg}. Event numbers run 1-${events.length}.`, `#${arg} 사건이 없습니다. 번호는 1-${events.length}.`), cols, ' ');
-  effects.push({ type: 'microfilm', eventId: e.id });
+  if (!textOnly) effects.push({ type: 'microfilm', eventId: e.id });
+  // PATH 단계 번호: 서울경제 기사면 전문을 터미널에 이어서(웹 화면, 결재 2026-11-30). 통신사 전재는 우리 문장만.
+  else if (!e.sourceArticle.wire && /^https:\/\/(www|en)\.sedaily\.com\//.test(e.sourceArticle.url)) effects.push({ type: 'fulltext', sourceId: e.sourceArticle.id });
   const s = e.sourceArticle;
   const out = [...header(t(lang, `MICROFILM READER :: REEL ${e.date.slice(0, 7)}  FRAME #${eventNo.get(e.id)}`, `마이크로필름 판독기 :: ${e.date.slice(0, 7)} 릴  #${eventNo.get(e.id)}`), cols)];
   out.push(...para(s.title, cols, '  ', A.b));
   out.push(...para(`${publisherLabel(s, lang)} · ${bylineLabel(s, lang)} · ${t(lang, 'input', '입력')} ${s.publishedAt}`, cols, '  ', A.d));
   out.push('');
   if (s.excerpt) out.push(...para(`"${s.excerpt}"`, cols, '    '));
-  else if (s.wireSummary) out.push(...para(t(lang, 'Excerpt being verified. Archive summary: ', '발췌 확인 중. 아카이브 요약: ') + L(s.wireSummary, lang), cols, '    ', A.d));
+  else if (s.wireSummary) out.push(...para(t(lang, 'Archive summary (our sentence, not article text): ', '아카이브 요약(우리가 쓴 문장, 기사 원문 아님): ') + L(s.wireSummary, lang), cols, '    ', A.d));
   if (s.editorNote) out.push(...para(L(s.editorNote, lang), cols, '    ', A.hi));
   out.push('');
   out.push(`  ${A.link(s.url)}`);
-  out.push(...para(t(lang, '(Microfilm viewer opened. Esc closes it.)', '(마이크로필름 뷰어가 열렸습니다. Esc로 닫기)'), cols, '  ', A.d));
+  if (textOnly) out.push(...para(t(lang, `${s.wire ? '' : `FULL ${s.id} = full text here. `}OPEN ${s.id} = original page. READ ${eventNo.get(e.id)} = microfilm reader.`, `${s.wire ? '' : `FULL ${s.id} = 전문을 여기에. `}OPEN ${s.id} = 원문 페이지. READ ${eventNo.get(e.id)} = 마이크로필름.`), cols, '  ', A.hi));
+  else out.push(...para(t(lang, '(Microfilm viewer opened. Esc closes it.)', '(마이크로필름 뷰어가 열렸습니다. Esc로 닫기)'), cols, '  ', A.d));
   return out;
 }
 
@@ -289,6 +312,33 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         return out(para(t(lang, `${c.n}: no numbered list on screen. GO MAIN opens the menu.`, `${c.n}: 고를 목록이 없습니다. GO MAIN으로 주메뉴를 여세요.`), cols, ' '));
       case 'PAGE':
         return out(para(t(lang, 'No more pages.', '넘길 쪽이 없습니다.'), cols, ' '));
+      case 'TUI': {
+        // 1998 타임머신 TUI. 상태는 세션이 들고 다니고(ctx.tm), 엔진은 한 줄을 처리해 돌려준다.
+        const today = ctx.today ?? todayKst();
+        const tctx: TmRunCtx = {
+          lang,
+          repo,
+          today,
+          now: () => new Date((ctx.now ?? Date.now)()),
+          run: (line2) => runCommand(line2, { ...ctx, tm: null }, depth + 1).lines,
+        };
+        const state = ctx.tm ?? null;
+        let res;
+        if (state) {
+          res = tmApply(state, c.arg, tctx);
+        } else {
+          const y = Number(c.arg.trim());
+          const year = ([1998, 1999, 2000, 2005, 2023, 2026] as readonly number[]).includes(y) ? (y as TmYear) : 1998;
+          res = tmEnter(year, ctx.tmSound ?? false, tctx);
+        }
+        if (!res.state) {
+          // 타임머신에서 나간다: 주메뉴로 돌아간다.
+          const m = mainMenu(lang, cols);
+          return { lines: m.lines, effects: [...effects, ...res.effects], menu: m.menu, hotspots: [], tm: null };
+        }
+        effects.push(...res.effects);
+        return { lines: res.lines, effects, hotspots: res.hotspots, tm: res.state };
+      }
       case 'SPEED':
         effects.push({ type: 'speed', fast: c.fast });
         return out([c.fast === null ? t(lang, ' SPEED: toggled', ' 속도: 전환') : c.fast ? t(lang, ' SPEED: FAST', ' 속도: 빠르게(FAST)') : ' SPEED: 2400 BPS']);
@@ -303,6 +353,69 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         return out(askLines(c.q, lang, cols));
       case 'GAPS':
         return out(gaps(lang, cols));
+      case 'NEWS': {
+        // 서울경제 영문판 공개 사이트맵에서 그 회사 이름이 나온 기사(제목은 사이트맵에 있을 때만).
+        const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
+        if (!f.match) return out(para(t(lang, 'Usage: NEWS <company>  e.g. NEWS POSCO International · NEWS Hanwha Ocean', '사용법: NEWS <회사>  예) NEWS 포스코인터내셔널 · NEWS 한화오션'), cols, ' '));
+        effects.push({ type: 'company-context', companyKey: f.match.key });
+        const list = articlesFor(f.match.key, 8);
+        const lines = [...header(t(lang, `NEWS :: ${f.match.name_en ?? f.match.name_ko} :: en.sedaily.com sitemap`, `기사 :: ${f.match.name_ko} :: 서울경제 영문판 사이트맵`), cols)];
+        if (!list.length) lines.push(...para(t(lang, 'No headline or address in the sitemap names this company.', '사이트맵 제목·주소에 이 회사 이름이 없습니다.'), cols, '  '));
+        const menu: string[] = [];
+        for (const a of list) {
+          menu.push(`OPEN ${a.url}`);
+          const no = A.b(`${String(menu.length).padStart(2, ' ')}.`);
+          const path = a.url.replace(/^https:\/\/en\.sedaily\.com/, '');
+          const short = path.length > cols - 20 ? path.slice(0, cols - 21) + '…' : path;
+          if (a.title) {
+            lines.push(...para(`${no} ${a.publishedAt ?? ''}  ${a.title}`, cols, '  '));
+            lines.push(`        ${A.link(a.url, A.d(short))}`);
+          } else lines.push(`  ${no} ${a.publishedAt ?? '----------'}  ${A.link(a.url, short)}`);
+        }
+        if (menu.length) lines.push(...para(t(lang, 'Type a number to open the article on en.sedaily.com (new tab).', '번호를 누르면 en.sedaily.com 기사가 새 탭으로 열립니다.'), cols, '  ', A.hi));
+        lines.push(...para(t(lang, `${countFor(f.match.key)} entries · sitemap checked ${EN_INDEX.checkedAt} · headline only when the sitemap has it · ${EN_PLANNED.en}`, `${countFor(f.match.key)}건 · 사이트맵 확인 ${EN_INDEX.checkedAt} · 제목은 사이트맵에 있을 때만 · ${EN_PLANNED.ko}`), cols, '  ', A.d));
+        return out(lines, menu.length ? menu : undefined);
+      }
+      case 'PATH': {
+        // 한 회사가 1998년 뒤 어디로 갔는지, 단계마다 번호. 번호 = 그 단계의 원문 발췌를 터미널에 글자로(READ).
+        const f = c.q.trim() ? repo.findCompany(c.q) : { match: repo.findCompany(TRACE_AFFILIATE).match, candidates: [] };
+        const p = f.match?.affiliate ? tracePath(lang, f.match.affiliate.id) : null;
+        if (!f.match || !p) return out(para(t(lang, 'Usage: PATH <Daewoo company>  e.g. PATH Daewoo International', '사용법: PATH <대우 계열사>  예) PATH 대우인터내셔널'), cols, ' '));
+        effects.push({ type: 'company-context', companyKey: f.match.key });
+        const lines = [...header(t(lang, `PATH :: ${L(p.headline, lang)}`, `경로 :: ${L(p.headline, lang)}`), cols)];
+        const menu: string[] = [];
+        for (const st of p.steps) {
+          menu.push(`READ ${st.eventId} TEXT`);
+          lines.push(...para(`${A.b(`${menu.length}.`)} ${st.date}  ${L(st.title, lang)}`, cols, '  '));
+          lines.push(...para(st.sources.map((x) => `${x.id} · ${x.publisher} ${x.publishedAt}`).join('  |  '), cols, '      ', A.d));
+        }
+        const news = articlesFor(f.match.key, 3);
+        if (news.length) lines.push(...para(t(lang, 'Later, Seoul Economic Daily English (sitemap):', '이후 서울경제 영문판(사이트맵):'), cols, '  '));
+        for (const a of news) {
+          menu.push(`OPEN ${a.url}`);
+          lines.push(...para(`${A.b(`${menu.length}.`)} ${a.publishedAt ?? ''}  ${articleLabel(a)}`, cols, '  '));
+        }
+        lines.push(...para(t(lang, 'Type a number: steps show the source text here; articles open on the site.', '번호: 단계는 출처 글을 여기 글자로, 기사는 사이트로 엽니다.'), cols, '  ', A.hi));
+        return out(lines, menu);
+      }
+      case 'FULL': {
+        // 기사 전문(결재: 앱에서만). 서울경제가 쓴 출처만, 통신사 전재는 빼고. 글자는 웹 터미널이 파일에서 읽어 찍는다.
+        const doc = repo.allSources().find((s) => s.doc_id.toLowerCase() === c.target.toLowerCase());
+        const raw = doc ? daewoo.sources.find((x) => x.id === doc.doc_id) : undefined;
+        if (!doc || !raw || raw.wire || !/^https:\/\/(www|en)\.sedaily\.com\//.test(raw.url)) {
+          return out(para(t(lang, 'FULL <source id>: Seoul Economic Daily articles only (not wire stories). e.g. FULL sed-10827577', 'FULL <출처 번호>: 서울경제 기사만(통신사 전재 제외). 예) FULL sed-10827577'), cols, ' '));
+        }
+        effects.push({ type: 'fulltext', sourceId: doc.doc_id });
+        return out([...header(t(lang, `FULL TEXT :: ${doc.doc_id}`, `기사 전문 :: ${doc.doc_id}`), cols), ...para(raw.title, cols, '  ', A.b), ...para(`${publisherLabel(raw, lang)} · ${bylineLabel(raw, lang)} · ${raw.publishedAt}`, cols, '  ', A.d)]);
+      }
+      case 'OPEN': {
+        // 확인된 주소만 연다: 아카이브 출처의 주소, 또는 사이트맵 색인의 기사 주소. 출처 번호(doc id)도 받는다.
+        const doc = repo.allSources().find((s) => s.doc_id === c.target || s.doc_id.toLowerCase() === c.target.toLowerCase());
+        const url = doc?.url ?? (inSitemapIndex(c.target) ? c.target : null);
+        if (!url) return out(para(t(lang, `No checked address for "${c.target}". OPEN <source id> or a number from NEWS / PATH.`, `"${c.target}"는 확인된 주소가 아닙니다. OPEN <출처 번호> 또는 NEWS·PATH의 번호.`), cols, ' '));
+        effects.push({ type: 'open', url });
+        return out([...para(t(lang, `Opening ${url}`, `여는 중: ${url}`), cols, ' ', A.d), `  ${A.link(url)}`]);
+      }
       case 'LANG':
         effects.push({ type: 'lang', lang: c.lang });
         return out([c.lang === 'ko' ? ' 언어: 한국어' : ' LANGUAGE: ENGLISH']);

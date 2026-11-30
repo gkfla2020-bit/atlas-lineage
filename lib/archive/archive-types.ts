@@ -7,7 +7,35 @@
  * - verified: true = "출처 열람 확인". 내용 검수와 다르다(화면 표기 `열람 확인·검수 전`).
  * - quote는 200자 이내 발췌. quote_hash = sha256(NFC(quote)). 발췌가 없으면 둘 다 null.
  * - 원문 해시(source_hash)는 원문 재수집 승인 전까지 null(`수집 승인 대기`).
+ * - 타 매체 기사(통신사 전재 포함)는 발췌 없이 우리 문장(wireSummary)만 둔다(2026-11-23 08:55 결정).
  */
+import type { Localized } from '@/lib/types';
+
+// ---- 부국장님 브랜치(handoff/seunghow-1124, spec 05 2묶음)에서 들여온 형식. 2026-11-25 병합.
+/** What data/verification/sources.json says about one source. `none` = no record yet. */
+export type EvidenceStatus = 'matched' | 'unmatched' | 'none';
+
+/**
+ * One entry of data/verification/sources.json.
+ * `scripts/verify-sources.ts` writes `{ schemaVersion, checkedAt, rule, records }`; each record has
+ * these two fields plus counts, title and date checks and the copy's body hash (2026-11-25).
+ */
+export interface VerificationRecord {
+  id: string;
+  /** "일치" = the excerpt was found verbatim; any other value is not a match. */
+  excerptCheck: string;
+}
+
+/** One citation of an event, as stored in the group file (derived view, `citationsOf`). */
+export interface CitationView {
+  doc_id: string;
+  url: string;
+  /** Null for a wire story, another outlet's article, or a citation without an excerpt. */
+  excerpt: string | null;
+  /** Our own sentence; set instead of an excerpt for a wire story or another outlet. */
+  wireSummary: Localized | null;
+  status: EvidenceStatus;
+}
 
 export interface SourceRef {
   doc_id: string;

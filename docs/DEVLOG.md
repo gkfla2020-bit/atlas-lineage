@@ -47,13 +47,82 @@ shipped without it.
   standalone-forfeiture law.
 - **Result:** the range is 1998–2026 (spec 02, decision "year range").
 
-## License text provenance
-`LICENSE` body copied from the SPDX License List data repository
-(`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched
-2026-11-20, 1,078 bytes, SHA-256 `b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5`).
-Only the copyright line was edited: `Copyright (c) 2026 Seoul Economic Daily` (set on
-2026-11-20 on the product owner's side). The LICENSE copyright holder must be confirmed by
-the user one final time before the public repository is created.
+## 2026-11-23: product owner decisions
+
+- **Entry:** submitted by Seoul Economic Daily (Organization), approved by the company's CEO.
+  README states "Submitted by Seoul Economic Daily (Organization)".
+- **Research ingest, D1 = option A:** nothing from the 2026-11-22 deep research is written to
+  `data/` until cross-review verdicts arrive. The ingest's check mode only previews what
+  would load.
+- **Fact sources widened:** Seoul Economic Daily articles, articles by news outlets listed in
+  BigKinds, and official records of the KFTC, DART, the courts and the Official Gazette.
+  Listing is decided by the outlet that wrote the story, not by the URL, and confirmed by a
+  person; until then it is "확인 필요". Other media stay date cross-checks and search hints.
+  Changed in `journalism-grounding.md`, `research-data.md`, `product.md`, spec 02
+  (requirements 4.1, 6.1; design), spec 03, spec 04, the `validate-lineage-json` hook text,
+  the source ledger and README. Under the old rule the research could support at most 2
+  distinct facts.
+- **Gate condition (a) changed:** a research source counts only when its opening check found
+  the excerpt verbatim ("일치"). "열림" alone and the researcher's `verified_opened` alone no
+  longer count. Excerpts over 125 characters were judged by a tool, so a person re-opens the
+  original before one is used in the demo. Affects every research row; preview counts are in
+  spec 04 requirements.
+- **Excerpt limits aligned:** `journalism-grounding.md` said 30 words while the source ledger
+  and spec 02 design said 200 characters. Now: other outlets' articles, title and body
+  within 200 characters, never translated (English screens show our own summary with the
+  publisher, date, title and link); Seoul Economic Daily articles and official records, 200
+  characters in Korean or 30 words in English. (The other-outlet half is superseded by the
+  08:55 decision below: other outlets carry no excerpt.)
+- **Data license:** code is MIT; article titles and excerpts in `data/` (Seoul Economic
+  Daily's included) belong to their publishers and are not MIT (README, `data/README.md`).
+  LICENSE is unchanged so GitHub keeps recognising it as MIT.
+- **Official records widened:** disclosures, public notices, judgments and resolutions that
+  the Korea Exchange (KRX KIND) or a government agency publishes as required by law count as
+  official records; press releases and promotional material of companies and public
+  institutions do not, and neither does a filing copied to a company's own website. The
+  outlet confirmation table (kept outside the repository) marks each such source 인정 or
+  불인정 under this rule: 9 KRX KIND filings accepted, 9 other official sources not. Preview
+  after this change: of 135 high/medium research events, 6 are supported now, 50 wait for an
+  outlet's listing, 75 need the original re-opened and 4 need a BigKinds search.
+- **Other outlets' excerpts:** none is written with `--write` until the product owner
+  confirms the rights to publish them in the public repository; until then check mode only
+  (spec 04 requirement 7.7). (Superseded by the 08:55 decision below: no excerpt is written
+  at all and the rights gate is removed.)
+- **Other outlets carry no excerpt (08:55):** an article by any outlet other than Seoul
+  Economic Daily (a Yonhap story carried on sedaily.com included) appears in the repository
+  and on screens as publisher, date, title, link and our own sentence (`wireSummary`). The
+  verbatim excerpt for the match check stays in the private research folder, linked by
+  record id and source id (for research rows, the research source row id). The BigKinds
+  terms check is no longer a condition for writing; outlet listing, "일치"-only checks and the
+  125-character re-open rule stay. Why: the product owner decided it, and it removes the need to settle the
+  rights to other outlets' excerpts before anything is written. Affected IDs: `sed-10444915` (15 citations in
+  `evt-1998-ssangyong`, `evt-1999-08-26-workout`, `evt-1999-09-06-bank-management`,
+  `evt-2000-04-ssangyong-separated`, `evt-2001-08-23-dsme-exit`, `evt-2001-11-machinery-exit`,
+  `evt-2002-electronics-split`, `evt-2002-daewoo-telecom`, `evt-2002-11-motor-sales-exit`,
+  `evt-2003-12-enc-intl-exit`, `evt-2004-10-saic`, `evt-2005-04-orion`,
+  `evt-2005-06-13-kdb-securities`, `evt-2005-06-13-hyundai-card`,
+  `evt-2005-06-13-liquidation`); `sed-10162736` and `sed-10472690` already carried only our
+  sentence; three Yonhap quotes in `crossChecks` notes of `evt-1999-kdb-dsme`,
+  `evt-2000-06-27-heavy-split` and `evt-2001-08-23-dsme-exit` were replaced by our own words.
+  Changed: steering, specs 02, 03 and 04 (spec 04 awaits re-approval), data, ledger, READMEs,
+  and the label of a summary-only citation in the microfilm viewer and terminal `READ`
+  ("Excerpt being verified" became "Archive summary", because no excerpt will follow).
+  Old git history keeps the excerpts; there is no history rewrite.
+- **08:55 decision approved (evening):** the product owner approved the application of the
+  08:55 decision, re-approved spec 04 requirements and design and approved its tasks on
+  2026-11-23. A person still compares the 15 Yonhap summary sentences with the private
+  excerpts before the demo.
+- **MCP server:** `lineage-archive` in `.kiro/settings/mcp.json` has no implementation yet.
+  Spec 05 starts after spec 04's tasks are approved. If it is not built by 2026-11-30, the
+  entry is removed from `mcp.json` before submission.
+- **History rewritten before the repository goes public:** the internal handoff note
+  (`docs/HANDOFF_20261122.md`) was removed from every commit and `docs/HANDOFF_*.md` is now
+  ignored; old versions of README, the source ledger and `daewoo.json` each lost one
+  internal sentence; commit e-mails changed to the GitHub noreply address. Names, dates,
+  messages and all other files are unchanged (checked commit by commit). Every commit ID
+  changed.
+- **Repository:** `seunghow/atlas-lineage` on GitHub. The product owner adds the remote and
+  pushes.
 
 ## 2026-11-23 — Step 1: the terminal engine
 
@@ -163,3 +232,348 @@ the user one final time before the public repository is created.
   authorized representative (https://kiroween.devpost.com/rules, "Submission ownership").
 - **Open decisions.** Reviewer of the research events: not assigned yet. Judge access to the BBS:
   agenda issue #1.
+
+## 2026-11-23 (night, rebased on `main` a78df27) — 1998 time machine TUI
+
+- **What it is.** `TUI 1998` (chips bar, HELP, or `TUI <year>`) opens a second 1998 screen on the
+  same 80×25 grid: a six-step year bar (`[1998]---[1999]---[2000]---[2005]---[2023]---[2026]`,
+  clickable, `←`/`→`), the year-linked clock (`1998-11-23` … `2026-11-23`, same month-day as
+  today), and the year's survival counter (`41 계열사` / `워크아웃 12` / `분할 5 · 해체` /
+  `청산 2 · 추징 23조` / `승계 9 · GAP 1` / `청산·승계·GAP`).
+- **Two panes.** Left: the year's split structure as a tree with a `░▒▓█` water channel per branch;
+  `Enter` (or entering a year) lets the water flow, `prefers-reduced-motion` fills it at once.
+  Unverified segments are `[GAP]` dotted nodes and open the audit modal on click. Right: the
+  three layers `[1] 사건/현황`, `[2] 숨은 돈·지분·행위자`, `[3] 2026 파장 & GAP`.
+- **Bottom.** The Seoul Economic Daily box shows the primary article for the selected branch
+  (title, verbatim excerpt, doc id) and the shortcut bar `F1 · F3 · Enter · P · S · Space · Esc`
+  works by key and by mouse (cell hotspots are back for this screen only; the rest of the terminal
+  keeps the numbered menu).
+- **Retro details.** Web Audio cues (key click / year beep / modem) off by default with `[S]`;
+  a dot-printer modal (`[P]`) prints the archive report line by line and saves it as `.txt`;
+  CRT texture at 3.5 % scanlines with a 0.08 s afterglow on year changes; 1998–2000 use the
+  period names (`대우중공업㈜`, `조선해양부문`), 2005 the interim name, 2023–2026 today's
+  (`한화오션`). Everything else (`TRACE`, `WHOIS`, `LINEAGE`, `SOURCE`, `GO`, `TO 2026`, paging,
+  2400 bps, SSH/telnet) is untouched.
+- **Grounding.** Every fact in a branch comes from `data/groups/daewoo.json`; each `[2]`/`[3]` line
+  carries the article ids that prove it and `tests/timemachine/model.test.ts` fails if an id is
+  not in the archive, or if a branch has no source. Gaps are shown as gaps, never filled in.
+- **Compatibility.** `lib/text/cp949.ts` gains the four shading blocks `░▒▓█` (only `▒` exists in
+  KS C 5601; the other three are screen-only, 2 cells wide, and `toCp949Wire()` maps them to `▒`
+  for the SSH/telnet byte path). Box-drawing characters are drawn at 100 % cell width so the
+  1998 괘선 frame is continuous. `Effect` moved to `lib/terminal/effects.ts` so the TUI can add
+  sound/flash/download effects without a circular import.
+- **Verified.** 259 tests pass (37 of them new: model, screen geometry, keys, session), and a
+  headless-Chrome pass checks the six snapshots, water animation, GAP modal, printer download,
+  sound toggle, help/WHOIS/reader modals, KO/EN, reduced motion and a clean console
+  (`/workspace/work/atlas-lineage-tui-v2-verify/shots/`).
+- The old `lib/terminal/pccomm.ts` screens were superseded by the upstream `navigation.ts` while
+  this branch was in review, so the conflict was resolved in favour of `main` and this feature was
+  rebuilt on top of the queue/pager session instead of the older screen layer.
+
+## 2026-11-24
+
+### 5. A gate that was declared but never written
+- **What happened:** `package.json` listed `verify:sources`, `tasks.md` 2.4 was open, and
+  `journalism-grounding.md` promised that `npm test` fails when a cited URL has no passing
+  record — but `scripts/verify-sources.ts` did not exist, `data/verification/sources.json` was
+  never written, and no test looked at either. `verified: true` in the data meant "someone
+  opened the page", nothing more.
+- **Caught by:** the 2026-11-24 source audit, which had to run its verifier outside the repo.
+- **Fix:** `scripts/verify-sources.ts` now opens every cited URL (daewoo articles and stock
+  notices, SEC filings), compares title, publication date and excerpt, checks
+  `quote_hash = sha256(NFC(quote))`, and writes `data/verification/sources.json`. It exits 1 on
+  the first mismatch; the 2026-11-24 run is 83/83 daewoo and 40/40 SEC. `runs/` of the SEC
+  documents are recorded as warnings (`source-hash-changed`), not failures, because EDGAR
+  re-serves the same accession with different bytes over time. The steering line was corrected:
+  `npm test` stays offline, the gate is `verify:sources`.
+- **Also caught:** the steering claimed a URL-record test that did not exist, so the doc was
+  fixed rather than left flattering the build.
+
+### 6. A date the sources never gave
+- **What happened:** `evt-2001-08-23-dsme-exit` was dated 2001-08-23 while its only cited
+  article (sed-10444915) says "2002년 8월". Two errors in one row: the quote contradicted the
+  date, and no Seoul Economic Daily page gives the day.
+- **Caught by:** grounding rule 4 ("a source that says 'in 2021' gives 2021").
+- **Fix:** the event is dated `2001`, cites sed-13491045 ("2001년 워크아웃 졸업 이후 21년 만"),
+  and keeps the FSS/Yonhap cross-checks as cross-checks only. The same rule moved the 2013
+  Dongbu acquisition to year precision, because its day came from two Seoul Economic Daily
+  stories on Naver News (allowed domain violation) and no www.sedaily.com page states the day.
+
+### 7. Event types that could drift apart
+- **What happened:** the Korean corpus used 38 hyphen-case types and the US corpus 10
+  snake_case ones, with three names in common. Colour and legend had nothing stable to key on.
+- **Fix:** `data/schema/event-types.json` fixes nine axes (ownership, restructuring, split,
+  liquidation, rename, merger, state, legal, other) and keeps the original string as the
+  subtype. `scripts/validate-data.ts` fails on any type that is not in the table, so the two
+  corpora cannot drift again.
+## 2026-11-24: product owner statement
+
+- **Kiro Crew:** the commits in this repository were made in Kiro Crew work windows (the
+  product owner's statement, 2026-11-24).
+- **Spec 05 (teammate port) approved, port not started:** the product owner approved
+  `.kiro/specs/05-teammate-port/` (requirements, design, tasks) on 2026-11-24. No file from the
+  teammate repository has entered this repository. Answers: canvas renderer adopted (open
+  question 1), with `tech.md`, `product.md` and spec 01 D1 and D2 amended only when task group
+  7 runs; the teammate's consent confirmed (14); defaults accepted for the other questions,
+  except that the BBS numbers (5) are confirmed at task 5.11 and the new `meta.editor` text
+  (15) at task 10.1. Also confirmed: the 2400 bps start supersedes spec 01 requirement 8 and
+  the `BAUD` command; the dashboard, graph and morph go to a later spec (10). Task 0.4 ticked.
+
+## 2026-11-24: spec 05 port, step 0
+
+- **Baseline run:** at HEAD `84393e6`, 2026-11-24 08:53 to 08:55 KST, Node v22.17.1, npm
+  11.4.2, made in a separate Kiro Crew work window, not the one that wrote the tests. Nothing
+  was fixed or installed first. `npm test`: exit 0, 1 test file and 32 tests passed, 19.47 s.
+  `npm run check:public` without `ATLAS_RESEARCH_DIR`: exit 0, 84 files checked, ok (private
+  list skipped). With `ATLAS_RESEARCH_DIR` set: exit 0, 84 files checked, ok; the private
+  pattern list did not exist at that moment, so it was skipped. `npm run typecheck`: exit 0.
+  `npm run validate:data`: exit 1, `scripts/validate-data.ts` does not exist yet (expected
+  until the port).
+- **Hook observation (spec 04 requirement 11.2, the two `public-file-guard` entries only):**
+  2026-11-24 about 08:57 KST, in a Kiro Crew dashboard session whose workspace root was the
+  repository root. A throwaway `*.jsonl` file at the repository root was created and then
+  changed with the file-writing tool. PostFileCreate: did not fire, no hook output reached the
+  session. PostFileSave: did not fire, no hook output reached the session. The same command
+  run by hand (`npm run --silent check:public`) exited 1 and listed the probe file, so the
+  command works. Kiro's documentation lists the file triggers for the IDE and CLI V3, and the
+  Kiro Crew documentation says its file triggers never fire, so the entries are expected to
+  fire in the IDE or CLI, not in a Crew session. That is an inference; it has not been tried
+  there. The probe was deleted and the working tree stayed clean.
+- **Correction:** open question 14 (the teammate's consent) is awaiting confirmation, not
+  confirmed as the approval entry above says. The teammate's reply will be recorded here;
+  nothing is pushed before then.
+- **Open question 10:** answered by the product owner (2026-11-24): default accepted. The
+  dashboard, graph and morph are ported in the next spec (spec 07; spec 06 stays
+  deployment), started as soon as this spec's port is done, target 2026-11-28.
+- **Small fixes:** spec 05 `design.md` and `tasks.md` no longer call their sibling files
+  drafts; `README.md` and `docs/KIRO_USAGE.md` now say that `tests/` exists (32 tests in one
+  file, the public-file guard's); spec 04 requirement 10.1 says the check also reads file
+  contents. Task 0.5 added to spec 05 (record the teammate's consent and affiliation).
+- **Hook observation in Kiro CLI (spec 04 requirement 11.2, the two `public-file-guard`
+  entries only):** 2026-11-24 about 11:04 KST, Kiro CLI 3.1.0, Kiro CLI session at the
+  repository root (one non-interactive V3 run, workspace trusted for that launch only, only
+  the file-writing tool trusted). The agent created a throwaway `*.jsonl` file at the
+  repository root and then overwrote it; both writes completed. PostFileCreate: not observed
+  firing, the run's output holds no hook line and no `check:public` finding. PostFileSave:
+  not observed firing, same evidence. The same command run by hand with the probe present
+  exited 1 and listed it, so a firing would have shown. This does not show that the hooks
+  were loaded and silent, or not loaded at all: a non-interactive run may not print hook
+  output. Requirement 11.2 stays open, and the hooks are not named in the submission text.
+  The probe was deleted and the working tree stayed clean.
+
+## 2026-11-24: spec 05 port, group 1 (text and grid)
+
+- **Group 1 (tasks 1.1 to 1.4), 2026-11-24 about 10:58 KST:** the CP949 width table, the
+  80x25 grid, the ANSI writer, the format helpers and the command parser, with the four tests
+  `cp949`, `grid`, `ansi` and `parser`, are ported (no `.snap` file copied). `lib/text/width.ts`
+  was merged, not overwritten: `displayWidth()` and the other width helpers keep the Unicode
+  rule, so Hangul stays 2 columns and 1,840 sampled engine outputs are identical before and
+  after; the CP949 rule is added as `gridCharWidth()`, and which rule the grid uses by default is
+  decided in groups 3 and 7. The ported `ansi` and `parser` tests were adapted to this
+  repository's engine, and a width test was added. The `grid` and `ansi` snapshots were
+  regenerated by running the tests here; the product owner read and approved both before they
+  were committed, with one change: a research fact in the grid test's input line was replaced by
+  a neutral line. Results: `npm run typecheck` exit 0; `npm test` exit 0, 6 test files and 97
+  tests passed (32 before the group); `npm run check:public` with the private list exit 0, 96
+  files checked; `npm run validate:data` exit 1, `scripts/validate-data.ts` does not exist yet
+  (expected until group 6, not created here).
+
+## 2026-11-24: spec 05 port, group 2 (archive layer)
+
+- **Group 2 (tasks 2.1 to 2.7), 2026-11-24 about 11:25 KST:** the archive types, repository and
+  summary files are ported, then cut. Only the public types stay (events, source documents);
+  the private archive, roster and review types, the importer report and the code that read them
+  are deleted. Every import of the US corpus, the US summary and the ticker and CIK lookup is
+  cut, and `git grep` finds no `data/global/` text outside the specs and docs. A company's
+  `country` stays as `'KR'` because the ported menus pass it (Requirement 8.5). The teammate's
+  source-document fields that meant "page opened" (`verified`, `access`, `retrieved_*`, the
+  stored quote and hashes) were not kept: `lib/archive/load.ts` gains `citationsOf()`, a derived
+  view of `sourceArticle` followed by `additionalSources` with no excerpt on a wire story, and
+  `verificationFor()`, which takes the verification records as an argument and says `matched`
+  only for an excerpt check of "일치". With no records every source is `none`. Property test P4
+  (`tests/properties/citations.test.ts`) passes and fails when the wire-story guard is removed.
+  `data/groups/daewoo.json` is byte-identical to before the group. Results: `npm run typecheck`
+  exit 0; `npm test` exit 0, 7 test files and 103 tests passed (97 before); `npm run
+  check:public` with the private list exit 0; `git diff --check` exit 0; `npm run validate:data`
+  exit 1, `scripts/validate-data.ts` does not exist yet (expected until group 6, not created
+  here). The terminal files of group 3 still have to read the new shapes: `summarizeAffiliate`
+  takes `(affiliate, childCount)`, and the event view has no `date_kind`, `same_as`, `origin`
+  or `verified`.
+
+## 2026-11-24: handoff to the team
+
+- **Priority change and handoff branch (2026-11-24 11:19 KST, product owner):** the spec 05
+  port stops after group 2. The local work goes to the team repository as the new branch
+  `handoff/seunghow-1124`; the team's `main` is not touched. How the branch goes into `main`
+  (merge, replace or cherry-pick) is the team's decision; see `docs/HANDOFF.md`. The next work
+  goes to the teammates. The spec 05 status lines say so. Deadline for the merge and the switch
+  to public: 2026-12-04 14:00 PT (2026-12-05 07:00 KST).
+- **Review decisions approved on 2026-11-24:** (a) port `scripts/verify-sources.ts` (finding:
+  the script is not on the team's `main` either, so it has to be written); (b) the date of
+  `evt-2001-08-23-dsme-exit` gets day precision only if the primary print source is secured,
+  otherwise year precision; (c) turn the six turning points into events (the list was not
+  found in either repository); (d) replace the two Naver copies (the Dongbu main-contract and
+  KAMCO-closing sources) with the Seoul Economic Daily original, DART or another primary
+  source, which supersedes the port step 0 decision of 2026-11-24 to keep them; (e) put the
+  nine-axis mapping table into code (the table was not found in either repository). Owners:
+  merge and public switch `gkfla2020-bit`; hook check a teammate; the rest not assigned.
+- **Documents:** `README.md` now states the result of the check of the team's August and
+  September 2026 working material (0 strong and 0 weak matches, with the check's limits) and the
+  current test count; `docs/KIRO_USAGE.md` was rewritten to be true at this branch's head, with
+  a section "Team and roles" by GitHub account.
+- **Checks at handoff:** 2026-11-24 12:04 to 12:05 KST, Node v22.17.1, npm 11.4.2, HEAD
+  `effe472` plus the handoff changes. `npm test`: exit 0, 7 test files and 103 tests passed.
+  `npm run typecheck`: exit 0. `npm run check:public` without a private list: exit 0, 101 files
+  checked. With the private list: exit 0, 101 files, 4 patterns. `npm run validate:data`: exit
+  1, `scripts/validate-data.ts` does not exist on this branch (expected until group 6). The
+  full table is in `docs/HANDOFF.md`, section 9.
+
+## License text provenance
+`LICENSE` body copied from the SPDX License List data repository
+(`https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt`, fetched
+2026-11-20, 1,078 bytes, SHA-256 `b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5`).
+Only the copyright line was edited: `Copyright (c) 2026 Seoul Economic Daily` (set on
+2026-11-20 on the product owner's side). The LICENSE copyright holder must be confirmed by
+the user one final time before the public repository is created.
+2026-11-23: confirmed together with the organization entry; the holder stays
+"Seoul Economic Daily".
+
+## 2026-11-25: merge of `handoff/seunghow-1124` into the terminal work
+
+- **How.** The two histories share no ancestor. `git merge --allow-unrelated-histories` on a
+  separate branch, after a local backup branch and a full-history bundle. 36 files conflicted,
+  as `docs/HANDOFF.md` section 3 predicted. Nothing was pushed.
+- **Decisions (team lead, 2026-11-25).** (1) The handoff branch's source rules apply: another
+  outlet's article carries our sentence and no excerpt. (2) Real research row IDs used as examples
+  in the handoff's specs and steering were replaced with placeholders such as `A3-SRC-NNNN`.
+  (3) The files that existed only on the terminal side (86) stay.
+- **How the 36 were resolved.**
+  - Handoff side: `.kiro/hooks/validate-lineage-json.json`, `.kiro/specs/03-grounded-ai-archivist/requirements.md`,
+    `.kiro/steering/product.md`, `components/Microfilm.tsx`, `lib/mock/archivist.ts`,
+    `data/groups/daewoo.json` (then `npm run migrate:sources` regenerated the terminal fields),
+    `data/notes/daewoo-source-ledger.md`, `tests/terminal/grid.test.ts` and its snapshot.
+  - Terminal side: `.kiro/settings/mcp.json`, spec 01 `requirements.md` and `tasks.md`, spec 02
+    `tasks.md`, `vitest.config.ts`, `app/globals.css`, `app/layout.tsx`, `components/App.tsx`,
+    `components/Terminal1998.tsx`, `lib/archive/archive-types.ts`, `repo.ts`, `summary.ts`,
+    `lib/text/width.ts`, `tests/terminal/ansi.test.ts`, `parser.test.ts`, the ANSI snapshot and
+    `package-lock.json`. In `lib/terminal/engine.ts` the handoff's one label change ("Archive
+    summary (our sentence, not article text)") was carried over.
+  - Combined: `.gitignore` (both sides' lines), `.kiro/steering/journalism-grounding.md` (the
+    handoff's rules, plus the private-research section and a note that the terminal's
+    `verified` field means "opened", not "matched"), spec 02 `design.md` and `requirements.md`
+    (the handoff's rule text, the terminal side's Step 2 addendum), `lib/types.ts`,
+    `lib/archive/load.ts` (plus `citationsOf` and `verificationFor`), `package.json` (both
+    sides' scripts; the terminal side's packages, so no xterm), `README.md`, this file.
+- **Found while merging.**
+  - The handoff's `charWidth` follows the Unicode rule (`·` takes 1 column). The 80×25 grid,
+    SSH and telnet need the CP949 rule (`·` takes 2), so the terminal side's `width.ts` stays,
+    with the handoff's word-joiner fix. `tests/terminal/width.test.ts` was adapted.
+  - The private-data guard missed two research ID types (`CON` conflict rows and `UIC` UI
+    conventions); one real conflict-row ID was in the handoff's spec 04. The guard now checks
+    them, with a test.
+  - On macOS, `npm run check:public` did not refuse a research folder inside the repository
+    when its path went through the `/var` link (`/var` points to `/private/var`, and the paths
+    were compared before resolving the link). Its own test caught it. Fixed with real paths.
+  - The validator now rejects an excerpt on a wire story and a wire story without our sentence
+    (rules `wire-excerpt`, `wire-without-our-sentence`).
+- **Banner date in tests.** Four test lines passed the text `2026-11-23` to `boot()`. They now
+  pass the date computed from a fixed test clock (`FIXED_NOW` in `tests/terminal/helpers.ts`);
+  one test checks that the banner shows it. No `session.test.ts` exists on either side.
+- **Checks after the merge:** typecheck exit 0; `npm test` 26 files, 286 tests passed; private
+  tests 7 passed; `validate:data` issues 0 (Daewoo 62 events, US 44 events and 86 sources,
+  research 135/130/5, reviewed 0); `check:private`, `check:i18n`, `check:gitignore` pass;
+  `check:public` reports the contact address of the SEC User-Agent in three files (left for the
+  pre-publication review).
+
+## 2026-11-25: approved review items applied (b, a, SEC)
+
+- **Item b (DSME workout exit).** No primary print source is secured for the day, so the event and
+  the transition show the year 2001 only. The day 2001-08-23 rests on date cross-checks (FSS,
+  Yonhap timeline), which are not accepted sources; it is kept in the date note, the ledger and
+  the gap `gap-cont-dsme-exit-2001`, which says what would restore it. The event id is unchanged.
+- **Item a (`npm run verify:sources`).** Written; it never uses the network. It reads saved article
+  copies (`.cache/articles/<id>.json`, the format of `scripts/research/fetch-articles.ts`, or a
+  folder outside the repository given with `--cache`), checks that each excerpt is in the body
+  verbatim (only whitespace collapsed and NFC applied), and compares title and input date. It
+  writes only results, never excerpt text, and only with `--write`. Other outlets' sources are
+  held back: their excerpts are not in the repository, so they need the private copy. On this
+  machine no copies exist yet: 52 sources wait, 3 are held back, 1 has no excerpt. The first real
+  run uses the copies from the handoff machine (requested), not a new download.
+- **SEC filings.** Accepted as official records under `journalism-grounding.md` rule 1 (team lead,
+  2026-11-25), so English quotes are limited to 30 words. Two quotes had 31. The WorldCom quote was
+  shortened to 28 words of the same sentence. For Blockbuster's last annual revenue no passage of
+  30 words or less holds the figure, its unit, the year and the term together, so it is now 미확인
+  with the reason (the nearest sentence, "$4.1 billion in revenues during fiscal 2009", is rounded
+  and names the fiscal year, not the year-end). New validator rule `quote-over-30-words` for SEC
+  quotes and English Daewoo excerpts. US corpus: 44 events, 85 sources, 85/85 quotes found.
+- **Waiting.** Item c (six turning points) and item e (nine-axis mapping) wait for the team review
+  report; item d (the two Naver copies) waits for the original article numbers.
+## 2026-11-25: team review items c and e, FSS note, commit e-mail
+- **Item c (turning points).** The team review report of 2026-11-24 (문영광, checked by 우승호)
+  lists six turning points in `gap-event-not-entered`. Four come from the Yonhap story
+  `sed-10444915` and are now events with our own sentence only (no excerpt): 1993-03-22 global
+  management, 1998-12-08 plan to cut 41 affiliates to 10, 1999-06 Samsung Motors big deal falls
+  through, 1999-11 Kim Woo-choong's resignation accepted. Their wording says no more than the
+  ledger rows; it has not been compared with the article text, which is not on this machine.
+  They are group-level and add no transitions, so ownership changes and fates are unchanged.
+  Two stay in the gap: the 1992-10 Daewoo–GM split needs a verbatim excerpt of the SED staff
+  article `10097618` that states the split (the excerpts we hold do not), and the 2023 FTC
+  approval needs the article the review cites, `sed-13657978` of 2023-04-27 (title and excerpt
+  not on hand). Daewoo events 62 → 66.
+- **Item e (axes).** `data/schema/event-types.json` codes the review's mapping table unchanged
+  (six axes, status "draft"). The review asks for nine axes but its table has six rows, two of
+  which name two axes each; no axis was split or added. US `acquisition`, added after the review,
+  sits in ownership and is flagged. `validate:data` fails on a type outside the table
+  (`event-type-unmapped`) or in two axes. Screens, counts, colours and the legend do not use the
+  axes until a person confirms them.
+- **FSS note.** The cross-check note on the FSS release quoted it; it is now our own sentence.
+  New rule `crosscheck-quote`.
+- **Commit e-mail.** The local commits after `a78df27` that carried a personal address were
+  rewritten to the GitHub noreply address with `git filter-branch --env-filter` (trees, messages
+  and merge parents unchanged; the handoff commits keep their hashes). Nothing pushed before has
+  changed.
+- **Checks:** typecheck exit 0; `npm test` 27 files, 295 tests; private tests 7; `validate:data`
+  issues 0 (Daewoo 66, US 44, research 135/130/5); `check:private`, `check:i18n`,
+  `check:gitignore` pass; `check:public` still reports the SEC contact address in three files
+  (waiting for the team lead); `npm run build` passes.
+## 2026-11-25: nine axes from the reply of 문영광
+- 문영광 replied on 2026-11-25 to the open axis question: rename (a change of name only) and
+  merger (several companies combined) are separate axes, and alliance (the 1998 Daewoo–GM MOU)
+  comes out of the rename row; state (internal status: resignation, accounting fraud, delisting)
+  and legal (decisions imposed from outside: Supreme Court, FTC, National Assembly) are separate.
+  With these splits the six rows of the review become the nine axes the review asked for:
+  ownership, restructuring, split, liquidation, rename, merger, alliance, state, legal.
+- `data/schema/event-types.json` now holds the nine axes; each points to one of six display
+  groups, which are the review's six rows. The reply proposes that screens show the groups, not
+  all nine axes; screens still use neither until the axes are confirmed. Status stays "draft"
+  (final check by 우승호 open). The event data is unchanged: every type moved as a whole.
+- Left as it is (user, 2026-11-25): "1978 대우, 옥포조선소 인수" has the type `founding`, so it
+  falls in state, although its title describes an acquisition.
+## 2026-11-27: merge of `feat/1998-tui-visual-upgrade` (team review data and the 1998 time machine)
+- **What came in.** The teammates' branch (based on `a78df27`, tip `c0e1be7`; it contains
+  `feat/1998-timemachine-and-audit`) brings the 1998 time machine screen (`TUI 1998`,
+  `components/TimemachineView.tsx`, `lib/timemachine/*`) and the data of the team review of
+  2026-11-24: 87 Daewoo events, 83 sources, policy context on 19 events, all six turning points
+  (the 1992-10 GM split and the 2023-04-27 FTC approval with SED excerpts), the DSME exit
+  dated 2001 on SED `13491045`, the two Naver copies replaced, and the 2026 fates of eight
+  affiliates.
+- **Rules applied again (user, 2026-11-27: "추천대로").** The branch predates the handoff rules:
+  19 Yonhap excerpts on citations and one on the `sed-10444915` source record became our own
+  sentences (`wireSummary`), and the four cross-check notes that quoted the FSS release and the
+  Yonhap timeline became our sentences. The removed text is kept outside the repository. Our
+  four turning points of 2026-11-25 gave way to the team's six; their sentences were compared
+  with the team's excerpts and two were corrected (the group "declared" global management on
+  1993-03-22; the Samsung Motors talks failed "at the end of June" 1999).
+- **Axes.** Our nine-axis table stays (alliance is its own axis, as in the reply of 2026-11-25);
+  the ten types the branch added are placed in the same axes as there. The branch's own table
+  and `lib/archive/event-types.ts` were dropped: the validator already fails on an unmapped type.
+- **Source check.** Our offline `scripts/verify-sources.ts` stays. The branch's verifier opened
+  every page over the network with a personal contact address in its User-Agent; its result of
+  2026-11-24 (83/83 Daewoo, 40/40 SEC) is kept as `data/verification/team-check-2026-11-24.json`
+  with the address removed. It holds titles, dates and hashes only.
+- **Not merged.** `docs/atlas-nep-data-lineage` (a description of Seoul Economic Daily's internal
+  Atlas pipeline) waits for a company check before it goes into a repository that will be public.
+- **Checks:** typecheck exit 0; `npm test` 32 files, 356 tests; private tests 7 (three private
+  snapshots updated for the public data change); `validate:data` issues 0 (Daewoo 87, US 44);
+  `check:private`, `check:i18n`, `check:gitignore` pass; `check:public` still lists only the SEC
+  contact address in three files; `npm run build` passes, no research id in `.next`.

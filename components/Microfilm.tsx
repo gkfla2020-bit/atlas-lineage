@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect as useFtEffect, useState as useFtState } from 'react';
+import { loadFullText, type FullText } from '@/lib/archive/fulltext';
 import { useEffect, useRef } from 'react';
 import type { Lang } from '@/lib/types';
 import { eventById, eventNo, L, publisherLabel, bylineLabel } from '@/lib/archive/load';
@@ -84,11 +86,12 @@ export default function Microfilm({ eventId, sourceIndex, lang, retro, onSource,
                 </blockquote>
               ) : (
                 <div className="paper-pending">
-                  <strong>{ko ? '발췌 확인 중' : 'Excerpt being verified'}</strong>
+                  <strong>{ko ? '아카이브 요약' : 'Archive summary'}</strong>
                   {s.wireSummary && <p>{L(s.wireSummary, lang)}</p>}
-                  <small>{ko ? '아카이브 요약이며 기사 원문이 아닙니다.' : 'Archive summary, not article text.'}</small>
+                  <small>{ko ? '우리가 쓴 문장이며 기사 원문이 아닙니다. 원문은 아래 링크에서 확인하세요.' : 'Our own sentence, not article text. Read the original at the link below.'}</small>
                 </div>
               )}
+              {!s.wire && <FullTextBlock id={s.id} lang={lang} />}
               {s.editorNote && (
                 <div className="paper-note">
                   <strong>{ko ? '편집자 주' : "Editor's note"}</strong> {L(s.editorNote, lang)}
@@ -131,5 +134,37 @@ export default function Microfilm({ eventId, sourceIndex, lang, retro, onSource,
         </div>
       </div>
     </div>
+  );
+}
+
+/** 기사 전문(결재: 앱에서만). 파일이 없으면 아무것도 그리지 않는다. 통신사 전재 기사는 부르지 않는다. */
+function FullTextBlock({ id, lang }: { id: string; lang: Lang }) {
+  const ko = lang === 'ko';
+  const [ft, setFt] = useFtState<FullText | null>(null);
+  const [open, setOpen] = useFtState(false);
+  useFtEffect(() => {
+    let live = true;
+    setFt(null);
+    setOpen(false);
+    void loadFullText(id).then((x) => live && setFt(x));
+    return () => {
+      live = false;
+    };
+  }, [id]);
+  if (!ft) return null;
+  return (
+    <section className="paper-full" aria-label={ko ? '기사 전문' : 'Full text'}>
+      <button type="button" className="paper-full-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {open ? (ko ? '전문 접기' : 'Hide full text') : ko ? `기사 전문 보기 · ${ft.chars}자` : `Read the full text · ${ft.chars} characters`}
+      </button>
+      {open && (
+        <div className="paper-full-body" lang={ft.lang}>
+          {ft.paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+          <small>{ko ? ft.rights.ko : ft.rights.en} {ko ? `수집 ${ft.retrievedAt}` : `Retrieved ${ft.retrievedAt}`}</small>
+        </div>
+      )}
+    </section>
   );
 }

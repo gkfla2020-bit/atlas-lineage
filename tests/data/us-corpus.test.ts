@@ -38,6 +38,12 @@ describe('US comparison corpus (SEC EDGAR)', () => {
     }
   });
 
+  it('SEC filings are official records: every quote is at most 30 English words (2026-11-25)', () => {
+    for (const s of corpus.sources) expect(s.quote.trim().split(/\s+/).length, s.doc_id).toBeLessThanOrEqual(30);
+    const c = clone();
+    c.sources[0].quote = `${c.sources[0].quote} ${'word '.repeat(31)}`.trim();
+    expect(rules(c)).toContain('quote-over-30-words');
+  });
   it('every quote is at most 200 characters and its hash is sha256(NFC(quote))', () => {
     for (const s of corpus.sources) {
       expect([...s.quote].length).toBeLessThanOrEqual(200);

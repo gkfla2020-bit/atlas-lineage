@@ -2,10 +2,11 @@
  * 2026 화면 오른쪽 인스펙터 내용(순수 함수). 회사 하나를 고르면 요약·사건·사료 카드를 만든다.
  * 터미널 WHOIS/LINEAGE와 같은 요약 함수(companySummary)를 써서 두 화면의 숫자가 늘 같다.
  */
+import { US_SECTION, usCaseTag } from '@/lib/archive/us-case';
 import type { Lang, Localized } from '@/lib/types';
 import type { SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
-import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, researchLayer, type CompanySummary, type Layer } from '@/lib/archive/summary';
+import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, headcountSummary, researchLayer, revenueSummary, type CompanySummary, type Layer } from '@/lib/archive/summary';
 import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
 import { companySummary } from '@/lib/terminal/commands';
 
@@ -38,6 +39,8 @@ export interface Inspection {
   sources: SourceDoc[];
   /** Plain text (U.S. corpus) or a localized subject (Korean records). */
   gaps: (string | Localized)[];
+  /** 회사 정보 한 줄씩(직원 수 등). 터미널 WHOIS와 같은 글 */
+  facts: { label: Localized; value: Localized; docs: string[] }[];
   links: { label: string; url: string }[];
 }
 
@@ -52,6 +55,7 @@ const US_TYPE: Record<string, Localized> = {
   plan_effective: { en: 'plan effective', ko: '계획 발효' },
   split_off: { en: 'split-off', ko: '분리 독립' },
   liquidation: { en: 'winding up', ko: '청산 진행' },
+  acquisition: { en: 'acquired', ko: '인수' },
 };
 
 export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
@@ -60,12 +64,13 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
   const summary = companySummary(c, repo);
   const events: InspectorEvent[] = [];
   const gaps: (string | Localized)[] = [];
+  const facts: Inspection['facts'] = [];
   const links: Inspection['links'] = [];
   let tag: Localized = { en: 'Korea · Daewoo Group 1998', ko: '한국 · 대우그룹 1998' };
 
   if (c.global) {
     const g = c.global;
-    tag = g.cohort === 'thrived' ? { en: 'US · thrived', ko: '미국 · 흥한 기업' } : { en: 'US · failed / dissolved', ko: '미국 · 망한·해체 기업' };
+    tag = { en: [US_SECTION.en, usCaseTag(g.events, 'en')].filter(Boolean).join(' · '), ko: [US_SECTION.ko, usCaseTag(g.events, 'ko')].filter(Boolean).join(' · ') };
     for (const e of g.events) {
       events.push({
         id: e.id,
@@ -83,6 +88,14 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
       });
     }
     gaps.push(...g.gaps);
+    for (const [label, pl] of [
+      [{ en: 'Employees', ko: '직원 수' }, headcountSummary(g)],
+      [{ en: 'Revenue', ko: '매출' }, revenueSummary(g)],
+    ] as const) {
+      if (!pl) continue;
+      facts.push({ label, value: pl.text, docs: pl.docs });
+      gaps.push(...pl.gaps.map((x) => x.ko));
+    }
     links.push({ label: `SEC EDGAR · CIK ${g.cik}`, url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${g.cik}` });
   }
   if (c.affiliate) {
@@ -128,7 +141,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
     }
   }
   events.sort((x, y) => x.date.replace('<=', '').localeCompare(y.date.replace('<=', '')));
-  const docIds = [...new Set([...summary.evidenceDocs, ...events.flatMap((e) => e.docs)])];
+  const docIds = [...new Set([...summary.evidenceDocs, ...events.flatMap((e) => e.docs), ...facts.flatMap((f) => f.docs)])];
   const sources = docIds.map((d) => repo.source(d)).filter((s): s is SourceDoc => !!s);
   const nowName = summary.now.name;
   const now: Localized =
@@ -148,6 +161,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
     events,
     sources,
     gaps,
+    facts,
     links,
   };
 }

@@ -47,6 +47,6 @@ robots.txt와 이용약관만 확인했다. **기사 본문은 한 건도 받지
 ## SEC EDGAR (2026-11-23 추가, 미국 비교군 수집 승인 뒤)
 
 - 승인: 부국장님 측 2026-11-23. 대상 10개사(Apple, Microsoft, Amazon, Berkshire Hathaway, Walmart, Enron, WorldCom, Lehman Brothers, Blockbuster, Eastman Kodak).
-- 접근 방법(`tools/collect-sec.ts`): User-Agent `ATLAS-Lineage gkfla2020@gmail.com`, 요청 간격 1.1초(초당 1회 이하, SEC 한도의 1/10), 회사별 공시 목록(`data.sec.gov/submissions`) → 필요한 문서만.
+- 접근 방법(`tools/collect-sec.ts`): User-Agent `ATLAS-Lineage <연락처 메일>`(환경변수 `SEC_USER_AGENT`, 저장소에 넣지 않음), 요청 간격 1.1초(초당 1회 이하, SEC 한도의 1/10), 회사별 공시 목록(`data.sec.gov/submissions`) → 필요한 문서만.
 - SEC 공시는 미국 정부 공개 자료다. 그래도 공시 **전문은 저장소에 넣지 않는다.** 받은 문서는 `.cache/sec/`(gitignore)에만 두고, 저장소에는 200자 이내 발췌·발췌 해시·원문 해시(받은 바이트의 sha256)·주소·열람일만 남긴다.
 - 발췌 대조: `npx tsx tools/collect-sec.ts seal`이 받은 원문(HTML·SGML 태그 제거, 공백 정리)에서 발췌를 글자 그대로 찾는다. 2026-11-23 결과 37건 중 37건 일치.

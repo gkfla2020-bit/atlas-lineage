@@ -7,7 +7,9 @@ inclusion: always
 ## One sentence
 A grounded archive that shows where the pieces of a vanished Korean conglomerate went,
 explorable through a working 1998-style terminal (web, SSH and telnet) and a modern
-lineage graph, where every fact links to a Seoul Economic Daily article.
+lineage graph, where every fact links to a verified source: a Seoul Economic Daily article,
+an article by a BigKinds-listed news outlet or an official record (see
+`journalism-grounding.md` rule 1).
 
 ## Who it is for
 - Foreign investors and analysts who see today's Hanwha Ocean or Mirae Asset Securities
@@ -21,7 +23,7 @@ lineage graph, where every fact links to a Seoul Economic Daily article.
 - One group only: **Daewoo Group**. The schema stays group-agnostic so more groups can be
   added later, but no other group's data, screens or tests are built now.
 - Depth over breadth: pre-1999 core affiliates, turning points from 1998 to today, and the
-  current successor of each affiliate, each claim backed by a verified article.
+  current successor of each affiliate, each claim backed by a verified source.
 - Languages: English (default on first visit) and Korean first; Japanese and Chinese after
   the core features are complete.
 

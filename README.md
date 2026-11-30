@@ -1,98 +1,201 @@
-# ATLAS Lineage: a revival map of a dead group
+# ATLAS Lineage
 
-Daewoo was declared dead in 1999. ATLAS Lineage shows where each of its 18 recorded pieces is today,
-every step cited from the Seoul Economic Daily article of the time, and the five it cannot trace left
-blank instead of guessed. It is a Kiroween 2026 entry (Resurrection category). Version 1 covers the
-Daewoo Group only. Built at Seoul Economic Daily, founded in 1960.
+ATLAS Lineage is a grounded archive of where the companies of the Daewoo Group went after
+the group broke up in 1999–2000, set beside 10 selected U.S. case studies from SEC filings.
+Visitors explore it through a 1998-style PC-communication terminal and a 2026 lineage graph.
+Every fact links to its source, shown in a microfilm-style viewer. Kiroween 2026 entry
+(Resurrection category), submitted by Seoul Economic Daily (Organization).
 
-**Status (2026-11-30): working prototype.** `npm run verify` passes (243 tests).
+Built at Seoul Economic Daily, founded in 1960.
 
-| Screen | What it does |
-|---|---|
-| Question card | "Who owns Daewoo's old shipyard today?" answered step by step, each step with its article |
-| 1998 terminal | A real 80x25 character grid (CP949 widths) that dials in (`ATZ`, `ATDT 1998`, `CONNECT 2400`). Commands on real data: `TRACE`, `WHOIS`, `LINEAGE`, `SOURCE`, `STORY 1998/1999/2000`, `GO US`, `TO 2026`, `ASK`. The same session runs over SSH and telnet |
-| Signal view | One line (the Daewoo signal) splits into 18 lines and disperses by 2023; the names are not revealed here, the 2026 arrival does that |
-| 2026 arrival | A quiet opening, then one screen with all 18 pieces: a thin numeral (8 are still here), a fan that forks from one point into the four states and the pieces, a lifespan bar per piece (owner changes as rings, splits as forks), today's name, and the empty seats where the archive has no record. A row opens to its dated events with the article behind each. A 1998-to-2026 playback sweeps the chart. One layer down: the graph, the source ledger, the gaps and Ask |
-| Ask the archive | Answers about any of the 18 companies, a year or a date. **No outside knowledge**: it finds the company in the question and strings together the archive's own sentences, each with its source article. A language model (Amazon Bedrock, called from a serverless function, off unless configured) may word the answer, but only from those sentences: a citation check drops any sentence without a source or with a number the records do not contain, and then the archive's own sentences are shown. The terminal `ASK` uses the rules only. If the records do not cover it (a gap, a price, a prediction) it says so and why. A 12-question evaluation set runs as a test |
+en.sedaily.com: Planned integration.
 
-Also: ten U.S. companies (five that thrived, five that went through Chapter 11) traced from SEC EDGAR filings
-(37 quotes matched against the filing text), a Kiro MCP server (`lineage-archive`, read-only, public data only),
-English and Korean.
-
-## What is new, what already existed, what data is used
-| | |
-|---|---|
-| **New in this repository** | All code and data here were created in this repository (first commit 2026-11-20): the terminal engine and its SSH/telnet server, the story, signal and 2026 screens, Ask the archive, the Daewoo data file and its source ledger, the U.S. corpus, tests, and the Kiro specs, steering, hooks and MCP server |
-| **Existing service (Seoul Economic Daily ATLAS, en.sedaily.com/atlas)** | Used only in two ways: the 102 public group IDs were read once, read-only, into `data/verification/atlas-groups.json`, and some company records link out to the ATLAS group page. Lineage is an independent work and does not call ATLAS at run time |
-| **Data used** | Seoul Economic Daily articles (publisher, reporter, input date and link are always shown; excerpts at most 200 characters), SEC EDGAR filings for the U.S. comparison, and date cross-check records from other publishers (labelled as not being Seoul Economic Daily sources). Details: [data/notes/daewoo-source-ledger.md](data/notes/daewoo-source-ledger.md) |
-
-See [docs/DEVLOG.md](docs/DEVLOG.md), [docs/kiro/README.md](docs/kiro/README.md) (how Kiro specs, steering, hooks and MCP shaped the project) and [docs/source-access-check.md](docs/source-access-check.md). Design decisions with before/after images: [docs/design](docs/design).
+**Status (2026-11-30): prototype.** `al.sedaily.ai` is planned by 2026-12-02 and the public repository around 2026-12-03. No login. The first screen shows the two cases
+(`Enron · Chapter 11, 2001` and `Daewoo affiliates · creditor workout, 1999`) and a
+`Trace Daewoo` button; the steps below take about 30 seconds.
 
 ## Working URL
-https://d2bj9wyw7f27vv.cloudfront.net/ (static site on S3 + CloudFront; the SSH and telnet terminal is separate and local). The name is temporary: a company domain can be pointed at the same distribution later (docs/DEPLOY.md).
 
-## Run it locally
+https://d2bj9wyw7f27vv.cloudfront.net/ (static site on S3 + CloudFront, set up by the team from
+`main`; the SSH and telnet terminal is separate and local). The name is temporary: a company
+domain can be pointed at the same distribution later ([docs/DEPLOY.md](docs/DEPLOY.md)).
+
+## Try it in 30 seconds
+
+1. Open the app (see "Clone and run"). No login, no modem intro.
+2. Click **Trace Daewoo**: the trading arm's path appears, `Trading arm spun off in 2000 →
+   POSCO International`, one line per recorded step, each with its source IDs.
+3. Click a **source** button: the microfilm reader opens that source; **Open original article**
+   goes to the page.
+4. Type `GO US`: the 10 selected U.S. case studies, each labelled by its own events
+   (for example Kodak: `Chapter 11, 2012 · emerged 2013`).
+5. Type `WHOIS Apple`, then `TO 2026`: the 2026 graph opens with Apple still selected.
+
+## 1. Code built for this project
+
+Written for Kiroween 2026 in this repository (MIT, see LICENSE):
+
+- **1998 terminal.** An 80×25 character grid drawn on canvas (CP949 widths, 500-line
+  scrollback), BBS navigation (numbered menu, `GO <code>`, [N]/[P]/[Q] paging) and commands on
+  real data: `TRACE 37`, `WHOIS`, `LINEAGE`, `SOURCE`, `EVENT <year>`, `READ <no>`, `GAPS`,
+  `NEWS <company>`, `GO US`, `TO 2026`. Each lineage step is tagged [ENTITY] (the company
+  changed) or [BUSINESS] (a business moved elsewhere) and carries its source IDs. 2400 bps
+  streaming is an option (`2400 BPS` button or F2); it is off at start.
+- **First screen.** The two cases side by side and `Trace Daewoo`, which shows the
+  trading-arm path read from the data with one source button per step.
+- **10 selected U.S. case studies.** Ten US companies traced from SEC EDGAR primary filings:
+  44 events and 85 sources, all 85 quotes found in the filing text. They are labelled by event
+  (Chapter 11 filing, emergence, spin-off, acquisition), never by a survived/dead binary. A
+  filing shows its fiscal year and its filing date apart, e.g. `FY1998 10-K · filed Mar 31, 1999`.
+- **2026 view.** A lineage graph (zoom, pan, path highlight, evidence inspector, year
+  slider). `TO 2026` and the top-bar toggle keep the company looked up in the terminal selected.
+- **Seoul Economic Daily English articles.** `tools/collect-en-sitemap.ts` reads the public
+  sitemaps of en.sedaily.com and keeps the article addresses whose headline or address names a
+  company of the archive (`data/sources/en-sedaily-index.json`). They appear in `NEWS`, the
+  inspector and under `Trace Daewoo`.
+- **Story, signal and 2026 arrival.** `STORY 1998/1999/2000`, the signal view (one Daewoo line
+  that splits into 18 and disperses by 2023) and the 2026 arrival: all 18 pieces on one screen
+  with today's name, owner changes, splits and the empty seats where the archive has no record.
+  The explorer below it holds the graph, the sources and Ask the archive.
+- **Ask the archive.** Answers about any of the 18 companies, a year or a date with no outside
+  knowledge: it strings together the archive's own sentences, each with its source. A language
+  model (Amazon Bedrock, from a serverless function) may word the answer, but only from those
+  sentences: a citation check drops any sentence without a source or with a number the records do
+  not contain. The terminal `ASK` uses the rules only. If the records do not cover a question (a
+  gap, a price, a prediction) it says so and why.
+- **1998 time machine** (`TUI 1998`): six years, each with the year's split structure and the
+  sources behind each line.
+- **Real dial-in.** The same session over SSH and telnet: `npm run bbs`, then
+  `ssh -p 1998 guest@127.0.0.1` (no password) or `telnet 127.0.0.1 2323`. Loopback only; shells,
+  exec, SFTP and forwarding are refused.
+- **Checks and Kiro files.** Validator, source rules as code, privacy guards, MCP server
+  (`lineage-archive`), tests, and the `.kiro/` specs, steering and hooks
+  ([docs/kiro/README.md](docs/kiro/README.md)).
+
+## 2. Existing services (not code of this project)
+
+- **ATLAS** (https://en.sedaily.com/atlas) is Seoul Economic Daily's English service and existed
+  before the contest. This repository uses only its group IDs
+  (`data/verification/atlas-groups.json`) and links to its group pages, and contains no ATLAS
+  code. A live connection to ATLAS or en.sedaily.com: Planned integration.
+- **en.sedaily.com** is read only, through its public sitemaps (`sitemap-index.xml` and the
+  sitemaps it lists). No article page is fetched by the app or the tools; nothing is written to it.
+- **SEC EDGAR** filings are public records, read with `tools/collect-sec.ts` (filings cached
+  under the git-ignored `.cache/`, only excerpts of up to 30 words and hashes committed).
+- **Open-source libraries** (Next.js, React, React Flow, ssh2 and others in package.json) under
+  their own licenses.
+
+Pre-existing work check: the team's ATLAS working material from August and September 2026
+(written before 2026-10-30) was compared with this repository on 2026-11-24 (KST): 0 strong
+and 0 weak matches; no URL, article number or English-edition article slug is shared. The
+check matched strings and word sequences by machine, covered only tracked text files and the
+git history of that day, and ran on the branch `handoff/seunghow-1124` before the merge of
+2026-11-25. Details: [docs/DEVLOG.md](docs/DEVLOG.md).
+
+## 3. Materials used
+
+| Material | In the public data | How it is shown |
+|---|---|---|
+| Seoul Economic Daily articles (www.sedaily.com) | 65 | excerpt of up to 200 characters, publisher, reporter, input date, link |
+| Seoul Economic Daily English edition (en.sedaily.com) | 13 cited + 871 sitemap addresses | cited: excerpt of up to 30 words; sitemap: address and date, headline only where the sitemap gives one |
+| Seoul Economic Daily market notices | 2 | as articles |
+| Yonhap stories carried on sedaily.com | 3 | no excerpt: our own sentence, publisher, date, title, link |
+| Full text of the Seoul Economic Daily sources above (80) | not in the repository | shown in the app only, with Seoul Economic Daily's approval (2026-11-30): `npm run fetch:fulltext` writes the git-ignored `public/fulltext/` before a build; wire stories are left out |
+| SEC EDGAR filings | 85 | excerpt of up to 30 words, form, fiscal period, filing date, hashes |
+
+- **BIGKinds.** Not accessed by this software, and no BIGKinds content is stored. "An outlet
+  listed in BIGKinds" is one of the source rules (`.kiro/steering/journalism-grounding.md`); in
+  the public data the only outlets are those in the table above. Any BIGKinds search is done by a
+  person.
+- **Private research** (the 1998 roster of 37 affiliates and research records) stays outside
+  the repository and appears only on a local development machine that has it
+  (`ATLAS_PRIVATE_DIR`). `npm run check:private` fails if any of it is committed.
+
+Usage by channel:
+
+| Channel | What it may show |
+|---|---|
+| Repository | Code under MIT; titles and excerpts as in the table, with attribution; no private research, no other outlet's excerpt, no article body |
+| Public demo | The production build only (`npm run build` and `npm start`, or the static site): public data; `/api/private-archive` answers 404. Seoul Economic Daily full texts are included when `npm run fetch:fulltext` ran before the build |
+| Video | Recorded from the production build, never from a development server connected to private research. Seoul Economic Daily articles and the approved BIGKinds use may appear (approved by the team lead, 2026-11-27) |
+
+## Clone and run
 
 ```
-npm install
-npm run dev
+git clone https://github.com/gkfla2020-bit/atlas-lineage.git
+cd atlas-lineage
+npm ci
+npm run dev          # http://127.0.0.1:3998 (loopback only), Node 20.9 or later
 ```
 
-Open http://127.0.0.1:3998 (the dev server binds to loopback only). Node 20.9 or later.
+Public demo build (public data only):
 
-`npm run build:static` builds a plain static site (`site/`) for S3 + CloudFront; see [docs/DEPLOY.md](docs/DEPLOY.md).
+```
+npm run build
+npm start            # http://127.0.0.1:3998
+```
 
-`npm test` runs the tests and `npm run typecheck` checks the types. `npm run verify` runs the
-same checks as CI. Branch names and the PR flow: [docs/BRANCHING.md](docs/BRANCHING.md).
+No `.env` file is needed. Without `ATLAS_PRIVATE_DIR` the app runs on the public data.
+`npm run build:static` builds a plain static site (`site/`) for S3 + CloudFront
+([docs/DEPLOY.md](docs/DEPLOY.md)).
+
+Checks: `npm run verify` (typecheck, tests, data validation, i18n, .gitignore, privacy guard,
+build), `npm run check:public` (no internal material tracked or unignored),
+`npx tsx scripts/demo-blocked.ts` (the source rules block a pasted wire excerpt and an
+unsourced event). Branch names and the PR flow: [docs/BRANCHING.md](docs/BRANCHING.md).
+Demo path and video notes: [docs/DEMO.md](docs/DEMO.md). How Kiro specs, steering, hooks and MCP
+shaped the project: [docs/kiro/README.md](docs/kiro/README.md).
+Design decisions with before/after images: [docs/design](docs/design).
 
 ## Folder structure
 
 ```
 app/                 Next.js app router: layout, page, global styles, icon
-components/          App shell, TopBar, Terminal1998 (own 80x25 canvas), CaseStory (question card),
-                     SignalStory, Dashboard2026 + dash/ (LineageFlow graph, EventStrip, InspectorPanel),
-                     ArchivistPanel (Ask), Microfilm
-lib/archive/         Loads data/groups/daewoo.json and resolves citations to sources
-lib/archivist/       Ask the archive: rule-based composer (company, year, date -> cited sentences)
-lib/story/           Shared signal model: states live / last / ended / gap
-lib/graph/           Graph layout and the evidence inspector model
-lib/terminal/        Command engine (HELP, TRACE, WHOIS, LINEAGE, STORY, ASK, ...) -> ANSI text
-lib/mock, lineage, text, sources, types.ts   Shared helpers and data types
-server/bbs/          SSH and telnet servers sharing the terminal engine
-data/groups/         daewoo.json: 56 sources, 18 affiliates, 62 events, 21 gaps
-data/global/         U.S. comparison corpus (SEC filings)
+components/          UI: App shell, TopBar, Terminal1998 (own 80×25 canvas), FirstScreenHero,
+                     Dashboard2026, dash/ (graph and inspector), Microfilm, story and signal screens
+lib/archive/         Loads the Daewoo and US data, resolves citations, SEC labels, sitemap articles
+lib/graph/           2026 graph model, inspector, terminal-to-dashboard focus
+lib/terminal/        80×25 grid, ANSI, parser, commands, session, VT output for SSH/telnet
+lib/timemachine/, lib/story/   1998 time machine and story screens
+server/bbs/          SSH and telnet servers on the same terminal session
+data/groups/         daewoo.json: 83 sources, 18 companies, 87 events, 21 gaps
+data/global/         us-corpus.json: 10 US companies from SEC EDGAR
+data/sources/        en-sedaily-index.json: en.sedaily.com sitemap addresses (no article text)
+data/schema/         event-types.json: event type → 9 axes in 6 display groups (draft, not used on screen)
 data/notes/          daewoo-source-ledger.md: every article ID, corrections, open items
-data/verification/   atlas-groups.json: ATLAS group IDs read from en.sedaily.com (read-only)
-scripts/, tools/     Validation, source-research and capture tools
-tests/               Vitest: terminal, BBS transports, graph, story model, archivist evaluation set, data
-docs/                DEVLOG, BRANCHING, design/ (decisions with images), worklog/, kiro/
-.kiro/               Kiro specs (01 terminal, 02 lineage graph, 03 AI archivist, 04 continuity),
-                     steering, hooks, MCP settings. Must stay committed.
+data/verification/   atlas-groups.json (ATLAS group IDs), team-check-2026-11-24.json (one-time URL check)
+scripts/, tools/     Validator, guards, MCP server, SEC and sitemap collectors, demo-blocked
+docs/                DEVLOG.md, DEMO.md, kiro/, KIRO_USAGE.md, design/, worklog/
+.kiro/               Kiro specs, steering, hooks, MCP settings. Must stay committed.
 ```
 
 ## Data and source rules (summary)
 
-Full rules: `.kiro/steering/journalism-grounding.md` and `data/notes/daewoo-source-ledger.md`.
+Full rules: `.kiro/steering/journalism-grounding.md`, `.kiro/steering/design-copy-rules.md`
+and `data/notes/daewoo-source-ledger.md`.
 
-- Every fact needs a Seoul Economic Daily article. Seoul Economic Daily is a BigKinds
-  member, so excerpts of up to 200 characters from other outlets carried on its pages
-  (Yonhap included) may be quoted. Publisher, reporter, input date and original link are
-  always shown.
-- The publication date is the article page's input date (KST).
-- Nothing unverified is shown as fact. Missing items are recorded as gaps and shown as
-  "Being verified / 확인 중". Successors are never inferred from general knowledge.
-- Records from other publishers (FSS, Yonhap's own site) are used only as date
-  cross-checks. When an article is corrected (editor's note), its date rests on those
-  cross-checks, which are labelled as not being Seoul Economic Daily sources.
-- en.sedaily.com is read-only. Nothing in this repository writes to production systems.
+- Every fact needs an accepted source: a Seoul Economic Daily article, an article by a news
+  outlet listed in BIGKinds (decided by the outlet that wrote the story and confirmed by a
+  person), or an official record (Korea Fair Trade Commission, DART, courts, Official Gazette,
+  SEC). Press releases and other media are used only as date cross-checks and search hints.
+- A source counts as verified only when its excerpt is found word for word on the page.
+  `열람 확인·검수 전` means only that a source page was opened.
+- Other outlets' articles (a wire story carried on sedaily.com counts as the wire service's)
+  are shown without an excerpt, with our own sentence.
+- Nothing unverified is shown as fact. Missing items are gaps, shown as "Being verified / 확인 중".
+- Outcomes are named by event and year, not by a survived/dead binary.
 
 ## History
-The repository started as a mockup on 2026-11-20 (terminal, lineage graph, a demo archivist with five prepared answers). Notes on what was mock and what was real: [docs/mockup/README.md](docs/mockup/README.md). Not included: Bedrock or any live language model, Japanese and Chinese, live ATLAS integration, deployment.
+
+The repository started as a mockup on 2026-11-20 (terminal, lineage graph, a demo archivist with
+five prepared answers): [docs/mockup/README.md](docs/mockup/README.md). Development log:
+[docs/DEVLOG.md](docs/DEVLOG.md).
 
 ## License
 
-MIT (see LICENSE). Copyright holder: Seoul Economic Daily (product owner's decision,
-2026-11-23).
+- Code: MIT (see LICENSE). Copyright (c) 2026 Seoul Economic Daily.
+- Article titles and excerpts in `data/` belong to their publishers. The MIT License does not
+  apply to them. See [data/README.md](data/README.md).
 
 ## Open decisions
 

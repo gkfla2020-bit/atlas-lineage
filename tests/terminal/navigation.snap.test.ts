@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { CPS, HANDSHAKE, PAGE_LINES, TerminalSession } from '@/lib/terminal/session';
 import { stripAnsi } from '@/lib/terminal/ansi';
-import { fixtureRepo, run } from './helpers';
+import { FIXED_TODAY, fixtureRepo, run } from './helpers';
 
 const session = (fast = true) => new TerminalSession({ repo: fixtureRepo, lang: 'ko', fast, now: () => 0 });
 
 describe('GO and the main menu', () => {
   it('boot shows banner + main menu on one 25-line screen', () => {
     const s = session();
-    s.boot('2026-11-23');
+    s.boot(FIXED_TODAY);
     expect(s.grid.scrollbackLength).toBe(0);
+    expect(s.grid.toText()).toContain(FIXED_TODAY); // 배너 날짜 = 고정 시각에서 계산한 날짜
     expect(s.grid.toText()).toContain('ATLAS LINEAGE :: 주메뉴');
     expect(s.menu).toHaveLength(7);
     expect(s.grid.toText()).toMatchSnapshot();
@@ -17,7 +18,7 @@ describe('GO and the main menu', () => {
 
   it('a bare number selects the menu item', () => {
     const s = session();
-    s.boot('2026-11-23');
+    s.boot(FIXED_TODAY);
     const r = s.run('5');
     expect(r.ran).toBe('GO US');
     expect(r.text).toContain('한국 vs 미국');

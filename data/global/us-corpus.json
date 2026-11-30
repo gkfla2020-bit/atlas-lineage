@@ -14,7 +14,9 @@
     "baseline": "FY1998 annual report (Walmart: FY ending 1999-01-31; Blockbuster: parent Viacom FY1998)",
     "fate": "what happened to the 1998 legal entity",
     "owner_change": "counted only when a quoted filing states control moved",
-    "layer": "entity = the company itself changed; business = a business or assets moved to another company"
+    "layer": "entity = the company itself changed; business = a business or assets moved between companies (split, sale, or acquired by this company)",
+    "headcount": "employees as stated in the cited annual report: FY1998, and the latest report (or, for a company that went through Chapter 11, its last annual report before the petition)",
+    "revenue": "revenue as filed: the number, its unit and the filing's own term (net sales, revenues, ...) must sit in one quote of at most 200 characters; otherwise it is a gap. No rounding, no unit conversion, no merging of terms"
   },
   "companies": [
     {
@@ -88,6 +90,34 @@
           "owner_change": false
         },
         {
+          "id": "us-apple-2014-beats",
+          "date": "2014-07-31",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "Beats Music·Beats Electronics 인수",
+            "en": "Acquired Beats Music and Beats Electronics"
+          },
+          "company_ids": [
+            "us-apple"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-320193-000119312514383437",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000119312514383437/d783162d10k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On July 31, 2014, the Company completed the acquisitions of Beats Music, LLC, which offers a subscription streaming music service, and Beats Electronics, LLC, which makes Beats",
+              "quote_hash": "8c24fed9583914456aaa348d90d93da88b45add58a0f7039f49a8cbe1301e7e9"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "Beats Electronics, LLC"
+        },
+        {
           "id": "us-apple-2026-state",
           "date": "2026-09-26",
           "date_kind": "fiscal_year_end",
@@ -116,7 +146,57 @@
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-09-25",
+            "n": 6658,
+            "text": "6,658",
+            "approx": false,
+            "note": {
+              "ko": "정규직 · 임시·시간제 3,005명 별도",
+              "en": "regular · plus 3,005 temporary or part-time"
+            },
+            "doc_id": "sec-320193-000104746998044981-emp"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2026-09-26",
+            "n": 167000,
+            "text": "167,000",
+            "approx": true,
+            "note": {
+              "ko": "상근 환산",
+              "en": "full-time equivalent"
+            },
+            "doc_id": "sec-320193-000032019326000026-emp"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-09-25",
+            "amount": 5941000000,
+            "text": "5,941",
+            "unit": "million",
+            "term": "Net sales",
+            "approx": false,
+            "doc_id": "sec-320193-000104746998044981-rev"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2026-09-26",
+            "amount": 478834000000,
+            "text": "478,834",
+            "unit": "million",
+            "term": "Total net sales",
+            "approx": false,
+            "doc_id": "sec-320193-000032019326000026-rev"
+          }
+        ]
+      }
     },
     {
       "id": "us-microsoft",
@@ -159,6 +239,62 @@
           "owner_change": false
         },
         {
+          "id": "us-microsoft-2016-linkedin",
+          "date": "2016-12-08",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "LinkedIn 인수",
+            "en": "Acquired LinkedIn"
+          },
+          "company_ids": [
+            "us-microsoft"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-789019-000156459017014900",
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459017014900/msft-10k_20170630.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On December 8, 2016, we completed our acquisition of LinkedIn Corporation, the world's largest professional network on the Internet.",
+              "quote_hash": "3c36731c204bfbe644a4a168282f821a7a3c3fdb5a82f80cc3291226b9cb7f57"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "LinkedIn Corporation"
+        },
+        {
+          "id": "us-microsoft-2023-activision",
+          "date": "2023-10-13",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "Activision Blizzard 인수(총 754억 달러)",
+            "en": "Acquired Activision Blizzard ($75.4 billion)"
+          },
+          "company_ids": [
+            "us-microsoft"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-789019-000119312526323660-activision",
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On October 13, 2023 , we completed our acquisition of Activision Blizzard, Inc. (\"Activision Blizzard\") for a total purchase price of $ 75.4 billion",
+              "quote_hash": "2665ce93a45f7289512a47401620563c04cd5a5c758aa0d240e3ca2adb2f01c5"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "Activision Blizzard, Inc."
+        },
+        {
           "id": "us-microsoft-2026-state",
           "date": "2026-06-30",
           "date_kind": "fiscal_year_end",
@@ -187,7 +323,54 @@
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-06-30",
+            "n": 27055,
+            "text": "27,055",
+            "approx": false,
+            "note": {
+              "ko": "정규직",
+              "en": "full-time"
+            },
+            "doc_id": "sec-789019-000103221098001067-emp"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2026-06-30",
+            "n": 223000,
+            "text": "223,000",
+            "approx": true,
+            "note": {
+              "ko": "정규직",
+              "en": "full-time"
+            },
+            "doc_id": "sec-789019-000119312526323660-emp"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "latest",
+            "as_of": "2026-06-30",
+            "amount": 331839000000,
+            "text": "331,839",
+            "unit": "million",
+            "term": "Revenue",
+            "approx": false,
+            "doc_id": "sec-789019-000119312526323660-rev"
+          }
+        ],
+        "gaps": [
+          {
+            "field": "revenue",
+            "ko": "1998년 매출: 공시에는 표로만 있고 단위 머리말이 숫자와 멀어 200자 발췌 하나에 같이 들어가지 않음",
+            "en": "1998 revenue: the filing gives it only in tables whose unit header is too far from the figure to fit one 200-character quote"
+          }
+        ]
+      }
     },
     {
       "id": "us-amazon",
@@ -232,6 +415,34 @@
           "owner_change": false
         },
         {
+          "id": "us-amazon-2017-wholefoods",
+          "date": "2017-08-28",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "Whole Foods Market 인수",
+            "en": "Acquired Whole Foods Market"
+          },
+          "company_ids": [
+            "us-amazon"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1018724-000101872418000005",
+              "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872418000005/amzn-20171231x10k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "We acquired Whole Foods Market on August 28, 2017.",
+              "quote_hash": "7c504fcc72d4bcbdd83bc6aeaa0178c1bdb05bde564899a9d026a2924276b77c"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "Whole Foods Market"
+        },
+        {
           "id": "us-amazon-2025-state",
           "date": "2025-12-31",
           "date_kind": "fiscal_year_end",
@@ -260,7 +471,53 @@
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "n": 2100,
+            "text": "2,100",
+            "approx": true,
+            "doc_id": "sec-1018724-000089102099000375-emp"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2025-12-31",
+            "n": 1576000,
+            "text": "1,576,000",
+            "approx": true,
+            "note": {
+              "ko": "정규·시간제 포함",
+              "en": "full- and part-time"
+            },
+            "doc_id": "sec-1018724-000101872426000004-emp"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "amount": 609996000,
+            "text": "609,996",
+            "unit": "thousand",
+            "term": "Net sales",
+            "approx": false,
+            "doc_id": "sec-1018724-000089102099000375-rev"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2025-12-31",
+            "amount": 716924000000,
+            "text": "716,924",
+            "unit": "million",
+            "term": "Net Sales",
+            "approx": false,
+            "doc_id": "sec-1018724-000101872426000004-rev"
+          }
+        ]
+      }
     },
     {
       "id": "us-berkshire",
@@ -272,7 +529,7 @@
       "current_name": "Berkshire Hathaway Inc.",
       "owner_changes": 0,
       "first_year": 1998,
-      "last_change_year": 2025,
+      "last_change_year": 2026,
       "aka": [
         "Berkshire",
         "Berkshire Hathaway",
@@ -309,6 +566,62 @@
           "counterparty": "General Re Corporation"
         },
         {
+          "id": "us-berkshire-2010-bnsf",
+          "date": "2010-02-12",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "BNSF(Burlington Northern Santa Fe) 인수",
+            "en": "Acquired BNSF (Burlington Northern Santa Fe)"
+          },
+          "company_ids": [
+            "us-berkshire"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1067983-000119312511048914",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312511048914/d10k.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On February 12, 2010, Berkshire completed its acquisition of Burlington Northern Santa Fe Corporation.",
+              "quote_hash": "d80cac88a4618d2c6548a993863abfe77c9cbd0160ee21743efdcaf066563a22"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "Burlington Northern Santa Fe Corporation"
+        },
+        {
+          "id": "us-berkshire-2023-pilot",
+          "date": "2023-01-31",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "Pilot Travel Centers 지분 41.4% 추가 인수, 지배권 확보",
+            "en": "Bought another 41.4% of Pilot Travel Centers and took control"
+          },
+          "company_ids": [
+            "us-berkshire"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1067983-000119312526083899-pilot",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "On January 31, 2023, Berkshire acquired an additional 41.4% interest and attained control of Pilot and began consolidating Pilot for financial reporting purposes beginning February 1, 2023.",
+              "quote_hash": "238e8e63b2ed17f062d23dce28d03a576b758d703b4ac5f46916f5d571a770f8"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "Pilot Travel Centers LLC"
+        },
+        {
           "id": "us-berkshire-2025-state",
           "date": "2025-12-31",
           "date_kind": "fiscal_year_end",
@@ -334,10 +647,71 @@
           "origin": "public",
           "layer": "entity",
           "owner_change": false
+        },
+        {
+          "id": "us-berkshire-2026-oxychem",
+          "date": "2026-01-02",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "Occidental Petroleum의 화학 사업(OxyChem) 인수",
+            "en": "Acquired Occidental Petroleum's chemicals business (OxyChem)"
+          },
+          "company_ids": [
+            "us-berkshire"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-1067983-000119312526083899-oxychem",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "Berkshire completed the acquisition of Occidental Petroleum Corporation's chemicals business (\"OxyChem\") on January 2, 2026",
+              "quote_hash": "7f7567fe2e19f19e53dbfa04d50f3eb1ac069bc45efd4482917eb74fd981f0ee"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "Occidental Petroleum Corporation",
+          "subject": "OxyChem"
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "n": 47600,
+            "text": "47,600",
+            "approx": true,
+            "note": {
+              "ko": "상근 환산",
+              "en": "full-time equivalent"
+            },
+            "doc_id": "sec-1067983-000095015099000379-emp"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2025-12-31",
+            "n": 387800,
+            "text": "387,800",
+            "approx": true,
+            "doc_id": "sec-1067983-000119312526083899-emp"
+          }
+        ],
+        "revenue": [],
+        "gaps": [
+          {
+            "field": "revenue",
+            "ko": "1998년·최근 매출: 공시에는 표로만 있고 단위 머리말이 숫자와 멀어 200자 발췌 하나에 같이 들어가지 않음",
+            "en": "1998 and latest revenue: the filing gives it only in tables whose unit header is too far from the figure to fit one 200-character quote"
+          }
+        ]
+      }
     },
     {
       "id": "us-walmart",
@@ -411,6 +785,90 @@
           "owner_change": false
         },
         {
+          "id": "us-walmart-2018-flipkart",
+          "date": "2018-08",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "Flipkart 과반 지분 인수(160억 달러)",
+            "en": "Acquired a majority stake in Flipkart ($16 billion)"
+          },
+          "company_ids": [
+            "us-walmart"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-104169-000010416919000016",
+              "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416919000016/wmtform10-kx1312019.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "Acquisition of a majority stake of Flipkart in August 2018 for $16 billion, or $13.8 billion net of cash acquired.",
+              "quote_hash": "c051b0d3e179f8f310ac663e1fb64467cb268e54ec6b34fcd9c29ffd969e065d"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "Flipkart"
+        },
+        {
+          "id": "us-walmart-2021-asda",
+          "date": "2021-02",
+          "date_kind": "closing",
+          "type": "asset_sale",
+          "title": {
+            "ko": "Asda 매각(순대가 96억 달러)",
+            "en": "Sold Asda (net consideration $9.6 billion)"
+          },
+          "company_ids": [
+            "us-walmart"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-104169-000010416922000012",
+              "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416922000012/wmt-20220131.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "In February 2021, we completed the sale of Asda for net consideration of $9.6 billion",
+              "quote_hash": "b95ebdf80d82c928c80d0a6567285c8edf238f87af0c6761ea333fdf3482c0f8"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "subject": "Asda"
+        },
+        {
+          "id": "us-walmart-2024-vizio",
+          "date": "2024-12",
+          "date_kind": "closing",
+          "type": "acquisition",
+          "title": {
+            "ko": "VIZIO 인수",
+            "en": "Acquired VIZIO"
+          },
+          "company_ids": [
+            "us-walmart"
+          ],
+          "sources": [
+            {
+              "doc_id": "sec-104169-000010416925000021",
+              "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+              "retrieved_at": "2026-11-23",
+              "quote": "We acquired VIZIO Holding Corp. and its subsidiaries (collectively \"VIZIO\") in December 2024.",
+              "quote_hash": "b0faddc189959b0d2cca9270c8c42ceeed454f15d05eb22391708acbadf63069"
+            }
+          ],
+          "verified": true,
+          "same_as": [],
+          "origin": "public",
+          "layer": "business",
+          "owner_change": false,
+          "counterparty": "VIZIO Holding Corp."
+        },
+        {
           "id": "us-walmart-2026-state",
           "date": "2026-01-31",
           "date_kind": "fiscal_year_end",
@@ -439,7 +897,49 @@
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1999-01-31",
+            "n": 910000,
+            "text": "910,000",
+            "approx": true,
+            "doc_id": "sec-104169-000010416999000002-emp"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2026-01-31",
+            "n": 2100000,
+            "text": "2.1 million",
+            "approx": true,
+            "doc_id": "sec-104169-000010416926000055-emp"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "fy1998",
+            "as_of": "1999-01-31",
+            "amount": 137634000000,
+            "text": "137,634,000,000",
+            "unit": "",
+            "term": "net sales",
+            "approx": false,
+            "doc_id": "sec-104169-000010416999000002-rev"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2026-01-31",
+            "amount": 713200000000,
+            "text": "713.2",
+            "unit": "billion",
+            "term": "total revenues",
+            "approx": false,
+            "doc_id": "sec-104169-000010416926000055-rev"
+          }
+        ]
+      }
     },
     {
       "id": "us-enron",
@@ -576,7 +1076,49 @@
       "gaps": [
         "법인 최종 해산 공시는 없음(EDGAR 확인 범위는 2004-11-17 계획 발효까지, 마지막 공시 2005-11-29)"
       ],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "n": 17800,
+            "text": "17,800",
+            "approx": true,
+            "doc_id": "sec-1024401-000102440199000007-emp"
+          },
+          {
+            "kind": "last_annual",
+            "as_of": "2000-12-31",
+            "n": 20600,
+            "text": "20,600",
+            "approx": true,
+            "doc_id": "sec-1024401-000102440101500010"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "amount": 31260000000,
+            "text": "31,260",
+            "unit": "million",
+            "term": "Operating Revenues",
+            "approx": false,
+            "doc_id": "sec-1024401-000102440199000007-rev"
+          },
+          {
+            "kind": "last_annual",
+            "as_of": "2000-12-31",
+            "amount": 100789000000,
+            "text": "100,789",
+            "unit": "million",
+            "term": "Operating Revenues",
+            "approx": false,
+            "doc_id": "sec-1024401-000102440101500010-rev"
+          }
+        ]
+      }
     },
     {
       "id": "us-worldcom",
@@ -674,8 +1216,8 @@
               "doc_id": "sec-723527-000119312504074088-a",
               "url": "https://www.sec.gov/Archives/edgar/data/723527/000119312504074088/d10k.htm",
               "retrieved_at": "2026-11-23",
-              "quote": "Pursuant to the Plan, all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
-              "quote_hash": "731ada631a717fbb43538b145740bb88ab99e6c28ff2be0ca42a6e4ab396c9aa"
+              "quote": "all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
+              "quote_hash": "a909a211bb52ad90009e4b5a2b3d8dc590f05f7f3c2229940a23da6e463cb16c"
             },
             {
               "doc_id": "sec-723527-000119312504074088-b",
@@ -721,7 +1263,69 @@
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1999-02-28",
+            "n": 77000,
+            "text": "77,000",
+            "approx": true,
+            "note": {
+              "ko": "정규직 · Embratel 제외",
+              "en": "full-time · excluding Embratel"
+            },
+            "doc_id": "sec-723527-000095013499002242-emp"
+          },
+          {
+            "kind": "last_annual",
+            "as_of": "2002-02-28",
+            "n": 61800,
+            "text": "61,800",
+            "approx": true,
+            "note": {
+              "ko": "WorldCom 그룹 · 정규·시간제",
+              "en": "WorldCom group · full and part-time"
+            },
+            "doc_id": "sec-723527-000100547702001226-wcom"
+          },
+          {
+            "kind": "last_annual",
+            "as_of": "2002-02-28",
+            "n": 23200,
+            "text": "23,200",
+            "approx": true,
+            "note": {
+              "ko": "MCI 그룹 · 정규·시간제",
+              "en": "MCI group · full and part-time"
+            },
+            "doc_id": "sec-723527-000100547702001226-mci"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "amount": 17680000000,
+            "text": "17.68",
+            "unit": "billion",
+            "term": "Revenues",
+            "approx": false,
+            "doc_id": "sec-723527-000095013499002242-rev"
+          },
+          {
+            "kind": "last_annual",
+            "as_of": "2001-12-31",
+            "amount": 35179000000,
+            "text": "35,179",
+            "unit": "million",
+            "term": "Revenues",
+            "approx": false,
+            "doc_id": "sec-723527-000100547702001226-rev"
+          }
+        ]
+      }
     },
     {
       "id": "us-lehman",
@@ -857,7 +1461,49 @@
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-11-30",
+            "n": 8873,
+            "text": "8,873",
+            "approx": true,
+            "doc_id": "sec-806085-000104746999007702-emp"
+          },
+          {
+            "kind": "last_annual",
+            "as_of": "2007-11-30",
+            "n": 28600,
+            "text": "28,600",
+            "approx": true,
+            "doc_id": "sec-806085-000110465908005476"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-11-30",
+            "amount": 4113000000,
+            "text": "4,113",
+            "unit": "million",
+            "term": "Net revenues",
+            "approx": false,
+            "doc_id": "sec-806085-000104746999007702-rev"
+          },
+          {
+            "kind": "last_annual",
+            "as_of": "2007-11-30",
+            "amount": 19300000000,
+            "text": "19.3",
+            "unit": "billion",
+            "term": "net revenues",
+            "approx": false,
+            "doc_id": "sec-806085-000110465908005476-rev"
+          }
+        ]
+      }
     },
     {
       "id": "us-blockbuster",
@@ -1025,7 +1671,32 @@
       "gaps": [
         "Chapter 7 전환·법인 소멸이 실제로 끝났다는 공시는 없음(2011 10-K는 \"예정\"까지만, EDGAR 마지막 공시 2012-01-10)"
       ],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "last_annual",
+            "as_of": "2010-01-03",
+            "n": 48000,
+            "text": "48,000",
+            "approx": true,
+            "doc_id": "sec-1085734-000119312510058339"
+          }
+        ],
+        "gaps": [
+          {
+            "field": "employees",
+            "ko": "1998년 직원 수: 모회사 Viacom 보고서에 Blockbuster 몫이 따로 없음",
+            "en": "1998 headcount: the Viacom report gives no Blockbuster-only figure"
+          },
+          {
+            "field": "revenue",
+            "ko": "매출(1998년·Chapter 11 전 마지막 연차보고서): 공시에는 표로만 있고, 숫자·단위·연도·용어가 30단어 이하 발췌 하나에 같이 들어가지 않음. 1998년은 Viacom 보고서에 비디오 부문 매출만 있음",
+            "en": "Revenue (1998 and the last annual report before Chapter 11): the filings give it only in tables where the figure, unit, year and term do not fit one quote of at most 30 words; for 1998 the Viacom report gives only its Video segment"
+          }
+        ],
+        "revenue": []
+      }
     },
     {
       "id": "us-kodak",
@@ -1187,7 +1858,49 @@
         }
       ],
       "gaps": [],
-      "notes": []
+      "notes": [],
+      "profile": {
+        "employees": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "n": 86200,
+            "text": "86,200",
+            "approx": false,
+            "doc_id": "sec-31235-000003123599000001-emp"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2025-12-31",
+            "n": 3500,
+            "text": "3,500",
+            "approx": true,
+            "doc_id": "sec-31235-000119312526104214-emp"
+          }
+        ],
+        "revenue": [
+          {
+            "kind": "fy1998",
+            "as_of": "1998-12-31",
+            "amount": 13406000000,
+            "text": "13,406",
+            "unit": "million",
+            "term": "Sales",
+            "approx": false,
+            "doc_id": "sec-31235-000003123599000001-rev"
+          },
+          {
+            "kind": "latest",
+            "as_of": "2025-12-31",
+            "amount": 1069000000,
+            "text": "1,069",
+            "unit": "million",
+            "term": "Revenues",
+            "approx": false,
+            "doc_id": "sec-31235-000119312526104214-rev"
+          }
+        ]
+      }
     }
   ],
   "sources": [
@@ -2091,8 +2804,8 @@
       "retrieved_basis": "sec-fetch",
       "access": "opened",
       "access_note": null,
-      "quote": "Pursuant to the Plan, all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
-      "quote_hash": "731ada631a717fbb43538b145740bb88ab99e6c28ff2be0ca42a6e4ab396c9aa",
+      "quote": "all shares of WorldCom group common stock and MCI group common stock held by existing shareholders were cancelled and rendered null and void on the Emergence Date.",
+      "quote_hash": "a909a211bb52ad90009e4b5a2b3d8dc590f05f7f3c2229940a23da6e463cb16c",
       "source_hash": "61cfcc2fb4bc61de823b01779c0020e27e2da32bf06f981be13dccbed088abcf",
       "verified": true,
       "kind": "sec-filing",
@@ -2150,6 +2863,1086 @@
       "form": "10-K",
       "filed": "2011-07-13",
       "period": "2011-01-02"
+    },
+    {
+      "doc_id": "sec-320193-000104746998044981-emp",
+      "title": "Form 10-K405, fiscal year ended 1998-09-25",
+      "publisher": "Apple Computer, Inc.",
+      "byline": null,
+      "published_at": "1998-12-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000104746998044981/0001047469-98-044981.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of September 25, 1998, Apple and its subsidiaries worldwide had 6,658 regular employees, and an additional 3,005 temporary or part-time contractors and employees.",
+      "quote_hash": "986764d7aad0c0e2ae5536d6ca20ff55adefbb596b3fb453ff4191ffd1d5ab88",
+      "source_hash": "c7b317b28511f55d86ecfa1ef5ceed6d8852acbefa0037b43891f684d0b626b9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0001047469-98-044981",
+      "document": null,
+      "form": "10-K405",
+      "filed": "1998-12-23",
+      "period": "1998-09-25"
+    },
+    {
+      "doc_id": "sec-320193-000032019326000026-emp",
+      "title": "Form 10-K, fiscal year ended 2026-09-26",
+      "publisher": "Apple Inc.",
+      "byline": null,
+      "published_at": "2026-11-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of September 26, 2026, the Company had approximately 167,000 full-time equivalent employees.",
+      "quote_hash": "b8a6d5bbf195108a7d3dc6c7b0ef528a0f69c5c2e6ce9dfda7f9d392a721b594",
+      "source_hash": "a01cf138895bdaa85a04e68aee9f49f9e6972c048e4242af6730380eb05b9942",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0000320193-26-000026",
+      "document": "aapl-20260926.htm",
+      "form": "10-K",
+      "filed": "2026-11-03",
+      "period": "2026-09-26"
+    },
+    {
+      "doc_id": "sec-789019-000103221098001067-emp",
+      "title": "Form 10-K, fiscal year ended 1998-06-30",
+      "publisher": "Microsoft Corporation",
+      "byline": null,
+      "published_at": "1998-09-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000103221098001067/0001032210-98-001067.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of June 30, 1998, the Company employed 27,055 people on a full-time basis, 18,425 in the U.S. and 8,630 internationally.",
+      "quote_hash": "3838e63d0ff25699c0facebd51252c78210d7d5ce77e22222d9a77b0c34bddf6",
+      "source_hash": "cb8cb352880ef2c6b593f4d2a181818e7a1c7c315f214ab9a45e4e22481af3fd",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000789019",
+      "accession": "0001032210-98-001067",
+      "document": null,
+      "form": "10-K",
+      "filed": "1998-09-25",
+      "period": "1998-06-30"
+    },
+    {
+      "doc_id": "sec-789019-000119312526323660-emp",
+      "title": "Form 10-K, fiscal year ended 2026-06-30",
+      "publisher": "Microsoft Corporation",
+      "byline": null,
+      "published_at": "2026-07-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of June 30, 2026, we employed approximately 223,000 people on a full-time basis, 121,000 in the U.S. and 102,000 internationally.",
+      "quote_hash": "925467b933ff15dd6e7e0e26231c6ab93eec9f7c1ad0ffe2aedfb23c1e1d123e",
+      "source_hash": "587add7176f4f38877015232e122981ac188e9258873c7004c8b3d652ca11728",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000789019",
+      "accession": "0001193125-26-323660",
+      "document": "msft-20260630.htm",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "period": "2026-06-30"
+    },
+    {
+      "doc_id": "sec-1018724-000089102099000375-emp",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Amazon.com, Inc.",
+      "byline": null,
+      "published_at": "1999-03-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000089102099000375/0000891020-99-000375.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of December 31, 1998, the Company employed approximately 2,100 employees.",
+      "quote_hash": "e7ae3754c80f9d8526df1a66bb23680fdfa8f3ea17bdc18aee307e39483dc538",
+      "source_hash": "4040c8f4bda857a3b158e9992190b6afca094b9f787a539e58f89810db60b724",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001018724",
+      "accession": "0000891020-99-000375",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-05",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1018724-000101872426000004-emp",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Amazon.com, Inc.",
+      "byline": null,
+      "published_at": "2026-02-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of December 31, 2025, we employed approximately 1,576,000 full-time and part-time employees.",
+      "quote_hash": "db7c51f247d7af1c76379afb93eed1c027234abf21ea87e9bd74b0df5b970da2",
+      "source_hash": "e9558d2080b3156a8465f054d5de4e3d61a35a32444988334329c85a4cdd661c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001018724",
+      "accession": "0001018724-26-000004",
+      "document": "amzn-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-02-06",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-1067983-000095015099000379-emp",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Berkshire Hathaway Inc.",
+      "byline": null,
+      "published_at": "1999-03-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000095015099000379/0000950150-99-000379.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Berkshire Hathaway Inc. and subsidiaries employed approximately 47,600 persons on a full-time equivalent basis at December 31, 1998.",
+      "quote_hash": "8e189580b75c3be1414c036e4a335cdf92a785bd39799d8ee5fa22341c6a5e5e",
+      "source_hash": "7d6f33ea61274fa2db432c4e0dfcdeb97d4cfed53111af092c8a1db349d050f9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001067983",
+      "accession": "0000950150-99-000379",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-30",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1067983-000119312526083899-emp",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Berkshire Hathaway Inc.",
+      "byline": null,
+      "published_at": "2026-03-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Berkshire and its operating subsidiaries employed approximately 387,800 people worldwide at the end of 2025",
+      "quote_hash": "d8cb9f6bcbc82e3683b777c282e0a0b2bb88e72be5a21e41f3279b2243967f65",
+      "source_hash": "59b4bb708272560678c0bea8005c9ef223a8343fbff0d1943a07a470b327d809",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001067983",
+      "accession": "0001193125-26-083899",
+      "document": "brka-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-03-02",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416999000002-emp",
+      "title": "Form 10-K, fiscal year ended 1999-01-31 (calendar 1998)",
+      "publisher": "Wal-Mart Stores, Inc.",
+      "byline": null,
+      "published_at": "1999-04-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416999000002/0000104169-99-000002.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of January 31, 1999, the Company employed approximately 910,000 associates worldwide, with approximately 780,000 in the United States and 130,000 internationally.",
+      "quote_hash": "2993b775903e8ca37061b7e7d6f6e49a14778e5a01295111d7d1d3be30e79e35",
+      "source_hash": "b5bfe4c71762308da4853073d60f2690388c038a7ca78a0892d4efdbcbbf61be",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-99-000002",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-04-19",
+      "period": "1999-01-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416926000055-emp",
+      "title": "Form 10-K, fiscal year ended 2026-01-31",
+      "publisher": "Walmart Inc.",
+      "byline": null,
+      "published_at": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "approximately 2.1 million associates as of January 31, 2026",
+      "quote_hash": "a169a71d5aecd790cb6920dc54d0bd7001a0a9d39754f7895e83418cdf872402",
+      "source_hash": "4da8dbd74e8adc2f74b6c611b7e073800c9409673db17205b111390445816f6b",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-26-000055",
+      "document": "wmt-20260131.htm",
+      "form": "10-K",
+      "filed": "2026-03-13",
+      "period": "2026-01-31"
+    },
+    {
+      "doc_id": "sec-1024401-000102440101500010",
+      "title": "Form 10-K, fiscal year ended 2000-12-31",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "2001-04-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500010/ene10-k.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of December 31, 2000, Enron employed approximately 20,600 persons.",
+      "quote_hash": "bf8b8cba0e14f93329b8530b456707f86f2770f200d4b7fd6c4ffbe71c43463f",
+      "source_hash": "940e08b26b70e518782447a3b344012f84d374acef23d9f9646f2fe5522326d4",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0001024401-01-500010",
+      "document": "ene10-k.txt",
+      "form": "10-K",
+      "filed": "2001-04-02",
+      "period": "2000-12-31"
+    },
+    {
+      "doc_id": "sec-1024401-000102440199000007-emp",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "1999-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440199000007/0001024401-99-000007.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of December 31, 1998, Enron employed approximately 17,800 persons.",
+      "quote_hash": "df3a40ceeac0e9bc7d6cd02dd03d2f550db8cb17d21a9f5e13497677353f4749",
+      "source_hash": "3f9f461587b0a6831ca97dc354f39e01fe4c6f06a502c13a9c9856ab64058376",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0001024401-99-000007",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-31",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-723527-000095013499002242-emp",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "MCI WorldCom, Inc.",
+      "byline": null,
+      "published_at": "1999-03-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000095013499002242/0000950134-99-002242.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of February 28, 1999, the Company, excluding Embratel, employed approximately 77,000 full-time persons.",
+      "quote_hash": "b97aa9144d72970973e9230dba5c18517fc6a56c14397a91b74c88287e54c04c",
+      "source_hash": "ca3ce9bfb1c069f7cb68cb39cbd31aed9a169a3ee585f1ffeea6b373b60f4a16",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0000950134-99-002242",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-30",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-723527-000100547702001226-wcom",
+      "title": "Form 10-K405, fiscal year ended 2001-12-31",
+      "publisher": "WorldCom, Inc.",
+      "byline": null,
+      "published_at": "2002-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000100547702001226/d02-36461.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Through our businesses attributed to the WorldCom group, we employed a total of approximately 61,800 full and part-time personnel, including Digex, as of February 28, 2002",
+      "quote_hash": "ce1647af3e79ceb5e0dbed6a1c21ebac59a683fcd58c6cc221aa072163b4947a",
+      "source_hash": "fe5bd8e19daa6c6b4c70ea3b61077392bc764e9ed523ae35152a711a1221e6e9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0001005477-02-001226",
+      "document": "d02-36461.txt",
+      "form": "10-K405",
+      "filed": "2002-03-13",
+      "period": "2001-12-31"
+    },
+    {
+      "doc_id": "sec-723527-000100547702001226-mci",
+      "title": "Form 10-K405, fiscal year ended 2001-12-31",
+      "publisher": "WorldCom, Inc.",
+      "byline": null,
+      "published_at": "2002-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000100547702001226/d02-36461.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Through our businesses attributed to the MCI group, we employed a total of approximately 23,200 full and part-time personnel as of February 28, 2002",
+      "quote_hash": "a4f2cc1dc27e16f9aac305ea1294b98f8e685508a16dc9d853f6c9215e0dcb87",
+      "source_hash": "fe5bd8e19daa6c6b4c70ea3b61077392bc764e9ed523ae35152a711a1221e6e9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0001005477-02-001226",
+      "document": "d02-36461.txt",
+      "form": "10-K405",
+      "filed": "2002-03-13",
+      "period": "2001-12-31"
+    },
+    {
+      "doc_id": "sec-806085-000110465908005476",
+      "title": "Form 10-K, fiscal year ended 2007-11-30",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "2008-01-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908005476/a08-3530_110k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of November 30, 2007, Lehman Brothers employed approximately 28,600 persons.",
+      "quote_hash": "5ca44d85674eb6c569e4d80f4bb01130326c19a8188af73cf4d202d0f8265b24",
+      "source_hash": "3b35262abef540bda1e616c57600dcba6b12e6bea20f3899364468a1971055bc",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0001104659-08-005476",
+      "document": "a08-3530_110k.htm",
+      "form": "10-K",
+      "filed": "2008-01-29",
+      "period": "2007-11-30"
+    },
+    {
+      "doc_id": "sec-806085-000104746999007702-emp",
+      "title": "Form 10-K405, fiscal year ended 1998-11-30",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "1999-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000104746999007702/0001047469-99-007702.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of November 30, 1998 the Company employed approximately 8,873 persons",
+      "quote_hash": "69428a3391747454b383595e2622d34db7c7c9ec727691f133088111eb68e40b",
+      "source_hash": "03a57462c950bf1657f79352f4b4a9cc8a6352a706c855c3de6cba31891722b6",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0001047469-99-007702",
+      "document": null,
+      "form": "10-K405",
+      "filed": "1999-02-26",
+      "period": "1998-11-30"
+    },
+    {
+      "doc_id": "sec-1085734-000119312510058339",
+      "title": "Form 10-K, fiscal year ended 2010-01-03",
+      "publisher": "Blockbuster Inc.",
+      "byline": null,
+      "published_at": "2010-03-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/1085734/000119312510058339/d10k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of January 3, 2010, we employed approximately 48,000 persons, including 32,000 within the United States and 16,000 outside of the United States.",
+      "quote_hash": "d5efae001d61787110e717abb76a0de528d9ad37a305e482941999a228c762aa",
+      "source_hash": "ca79524c2a2ddea5b0c0b063c567e0ba95e595db061c5681cd58426cfffacc76",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001085734",
+      "accession": "0001193125-10-058339",
+      "document": "d10k.htm",
+      "form": "10-K",
+      "filed": "2010-03-16",
+      "period": "2010-01-03"
+    },
+    {
+      "doc_id": "sec-31235-000003123599000001-emp",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "1999-03-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000003123599000001/0000031235-99-000001.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "At the end of 1998, the Company employed 86,200 people, of whom 46,300 were employed in the U.S.",
+      "quote_hash": "efb735bc2f37e3ccd4657969aba0d142ed8c2751ea325c9421a4dbaa36c575aa",
+      "source_hash": "bbcb5925c77947e5a2439d4d437afa5a24a067a3c8f05f053055ea9bfb1e3054",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0000031235-99-000001",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-10",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-31235-000119312526104214-emp",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "2026-03-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312526104214/kodk-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "As of the end of 2025, Kodak employed approximately 3,500 employees across 27 countries.",
+      "quote_hash": "259ddd8bdc35510fedcf4412c273b4c1bf82de2cd4081f111dfabbae868e9f5b",
+      "source_hash": "a965b02f986d05effa057996d997acfa03fb9786e8829f1a27cfc7a69ba318be",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0001193125-26-104214",
+      "document": "kodk-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-03-12",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-320193-000119312514383437",
+      "title": "Form 10-K, fiscal year ended 2014-09-27",
+      "publisher": "Apple Inc.",
+      "byline": null,
+      "published_at": "2014-10-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000119312514383437/d783162d10k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On July 31, 2014, the Company completed the acquisitions of Beats Music, LLC, which offers a subscription streaming music service, and Beats Electronics, LLC, which makes Beats",
+      "quote_hash": "8c24fed9583914456aaa348d90d93da88b45add58a0f7039f49a8cbe1301e7e9",
+      "source_hash": "13f64ac70851bdb593bc22d08351ef6130ef0a716b975753d9276aac68fcb559",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0001193125-14-383437",
+      "document": "d783162d10k.htm",
+      "form": "10-K",
+      "filed": "2014-10-27",
+      "period": "2014-09-27"
+    },
+    {
+      "doc_id": "sec-789019-000156459017014900",
+      "title": "Form 10-K, fiscal year ended 2017-06-30",
+      "publisher": "Microsoft Corporation",
+      "byline": null,
+      "published_at": "2017-08-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459017014900/msft-10k_20170630.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On December 8, 2016, we completed our acquisition of LinkedIn Corporation, the world's largest professional network on the Internet.",
+      "quote_hash": "3c36731c204bfbe644a4a168282f821a7a3c3fdb5a82f80cc3291226b9cb7f57",
+      "source_hash": "8c57de95e64623906b65b62cec7241e226e6416bc825f1556b06f4f5d3ba9f0a",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000789019",
+      "accession": "0001564590-17-014900",
+      "document": "msft-10k_20170630.htm",
+      "form": "10-K",
+      "filed": "2017-08-02",
+      "period": "2017-06-30"
+    },
+    {
+      "doc_id": "sec-789019-000119312526323660-activision",
+      "title": "Form 10-K, fiscal year ended 2026-06-30",
+      "publisher": "Microsoft Corporation",
+      "byline": null,
+      "published_at": "2026-07-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On October 13, 2023 , we completed our acquisition of Activision Blizzard, Inc. (\"Activision Blizzard\") for a total purchase price of $ 75.4 billion",
+      "quote_hash": "2665ce93a45f7289512a47401620563c04cd5a5c758aa0d240e3ca2adb2f01c5",
+      "source_hash": "587add7176f4f38877015232e122981ac188e9258873c7004c8b3d652ca11728",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000789019",
+      "accession": "0001193125-26-323660",
+      "document": "msft-20260630.htm",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "period": "2026-06-30"
+    },
+    {
+      "doc_id": "sec-1018724-000101872418000005",
+      "title": "Form 10-K, fiscal year ended 2017-12-31",
+      "publisher": "Amazon.com, Inc.",
+      "byline": null,
+      "published_at": "2018-02-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872418000005/amzn-20171231x10k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "We acquired Whole Foods Market on August 28, 2017.",
+      "quote_hash": "7c504fcc72d4bcbdd83bc6aeaa0178c1bdb05bde564899a9d026a2924276b77c",
+      "source_hash": "235b2ba5fa88549331bdfe354acc5c4b58ef2c8a0f5eac37f41623576d27643e",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001018724",
+      "accession": "0001018724-18-000005",
+      "document": "amzn-20171231x10k.htm",
+      "form": "10-K",
+      "filed": "2018-02-02",
+      "period": "2017-12-31"
+    },
+    {
+      "doc_id": "sec-1067983-000119312511048914",
+      "title": "Form 10-K, fiscal year ended 2010-12-31",
+      "publisher": "Berkshire Hathaway Inc.",
+      "byline": null,
+      "published_at": "2011-02-28",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312511048914/d10k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On February 12, 2010, Berkshire completed its acquisition of Burlington Northern Santa Fe Corporation.",
+      "quote_hash": "d80cac88a4618d2c6548a993863abfe77c9cbd0160ee21743efdcaf066563a22",
+      "source_hash": "734d8247ec66b9a6dbac8cc4735a0f321be717ad369f4e742792d4ea0c8cddae",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001067983",
+      "accession": "0001193125-11-048914",
+      "document": "d10k.htm",
+      "form": "10-K",
+      "filed": "2011-02-28",
+      "period": "2010-12-31"
+    },
+    {
+      "doc_id": "sec-1067983-000119312526083899-pilot",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Berkshire Hathaway Inc.",
+      "byline": null,
+      "published_at": "2026-03-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "On January 31, 2023, Berkshire acquired an additional 41.4% interest and attained control of Pilot and began consolidating Pilot for financial reporting purposes beginning February 1, 2023.",
+      "quote_hash": "238e8e63b2ed17f062d23dce28d03a576b758d703b4ac5f46916f5d571a770f8",
+      "source_hash": "59b4bb708272560678c0bea8005c9ef223a8343fbff0d1943a07a470b327d809",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001067983",
+      "accession": "0001193125-26-083899",
+      "document": "brka-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-03-02",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-1067983-000119312526083899-oxychem",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Berkshire Hathaway Inc.",
+      "byline": null,
+      "published_at": "2026-03-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Berkshire completed the acquisition of Occidental Petroleum Corporation's chemicals business (\"OxyChem\") on January 2, 2026",
+      "quote_hash": "7f7567fe2e19f19e53dbfa04d50f3eb1ac069bc45efd4482917eb74fd981f0ee",
+      "source_hash": "59b4bb708272560678c0bea8005c9ef223a8343fbff0d1943a07a470b327d809",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001067983",
+      "accession": "0001193125-26-083899",
+      "document": "brka-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-03-02",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416919000016",
+      "title": "Form 10-K, fiscal year ended 2019-01-31",
+      "publisher": "Walmart Inc.",
+      "byline": null,
+      "published_at": "2019-03-28",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416919000016/wmtform10-kx1312019.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Acquisition of a majority stake of Flipkart in August 2018 for $16 billion, or $13.8 billion net of cash acquired.",
+      "quote_hash": "c051b0d3e179f8f310ac663e1fb64467cb268e54ec6b34fcd9c29ffd969e065d",
+      "source_hash": "7bdc172e175ce963d354ffcb78788780621c55117698cd741eeeb6749b2b74f2",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-19-000016",
+      "document": "wmtform10-kx1312019.htm",
+      "form": "10-K",
+      "filed": "2019-03-28",
+      "period": "2019-01-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416922000012",
+      "title": "Form 10-K, fiscal year ended 2022-01-31",
+      "publisher": "Walmart Inc.",
+      "byline": null,
+      "published_at": "2022-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416922000012/wmt-20220131.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "In February 2021, we completed the sale of Asda for net consideration of $9.6 billion",
+      "quote_hash": "b95ebdf80d82c928c80d0a6567285c8edf238f87af0c6761ea333fdf3482c0f8",
+      "source_hash": "38d8a3f3c75f698459aa688b4b84d53bafb3dadea0191b3f9c5a424a93db78df",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-22-000012",
+      "document": "wmt-20220131.htm",
+      "form": "10-K",
+      "filed": "2022-03-18",
+      "period": "2022-01-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416925000021",
+      "title": "Form 10-K, fiscal year ended 2025-01-31",
+      "publisher": "Walmart Inc.",
+      "byline": null,
+      "published_at": "2025-03-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "We acquired VIZIO Holding Corp. and its subsidiaries (collectively \"VIZIO\") in December 2024.",
+      "quote_hash": "b0faddc189959b0d2cca9270c8c42ceeed454f15d05eb22391708acbadf63069",
+      "source_hash": "077b0c6bb103315312a4ec95dac235549b88fac5b41aff3595eb7333ee8ecda5",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-25-000021",
+      "document": "wmt-20250131.htm",
+      "form": "10-K",
+      "filed": "2025-03-14",
+      "period": "2025-01-31"
+    },
+    {
+      "doc_id": "sec-320193-000104746998044981-rev",
+      "title": "Form 10-K405, fiscal year ended 1998-09-25",
+      "publisher": "Apple Computer, Inc.",
+      "byline": null,
+      "published_at": "1998-12-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000104746998044981/0001047469-98-044981.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "(IN MILLIONS, EXCEPT SHARE AND PER SHARE AMOUNTS) 1998 1997 1996 1995 1994 --------- --------- --------- --------- --------- Net sales.................................................. $ 5,941",
+      "quote_hash": "415abbf1879db47344e55f4a01ae076134da2600bffbd82829970f9765378baf",
+      "source_hash": "c7b317b28511f55d86ecfa1ef5ceed6d8852acbefa0037b43891f684d0b626b9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0001047469-98-044981",
+      "document": null,
+      "form": "10-K405",
+      "filed": "1998-12-23",
+      "period": "1998-09-25"
+    },
+    {
+      "doc_id": "sec-320193-000032019326000026-rev",
+      "title": "Form 10-K, fiscal year ended 2026-09-26",
+      "publisher": "Apple Inc.",
+      "byline": null,
+      "published_at": "2026-11-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "(in millions): 2026 2025 2024 Net sales: U.S. $ 167,746 $ 151,790 $ 142,196 China (1) 82,378 64,377 66,952 Other countries 228,710 199,994 181,887 Total net sales $ 478,834",
+      "quote_hash": "98ba181201d9aaf7d61faa46913b272e0c8815f71be6d01abfe8eb9e93057a3e",
+      "source_hash": "a01cf138895bdaa85a04e68aee9f49f9e6972c048e4242af6730380eb05b9942",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000320193",
+      "accession": "0000320193-26-000026",
+      "document": "aapl-20260926.htm",
+      "form": "10-K",
+      "filed": "2026-11-03",
+      "period": "2026-09-26"
+    },
+    {
+      "doc_id": "sec-789019-000119312526323660-rev",
+      "title": "Form 10-K, fiscal year ended 2026-06-30",
+      "publisher": "Microsoft Corporation",
+      "byline": null,
+      "published_at": "2026-07-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "(In millions, except percentages and per share amounts) 2026 2025 Percentage Change Revenue $ 331,839",
+      "quote_hash": "0fdacafeeac20141a5ee727aaa22e0bc3cba90163b38061baa541bedce075c9e",
+      "source_hash": "587add7176f4f38877015232e122981ac188e9258873c7004c8b3d652ca11728",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000789019",
+      "accession": "0001193125-26-323660",
+      "document": "msft-20260630.htm",
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "period": "2026-06-30"
+    },
+    {
+      "doc_id": "sec-1018724-000089102099000375-rev",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Amazon.com, Inc.",
+      "byline": null,
+      "published_at": "1999-03-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000089102099000375/0000891020-99-000375.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Net Sales 1998 % CHANGE 1997 % CHANGE 1996 -------- -------- -------- -------- ------- (IN THOUSANDS) Net sales..................... $609,996",
+      "quote_hash": "42b3d8fbdd93e979438b52e9c6c1ed364cf847cede7a2f5305e4cba199755d96",
+      "source_hash": "4040c8f4bda857a3b158e9992190b6afca094b9f787a539e58f89810db60b724",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001018724",
+      "accession": "0000891020-99-000375",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-05",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1018724-000101872426000004-rev",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Amazon.com, Inc.",
+      "byline": null,
+      "published_at": "2026-02-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "(in millions): Year Ended December 31, 2024 2025 Net Sales: North America $ 387,497 $ 426,305 International 142,906 161,894 AWS 107,556 128,725 Consolidated $ 637,959 $ 716,924",
+      "quote_hash": "2b716fffe854efedab21cc4823e320f906b7a8597316002a995d32a271aca99c",
+      "source_hash": "e9558d2080b3156a8465f054d5de4e3d61a35a32444988334329c85a4cdd661c",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001018724",
+      "accession": "0001018724-26-000004",
+      "document": "amzn-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-02-06",
+      "period": "2025-12-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416999000002-rev",
+      "title": "Form 10-K, fiscal year ended 1999-01-31 (calendar 1998)",
+      "publisher": "Wal-Mart Stores, Inc.",
+      "byline": null,
+      "published_at": "1999-04-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416999000002/0000104169-99-000002.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "During the fiscal year ended January 31, 1999, the Company had net sales of $137,634,000,000.",
+      "quote_hash": "bd7972e0139584b3075b23c8a5da432725c659ba9d64a2855d82f0a8290f7227",
+      "source_hash": "b5bfe4c71762308da4853073d60f2690388c038a7ca78a0892d4efdbcbbf61be",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-99-000002",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-04-19",
+      "period": "1999-01-31"
+    },
+    {
+      "doc_id": "sec-104169-000010416926000055-rev",
+      "title": "Form 10-K, fiscal year ended 2026-01-31",
+      "publisher": "Walmart Inc.",
+      "byline": null,
+      "published_at": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "During fiscal 2026, we generated total revenues of $713.2 billion",
+      "quote_hash": "1e784785cadf81bd51f6b94ccd1d7fad68e6b915535ae94dac0ec33547ba1a35",
+      "source_hash": "4da8dbd74e8adc2f74b6c611b7e073800c9409673db17205b111390445816f6b",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000104169",
+      "accession": "0000104169-26-000055",
+      "document": "wmt-20260131.htm",
+      "form": "10-K",
+      "filed": "2026-03-13",
+      "period": "2026-01-31"
+    },
+    {
+      "doc_id": "sec-1024401-000102440199000007-rev",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "1999-03-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440199000007/0001024401-99-000007.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "SELECTED FINANCIAL DATA (UNAUDITED) 1998 1997 1996 1995 1994 Operating Revenues (millions) $31,260",
+      "quote_hash": "b72550643a1ac44e4f4c2970d7ba96f652ddc35a761f577260463186b71a9710",
+      "source_hash": "3f9f461587b0a6831ca97dc354f39e01fe4c6f06a502c13a9c9856ab64058376",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0001024401-99-000007",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-31",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-1024401-000102440101500010-rev",
+      "title": "Form 10-K, fiscal year ended 2000-12-31",
+      "publisher": "Enron Corp.",
+      "byline": null,
+      "published_at": "2001-04-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500010/ene10-k.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "SELECTED FINANCIAL DATA (UNAUDITED) 2000 1999 1998 1997 1996 Operating Revenues (millions) $100,789",
+      "quote_hash": "0de6cdb872359bdf4dbe31418a23094c24982f6ffdfd86438c44de79c55548b0",
+      "source_hash": "940e08b26b70e518782447a3b344012f84d374acef23d9f9646f2fe5522326d4",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0001024401",
+      "accession": "0001024401-01-500010",
+      "document": "ene10-k.txt",
+      "form": "10-K",
+      "filed": "2001-04-02",
+      "period": "2000-12-31"
+    },
+    {
+      "doc_id": "sec-723527-000095013499002242-rev",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "MCI WorldCom, Inc.",
+      "byline": null,
+      "published_at": "1999-03-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000095013499002242/0000950134-99-002242.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Revenues for 1998 increased 139% to $17.68 billion as compared to $7.38 billion for 1997.",
+      "quote_hash": "7e29926971ee7a11bf5868b155e1402a11b04db05efecf3c40e82274da5ecd3f",
+      "source_hash": "ca3ce9bfb1c069f7cb68cb39cbd31aed9a169a3ee585f1ffeea6b373b60f4a16",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0000950134-99-002242",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-30",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-723527-000100547702001226-rev",
+      "title": "Form 10-K405, fiscal year ended 2001-12-31",
+      "publisher": "WorldCom, Inc.",
+      "byline": null,
+      "published_at": "2002-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/723527/000100547702001226/d02-36461.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "(In Millions, Except Per Share Data) For the Years Ended December 31, ---------------------------------- 1999 2000 2001 -------- -------- -------- Revenues $ 35,908 $ 39,090 $ 35,179",
+      "quote_hash": "4f20a6804d2b4960e37b99ccdc548bcf808088f3d524d87007c3bfe0ddd20ae0",
+      "source_hash": "fe5bd8e19daa6c6b4c70ea3b61077392bc764e9ed523ae35152a711a1221e6e9",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000723527",
+      "accession": "0001005477-02-001226",
+      "document": "d02-36461.txt",
+      "form": "10-K405",
+      "filed": "2002-03-13",
+      "period": "2001-12-31"
+    },
+    {
+      "doc_id": "sec-806085-000104746999007702-rev",
+      "title": "Form 10-K405, fiscal year ended 1998-11-30",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "1999-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000104746999007702/0001047469-99-007702.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "Net revenues were $4,113 million for 1998",
+      "quote_hash": "3a0b1104cf46d8b185ec020e0e27f322b38c5f32ba2e636ce90932231852fce0",
+      "source_hash": "03a57462c950bf1657f79352f4b4a9cc8a6352a706c855c3de6cba31891722b6",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0001047469-99-007702",
+      "document": null,
+      "form": "10-K405",
+      "filed": "1999-02-26",
+      "period": "1998-11-30"
+    },
+    {
+      "doc_id": "sec-806085-000110465908005476-rev",
+      "title": "Form 10-K, fiscal year ended 2007-11-30",
+      "publisher": "Lehman Brothers Holdings Inc.",
+      "byline": null,
+      "published_at": "2008-01-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/806085/000110465908005476/a08-3530_110k.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "2007 net revenues were $19.3 billion",
+      "quote_hash": "fde658562d5f53e310d1d797856fd0a986a3320c04bcb6d87b7d0520e9c60f11",
+      "source_hash": "3b35262abef540bda1e616c57600dcba6b12e6bea20f3899364468a1971055bc",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000806085",
+      "accession": "0001104659-08-005476",
+      "document": "a08-3530_110k.htm",
+      "form": "10-K",
+      "filed": "2008-01-29",
+      "period": "2007-11-30"
+    },
+    {
+      "doc_id": "sec-31235-000003123599000001-rev",
+      "title": "Form 10-K, fiscal year ended 1998-12-31",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "1999-03-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000003123599000001/0000031235-99-000001.txt",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "SUMMARY (in millions, except per share data) 1998 Change 1997 Change 1996 Sales $13,406",
+      "quote_hash": "683619c2deefc79ac3d9fd3041601c4910ad57ec08e404c4d036b2316bb64259",
+      "source_hash": "bbcb5925c77947e5a2439d4d437afa5a24a067a3c8f05f053055ea9bfb1e3054",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0000031235-99-000001",
+      "document": null,
+      "form": "10-K",
+      "filed": "1999-03-10",
+      "period": "1998-12-31"
+    },
+    {
+      "doc_id": "sec-31235-000119312526104214-rev",
+      "title": "Form 10-K, fiscal year ended 2025-12-31",
+      "publisher": "Eastman Kodak Company",
+      "byline": null,
+      "published_at": "2026-03-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/31235/000119312526104214/kodk-20251231.htm",
+      "lang": "en",
+      "retrieved_at": "2026-11-23",
+      "retrieved_basis": "sec-fetch",
+      "access": "opened",
+      "access_note": null,
+      "quote": "(in millions) 2025 Sales 2024 Sales 2024 Revenues $ 1,069",
+      "quote_hash": "1549429d37472281979d23fdf5b0faaa74b37a4414c89110df2d95de38a8b1e2",
+      "source_hash": "a965b02f986d05effa057996d997acfa03fb9786e8829f1a27cfc7a69ba318be",
+      "verified": true,
+      "kind": "sec-filing",
+      "cik": "0000031235",
+      "accession": "0001193125-26-104214",
+      "document": "kodk-20251231.htm",
+      "form": "10-K",
+      "filed": "2026-03-12",
+      "period": "2025-12-31"
     }
   ]
 }

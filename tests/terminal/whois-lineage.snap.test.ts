@@ -29,9 +29,9 @@ describe('WHOIS', () => {
   });
 
   it('company with no verified 2026 state shows 미확인 and the gap ID', () => {
-    const r = run('WHOIS 대우캐피탈');
+    const r = run('WHOIS 대우자동차판매');
     expect(r.result.text).toContain('미확인');
-    expect(r.result.text).toContain('gap-succ-daewoo-capital');
+    expect(r.result.text).toContain('gap-succ-daewoo-motor-sales');
   });
 
   it('roster-only company uses the private status and labels it', () => {
@@ -53,7 +53,8 @@ describe('WHOIS year-by-year flow', () => {
   it('대우조선해양: company info, then one line per year from 1999 to 2026', () => {
     const r = run('WHOIS 대우조선해양');
     const flow = flowLines(r.result.text);
-    expect(flow.map((l) => l.slice(2, 14).trim())).toEqual(['1999', '2000', '2001-08-23', '2015', '2023-05-23', '2026']);
+    // 워크아웃 졸업은 연도만(2026-11-24 검수 항목 b: 1차 인쇄 원문이 없으면 연도)
+    expect(flow.map((l) => l.slice(2, 14).trim())).toEqual(['1999', '2000', '2001', '2015', '2023-05-23', '2026']);
     expect(flow[4]).toContain('[법인] 인수 -> 한화그룹 *손바뀜');
     expect(flow[5]).toContain('한화오션 / 한화그룹 · 현재 (2026-10-05 기준)');
     // 회사 정보는 흐름보다 위에 그대로 있다
@@ -63,7 +64,7 @@ describe('WHOIS year-by-year flow', () => {
   it('대우중공업: branches show where each business went', () => {
     const flow = flowLines(run('WHOIS 대우중공업').result.text).join('\n');
     expect(flow).toContain('[사업] 갈래 -> 대우조선해양 · 2026 한화오션');
-    expect(flow).toMatch(/갈래 -> 대우종합기계 · \d{4}\S* 현대두산인프라코어 \(이후\s+미확인\)/);
+    expect(flow).toMatch(/갈래 -> 대우종합기계 · \d{4}\S* HD건설기계/);
     expect(flow).toContain('<=2005-06-13 [법인] 청산');
   });
   it('no verified change: says 미확인 instead of an empty flow', () => {
@@ -95,7 +96,9 @@ describe('WHOIS year-by-year flow', () => {
         const flow = flowLines(r.result.text);
         expect(flow.length, q).toBeGreaterThan(0);
         const dates = flow.map((l) => l.slice(2, 15).trim().replace(/^<=/, '')).filter((d) => /^\d{4}/.test(d));
-        expect([...dates].sort(), q).toEqual(dates);
+        // 같은 해 안에서 연도만 적은 줄(2026)이 날짜까지 적은 줄(2026-01-01) 뒤에 오는 것은 정상이다.
+        const years = dates.map((d) => Number(d.slice(0, 4)));
+        expect([...years].sort((a, b) => a - b), q).toEqual(years);
         const marks = flow.join('\n').split('*손바뀜').length - 1;
         expect(marks, q).toBe(companySummary(c, repo).ownerChanges);
       }

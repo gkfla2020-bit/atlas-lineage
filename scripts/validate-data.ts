@@ -4,11 +4,13 @@
  * 비공개 결과는 건수와 규칙 이름만 출력하고 내용·ID는 출력하지 않는다.
  *
  * 규칙: 사건마다 출처 1개 이상 · 필수 필드 · verified 불리언 · 발췌 200자 이하 ·
- * quote_hash = sha256(NFC(quote)) · doc_id 참조 · 600자 넘는 문자열 금지(원문 전문 방지).
+ * quote_hash = sha256(NFC(quote)) · doc_id 참조 · 600자 넘는 문자열 금지(원문 전문 방지) ·
+ * 사건 유형은 상위 축 매핑표에 있어야 함 · 날짜 교차확인 메모에 원문 인용 금지.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { axisOf, duplicateTypes } from '../lib/lineage/event-axes';
 
 export const QUOTE_MAX = 200;
 export const STRING_MAX = 600;
@@ -77,6 +79,32 @@ export function validatePublic(group: Obj): { issues: Issue[]; stats: Stats } {
     if (typeof s.retrieved_at !== 'string') r.issues.push({ rule: 'missing-retrieved_at', at });
     checkQuote(s.quote, s.quote_hash, at, r.issues);
   });
+  // 타 매체 기사(통신사 전재 포함)는 발췌 없이 우리 문장만(2026-11-23 08:55 결정, 2026-11-25 병합 때 검사 추가).
+  const wire = new Set(sources.filter((s) => s.wire).map((s) => String(s.id)));
+  const citations = (e: Obj) => [e.sourceArticle, ...((e.additionalSources as unknown[]) ?? [])] as Obj[];
+  const english = new Set(sources.filter((s) => s.lang === 'en').map((s) => String(s.id)));
+  ((group.events as Obj[]) ?? []).forEach((e, i) => {
+    citations(e).forEach((c, j) => {
+      if (!c) return;
+      const at = `public.events[${i}].citations[${j}]`;
+      // 영어 발췌는 30단어 이하(journalism-grounding 규칙 1). 한국어 200자는 위 quote 검사가 본다.
+      if (typeof c.excerpt === 'string' && english.has(String(c.source)) && wordCount(c.excerpt) > ENGLISH_WORD_MAX) r.issues.push({ rule: 'quote-over-30-words', at });
+      if (!wire.has(String(c.source))) return;
+      if (c.excerpt) r.issues.push({ rule: 'wire-excerpt', at });
+      const ws = c.wireSummary as Obj | undefined;
+      if (!ws || typeof ws.en !== 'string' || !ws.en || typeof ws.ko !== 'string' || !ws.ko) r.issues.push({ rule: 'wire-without-our-sentence', at });
+    });
+  });
+  for (const s of sources) if (wire.has(String(s.id)) && s.quote) r.issues.push({ rule: 'wire-excerpt', at: `public.sources[${String(s.id)}]` });
+  ((group.events as Obj[]) ?? []).forEach((e, i) => {
+    // 사건 유형은 상위 축 매핑표(data/schema/event-types.json, 초안)에 있어야 한다.
+    if (typeof e.type === 'string' && !axisOf('daewoo', e.type)) r.issues.push({ rule: 'event-type-unmapped', at: `public.events[${i}]` });
+    // 날짜 교차확인(crossChecks)은 인정 출처가 아니다. 메모는 우리 문장(영어)만, 원문 인용 금지.
+    ((e.crossChecks as Obj[]) ?? []).forEach((c, j) => {
+      if (typeof c.note === 'string' && looksQuoted(c.note)) r.issues.push({ rule: 'crosscheck-quote', at: `public.events[${i}].crossChecks[${j}]` });
+    });
+  });
+  for (const t of duplicateTypes()) r.issues.push({ rule: 'event-type-in-two-axes', at: `schema.${t}` });
   walkStrings(group, 'public', r.issues);
   r.stats.withQuote = sources.filter((s) => s.quote).length;
   return r;
@@ -99,6 +127,30 @@ export function validatePrivate(a: { events: Obj[]; sources: Obj[]; roster: Obj 
   return r;
 }
 
+/** 공시에 적힌 인원 글자('27,055', '2.1 million')를 숫자로. */
+export function headcountValue(text: string): number {
+  const m = /^([\d,.]+)( million)?$/.exec(text.trim());
+  if (!m) return NaN;
+  const n = Number(m[1]!.replace(/,/g, ''));
+  return m[2] ? Math.round(n * 1_000_000) : n;
+}
+
+/** 영어 발췌 한도(서울경제 기사·공식 기록, journalism-grounding 규칙 1). 단어 = 공백으로 나눈 조각. */
+export const ENGLISH_WORD_MAX = 30;
+export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+/** 메모에 원문을 옮겨 적은 흔적: 한글, 큰따옴표·꺾쇠 따옴표, 단어 경계의 작은따옴표(KDB's 같은 소유격은 제외). */
+export const looksQuoted = (s: string) => /[\uAC00-\uD7A3]|["“”‘’]|(^|\s)'|'(\s|[.,;:)]|$)/.test(s);
+
+/** 매출 단위. ''는 공시가 숫자를 끝까지 적은 경우('$137,634,000,000'). */
+export const REVENUE_UNIT: Record<string, number> = { '': 1, thousand: 1e3, million: 1e6, billion: 1e9 };
+
+/** 공시에 적힌 매출 글자('5,941' + 'million')를 달러 금액으로. */
+export function revenueValue(text: string, unit: string): number {
+  if (!/^[\d,]+(\.\d+)?$/.test(text.trim()) || !(unit in REVENUE_UNIT)) return NaN;
+  return Math.round(Number(text.replace(/,/g, '')) * REVENUE_UNIT[unit]!);
+}
+
 /**
  * 미국 비교 코퍼스(data/global/us-corpus.json) 검사.
  * 공통 규칙 + 회사마다 FY1998 기준 공시, 원문 해시(64자), 해체군은 Chapter 11 공시 또는 gap.
@@ -112,6 +164,8 @@ export function validateGlobal(c: Obj): { issues: Issue[]; stats: Stats & { comp
   sources.forEach((x, i) => {
     const at = `global.sources[${i}]`;
     checkQuote(x.quote, x.quote_hash, at, r.issues);
+    // SEC 공시 = 공식 기록(2026-11-25 인정). 영어 발췌는 30단어 이하(journalism-grounding 규칙 1).
+    if (typeof x.quote === 'string' && wordCount(x.quote) > ENGLISH_WORD_MAX) r.issues.push({ rule: 'quote-over-30-words', at });
     if (!x.quote) r.issues.push({ rule: 'no-quote', at });
     if (typeof x.source_hash !== 'string' || !/^[0-9a-f]{64}$/.test(x.source_hash)) r.issues.push({ rule: 'missing-source-hash', at });
     if (typeof x.retrieved_at !== 'string') r.issues.push({ rule: 'missing-retrieved_at', at });
@@ -128,9 +182,37 @@ export function validateGlobal(c: Obj): { issues: Issue[]; stats: Stats & { comp
     // FY1998: 결산일이 1998년. Walmart처럼 1월 결산이면 1999-01까지 1998년으로 본다.
     if (!base || !annual || !(period.startsWith('1998') || period.startsWith('1999-01'))) r.issues.push({ rule: 'no-fy1998-annual-report', at });
     for (const e of evs) {
+      if (typeof e.type === 'string' && !axisOf('us', e.type)) r.issues.push({ rule: 'event-type-unmapped', at: `${at}.${e.id}` });
       if (e.layer !== 'entity' && e.layer !== 'business') r.issues.push({ rule: 'missing-layer', at: `${at}.${e.id}` });
       if (typeof e.owner_change !== 'boolean') r.issues.push({ rule: 'missing-owner_change', at: `${at}.${e.id}` });
     }
+    // 직원 수: 숫자는 인용 발췌에 그대로 있어야 하고, '약'이면 발췌에 approximately가, 기준일의 해도 발췌에 있어야 한다.
+    const prof = (co.profile as Obj | undefined) ?? {};
+    ((prof.employees as Obj[]) ?? []).forEach((h, j) => {
+      const hat = `${at}.profile.employees[${j}]`;
+      const doc = byId.get(String(h.doc_id));
+      const quote = String(doc?.quote ?? '');
+      if (!doc) r.issues.push({ rule: 'headcount-unknown-doc', at: hat });
+      if (!['fy1998', 'latest', 'last_annual'].includes(String(h.kind))) r.issues.push({ rule: 'headcount-bad-kind', at: hat });
+      if (typeof h.text !== 'string' || !quote.includes(h.text)) r.issues.push({ rule: 'headcount-not-in-quote', at: hat });
+      if (typeof h.n !== 'number' || h.n !== headcountValue(String(h.text))) r.issues.push({ rule: 'headcount-number-mismatch', at: hat });
+      if (h.approx === true && !/approximately|about/i.test(quote)) r.issues.push({ rule: 'headcount-approx-not-in-quote', at: hat });
+      if (!quote.includes(String(h.as_of ?? '').slice(0, 4))) r.issues.push({ rule: 'headcount-year-not-in-quote', at: hat });
+    });
+    // 매출: 숫자·단위·공시 용어·기준연도가 모두 발췌 하나 안에 있어야 한다. 반올림·단위 환산 없음.
+    ((prof.revenue as Obj[]) ?? []).forEach((v, j) => {
+      const vat = `${at}.profile.revenue[${j}]`;
+      const doc = byId.get(String(v.doc_id));
+      const quote = String(doc?.quote ?? '');
+      const unit = String(v.unit ?? '');
+      if (!doc) r.issues.push({ rule: 'revenue-unknown-doc', at: vat });
+      if (!['fy1998', 'latest', 'last_annual'].includes(String(v.kind))) r.issues.push({ rule: 'revenue-bad-kind', at: vat });
+      const unitOk = unit === '' || new RegExp(unit, 'i').test(quote);
+      if (typeof v.text !== 'string' || !quote.includes(v.text) || typeof v.term !== 'string' || !quote.includes(v.term) || !(unit in REVENUE_UNIT) || !unitOk)
+        r.issues.push({ rule: 'revenue-not-in-quote', at: vat });
+      if (typeof v.amount !== 'number' || v.amount !== revenueValue(String(v.text), unit)) r.issues.push({ rule: 'revenue-amount-mismatch', at: vat });
+      if (!quote.includes(String(v.as_of ?? '').slice(0, 4))) r.issues.push({ rule: 'revenue-year-not-in-quote', at: vat });
+    });
     const owners = evs.filter((e) => e.owner_change === true).length;
     if (co.owner_changes !== owners) r.issues.push({ rule: 'owner-count-mismatch', at });
     if (co.cohort === 'failed' && !evs.some((e) => e.type === 'chapter11') && !((co.gaps as string[]) ?? []).length) r.issues.push({ rule: 'failed-without-chapter11-or-gap', at });

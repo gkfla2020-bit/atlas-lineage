@@ -16,7 +16,15 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-export const UA = 'ATLAS-Lineage gkfla2020@gmail.com';
+/**
+ * SEC는 연락처가 든 User-Agent를 요구한다. 연락처는 코드에 두지 않고 환경변수로 받는다(2026-11-30, 부국장님 결정:
+ * 파일의 개인 메일 삭제). 예: SEC_USER_AGENT='ATLAS-Lineage <연락처 메일>' (.env.local, git 무시).
+ */
+export const UA = process.env.SEC_USER_AGENT?.trim() ?? '';
+function requireUa(): string {
+  if (!/@/.test(UA)) throw new Error('Set SEC_USER_AGENT to "ATLAS-Lineage <contact e-mail>" before fetching from SEC (cache-only commands do not need it).');
+  return UA;
+}
 const CACHE = resolve(process.cwd(), '.cache/sec');
 const CORPUS = resolve(process.cwd(), 'data/global/us-corpus.json');
 const MIN_GAP_MS = 1100;
@@ -35,7 +43,7 @@ async function get(url: string, cacheFile: string): Promise<{ body: Buffer; fetc
   const wait = lastReq + MIN_GAP_MS - Date.now();
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   lastReq = Date.now();
-  const res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Encoding': 'gzip, deflate' } });
+  const res = await fetch(url, { headers: { 'User-Agent': requireUa(), 'Accept-Encoding': 'gzip, deflate' } });
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
   const body = Buffer.from(await res.arrayBuffer());
   mkdirSync(dirname(cacheFile), { recursive: true });
@@ -173,14 +181,16 @@ export async function seal(): Promise<{ checked: number; found: number; missing:
   for (const c of corpus.companies) {
     for (const e of c.events) {
       // 상대 회사 이름은 인용한 공시 본문에 실제로 있어야 한다.
-      if (e.counterparty) {
+      // 옮겨 간 사업 이름(subject)도 마찬가지다.
+      for (const [field, name] of [['counterparty', e.counterparty], ['subject', e.subject]] as const) {
+        if (!name) continue;
         const texts = await Promise.all(
           e.sources.map(async (r: { doc_id: string }) => {
             const s = byId.get(r.doc_id)!;
             return plainText((await fetchDoc(s.cik, s.accession, s.document ?? undefined)).body);
           }),
         );
-        if (!texts.some((t) => t.includes(e.counterparty))) missing.push(`${e.id}: counterparty "${e.counterparty}" not in cited filing`);
+        if (!texts.some((t) => t.includes(name))) missing.push(`${e.id}: ${field} "${name}" not in cited filing`);
       }
       e.sources = e.sources.map((r: { doc_id: string }) => {
         const s = byId.get(r.doc_id);

@@ -41,7 +41,7 @@ export interface SourceRecord {
   via?: 'naver-news';
   /** Step 1 (scripts/migrate-sources.ts): when the page was fetched and on what record. */
   retrieved_at?: string;
-  retrieved_basis?: 'source-ledger';
+  retrieved_basis?: 'source-ledger' | 'open-check';
   /** First verbatim excerpt cited from this source (<= 200 chars) and sha256(NFC(quote)). */
   quote?: string | null;
   quote_hash?: string | null;
@@ -50,11 +50,15 @@ export interface SourceRecord {
 /** A claim's reference to a source, as stored in the group file. */
 export interface Citation {
   source: string;
-  /** Verbatim text from the body, at most 30 words. Not allowed for wire stories. */
+  /**
+   * Verbatim text from the body, at most 200 Korean characters or 30 English words. Only for
+   * Seoul Economic Daily articles and official records; never for any other outlet's article
+   * (wire stories included).
+   */
   excerpt?: string;
-  /** Our own one-line summary; required instead of an excerpt for wire stories. */
+  /** Our own sentence; required instead of an excerpt for another outlet's article. */
   wireSummary?: Localized;
-  /** Editor's correction shown next to the citation; the excerpt itself stays verbatim. */
+  /** Editor's correction shown next to the citation. */
   editorNote?: Localized;
 }
 
@@ -99,7 +103,15 @@ export type TransitionType =
   | 'split'
   | 'separated'
   | 'default'
-  | 'liquidation';
+  | 'liquidation'
+  /** 법원 회생절차 개시·신청 */
+  | 'rehabilitation'
+  /** 파산 선고 */
+  | 'bankruptcy'
+  /** 상장폐지 */
+  | 'delisted'
+  /** 사업부·자산을 다른 회사로 넘김 */
+  | 'divested';
 
 /** Transition types that change who owns or controls the company. */
 export const OWNERSHIP_TRANSITIONS: ReadonlySet<TransitionType> = new Set<TransitionType>([

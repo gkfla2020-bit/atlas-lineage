@@ -13,6 +13,8 @@ interface Props {
   onDial: () => void;
   /** 질문 카드 열기 */
   onCase: () => void;
+  /** 사건의 원문 출처(마이크로필름)를 연다 */
+  onFilm: (eventId: string) => void;
 }
 
 /**
@@ -20,7 +22,7 @@ interface Props {
  * 낯선 방문자가 로그인·설명 없이 한 번의 클릭으로 체험을 시작하게 한다. 버튼은 공개 데이터로 답하는 LINEAGE Daewoo International(→ POSCO International)을 실행한다.
  * 사건 표기는 데이터에 있는 사건 그대로: Enron Chapter 11(2001-12-02), 대우 계열사 워크아웃(1999-08-26).
  */
-export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }: Props) {
+export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, onFilm }: Props) {
   const ko = lang === 'ko';
   const [compare, setCompare] = useState(false);
   return (
@@ -28,9 +30,8 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase }
       <div className="hero1-copy">
         <h1 className="hero1-title">{ko ? <><span className="sent">1999년, 끝났다고들 했다.</span> <span className="sent">그 조각들은 지금 어디에?</span></> : <><span className="sent">In 1999 it was said to be over.</span> <span className="sent">Where did its pieces go?</span></>}</h1>
         <div className="hero1-cases">
-          <span>{ko ? '엔론 · 챕터 11, 2001' : 'Enron · Chapter 11, 2001'}</span>
-          <span className="hero1-x">×</span>
-          <span>{ko ? '대우 계열사 · 채권단 워크아웃, 1999' : 'Daewoo affiliates · creditor workout, 1999'}</span>
+          <span className="hero1-case">{ko ? '엔론 · 챕터 11, 2001' : 'Enron · Chapter 11, 2001'}</span>
+          <span className="hero1-case">{ko ? '대우 계열사 · 채권단 워크아웃, 1999' : 'Daewoo affiliates · creditor workout, 1999'}</span>
         </div>
         <div className="hero1-by">{ko ? '서울경제신문(1960년 창간)에서 만들었습니다.' : 'Built at Seoul Economic Daily, founded in 1960.'}</div>
       </div>

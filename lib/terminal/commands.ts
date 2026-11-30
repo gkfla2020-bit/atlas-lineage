@@ -2,6 +2,8 @@
  * 메인 명령 6개: HELP, TRACE <수>, WHOIS, LINEAGE, SOURCE, TO 2026.
  * 데이터는 모두 ArchiveRepo에서 온다. 없는 값은 지어내지 않고 `미확인`/`미수록`으로 보인다.
  */
+import { US_SECTION, hasChapter11, usCaseTag, usGroupLabel } from '@/lib/archive/us-case';
+import { secLabel } from '@/lib/archive/sec-label';
 import type { Lang, Localized } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
@@ -11,7 +13,9 @@ import {
   LAYER_LABEL,
   TRANSITION_LAYER,
   affiliateSteps,
+  headcountSummary,
   isResearchOwnerChange,
+  revenueSummary,
   researchLayer,
   summarizeAffiliate,
   summarizeGlobal,
@@ -20,7 +24,7 @@ import {
   type Layer,
 } from '@/lib/archive/summary';
 import type { GlobalCompany, GlobalEvent } from '@/lib/archive/global';
-import { A, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
+import { A, displayWidth, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
 
 const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
 
@@ -220,7 +224,8 @@ function sourceList(list: SourceDoc[], lang: Lang, cols: number): string[] {
   if (list.length === 0) return para(t(lang, '(none)', '(없음)'), cols, '    ');
   const out: string[] = [];
   for (const s of list) {
-    out.push(...para(`- ${s.doc_id}  ${s.published_at}  ${s.publisher}`, cols, '    '));
+    const secDoc = s as SourceDoc & { form?: string; period?: string; filed?: string };
+    out.push(...para(`- ${s.doc_id}  ${secDoc.form ? secLabel(secDoc, lang) : s.published_at}  ${s.publisher}`, cols, '    '));
     out.push(...para(s.title, cols, '      '));
   }
   return out;
@@ -258,10 +263,13 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
     `2026 ${now} | events: entity ${s.layers.entity} · business ${s.layers.business}${kids ? ` | business carried on in ${kids} branch(es)` : ''}`,
     `2026 ${now} | 사건: 법인 ${s.layers.entity} · 사업 ${s.layers.business}${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
   );
-  return [
-    ...para(line1, cols, `  ${A.r(t(lang, ' SUMMARY ', ' 요약 '))} `),
-    ...para(line2, cols, '         ', A.d),
-  ];
+  // 머리표는 첫 줄에만. 둘째 줄부터와 2026 줄은 머리표 폭만큼 들여 쓴다(영어 'SUMMARY'가 길어도 맞게).
+  const tag = t(lang, ' SUMMARY ', ' 요약 ');
+  const indent = ' '.repeat(2 + displayWidth(tag) + 1);
+  const w = Math.max(12, cols - 1 - indent.length);
+  const l1 = wrapToWidth(line1, w).map((l, i) => (i === 0 ? `  ${A.r(tag)} ` : indent) + l);
+  const l2 = wrapToWidth(line2, w).map((l) => indent + A.d(l));
+  return [...l1, ...l2];
 }
 
 // ---------------------------------------------------------------- WHOIS
@@ -284,7 +292,8 @@ function notFound(q: string, repo: ArchiveRepo, cmd: string, lang: Lang, cols: n
   return out;
 }
 
-const COHORT = { thrived: { en: 'US · thrived', ko: '미국 · 흥한 기업' }, failed: { en: 'US · failed / dissolved', ko: '미국 · 망한·해체 기업' } };
+/** v4: 이분법 대신 사건 단위 표기(lib/archive/us-case.ts). */
+const usTag = (g: { events: { type: string; date: string }[] }, lang: Lang) => [L(US_SECTION, lang), usCaseTag(g.events, lang)].filter(Boolean).join(' · ');
 
 function edgarUrl(cik: string) {
   return `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}`;
@@ -381,8 +390,8 @@ function flowLegend(lang: Lang, cols: number): string[] {
   return para(
     t(
       lang,
-      '[ENTITY] company changed · [BUSINESS] business moved · *owner change: control moved · untagged: source opened, not reviewed · sources per step: LINEAGE',
-      '[법인] 회사 자체 변화 · [사업] 사업이 다른 회사로 감 · *손바뀜: 지배 주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE',
+      '[ENTITY] company changed · [BUSINESS] business moved between companies · *owner change: control moved · untagged: source opened, not reviewed · sources per step: LINEAGE',
+      '[법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배 주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE',
     ),
     cols,
     '  ',
@@ -396,11 +405,22 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
   // 1998년 이름 = 1998 기준 공시를 낸 회사 이름. 모회사 공시면 '모회사 소유'로 적는다(Blockbuster → Viacom).
   const baseDoc = base ? (repo.source(base.sources[0]?.doc_id ?? '') as (SourceDoc & { cik?: string }) | null) : null;
   const name1998 = !baseDoc ? g.name : baseDoc.cik === g.cik ? baseDoc.publisher : t(lang, `${g.name} (owned by ${baseDoc.publisher})`, `${g.name} (${baseDoc.publisher} 소유)`);
-  out.push(...field('1998', `${name1998} · ${L(COHORT[g.cohort], lang)}`, cols));
+  out.push(...field('1998', `${name1998} · ${usTag(g, lang)}`, cols));
   if (base) out.push(...field('', lang === 'en' && base.title.en ? base.title.en : base.title.ko, cols, LW, A.d));
   const fate = L(FATE_LABEL[g.fate], lang);
   out.push(...field('2026', g.current_name ? `${g.current_name} (${fate})` : `${fate}`, cols, LW, A.b));
-  const docs = [...new Set(g.events.flatMap((e) => e.sources.map((s) => s.doc_id)))];
+  // 회사 정보: 직원 수·매출(공시 그대로). 2026 인스펙터와 같은 글(lib/archive/summary.ts).
+  for (const [label, pl] of [
+    [t(lang, 'EMPLOYEES', '직원 수'), headcountSummary(g)],
+    [t(lang, 'REVENUE', '매출'), revenueSummary(g)],
+  ] as const) {
+    if (!pl) continue;
+    out.push(...field(label, L(pl.text, lang), cols, LW, pl.docs.length ? undefined : A.hi));
+    if (pl.docs.length) out.push(...field('', `[${pl.docs.join(', ')}]`, cols, LW, A.d));
+    for (const gp of pl.gaps) out.push(...field(t(lang, 'GAP', '빈칸'), L(gp, lang), cols, LW, A.hi));
+  }
+  // 근거 줄은 요약의 '근거 사료 N건'과 같은 목록(사건 근거 + 회사 정보 근거)
+  const docs = companySummary(c, repo).evidenceDocs;
   out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(g.events.every((e) => e.verified), lang), cols));
   out.push(...field('SEC CIK', g.cik, cols));
   out.push(...field('EDGAR', edgarUrl(g.cik), cols));
@@ -414,7 +434,8 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
 
 function lineageGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
   const out = [...header(`LINEAGE :: ${g.name}  1998 -> 2026`, cols), ...summaryBlock(c, repo, lang, cols)];
-  out.push(`  ${A.b(g.name)} ${A.d(`(${L(COHORT[g.cohort], lang)})`)}`);
+  out.push(`  ${A.b(g.name)}`);
+  out.push(...para(`(${usTag(g, lang)})`, cols, '  ', A.d));
   const evs: GlobalEvent[] = [...g.events].sort((x, y) => x.date.localeCompare(y.date));
   evs.forEach((e, i) => {
     const last = i === evs.length - 1;
@@ -430,7 +451,7 @@ function lineageGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: La
   });
   for (const gap of g.gaps) out.push(...para(`${t(lang, 'GAP', '빈칸')}: ${gap}`, cols, '  ', A.hi));
   out.push('');
-  out.push(...para(t(lang, '[ENTITY] the 1998 company itself changed. [BUSINESS] a business moved to another company. *owner change = a quoted filing states control moved.', '[법인] 1998년 회사 자체가 바뀜  [사업] 사업이 다른 회사로 감  *손바뀜 = 인용한 공시가 지배권 이동을 밝힘'), cols, '  '));
+  out.push(...para(t(lang, '[ENTITY] the 1998 company itself changed. [BUSINESS] a business moved between companies (sold, or acquired by this company). *owner change = a quoted filing states control moved.', '[법인] 1998년 회사 자체가 바뀜  [사업] 사업이 회사 사이를 옮겨 감(매각, 또는 이 회사가 인수)  *손바뀜 = 인용한 공시가 지배권 이동을 밝힘'), cols, '  '));
   return out;
 }
 
@@ -631,8 +652,8 @@ export function sourcePanel(docId: string, repo: ArchiveRepo, lang: Lang, cols: 
           ? t(lang, 'basis: fetched from SEC, quote matched', '근거: SEC에서 받아 발췌 대조')
           : '';
   out.push(...field(t(lang, 'RETRIEVED', '열람일'), s.retrieved_at ? `${s.retrieved_at}  (${basis})` : lb('unverified', lang), cols));
-  const sec = s as SourceDoc & { form?: string; accession?: string; cik?: string; period?: string };
-  if (sec.form) out.push(...field('SEC', `Form ${sec.form} · CIK ${sec.cik} · ${sec.accession} · ${t(lang, 'period', '기간')} ${sec.period}`, cols));
+  const sec = s as SourceDoc & { form?: string; accession?: string; cik?: string; period?: string; filed?: string };
+  if (sec.form) out.push(...field('SEC', `${secLabel(sec, lang)} · CIK ${sec.cik} · ${sec.accession}`, cols));
   out.push(...field(t(lang, 'PAGE HASH', '원문 해시'), s.source_hash ? `sha256 ${s.source_hash.slice(0, 12)}…` : lb('pendingHash', lang), cols));
   if (s.source_hash) out.push(`  ${' '.repeat(LW)}${A.d(s.source_hash)}`);
   const st =
@@ -684,6 +705,8 @@ export function help(lang: Lang, cols: number): string[] {
     ['READ <no>', 'open an article on microfilm', '기사를 마이크로필름으로'],
     ['ASK <question>', 'ask the archive (records only, cited)', '아카이브에 묻기 (기록만, 출처 표시)'],
     ['GAPS', 'what is not verified yet', '아직 확인하지 못한 항목'],
+    ['PATH|NEWS|OPEN', 'path · English articles · open page', '경로 · 영문판 기사 · 원문 열기'],
+    ['TUI 1998', '1998 time machine TUI (6 snapshots, water flow, 3 layers)', '1998 타임머신 TUI (6개 시점 · 물줄기 · 3겹 이야기)'],
     ['LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE', '', ''],
   ];
   const w = 20;

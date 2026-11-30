@@ -78,8 +78,8 @@ describe('BBS over SSH', () => {
     ch.on('data', (d: Buffer) => screen.feed(d.toString('utf8')));
     await until(() => screen.text(), /ATLAS> *$/m);
     ch.write('GO US\r');
-    await until(() => screen.text(), /KOREA vs US/);
-    expect(screen.text()).toMatch(/SEC EDGAR comparison, 10 companies/);
+    await until(() => screen.text(), /KOREA vs 10 SELECTED/);
+    expect(screen.text()).toMatch(/10 selected case studies, SEC EDGAR/);
     ch.write('6\r');
     await until(() => screen.text(), /WHOIS :: Enron Corp\./);
     const closed = new Promise<void>((r) => ch.on('close', () => r()));

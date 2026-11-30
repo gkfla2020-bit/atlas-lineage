@@ -62,7 +62,20 @@ This repository is an independent work. Hosting it on company infrastructure and
 ## Custom domain (al.sedaily.ai)
 `YES=1 bash scripts/deploy/attach-domain.sh` points `al.sedaily.ai` at the distribution. It adds the name and the already issued `*.sedaily.ai` certificate (us-east-1) to this one distribution and creates two alias records (A, AAAA) in the `sedaily.ai` Route 53 zone. It stops without changing anything if the name already has a record that is not this distribution. `--detach` undoes it (the certificate is left alone). Run on 2026-11-30 (the first run exposed a certificate-lookup bug, fixed in this change). Checked before writing the script: the zone `sedaily.ai` is in this AWS account, the wildcard certificate is ISSUED, and `al.sedaily.ai` had no record.
 
+## Seoul Economic Daily full texts (2026-11-30)
+
+The app shows the full text of its 80 Seoul Economic Daily sources (approved for the app only;
+wire stories are left out). The texts are not in the repository. Before `npm run build:static`,
+run once on the machine that deploys:
+
+```
+npm run fetch:fulltext   # about 2 minutes, one page every 1.5 s; writes public/fulltext/ (git-ignored)
+```
+
+Without this step the site still works; the full-text button and `FULL` simply do not appear.
+`npx tsx tools/fetch-fulltext.ts --build` rebuilds the files from the saved pages without the network.
+
 ## Ask function (serverless backend, frame)
 Spec 03 task 4.3. `scripts/deploy/back-setup.sh` is a frame: without `YES=1` it prints the AWS calls it would make (IAM role limited to Bedrock invoke and logs, Lambda `atlas-lineage-ask`, reserved concurrency, Function URL, monthly budget alert) and changes nothing. `BUDGET_USD` and `BUDGET_EMAIL` (alert) and `BEDROCK_MODEL_ID` (model path on) are optional. It does not touch CloudFront; the `/api/*` behavior is a separate step. Code updates later: `YES=1 npm run deploy:back`. Status 2026-11-30: created with the model path off (no `BEDROCK_MODEL_ID`); the budget alert was waived by the owner. To turn the model on later: set `ARCHIVIST_LLM=bedrock` and `BEDROCK_MODEL_ID` on the function (`aws lambda update-function-configuration`).
 
-Routing `/api/*` to the function: `YES=1 bash scripts/deploy/back-route.sh` adds one origin and one behavior to the live distribution (`--detach` removes them). Not run yet as of 2026-11-30; until then the web panel answers with the local compiler.
+Routing `/api/*` to the function: `YES=1 bash scripts/deploy/back-route.sh` adds one origin and one behavior to the live distribution (`--detach` removes them). Run on 2026-11-30; the site's `/api/ask` now reaches the function.

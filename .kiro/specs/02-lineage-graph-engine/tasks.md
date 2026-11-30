@@ -8,7 +8,7 @@
   - [ ] 2.1 Collect and fetch Seoul Economic Daily articles; record title, date, URL, excerpt
   - [ ] 2.2 `data/groups/daewoo.json`: affiliates, transitions, successors, events, gaps (en + ko)
   - [ ] 2.3 `data/verification/atlas-groups.json`: 102 ATLAS group IDs read from en.sedaily.com/atlas/groups
-  - [ ] 2.4 `scripts/verify-sources.ts` and first run → `data/verification/sources.json`
+  - [ ] 2.4 `scripts/verify-sources.ts` and first run → `data/verification/sources.json` (script written 2026-11-25, offline, reads saved article copies only; first run waits for the copies). A team check of 2026-11-24 with a network verifier passed 83 Daewoo + 40 SEC records; kept as `data/verification/team-check-2026-11-24.json` (merge of 2026-11-27).
   - _Requirements: 4.1–4.5, 7.2, 7.3, 8.1, 9.1_
 - [ ] 3. Validator
   - [ ] 3.1 `lib/lineage/validate.ts` (all issue codes in design)

@@ -2,6 +2,7 @@
  * 명령 해석기. 입력 한 줄 → Command. 어떤 입력에도 예외를 내지 않는다.
  * 메인 명령: HELP, TRACE, WHOIS, LINEAGE, SOURCE, TO 2026.
  * PC통신 탐색: GO <코드|번호>, 번호만 입력(번호 선택 메뉴), N/P/Q(쪽 넘기기), SPEED 2400|FAST.
+ * 1998 타임머신 TUI: TUI [연도|KEY <키>|SEL <n>|GAP|CMD <명령>|SAVE TXT|OFF].
  * 보조 명령(목업에서 이어 온 것): LIST, EVENT, READ, ASK, GAPS, LANG, COLOR, CRT, CLS, MODERN, BYE.
  */
 
@@ -21,11 +22,16 @@ export type Command =
   | { kind: 'NUMBER'; n: number }
   | { kind: 'PAGE'; dir: 'next' | 'prev' | 'quit' }
   | { kind: 'SPEED'; fast: boolean | null }
+  | { kind: 'TUI'; arg: string }
   | { kind: 'LIST' }
   | { kind: 'EVENT'; year: number | null }
   | { kind: 'READ'; arg: string }
   | { kind: 'ASK'; q: string }
   | { kind: 'GAPS' }
+  | { kind: 'NEWS'; q: string }
+  | { kind: 'PATH'; q: string }
+  | { kind: 'OPEN'; target: string }
+  | { kind: 'FULL'; target: string }
   | { kind: 'LANG'; lang: 'en' | 'ko' }
   | { kind: 'COLOR'; theme: 'amber' | 'green' | 'ansi' }
   | { kind: 'STORY'; year: number | null }
@@ -37,7 +43,7 @@ export type Command =
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'SPEED', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -57,6 +63,9 @@ const ALIASES: Record<string, string> = {
   MENU: 'MENU',
   TOP: 'MENU',
   속도: 'SPEED',
+  TIMEMACHINE: 'TUI',
+  TM: 'TUI',
+  타임머신: 'TUI',
 };
 
 /** 제어문자를 공백으로 바꾸고, 500자로 자르고, 앞뒤 공백을 지운다. */
@@ -120,6 +129,8 @@ export function parse(line: string): Command {
       return { kind: 'GO', target: 'MAIN' };
     case 'SPEED':
       return { kind: 'SPEED', fast: /^f|^빠/i.test(arg) ? true : /^(2400|slow|느)/i.test(arg) ? false : null };
+    case 'TUI':
+      return { kind: 'TUI', arg };
     case 'LIST':
       return { kind: 'LIST' };
     case 'EVENT':
@@ -130,6 +141,14 @@ export function parse(line: string): Command {
       return { kind: 'ASK', q: arg };
     case 'GAPS':
       return { kind: 'GAPS' };
+    case 'NEWS':
+      return { kind: 'NEWS', q: arg };
+    case 'PATH':
+      return { kind: 'PATH', q: arg };
+    case 'OPEN':
+      return { kind: 'OPEN', target: arg.trim() };
+    case 'FULL':
+      return { kind: 'FULL', target: arg.trim() };
     case 'LANG':
       return { kind: 'LANG', lang: /^k/i.test(arg) || arg.startsWith('한') ? 'ko' : 'en' };
     case 'COLOR':

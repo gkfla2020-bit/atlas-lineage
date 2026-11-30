@@ -2,15 +2,16 @@
  * 2026 지식 그래프 데이터(순수 함수, 화면 없음). 같은 데이터면 늘 같은 그래프·배치가 나온다.
  *
  * 모양: 회사마다 한 줄(lane). 가로는 연도(1998 → 2026).
- * - 노드: 묶음(대우그룹·미국 흥한/망한) → 1998 회사 → 사건 뒤의 상태 … → 2026 상태.
+ * - 노드: 묶음(대우그룹·미국 사례: Chapter 11 신청 기록 있음/없음) → 1998 회사 → 사건 뒤의 상태 … → 2026 상태.
  *   사업(알맹이)이 다른 회사로 간 사건은 줄을 벗어나 '갈래' 노드(분할 회사·인수자)로 뻗는다.
  * - 엣지: 사건 하나 = 엣지 하나. 유형·법인/사업·근거 문서 ID·확인 여부를 가진다.
  * - 원천: 대우 공개 데이터 + 미국 SEC 코퍼스. 비공개 리서치는 그래프에 넣지 않고 인스펙터에만 보인다.
  */
+import { hasChapter11, usGroupLabel } from '@/lib/archive/us-case';
 import type { Localized, Transition } from '@/lib/types';
 import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
-import { FATE_LABEL, TRANSITION_LAYER, type Fate, type Layer } from '@/lib/archive/summary';
+import { FATE_LABEL, INBOUND_TYPES, TRANSITION_LAYER, type Fate, type Layer } from '@/lib/archive/summary';
 import type { GlobalEvent } from '@/lib/archive/global';
 import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
 import { yearOf } from '@/lib/lineage/dates';
@@ -85,6 +86,7 @@ const US_TYPE: Record<string, Localized> = {
   plan_effective: { en: 'plan effective', ko: '계획 발효' },
   split_off: { en: 'split-off', ko: '분리 독립' },
   liquidation: { en: 'winding up', ko: '청산 진행' },
+  acquisition: { en: 'acquired', ko: '인수' },
 };
 
 class Builder {
@@ -285,14 +287,15 @@ function buildKorea(repo: ArchiveRepo, b: Builder, laneStart: number): { company
 function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter: GraphOptions['cohort']): { companyKey: string; lane: number; country: Country }[] {
   const lanes: { companyKey: string; lane: number; country: Country }[] = [];
   let lane = laneStart;
+  // v4: 묶음은 사건으로 나눈다(Chapter 11 신청 기록 유무). 필터 값 'failed' = 기록 있음, 'thrived' = 없음(내부 값).
   for (const cohort of ['thrived', 'failed'] as const) {
     if (cohortFilter && cohortFilter !== 'all' && cohortFilter !== cohort) continue;
-    const list = repo.companiesIn('US').filter((c) => c.global?.cohort === cohort);
+    const list = repo.companiesIn('US').filter((c) => hasChapter11(c.global?.events ?? []) === (cohort === 'failed'));
     if (!list.length) continue;
     const g = b.node({
       id: `g:us-${cohort}`,
       kind: 'group',
-      label: cohort === 'thrived' ? { en: 'US · thrived', ko: '미국 · 흥한 기업' } : { en: 'US · failed (Ch.11)', ko: '미국 · 망한·해체' },
+      label: usGroupLabel(cohort === 'failed'),
       country: 'US',
       companyKey: null,
       lane,
@@ -336,7 +339,8 @@ function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter:
           const t = b.node({
             id: `b:${c.key}:${e.id}`,
             kind: 'branch',
-            label: { en: e.counterparty ?? label.en, ko: e.counterparty ?? label.ko },
+            // 옮겨 간 사업 이름이 있으면 그것, 없으면 상대 회사(매각·인수 상대)
+            label: { en: e.subject ?? e.counterparty ?? label.en, ko: e.subject ?? e.counterparty ?? label.ko },
             country: 'US',
             companyKey: c.key,
             lane,
@@ -344,7 +348,10 @@ function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter:
             y: y + LANE_H * 0.42,
             year: yr,
           });
-          b.edge({ id: edgeId(cur.id, t.id), source: cur.id, target: t.id, type: e.type, layer: 'business', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key });
+          // 매각·분할은 회사 -> 갈래(사업이 나감), 이 회사가 한 인수는 갈래 -> 회사(사업이 들어옴)
+          const inbound = INBOUND_TYPES.has(e.type);
+          const [from, to] = inbound ? [t.id, cur.id] : [cur.id, t.id];
+          b.edge({ id: edgeId(from, to), source: from, target: to, type: e.type, layer: 'business', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key });
           continue;
         }
         const isLast = e === lastEntity;
@@ -423,6 +430,14 @@ export function pathFor(g: Graph, nodeId: string): { nodes: Set<string>; edges: 
   };
   walk(nodeId, inc, (e) => e.source, true);
   walk(nodeId, out, (e) => e.target, false);
+  // 회사 줄로 들어오는 인수 갈래도 함께 켠다(엣지 방향이 반대라 위 두 걸음으로는 닿지 않는다).
+  for (const n of [...nodes]) {
+    for (const e of inc.get(n) ?? []) {
+      if (e.layer !== 'business' || !INBOUND_TYPES.has(e.type) || edges.has(e.id)) continue;
+      edges.add(e.id);
+      nodes.add(e.source);
+    }
+  }
   return { nodes, edges };
 }
 

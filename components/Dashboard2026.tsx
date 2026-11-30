@@ -224,11 +224,11 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
         </div>
         {country !== 'KR' && (
           <div className="rail-group">
-            <span className="rail-k">{ko ? '미국 결과' : 'US cohort'}</span>
+            <span className="rail-k">{ko ? '미국 사례' : 'U.S. cases'}</span>
             <div className="seg2" role="group">
               {(['all', 'thrived', 'failed'] as CohortF[]).map((c) => (
                 <button key={c} className={cohort === c ? 'on' : ''} aria-pressed={cohort === c} onClick={() => setCohort(c)}>
-                  {c === 'all' ? (ko ? '전체' : 'All') : c === 'thrived' ? (ko ? '흥함' : 'Thrived') : ko ? '망함' : 'Failed'}
+                  {c === 'all' ? (ko ? '전체' : 'All') : c === 'failed' ? (ko ? 'Chapter 11 있음' : 'Chapter 11 filed') : ko ? 'Chapter 11 없음' : 'No Chapter 11'}
                 </button>
               ))}
             </div>

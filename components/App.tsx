@@ -82,24 +82,13 @@ export default function App() {
     let seenP = false;
     try { seenP = window.sessionStorage.getItem('atlas.prologue.seen') === '1'; } catch { /* ignore */ }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const play = !reduce && (qp.get('prologue') === '1' || (c === null && qp.get('prologue') !== '0' && !seenP));
+    const play = !reduce && qp.get('prologue') === '1' && !seenP; // v4: 서막은 ?prologue=1 일 때만
     if (play) setPrologue(true);
     let timer = 0;
     if (c === 'signal') setSignal(true);
     else if (c === 'case') setCaseOpen(true);
-    else if (c === null) {
-      // 기본(깔때기): 처음 방문한 브라우저에는 질문 카드부터 보여준다(서막이 끝난 뒤). 닫으면 터미널. ?concept=terminal 은 카드 없이 터미널.
-      const markSeen = () => { try { window.localStorage.setItem('atlas.case.seen', '1'); } catch { /* ignore */ } };
-      const open = () => {
-        if (play) timer = window.setTimeout(() => { setCaseOpen(true); markSeen(); }, 3000);
-        else { setCaseOpen(true); markSeen(); }
-      };
-      try {
-        if (!window.localStorage.getItem('atlas.case.seen')) open();
-      } catch {
-        open();
-      }
-    }
+    // v4(2026-11-29): 첫 화면은 두 사례와 'Trace Daewoo'가 바로 보이는 터미널. 질문 카드는 첫 화면 버튼이나
+    // ?concept=case로만 연다(첫 방문 자동 열기 없음).
     return () => window.clearTimeout(timer);
   }, []);
   const endPrologue = useCallback(() => {

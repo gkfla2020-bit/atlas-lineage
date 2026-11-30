@@ -1,5 +1,6 @@
 'use client';
 
+import { secLabel } from '@/lib/archive/sec-label';
 import { useEffect, useRef } from 'react';
 import type { Lang } from '@/lib/types';
 import { eventById, L, publisherLabel, bylineLabel } from '@/lib/archive/load';
@@ -67,12 +68,8 @@ export default function SourceCompare({ lang, onClose }: Props) {
             <h2 className="cmp-title">{usDoc.publisher}</h2>
             <dl className="cmp-meta">
               <div>
-                <dt>{ko ? '서식' : 'Form'}</dt>
-                <dd>{usDoc.form}</dd>
-              </div>
-              <div>
-                <dt>{ko ? '제출일' : 'Filed'}</dt>
-                <dd>{usDoc.filed}</dd>
+                <dt>{ko ? '공시' : 'Filing'}</dt>
+                <dd>{secLabel(usDoc, lang)}</dd>
               </div>
             </dl>
             <blockquote className="cmp-quote">
