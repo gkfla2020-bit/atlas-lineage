@@ -3,3 +3,6 @@
 /* 2026-11-30 (#103): keep the switch inside a phone screen. */
 .lv-switch{font-size:11px;flex-wrap:wrap}
 .lv-switch button b{font-size:11px}
+/* 2026-11-30: the 2026 switch is always shown, so on a phone it keeps one row: inactive buttons show only `VER n`. */
+@media(max-width:720px){.lv-switch:has(.lv-name){flex-wrap:nowrap;gap:5px}.lv-switch:has(.lv-name) button{padding:0 9px}.lv-switch button:not(.on) .lv-name{display:none}}
+@media(max-width:360px){.lv-switch button.on .lv-name{display:none}}
