@@ -3,6 +3,7 @@
  * 오른쪽 인스펙터: 요약(손바뀜·햇수·결과·근거 사료) → [법인]/[사업] 사건 → 1차 사료 카드.
  * 숫자는 터미널 WHOIS와 같은 함수(lib/graph/inspector.ts → companySummary)에서 온다.
  */
+import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor } from '@/lib/archive/en-articles';
 import { secLabel } from '@/lib/archive/sec-label';
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
@@ -188,6 +189,26 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
                 <SourceCard key={s.doc_id} s={s} lang={lang} focus={focusDoc === s.doc_id} />
               ))}
             </div>
+            {(() => {
+              const list = articlesFor(data.key, 5);
+              if (!list.length) return null;
+              return (
+                <>
+                  <h5>
+                    {ko ? '서울경제 영문판 기사(공개 사이트맵)' : 'Seoul Economic Daily English (public sitemap)'} <span className="num">{countFor(data.key)}</span>
+                  </h5>
+                  <ul className="insp-en">
+                    {list.map((a) => (
+                      <li key={a.url}>
+                        <span className="num">{a.publishedAt}</span>{' '}
+                        <a href={a.url} target="_blank" rel="noreferrer">{articleLabel(a)} ↗</a>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="insp-en-note">{ko ? `사이트맵 확인 ${EN_INDEX.checkedAt}. 제목은 사이트맵에 있을 때만, 없으면 주소. ` : `Sitemap checked ${EN_INDEX.checkedAt}. Headline shown only when the sitemap has it, otherwise the address. `}{ko ? EN_PLANNED.ko : EN_PLANNED.en}</p>
+                </>
+              );
+            })()}
           </div>
         ) : (
           <div className="insp-empty">

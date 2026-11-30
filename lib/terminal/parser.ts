@@ -28,6 +28,7 @@ export type Command =
   | { kind: 'READ'; arg: string }
   | { kind: 'ASK'; q: string }
   | { kind: 'GAPS' }
+  | { kind: 'NEWS'; q: string }
   | { kind: 'LANG'; lang: 'en' | 'ko' }
   | { kind: 'COLOR'; theme: 'amber' | 'green' | 'ansi' }
   | { kind: 'STORY'; year: number | null }
@@ -39,7 +40,7 @@ export type Command =
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -137,6 +138,8 @@ export function parse(line: string): Command {
       return { kind: 'ASK', q: arg };
     case 'GAPS':
       return { kind: 'GAPS' };
+    case 'NEWS':
+      return { kind: 'NEWS', q: arg };
     case 'LANG':
       return { kind: 'LANG', lang: /^k/i.test(arg) || arg.startsWith('한') ? 'ko' : 'en' };
     case 'COLOR':

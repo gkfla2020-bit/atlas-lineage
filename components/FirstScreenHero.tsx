@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import type { Lang } from '@/lib/types';
 import SourceCompare from './SourceCompare';
-import { tracePath } from '@/lib/archive/trace-path';
+import { TRACE_AFFILIATE, tracePath } from '@/lib/archive/trace-path';
+import { articleLabel, articlesFor } from '@/lib/archive/en-articles';
 import { L } from '@/lib/archive/load';
 
 interface Props {
@@ -69,6 +70,13 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, 
               </button>
             </li>
           ))}
+          {articlesFor(TRACE_AFFILIATE, 2).map((a) => (
+            <li key={a.url} className="hero1-step hero1-en">
+              <span className="hero1-step-date">{a.publishedAt}</span> <span>{ko ? '서울경제 영문판' : 'Seoul Economic Daily English'}</span>{' '}
+              <a className="hero1-src" href={a.url} target="_blank" rel="noreferrer">{articleLabel(a).replace(/^\/[a-z-]+\/\d{4}\/\d{2}\/\d{2}\//, '')} ↗</a>
+            </li>
+          ))}
+          <li className="hero1-step hero1-en-note">{ko ? '영문판 기사는 공개 사이트맵에서 확인한 주소만. en.sedaily.com 연동: Planned integration' : 'English articles: addresses confirmed in the public sitemap only. en.sedaily.com: Planned integration'}</li>
         </ol>
       )}
       {compare && <SourceCompare lang={lang} onClose={() => setCompare(false)} />}

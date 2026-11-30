@@ -3,6 +3,7 @@
  * a numbered menu (number -> command). Isomorphic (no DOM), so web, tests and the later
  * SSH/telnet adapters share it (spec 01, D1).
  */
+import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor } from '@/lib/archive/en-articles';
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
 import { displayWidth, padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
@@ -328,6 +329,25 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         return out(askLines(c.q, lang, cols));
       case 'GAPS':
         return out(gaps(lang, cols));
+      case 'NEWS': {
+        // 서울경제 영문판 공개 사이트맵에서 그 회사 이름이 나온 기사(제목은 사이트맵에 있을 때만).
+        const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
+        if (!f.match) return out(para(t(lang, 'Usage: NEWS <company>  e.g. NEWS POSCO International · NEWS Hanwha Ocean', '사용법: NEWS <회사>  예) NEWS 포스코인터내셔널 · NEWS 한화오션'), cols, ' '));
+        effects.push({ type: 'focus', company: f.match.key });
+        const list = articlesFor(f.match.key, 8);
+        const lines = [...header(t(lang, `NEWS :: ${f.match.name_en ?? f.match.name_ko} :: en.sedaily.com sitemap`, `기사 :: ${f.match.name_ko} :: 서울경제 영문판 사이트맵`), cols)];
+        if (!list.length) lines.push(...para(t(lang, 'No headline or address in the sitemap names this company.', '사이트맵 제목·주소에 이 회사 이름이 없습니다.'), cols, '  '));
+        for (const a of list) {
+          const path = a.url.replace(/^https:\/\/en\.sedaily\.com/, '');
+          const short = path.length > cols - 16 ? path.slice(0, cols - 17) + '…' : path;
+          if (a.title) {
+            lines.push(...para(`${a.publishedAt ?? ''}  ${a.title}`, cols, '  '));
+            lines.push(`    ${A.link(a.url, A.d(short))}`);
+          } else lines.push(`  ${a.publishedAt ?? '----------'}  ${A.link(a.url, short)}`);
+        }
+        lines.push(...para(t(lang, `${countFor(f.match.key)} entries · sitemap checked ${EN_INDEX.checkedAt} · headline only when the sitemap has it · ${EN_PLANNED.en}`, `${countFor(f.match.key)}건 · 사이트맵 확인 ${EN_INDEX.checkedAt} · 제목은 사이트맵에 있을 때만 · ${EN_PLANNED.ko}`), cols, '  ', A.d));
+        return out(lines);
+      }
       case 'LANG':
         effects.push({ type: 'lang', lang: c.lang });
         return out([c.lang === 'ko' ? ' 언어: 한국어' : ' LANGUAGE: ENGLISH']);
