@@ -45,6 +45,25 @@ Upload the **contents** of `site/` to the bucket root (not the folder itself). N
 ## 7. Rollback
 Keep the previous `site/` folder (or a bucket version). Re-upload it and invalidate `/index.html` and `/`.
 
+## 8. Deploy from GitHub Actions (every merge to main)
+Problem: a deploy needed a person with AWS credentials on a laptop. `.github/workflows/deploy.yml` now does it for every push to `main` (and by hand from the Actions tab, "Deploy" → "Run workflow").
+
+What a run does: typecheck and tests → sign in to AWS with GitHub's OIDC token (no access key is stored anywhere) → copy the full texts that are live from the bucket (`fulltext/`) → build → upload → invalidate `/` and `/index.html` → check that the live site answers. Runs never overlap, and a running upload is never cancelled.
+
+Why the full texts come from the bucket: the upload mirrors `site/` with `--delete`, so a build without `frontend/public/fulltext/` would remove them from the site (#95). The workflow stops before uploading if fewer than 150 are found (188 are live). It never fetches articles from sedaily.com itself. When a source is added to the data, run `npx tsx tools/fetch-fulltext.ts && YES=1 npm run deploy:front` once from a laptop; later runs carry the new text over.
+
+One-time setup (a person with IAM rights; about two minutes):
+```
+DRY_RUN=1 bash scripts/deploy/ci-setup.sh        # prints the trust and permissions policies, changes nothing
+bash scripts/deploy/ci-setup.sh                  # creates the role atlas-lineage-gha-deploy; asks first
+gh variable set AWS_DEPLOY_ROLE_ARN --repo gkfla2020-bit/atlas-lineage --body <the ARN the script prints>
+```
+- The role can be assumed only by `refs/heads/main` of this repository, and can only list and write this bucket and invalidate this distribution. Pull requests and other branches cannot deploy.
+- Until the variable is set, a push to main shows a "Deploy skipped" notice and nothing else happens.
+- Manual path (laptop) still works: `YES=1 npm run deploy:front`. `scripts/deploy/front.sh` reads the distribution from `DISTRIBUTION_ID` when it is set, otherwise from `.deploy-aws.json`.
+- Rollback: revert the commit on `main`; the next run publishes the previous state.
+- Not covered: the Ask function (`deploy:back`) and the BBS server are not deployed by this workflow.
+
 ## Note
 This repository is an independent work. Hosting it on company infrastructure and under a company domain is a decision for the team and the director; the steps above are what the deployment itself needs.
 

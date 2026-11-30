@@ -1,0 +1,83 @@
+name: Deploy
+
+# Every push to main updates the live site (https://al.sedaily.ai/): build, upload to S3, invalidate CloudFront.
+# It signs in to AWS with GitHub's OIDC token, so no access key is stored. Until a person has run
+# scripts/deploy/ci-setup.sh and set the repository variable AWS_DEPLOY_ROLE_ARN, the run only prints a notice.
+# Full texts of Seoul Economic Daily articles are never fetched here: the ones already live are copied back
+# from the bucket before the build, because the upload mirrors site/ and would otherwise delete them (#95).
+# Added sources get their full text from a local run: npx tsx tools/fetch-fulltext.ts && YES=1 npm run deploy:front
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time, and never cancel one that is uploading.
+concurrency:
+  group: deploy-front
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: ap-northeast-2
+  DISTRIBUTION_ID: E98P1RADL4EZ2
+  SITE_URL: https://al.sedaily.ai/
+  # Fewer carried-over full texts than this means something is wrong (188 are live); stop before the upload deletes them.
+  MIN_FULLTEXT: '150'
+
+jobs:
+  not-configured:
+    if: ${{ vars.AWS_DEPLOY_ROLE_ARN == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::notice title=Deploy skipped::The repository variable AWS_DEPLOY_ROLE_ARN is not set. See docs/DEPLOY.md, 'Deploy from GitHub Actions'."
+
+  deploy:
+    if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Typecheck and tests
+        run: npm run verify:fast
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Carry over the full texts that are live
+        run: |
+          set -euo pipefail
+          BUCKET="atlas-lineage-demo-$(aws sts get-caller-identity --query Account --output text)"
+          mkdir -p frontend/public/fulltext
+          aws s3 sync "s3://$BUCKET/fulltext" frontend/public/fulltext --no-progress
+          N="$(find frontend/public/fulltext -name '*.json' | wc -l | tr -d ' ')"
+          echo "full texts carried over: $N"
+          if [ "$N" -lt "$MIN_FULLTEXT" ]; then
+            echo "::error title=Too few full texts::Found $N, expected at least $MIN_FULLTEXT. Stopping before the upload would delete them."
+            exit 1
+          fi
+      - name: Build, upload, invalidate
+        run: YES=1 npm run deploy:front
+      - name: Check the live site
+        run: |
+          set -euo pipefail
+          sample="$(ls frontend/public/fulltext | head -1)"
+          for i in 1 2 3 4 5 6; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL")"
+            full="$(curl -s -o /dev/null -w '%{http_code}' "${SITE_URL}fulltext/$sample")"
+            echo "attempt $i: / -> $code, fulltext/$sample -> $full"
+            if [ "$code" = "200" ] && [ "$full" = "200" ] && curl -s "$SITE_URL" | grep -q 'ATLAS'; then exit 0; fi
+            sleep 30
+          done
+          echo "::error title=Live check failed::$SITE_URL did not answer as expected after the deploy."
+          exit 1
