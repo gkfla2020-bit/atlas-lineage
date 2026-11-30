@@ -8,9 +8,9 @@
   - [x] 1.1 `lib/archivist/facts.ts`: facts from the compiler's cited sentences (en, ko). Deviation from the design: retrieval reuses `compose.ts`, so facts cover what the compiler already answers (events and successors); membership and chairman facts are not built
   - _Requirements: 1.1, 2.1_
 - [ ] 2. Grounded compiler
-  - [ ] 2.1 `lib/archivist/compiler.ts`: entity linking, intents, year filter, ranking, notices
-  - [ ] 2.2 Write property test for **Property 8** (answers fully cited)
-  - [ ] 2.3 Write property test for **Property 9** (unknown subjects not answered)
+  - [~] 2.1 `lib/archivist/compiler.ts` (the compiler lives in `lib/archivist/compose.ts`; not renamed or restructured to the design): entity linking, intents, year filter, ranking, notices
+  - [x] 2.2 Write property test for **Property 8** (answers fully cited) in `tests/archivist/compiler-properties.test.ts` (400 random questions, en and ko)
+  - [x] 2.3 Write property test for **Property 9** (unknown subjects not answered), same file (300 random strings with no archive name, keyword or year)
   - _Requirements: 1.1–1.5, 2.1–2.3_
 - [ ] 3. Citation guard and LLM adapter
   - [x] 3.1 `lib/archivist/guard.ts` (+ `prompt.ts`)
