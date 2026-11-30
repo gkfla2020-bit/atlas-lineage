@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["lib/i18n/**/*", "data/groups/**/*.json", "lib/archivist/**/*"]
+fileMatchPattern: ["data/groups/**/*.json", "lib/archivist/**/*"]
 ---
 
 # Multilingual glossary (en · ko · ja · zh)
