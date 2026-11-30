@@ -5,7 +5,7 @@
   - [x] 0.2 `tests/archivist/contract.test.ts`
   - _Requirements: 3.1, 4.3, 7.1_
 - [ ] 1. Facts
-  - [ ] 1.1 `lib/archivist/facts.ts`: events, transitions, successors, membership, chairman → facts (en, ko)
+  - [x] 1.1 `lib/archivist/facts.ts`: facts from the compiler's cited sentences (en, ko). Deviation from the design: retrieval reuses `compose.ts`, so facts cover what the compiler already answers (events and successors); membership and chairman facts are not built
   - _Requirements: 1.1, 2.1_
 - [ ] 2. Grounded compiler
   - [ ] 2.1 `lib/archivist/compiler.ts`: entity linking, intents, year filter, ranking, notices
@@ -13,9 +13,9 @@
   - [ ] 2.3 Write property test for **Property 9** (unknown subjects not answered)
   - _Requirements: 1.1–1.5, 2.1–2.3_
 - [ ] 3. Citation guard and LLM adapter
-  - [ ] 3.1 `lib/archivist/guard.ts`
-  - [ ] 3.2 Write property test for **Property 5** (guard)
-  - [ ] 3.3 `lib/archivist/llm.ts` (Bedrock Converse, off by default) with a fake for tests
+  - [x] 3.1 `lib/archivist/guard.ts` (+ `prompt.ts`)
+  - [x] 3.2 Write property test for **Property 5** (guard) in `tests/archivist/guard.test.ts`
+  - [x] 3.3 Bedrock Converse adapter in `server/api/bedrock.ts` (not `lib/`: steering keeps the AWS SDK out of the isomorphic archivist), off unless `ARCHIVIST_LLM=bedrock`; `FakeLLM` in `contract.ts`. Live call checked 2026-11-30: 2.9 s (en), 3.9 s (ko), 717-884 tokens, guard accepted
   - _Requirements: 3.1–3.4_
 - [ ] 4. API endpoint and limits (revised: Lambda, see design "Revision 2026-11-30")
   - [x] 4.1 `server/api/ask.ts` (Lambda entry) and `server/api/handle.ts`: validation, rate limit, token budget, compiler fallback. Cache and the model path are not wired yet (need tasks 1, 3, 5)
