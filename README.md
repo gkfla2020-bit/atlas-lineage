@@ -10,7 +10,7 @@ Built at Seoul Economic Daily, founded in 1960.
 
 en.sedaily.com: Planned integration.
 
-**Status (2026-11-29): prototype.** No login. The first screen shows the two cases
+**Status (2026-11-30): prototype.** `al.sedaily.ai` is planned by 2026-12-02 and the public repository around 2026-12-03. No login. The first screen shows the two cases
 (`Enron · Chapter 11, 2001` and `Daewoo affiliates · creditor workout, 1999`) and a
 `Trace Daewoo` button; the steps below take about 30 seconds.
 
@@ -113,7 +113,7 @@ Usage by channel:
 |---|---|
 | Repository | Code under MIT; titles and excerpts as in the table, with attribution; no private research, no other outlet's excerpt, no article body |
 | Public demo | The production build only (`npm run build` and `npm start`): public data; `/api/private-archive` answers 404 |
-| Video | Recorded from the production build, never from a development server connected to private research. Final permission for showing Seoul Economic Daily titles and excerpts in the video: open (company decision) |
+| Video | Recorded from the production build, never from a development server connected to private research. Seoul Economic Daily articles and the approved BIGKinds use may appear (approved by the team lead, 2026-11-27) |
 
 ## Clone and run
 
@@ -198,4 +198,3 @@ five prepared answers): [docs/mockup/README.md](docs/mockup/README.md). Developm
 - Who reviews the content of the research events: not assigned yet (reviewed 0).
 - Whether judges can dial in to the BBS over the internet: agenda item
   [#1](https://github.com/gkfla2020-bit/atlas-lineage/issues/1). Until then it stays on loopback.
-- Permission for Seoul Economic Daily titles and excerpts in the video (company decision).
