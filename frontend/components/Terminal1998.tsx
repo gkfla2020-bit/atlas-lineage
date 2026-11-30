@@ -247,6 +247,11 @@ export default function Terminal1998(props: Props) {
           void loadFullText(sid).then((ft) => {
             const ss = sessionRef.current;
             if (!ss) return;
+            // 머리말 뒤에 나온 빈 프롬프트 줄을 지우고 그 자리부터 본문(입력 중이면 그대로 둔다).
+            if (!ss.input) {
+              ss.grid.carriageReturn();
+              ss.grid.clearToEol();
+            }
             ss.print(fullTextLines(ft, propsRef.current.lang, e.withTitle));
             ss.prompt();
             dirty.current = true;

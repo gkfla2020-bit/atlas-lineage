@@ -193,6 +193,11 @@ export class BbsConnection {
         ft = null;
       }
     }
+    if (!s.input) {
+      s.flushAll();
+      s.grid.carriageReturn();
+      s.grid.clearToEol();
+    }
     s.print(fullTextLines(ft, s.lang, withTitle));
     s.prompt();
   }
