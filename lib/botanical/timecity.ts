@@ -35,6 +35,26 @@ export interface PathAt {
   owner: string | null;
   /** A transition is recorded in this very year. */
   changed: boolean;
+  /** The recorded transition types of this very year (empty unless `changed`). */
+  types: string[];
+  /** Under creditor management: a workout or creditor control began and no workout exit followed yet. */
+  managed: boolean;
+}
+
+/** Transition types that put a company under creditor management, and the one that ends it. */
+const MANAGED_START = new Set(['workout', 'creditor-control']);
+const MANAGED_END = 'workout-exit';
+/** Types that end a company's life as a business. */
+const ENDING_TYPES = new Set(['liquidation', 'bankruptcy', 'delisted', 'default']);
+
+/** The one motion a building makes in the year it changes (docs/design/narrative/cinematic-plan.md, section 5). */
+export type MotionVerb = 'split' | 'ended' | 'acquired';
+
+export function motionVerb(types: string[]): MotionVerb | null {
+  if (types.includes('split')) return 'split';
+  if (types.some((t) => ENDING_TYPES.has(t))) return 'ended';
+  if (types.some((t) => OWNER_TYPES.has(t) || t === 'acquired-by-group')) return 'acquired';
+  return null;
 }
 
 const yearOf = (date: string) => Number(String(date).slice(0, 4));
@@ -58,12 +78,17 @@ export function cityTransitions(model: BotanicalModel, repo: ArchiveRepo, lang: 
 export function pathAt(path: BotanicalPath, transitions: CityTransition[], year: number): PathAt {
   const own = transitions.filter((t) => t.key === path.key);
   const changed = own.some((t) => t.year === year);
+  const types = own.filter((t) => t.year === year).map((t) => t.type);
+  const upTo = own.filter((t) => t.year <= year);
+  const lastStart = [...upTo].reverse().find((t) => MANAGED_START.has(t.type));
+  const lastEnd = [...upTo].reverse().find((t) => t.type === MANAGED_END);
+  const managed = Boolean(lastStart && (!lastEnd || lastStart.date > lastEnd.date));
   const ownerT = [...own].reverse().find((t) => t.year <= year && OWNER_TYPES.has(t.type) && t.to);
   const owner = ownerT?.to ?? null;
-  if (path.state === 'ended' && year >= path.recordThrough) return { phase: 'ended', owner, changed };
-  if (path.state === 'gap' && year > path.recordThrough) return { phase: 'gap', owner, changed };
-  if (path.state === 'last' && year > path.recordThrough) return { phase: 'last', owner, changed };
-  return { phase: owner ? 'owned' : 'standing', owner, changed };
+  if (path.state === 'ended' && year >= path.recordThrough) return { phase: 'ended', owner, changed, types, managed: false };
+  if (path.state === 'gap' && year > path.recordThrough) return { phase: 'gap', owner, changed, types, managed: false };
+  if (path.state === 'last' && year > path.recordThrough) return { phase: 'last', owner, changed, types, managed: false };
+  return { phase: owner ? 'owned' : 'standing', owner, changed, types, managed };
 }
 
 export interface District {
