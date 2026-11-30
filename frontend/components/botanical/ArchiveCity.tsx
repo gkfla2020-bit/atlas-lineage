@@ -46,7 +46,7 @@ function facade(style: BuildingStyle, x: number, y: number): string[] {
   return strips;
 }
 
-function Building({ lot, state, selected }: { lot: CityLot; state: BotanicalPathState; selected: boolean }) {
+export function Building({ lot, state, selected }: { lot: CityLot; state: BotanicalPathState; selected: boolean }) {
   const faces = blockFaces(lot.x, lot.y, BW, H);
   const cap = lot.style === 'crown' ? blockFaces(lot.x, lot.y, 13, 11, H) : null;
   const top = lot.y - H - BW * (CITY.hh / CITY.hw);

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import BotanicalCanvas from './botanical/BotanicalCanvas';
 import ArchiveCity from './botanical/ArchiveCity';
+import TimeCity from './botanical/TimeCity';
 import Dashboard2026 from './Dashboard2026';
 import './botanical/version-switch.css';
 
@@ -17,12 +18,13 @@ interface Props {
 const VERSIONS = [
   { id: '1', ko: '뿌리 지도', en: 'Root map' },
   { id: '2', ko: '아카이브 도시', en: 'Archive city' },
+  { id: '3', ko: '타임머신 도시', en: 'Time machine city' },
 ] as const;
 type VersionId = (typeof VERSIONS)[number]['id'];
-const LATEST: VersionId = '2';
+const LATEST: VersionId = '3';
 const isVersion = (value: string | null): value is VersionId => VERSIONS.some((version) => version.id === value);
 
-/** 2026 has two layers: the arrival (a correction notice: who is alive) and, one step down, the explorer (graph, sources, Ask). `?v=old` opens the explorer directly; `?ver=1|2` picks the arrival design. */
+/** 2026 has two layers: the arrival (a correction notice: who is alive) and, one step down, the explorer (graph, sources, Ask). `?v=old` opens the explorer directly; `?ver=1|2|3` picks the arrival design. */
 export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey }: Props) {
   const ko = lang === 'ko';
   const [layer, setLayer] = useState<'arrival' | 'explore'>('arrival');
@@ -61,7 +63,7 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
           <b>VER {version.id}</b>{ko ? version.ko : version.en}
         </button>)}
       </nav>
-      {ver === '1' ? <BotanicalCanvas {...shared} /> : <ArchiveCity {...shared} />}
+      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : <TimeCity {...shared} />}
     </>;
   }
   return <Dashboard2026 lang={lang} onFilm={onFilm} initialTab={tab} initialCompanyKey={companyKey} onBack={() => setLayer('arrival')} />;

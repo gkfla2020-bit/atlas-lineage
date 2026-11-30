@@ -49,7 +49,7 @@ function shortEventTitle(title: string, max = 34) {
   return title.length > max ? `${title.slice(0, max - 1)}…` : title;
 }
 
-const EVENT_KIND_LABEL = {
+export const EVENT_KIND_LABEL = {
   split: { en: 'SPLIT', ko: '분할' },
   acquisition: { en: 'NEW OWNER', ko: '인수' },
   rename: { en: 'RENAME', ko: '사명 변경' },
@@ -60,7 +60,7 @@ const EVENT_KIND_LABEL = {
 
 type EventKind = keyof typeof EVENT_KIND_LABEL;
 
-function eventKind(type: string): EventKind {
+export function eventKind(type: string): EventKind {
   if (['split', 'big-deal', 'separation'].includes(type)) return 'split';
   if (['acquisition', 'acquired', 'acquisition-decision', 'merger', 'merged', 'sale'].includes(type)) return 'acquisition';
   if (['rename', 'renamed', 'launch'].includes(type)) return 'rename';
