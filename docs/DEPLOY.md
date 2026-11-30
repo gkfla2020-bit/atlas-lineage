@@ -61,3 +61,6 @@ This repository is an independent work. Hosting it on company infrastructure and
 
 ## Custom domain (al.sedaily.ai)
 `YES=1 bash scripts/deploy/attach-domain.sh` points `al.sedaily.ai` at the distribution. It adds the name and the already issued `*.sedaily.ai` certificate (us-east-1) to this one distribution and creates two alias records (A, AAAA) in the `sedaily.ai` Route 53 zone. It stops without changing anything if the name already has a record that is not this distribution. `--detach` undoes it (the certificate is left alone). Run on 2026-11-30 (the first run exposed a certificate-lookup bug, fixed in this change). Checked before writing the script: the zone `sedaily.ai` is in this AWS account, the wildcard certificate is ISSUED, and `al.sedaily.ai` had no record.
+
+## Ask function (serverless backend, frame)
+Spec 03 task 4.3. `scripts/deploy/back-setup.sh` is a frame: without `YES=1` it prints the AWS calls it would make (IAM role limited to Bedrock invoke and logs, Lambda `atlas-lineage-ask`, reserved concurrency, Function URL, monthly budget alert) and changes nothing. It needs `BUDGET_USD` and `BUDGET_EMAIL`. It does not touch CloudFront; the `/api/*` behavior is a separate step. Code updates later: `YES=1 npm run deploy:back`. Status 2026-11-30: dry run only, nothing created.
