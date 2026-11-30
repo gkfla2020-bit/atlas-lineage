@@ -12,7 +12,7 @@ describe('GO and the main menu', () => {
     expect(s.grid.scrollbackLength).toBe(0);
     expect(s.grid.toText()).toContain(FIXED_TODAY); // 배너 날짜 = 고정 시각에서 계산한 날짜
     expect(s.grid.toText()).toContain('ATLAS LINEAGE :: 주메뉴');
-    expect(s.menu).toHaveLength(7);
+    expect(s.menu).toHaveLength(8); // 2026-11-30: 7. 서울경제 기사로 읽는 대우
     expect(s.grid.toText()).toMatchSnapshot();
   });
 

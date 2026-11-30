@@ -42,8 +42,9 @@ describe('PATH, NEWS and OPEN in the terminal', () => {
     const s = session();
     s.run('PATH Daewoo International');
     expect((s.run('3') as any).effects).toContainEqual({ type: 'fulltext', sourceId: 'sed-10827577' });
+    // 1단계의 대표 출처는 연합 전재 → 같은 단계의 서울경제 기사 전문을 제목과 함께(2026-11-30)
     s.run('PATH Daewoo International');
-    expect((s.run('1') as any).effects.some((e: { type: string }) => e.type === 'fulltext')).toBe(false);
+    expect((s.run('1') as any).effects).toContainEqual({ type: 'fulltext', sourceId: 'sed-10148886', withTitle: true });
     expect((s.run('FULL sed-10162736') as any).effects.some((e: { type: string }) => e.type === 'fulltext')).toBe(false);
     expect((s.run('FULL sed-10827577') as any).effects).toContainEqual({ type: 'fulltext', sourceId: 'sed-10827577' });
   });

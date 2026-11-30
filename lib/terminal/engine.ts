@@ -3,6 +3,7 @@
  * a numbered menu (number -> command). Isomorphic (no DOM), so web, tests and the later
  * SSH/telnet adapters share it (spec 01, D1).
  */
+import { chronicleFor, GROUP_KEYS } from '@/lib/archive/chronicle';
 import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor, enArticleKey, inSitemapIndex } from '@/lib/archive/en-articles';
 import { TRACE_AFFILIATE, tracePath } from '@/lib/archive/trace-path';
 import type { Affiliate, Lang } from '@/lib/types';
@@ -175,7 +176,11 @@ function read(argIn: string, lang: Lang, cols: number, effects: Effect[]): strin
   if (!e) return para(t(lang, `No event #${arg}. Event numbers run 1-${events.length}.`, `#${arg} 사건이 없습니다. 번호는 1-${events.length}.`), cols, ' ');
   if (!textOnly) effects.push({ type: 'microfilm', eventId: e.id });
   // PATH 단계 번호: 서울경제 기사면 전문을 터미널에 이어서(웹 화면, 결재 2026-11-30). 통신사 전재는 우리 문장만.
-  else if (!e.sourceArticle.wire && /^https:\/\/(www|en)\.sedaily\.com\//.test(e.sourceArticle.url)) effects.push({ type: 'fulltext', sourceId: e.sourceArticle.id });
+  else {
+    // 전문은 서울경제가 쓴 출처만. 대표 출처가 통신사 전재(연합)면 같은 단계의 서울경제 기사 전문을 제목과 함께 보여 준다.
+    const sed = [e.sourceArticle, ...e.additionalSources].find((c) => !c.wire && /^https:\/\/(www|en)\.sedaily\.com\//.test(c.url));
+    if (sed) effects.push(sed.id === e.sourceArticle.id ? { type: 'fulltext', sourceId: sed.id } : { type: 'fulltext', sourceId: sed.id, withTitle: true });
+  }
   const s = e.sourceArticle;
   const out = [...header(t(lang, `MICROFILM READER :: REEL ${e.date.slice(0, 7)}  FRAME #${eventNo.get(e.id)}`, `마이크로필름 판독기 :: ${e.date.slice(0, 7)} 릴  #${eventNo.get(e.id)}`), cols)];
   out.push(...para(s.title, cols, '  ', A.b));
@@ -288,8 +293,8 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         // 계보에서는 가장 최근 사건의 원문 기사를 마이크로필름 판독기로 바로 열 수 있다(READ).
         const affId = f.match.affiliate?.id;
         const latest = c.kind === 'LINEAGE' && affId ? events.filter((e) => e.affiliateIds.includes(affId)).sort((x, y) => y.date.localeCompare(x.date))[0] : undefined;
-        const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), ...(latest ? [`READ ${latest.id}`] : []), 'GO MAIN'];
-        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), ...(latest ? [t(lang, 'original article', '원문 기사')] : []), t(lang, 'main menu', '주메뉴')];
+        const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), ...(latest ? [`READ ${latest.id}`] : []), `ARTICLES ${companyRef(f.match)}`, 'GO MAIN'];
+        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), ...(latest ? [t(lang, 'original article', '원문 기사')] : []), t(lang, 'articles', '기사로 읽기'), t(lang, 'main menu', '주메뉴')];
         lines.push(...para(labels.map((l, i) => `${i + 1}.${l}`).join('  '), cols, '  ', A.hi));
         return out(lines, menu);
       }
@@ -367,10 +372,8 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
           const no = A.b(`${String(menu.length).padStart(2, ' ')}.`);
           const path = a.url.replace(/^https:\/\/en\.sedaily\.com/, '');
           const short = path.length > cols - 20 ? path.slice(0, cols - 21) + '…' : path;
-          if (a.title) {
-            lines.push(...para(`${no} ${a.publishedAt ?? ''}  ${a.title}`, cols, '  '));
-            lines.push(`        ${A.link(a.url, A.d(short))}`);
-          } else lines.push(`  ${no} ${a.publishedAt ?? '----------'}  ${A.link(a.url, short)}`);
+          // 제목만 보여 준다(주소 줄 없음). 번호를 치면 본문이 터미널에 나온다.
+          lines.push(...para(`${no} ${a.publishedAt ?? ''}  ${a.title ?? short}`, cols, '  '));
         }
         if (menu.length) lines.push(...para(t(lang, 'Type a number to read the article here. OPEN <address> opens it on en.sedaily.com.', '번호를 누르면 기사를 여기서 읽습니다. 사이트로 열려면 OPEN <주소>.'), cols, '  ', A.hi));
         lines.push(...para(t(lang, `${countFor(f.match.key)} entries · sitemap checked ${EN_INDEX.checkedAt} · headline only when the sitemap has it · ${EN_PLANNED.en}`, `${countFor(f.match.key)}건 · 사이트맵 확인 ${EN_INDEX.checkedAt} · 제목은 사이트맵에 있을 때만 · ${EN_PLANNED.ko}`), cols, '  ', A.d));
@@ -390,13 +393,53 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
           lines.push(...para(st.sources.map((x) => `${x.id} · ${x.publisher} ${x.publishedAt}`).join('  |  '), cols, '      ', A.d));
         }
         const news = articlesFor(f.match.key, 3);
-        if (news.length) lines.push(...para(t(lang, 'Later, Seoul Economic Daily English (sitemap):', '이후 서울경제 영문판(사이트맵):'), cols, '  '));
+        if (news.length) lines.push('', ...para(t(lang, `NEWS · Seoul Economic Daily English (${p.steps.length + 1}-${p.steps.length + news.length}: read the article here)`, `뉴스 · 서울경제 영문판 (${p.steps.length + 1}-${p.steps.length + news.length}번: 기사 본문을 여기서)`), cols, '  ', A.b));
         for (const a of news) {
           menu.push(`TEXT ${a.url}`);
           lines.push(...para(`${A.b(`${menu.length}.`)} ${a.publishedAt ?? ''}  ${articleLabel(a)}`, cols, '  '));
         }
-        lines.push(...para(t(lang, 'Type a number to read the source or the article here.', '번호를 누르면 출처 글이나 기사를 여기서 읽습니다.'), cols, '  ', A.hi));
+        lines.push(...para(t(lang, `1-${p.steps.length} = the source of each step · ${news.length ? `${p.steps.length + 1}-${p.steps.length + news.length} = news · ` : ''}type a number to read it here.`, `1-${p.steps.length}번 = 단계별 출처 기사 · ${news.length ? `${p.steps.length + 1}-${p.steps.length + news.length}번 = 뉴스 · ` : ''}번호를 치면 본문이 여기 나옵니다.`), cols, '  ', A.hi));
         return out(lines, menu);
+      }
+      case 'ARTICLES': {
+        // 서울경제 기사로 읽는 연대기(2026-11-30). 사건 날짜 순, 번호 = 기사 전문을 터미널에.
+        const group = !c.q || GROUP_KEYS.test(c.q);
+        const f = group ? null : repo.findCompany(c.q);
+        const m = f?.match ?? null;
+        if (!group && !m) return out(para(t(lang, 'Usage: ARTICLES <company>  e.g. ARTICLES Daewoo Shipbuilding · ARTICLES DAEWOO (the whole group)', '사용법: ARTICLES <회사>  예) ARTICLES 대우조선해양 · ARTICLES 대우 (그룹 전체)'), cols, ' '));
+        if (m) effects.push({ type: 'company-context', companyKey: m.key });
+        const lines: string[] = [];
+        const menu: string[] = [];
+        if (m?.global) {
+          // 미국 사례: 근거는 SEC 공시. 서울경제 영문판에 이름이 나온 기사가 있으면 그 기사를 읽는다.
+          const news = articlesFor(m.key, 8);
+          lines.push(...header(t(lang, `ARTICLES :: ${m.name_en ?? m.name_ko} :: Seoul Economic Daily English`, `기사 :: ${m.name_ko} :: 서울경제 영문판`), cols));
+          lines.push(...para(t(lang, 'This U.S. case is traced from SEC filings (LINEAGE, SOURCE).', '이 미국 사례의 근거는 SEC 공시입니다(LINEAGE, SOURCE).'), cols, '  ', A.d));
+          if (!news.length) lines.push(...para(t(lang, 'No Seoul Economic Daily English article in the 2026 sitemap names this company.', '2026년 서울경제 영문판에 이 회사 이름이 나온 기사가 없습니다.'), cols, '  '));
+          for (const a of news) {
+            menu.push(`TEXT ${a.url}`);
+            lines.push(...para(`${A.b(`${menu.length}.`)} ${a.publishedAt ?? ''}  ${articleLabel(a)}`, cols, '  '));
+          }
+        } else {
+          const ch = chronicleFor(m?.affiliate?.id ?? null, lang);
+          if (!ch) return out(para(t(lang, 'No Daewoo record for this company. ARTICLES DAEWOO lists the whole group.', '이 회사의 대우 기록이 없습니다. ARTICLES 대우 = 그룹 전체.'), cols, ' '));
+          lines.push(...header(t(lang, `ARTICLES :: ${L(ch.headline, lang)}`, `기사 :: ${L(ch.headline, lang)}`), cols));
+          if (m?.affiliate?.id === TRACE_AFFILIATE) {
+            const tp = tracePath(lang);
+            if (tp) lines.push(...para(L(tp.headline, lang), cols, '  ', A.hi));
+          }
+          const kindLabel = (k: string, wire: boolean) =>
+            wire ? t(lang, 'Yonhap, summary only', '연합, 요약만') : k === 'contemporary' ? t(lang, 'at the time', '당시 기사') : k === 'status' ? t(lang, '2026 status', '2026 현황') : t(lang, 'looking back', '회고 기사');
+          for (const e of ch.entries) {
+            menu.push(e.fullText ? `FULL ${e.sourceId}` : `READ ${e.eventId} TEXT`);
+            // 1줄: 사건(날짜·제목) · 2줄: 그 사건을 전한 기사 제목 · 3줄: 매체·기자·입력일·종류
+            lines.push(...para(`${A.b(`${String(menu.length).padStart(2, ' ')}.`)} ${e.eventDate}  ${L(e.eventTitle, lang)}`, cols, '  '));
+            lines.push(...para(`「${e.title}」`, cols, '      ', A.b));
+            lines.push(...para([e.publisher, e.byline, e.publishedAt, kindLabel(e.kind, e.wire)].filter(Boolean).join(' · '), cols, '      ', A.d));
+          }
+        }
+        lines.push(...para(t(lang, 'Type a number to read the article here.', '번호를 치면 기사 본문이 여기 나옵니다.'), cols, '  ', A.hi));
+        return out(lines, menu.length ? menu : undefined);
       }
       case 'TEXT': {
         // 영문판 기사를 터미널에 글자로(결재: 앱에서만). 사이트맵 색인에 있는 주소만. 글은 웹 터미널이 파일에서 읽어 찍는다.

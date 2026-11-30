@@ -225,7 +225,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
         )}
       </main>
 
-      <InspectorPanel initialTab={initialTab} lang={lang} data={insp} gapsAll={gapsAll} privateUnverified={privateUnverified} onFilm={(id) => onFilm(id)} />
+      <InspectorPanel initialTab={initialTab} lang={lang} data={insp} gapsAll={gapsAll} privateUnverified={privateUnverified} onFilm={(id, i) => onFilm(id, i)} />
 
       <footer className="dash-time">
         <button className="play" onClick={() => (year >= YEAR_END && !playing ? (setYear(YEAR0), setPlaying(true)) : setPlaying((p) => !p))} aria-label={playing ? 'Pause' : 'Play 1998 to 2026'}>

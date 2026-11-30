@@ -141,11 +141,12 @@ export default function Microfilm({ eventId, sourceIndex, lang, retro, onSource,
 function FullTextBlock({ id, lang }: { id: string; lang: Lang }) {
   const ko = lang === 'ko';
   const [ft, setFt] = useFtState<FullText | null>(null);
-  const [open, setOpen] = useFtState(false);
+  // 2026-11-30: 기사 사용 허가 → 판독기는 전문을 펼친 채로 연다(접기 가능).
+  const [open, setOpen] = useFtState(true);
   useFtEffect(() => {
     let live = true;
     setFt(null);
-    setOpen(false);
+    setOpen(true);
     void loadFullText(id).then((x) => live && setFt(x));
     return () => {
       live = false;

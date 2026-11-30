@@ -30,6 +30,7 @@ export const MAIN_MENU: MenuItem[] = [
   { code: 'SOURCE', cmd: 'GO SOURCE', en: 'Primary sources', ko: '근거 사료' },
   { code: 'US', cmd: 'GO US', en: 'Korea vs 10 selected U.S. case studies', ko: '한국 vs 미국 사례 10곳' },
   { code: '2026', cmd: 'TO 2026', en: 'Open the 2026 knowledge graph', ko: '2026 지식 그래프 열기' },
+  { code: 'ARTICLES', cmd: 'ARTICLES DAEWOO', en: 'Daewoo in Seoul Economic Daily articles', ko: '서울경제 기사로 읽는 대우' },
   { code: 'HELP', cmd: 'HELP', en: 'All commands', ko: '명령어 전체' },
 ];
 
@@ -195,6 +196,8 @@ export function goTarget(target: string, repo: ArchiveRepo, lang: Lang, cols: nu
     TRACE: 'TRACE 37',
     '2026': 'TO 2026',
     HELP: 'HELP',
+    ARTICLES: 'ARTICLES DAEWOO',
+    기사: 'ARTICLES DAEWOO',
   };
   if (map[tg]) return { run: map[tg]! };
   if (/^\d+$/.test(tg)) {

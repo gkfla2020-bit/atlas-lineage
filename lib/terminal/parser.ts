@@ -33,6 +33,7 @@ export type Command =
   | { kind: 'OPEN'; target: string }
   | { kind: 'FULL'; target: string }
   | { kind: 'TEXT'; url: string }
+  | { kind: 'ARTICLES'; q: string }
   | { kind: 'LANG'; lang: 'en' | 'ko' }
   | { kind: 'COLOR'; theme: 'amber' | 'green' | 'ansi' }
   | { kind: 'STORY'; year: number | null }
@@ -44,7 +45,7 @@ export type Command =
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'ARTICLES', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -65,6 +66,10 @@ const ALIASES: Record<string, string> = {
   TOP: 'MENU',
   속도: 'SPEED',
   TIMEMACHINE: 'TUI',
+  ARTICLE: 'ARTICLES',
+  CHRONICLE: 'ARTICLES',
+  기사: 'ARTICLES',
+  연대기: 'ARTICLES',
   TM: 'TUI',
   타임머신: 'TUI',
 };
@@ -152,6 +157,8 @@ export function parse(line: string): Command {
       return { kind: 'FULL', target: arg.trim() };
     case 'TEXT':
       return { kind: 'TEXT', url: arg.trim() };
+    case 'ARTICLES':
+      return { kind: 'ARTICLES', q: arg.trim() };
     case 'LANG':
       return { kind: 'LANG', lang: /^k/i.test(arg) || arg.startsWith('한') ? 'ko' : 'en' };
     case 'COLOR':
