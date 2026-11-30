@@ -16,7 +16,7 @@ import { todayKst } from '@/lib/lineage/dates';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { A, header, para, rule, t } from './format';
 import { parse } from './parser';
-import { companySummary, help as mainHelp, lineage, sourcePanel, toYear, traceCount, whois } from './commands';
+import { companySummary, help as mainHelp, lineage, publicTraceList, sourcePanel, toYear, traceCount, whois } from './commands';
 import { companyRef, goTarget, mainMenu } from './navigation';
 import type { Effect } from './effects';
 import type { Hotspot, TmState } from '@/lib/timemachine/screen';
@@ -278,7 +278,12 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
           const m = repo.findCompany(id).match;
           return m ? companyRef(m) : name;
         };
-        const menu = (n === 37 || n === 41) && roster ? roster.rows.map((r) => `WHOIS ${rowRef(r.affiliate_id ?? r.id, r.name_ko)}`) : undefined;
+        const menu =
+          n === 37 || n === 41
+            ? roster
+              ? roster.rows.map((r) => `WHOIS ${rowRef(r.affiliate_id ?? r.id, r.name_ko)}`)
+              : publicTraceList(repo).map((x) => `WHOIS ${companyRef(x)}`)
+            : undefined;
         if (menu) lines.push(...para(t(lang, 'Type a row number to open WHOIS for that company.', '순번을 누르면 그 회사 WHOIS'), cols, '  ', A.hi));
         return out(lines, menu);
       }
