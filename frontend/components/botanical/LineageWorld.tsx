@@ -5,7 +5,7 @@ import type { Lang } from '@/lib/types';
 import { PublicRepo } from '@/lib/archive/repo';
 import type { GlobalSource } from '@/lib/archive/global';
 import { buildBotanicalModel } from '@/lib/botanical/model';
-import { ATLAS_GROUP_COUNT, CAMERAS, WORLD, cameraFor, layoutWorld, tweenViewBox, type Realm, type ViewBox } from '@/lib/botanical/world';
+import { ATLAS_GROUP_COUNT, CAMERAS, WORLD, cameraFor, labelSides, layoutWorld, tweenViewBox, type Realm, type ViewBox } from '@/lib/botanical/world';
 import { STATE_LABEL } from './BotanicalCanvas';
 import './archive-city.css';
 import './time-city.css';
@@ -80,6 +80,8 @@ export default function LineageWorld({ lang, onExplore, onAsk, onTerminal, onSel
   const ko = lang === 'ko';
   const model = useMemo(() => buildBotanicalModel(lang, PublicRepo), [lang]);
   const world = useMemo(() => layoutWorld(model, PublicRepo, lang), [model, lang]);
+  // Names at 15 world units: Hangul about one em per character, Latin about 0.55 em.
+  const sides = useMemo(() => labelSides(world.districts, (t) => [...t].reduce((w, ch) => w + (/[\u3131-\uD79D]/.test(ch) ? 15 : 8.4), 0)), [world]);
   const [realm, setRealm] = useState<Realm>('world');
   const [selection, setSelection] = useState<Selection>(null);
   const [view, setView] = useState<ViewBox>(CAMERAS.world);
@@ -187,7 +189,7 @@ export default function LineageWorld({ lang, onExplore, onAsk, onTerminal, onSel
               })}
             </g>
             <g className="lw-names" aria-hidden>
-              {world.districts.map((d) => <text key={d.id} x={d.x} y={d.y + 20} textAnchor="middle" className={selectedDistrict?.id === d.id ? 'on' : ''}>{d.group}</text>)}
+              {world.districts.map((d) => <text key={d.id} x={d.x} y={sides.get(d.id) === 'above' ? d.y - 78 : d.y + 20} textAnchor="middle" className={selectedDistrict?.id === d.id ? 'on' : ''}>{d.group}</text>)}
             </g>
             <text x={korea.top.x} y={korea.top.y - 18} textAnchor="middle" className="lw-title teal">{ko ? `오늘의 기업집단 · ATLAS ${ATLAS_GROUP_COUNT}` : `Groups today · ATLAS ${ATLAS_GROUP_COUNT}`}</text>
             <text x={korea.top.x} y={korea.top.y - 4} textAnchor="middle" className="lw-small">{ko ? `불빛 = 대우의 조각이 있는 그룹 ${world.districts.length}곳 · 나머지는 이름을 붙이지 않음` : `Light = the ${world.districts.length} groups holding a Daewoo piece · the rest stay unnamed`}</text>
