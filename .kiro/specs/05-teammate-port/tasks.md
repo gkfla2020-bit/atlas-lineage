@@ -86,7 +86,7 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
   - [x] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line — `backend/bbs/{index,ssh,telnet}.ts` share one admission controller and count before SSH authentication or telnet session creation; `tests/bbs/admission.test.ts` proves the cross-transport global cap, exact telnet refusal, SSH pre-auth refusal and release; typecheck and 11 focused BBS tests pass
   - [ ] 5.4 Time to reach the shell, the cap on connections before the shell, the total session
     timer
-  - [ ] 5.5 Root guard in `index.ts` (`process.getuid?.() === 0` prints one line, exit 1)
+  - [x] 5.5 Root guard in `index.ts` (`process.getuid?.() === 0` prints one line, exit 1) — `backend/bbs/index.ts` calls the injectable `assertNotRoot()` before any key or listener work; Windows without user ids is explicitly skipped; `tests/bbs/server.test.ts` proves root refusal, non-root acceptance, missing-user-id acceptance and `startBbs()` rejection; typecheck and 5/5 server tests pass
   - [ ] 5.6 Remove every place that prints an error text from a socket; handle errors silently;
     cap the telnet subnegotiation buffer and test an over-long one (Requirement 11.6)
   - [ ] 5.7 Tests with a real `ssh2` client: `exec`, subsystem (SFTP), `direct-tcpip`,

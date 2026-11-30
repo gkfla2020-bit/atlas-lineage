@@ -592,3 +592,8 @@ the user one final time before the public repository is created.
 - `backend/bbs/index.ts` creates one admission controller shared by SSH and telnet. `backend/bbs/ssh.ts` admits from ssh2's pre-authentication connection callback and closes a refused client before handlers or a session exist. `backend/bbs/telnet.ts` admits at TCP accept and sends the one fixed refusal line before negotiation; both transports release exactly once on close or error.
 - Proof: `tests/bbs/admission.test.ts` holds one telnet connection against a global limit of one, observes the exact second-telnet refusal, observes SSH refusal before ready, then proves that release permits SSH. `npm run typecheck` passed; admission, server and limits suites passed 11/11 tests.
 - `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.3 changes no deploy file.
+
+## 2026-11-30: spec 05 task 5.5 — root startup guard
+- `backend/bbs/index.ts` calls the injectable `assertNotRoot()` before repository, host-key or listener work. User id 0 throws the fixed one-line reason consumed by the existing CLI error path; a missing `process.getuid` is explicitly documented and skipped for Windows.
+- Proof: `tests/bbs/server.test.ts` checks user id 0, user id 1, unavailable user ids and `startBbs()` rejection. `npm run typecheck` passed; the server suite passed 5/5 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.5 changes no deploy file.

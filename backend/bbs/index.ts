@@ -15,6 +15,13 @@ import { startSsh } from './ssh';
 import { startTelnet } from './telnet';
 import { createAdmission, DEFAULT_LIMITS, type Limits } from './limits';
 
+export const ROOT_REFUSAL = 'BBS refuses to run as root.';
+
+/** Windows has no process user id; in that environment the root-only check is skipped. */
+export function assertNotRoot(userId: () => number | undefined = () => process.getuid?.()): void {
+  if (userId() === 0) throw new Error(ROOT_REFUSAL);
+}
+
 export interface BbsOptions {
   host?: string;
   sshPort?: number;
@@ -25,9 +32,11 @@ export interface BbsOptions {
   repo?: ArchiveRepo;
   limits?: Limits;
   admissionNow?: () => number;
+  userId?: () => number | undefined;
 }
 
 export async function startBbs(o: BbsOptions = {}) {
+  assertNotRoot(o.userId);
   const host = o.host ?? '127.0.0.1';
   const repo = o.repo ?? PublicRepo;
   const base = { repo, fast: o.fast ?? false, webUrl: o.webUrl, lang: 'en' as const };
