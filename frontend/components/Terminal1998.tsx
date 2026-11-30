@@ -39,7 +39,7 @@ interface Props {
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
   onPhosphor: (p: Theme) => void;
-  onModern: (snapshot?: GridSnapshot) => void;
+  onModern: () => void;
   onCompanyContext: (companyKey: string) => void;
   onFilm: (eventId: string) => void;
   /** 질문 카드(Who owns the shipyard) 열기 */
@@ -47,15 +47,6 @@ interface Props {
   /** 다른 화면이 터미널에 시킨 명령(예: 질문 카드의 READ <사건 ID>) */
   pending: { id: number; text: string } | null;
   onPendingDone: (id: number) => void;
-}
-
-/** TO 2026 모핑용: 지금 화면에 보이는 글자 칸의 화면 좌표. */
-export interface GridSnapshot {
-  rect: { left: number; top: number; width: number; height: number };
-  cellW: number;
-  cellH: number;
-  glyphs: { x: number; y: number; ch: string }[];
-  theme: Theme;
 }
 
 const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas, "Malgun Gothic", monospace';
@@ -122,7 +113,6 @@ export default function Terminal1998(props: Props) {
   verRef.current = ver;
   /** Reading room (VER 2): the source the last command called up. */
   const [reading, setReading] = useState<Reading | null>(null);
-  const [menu, setMenu] = useState(false);
 
   const draw = useCallback(() => {
     const s = sessionRef.current;
@@ -238,21 +228,6 @@ export default function Terminal1998(props: Props) {
     dirty.current = true;
   }, []);
 
-  const snapshot = useCallback((): GridSnapshot | undefined => {
-    const s = sessionRef.current;
-    const cv = canvasRef.current;
-    if (!s || !cv) return undefined;
-    const r = cv.getBoundingClientRect();
-    const m = metrics.current;
-    const glyphs: GridSnapshot['glyphs'] = [];
-    s.grid.visibleRows().forEach((row, y) =>
-      row.forEach((c, x) => {
-        if (!c.wideTail && c.ch.trim()) glyphs.push({ x, y, ch: c.ch });
-      }),
-    );
-    return { rect: { left: r.left, top: r.top, width: r.width, height: r.height }, cellW: m.cellW, cellH: m.cellH, glyphs, theme: propsRef.current.phosphor };
-  }, []);
-
   const finish = useCallback(
     async (r: SubmitResult) => {
       await whenDrained();
@@ -284,7 +259,7 @@ export default function Terminal1998(props: Props) {
             dirty.current = true;
           });
         }
-        if (e.type === 'mode') p.onModern(snapshot());
+        if (e.type === 'mode') p.onModern();
         // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
         if (e.type === 'tui') setTui(e.on);
         if (e.type === 'sound-state') {
@@ -326,7 +301,7 @@ export default function Terminal1998(props: Props) {
       if (s2?.tm && reducedMotion.current && s2.tm.flowing) s2.tmKey('FLOW_END');
       dirty.current = true;
     },
-    [setSpeed, snapshot, whenDrained],
+    [setSpeed, whenDrained],
   );
 
   /** 타임머신 입력 줄에 남은 글자를 비운다(누르지 않고 모달을 닫을 때). */
@@ -737,8 +712,6 @@ export default function Terminal1998(props: Props) {
       { k: 'F3', label: ko ? '기사' : 'Articles', run: () => runChip(ko ? 'ARTICLES 대우' : 'ARTICLES DAEWOO') },
       { k: 'F4', label: ko ? '대우 추적' : 'Trace', run: () => runChip(ko ? 'PATH 대우인터내셔널' : 'PATH Daewoo International') },
       { k: 'F5', label: '2026', run: () => runChip('TO 2026') },
-      { k: 'F7', label: ko ? '질문 카드' : 'Question', run: props.onCase },
-      { k: 'F8', label: ko ? '명령 목록' : 'Commands', run: () => setMenu((m) => !m), on: menu },
       { k: 'F10', label: ko ? '메인' : 'Main', run: () => runChip('GO MAIN') },
     ];
     return (
@@ -753,9 +726,6 @@ export default function Terminal1998(props: Props) {
         <div className={`gate-row ${reading ? 'with-paper' : ''}`}>
           <div className="bezel bezel-crt">
             {screen}
-            {menu && <div className="fk-menu" role="menu" aria-label={ko ? '빠른 명령' : 'Quick commands'}>
-              {CHIPS.map((c) => <button key={c} role="menuitem" type="button" disabled={!booted} onClick={() => { setMenu(false); runChip(c); }}>{c}</button>)}
-            </div>}
             <div className="fkeys" role="toolbar" aria-label={ko ? '기능 키' : 'Function keys'}>
               {streaming && !fast && <button type="button" className="fk-skip" onClick={skip}>▸▸ SKIP</button>}
               {keys.map((key) => <button key={key.k} type="button" className={key.on ? 'on' : ''} aria-pressed={key.on ?? undefined} disabled={!booted && key.k !== 'F2'} onClick={key.run}><b>{key.k}</b>{key.label}</button>)}

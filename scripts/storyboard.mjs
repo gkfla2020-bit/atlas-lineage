@@ -81,10 +81,8 @@ try {
   // S8 2026 전환: 터미널에서 보던 회사가 선택된 탐색기로 이어진다(spec 04).
   t0 = Date.now();
   await page.getByRole('button', { name: 'TO 2026' }).click();
-  await page.waitForTimeout(1000);
-  await shot('s8a-morph');
+  await page.locator('.dial-ring').waitFor({ state: 'detached', timeout: 6000 }).catch(() => {});
   await page.waitForSelector('.dash', { timeout: 9000 });
-  await page.locator('.morph').waitFor({ state: 'detached', timeout: 9000 });
   await page.waitForFunction(() => /Daewoo International/.test(document.querySelector('.insp')?.textContent || ''), null, { timeout: 8000 });
   log.push(`TO 2026 연속성: Daewoo International 선택·근거 표시까지 ${(Date.now() - t0) / 1000}s`);
   await page.waitForTimeout(700);

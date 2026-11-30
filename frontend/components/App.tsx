@@ -6,11 +6,9 @@ import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
 import Modern2026 from './Modern2026';
 import Microfilm from './Microfilm';
-import MorphOverlay from './MorphOverlay';
 import DialRing, { shouldRing } from './DialRing';
 import CaseStory from './CaseStory';
 import Prologue from './Prologue';
-import type { GridSnapshot } from './Terminal1998';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
 const Terminal1998 = dynamic(() => import('./Terminal1998'), { ssr: false });
@@ -23,9 +21,8 @@ export default function App() {
   const [crt, setCrt] = useState(true);
   const [phosphor, setPhosphor] = useState<'amber' | 'green' | 'ansi'>('amber');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
-  const [morph, setMorph] = useState<GridSnapshot | null>(null);
-  /** 터미널에서 2026으로 갈 때 한 번 울리는 전화벨. 끝나면 이 스냅샷으로 2026을 연다. */
-  const [dial, setDial] = useState<{ snap?: GridSnapshot } | null>(null);
+  /** 터미널에서 2026으로 갈 때 한 번 울리는 전화벨. 끝나면 2026을 연다. */
+  const [dial, setDial] = useState(false);
   const [prologue, setPrologue] = useState(false);
   const [caseOpen, setCaseOpen] = useState(false);
   const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
@@ -44,31 +41,24 @@ export default function App() {
     [mode],
   );
 
-  /** Show modern mode with optional terminal company context. A snapshot enables the glyph morph. */
+  /** Show modern mode with the terminal's company context. */
   const showModern = useCallback(
-    (companyKey: string | null, snap?: GridSnapshot) => {
+    (companyKey: string | null) => {
       setModernCompanyKey(companyKey);
-      if (!snap || mode === 'modern') return switchMode('modern');
-      setMode('modern');
-      setShown('modern');
-      setMorph(snap);
+      switchMode('modern');
     },
-    [mode, switchMode],
+    [switchMode],
   );
 
   /** TO 2026 and the top-bar toggle continue the last unambiguous terminal lookup. */
-  const toModern = useCallback((snap?: GridSnapshot) => showModern(lastCompanyKey, snap), [lastCompanyKey, showModern]);
+  const toModern = useCallback(() => showModern(lastCompanyKey), [lastCompanyKey, showModern]);
 
   /** F5 · TO 2026: 세션의 첫 이동이면 전화벨을 먼저 울린다. 상단 전환은 바로 간다. */
-  const terminalToModern = useCallback(
-    (snap?: GridSnapshot) => (shouldRing() ? setDial({ snap }) : toModern(snap)),
-    [toModern],
-  );
+  const terminalToModern = useCallback(() => (shouldRing() ? setDial(true) : toModern()), [toModern]);
   const endDial = useCallback(() => {
-    const snap = dial?.snap;
-    setDial(null);
-    toModern(snap);
-  }, [dial, toModern]);
+    setDial(false);
+    toModern();
+  }, [toModern]);
 
   /** 다른 화면(질문 카드, 2026 화면)이 시킨 터미널 명령: 터미널이 아니면 먼저 터미널로 돌아온다. */
   const runInTerminal = useCallback(
@@ -145,7 +135,6 @@ export default function App() {
       {prologue && <Prologue onDone={endPrologue} />}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
       {dial && <DialRing lang={lang} onDone={endDial} />}
-      {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}
       {film && (
         <Microfilm
           eventId={film.eventId}
