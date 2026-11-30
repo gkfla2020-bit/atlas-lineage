@@ -9,10 +9,11 @@ problem it caught. Every claim points to a committed file or a log entry in
 | Kiro feature | In this repository | Count |
 |---|---|---|
 | Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-research-ingest`, `04-terminal-to-dashboard-continuity`, `05-teammate-port` | 6 specs |
-| Steering | `.kiro/steering/*.md` | 9 files |
-| Agent hooks | `.kiro/hooks/*.json` | 10 hooks |
-| MCP | `.kiro/settings/mcp.json` → `scripts/mcp/lineage-mcp.ts` | 1 server, 6 tools |
-| Property-based testing | `fast-check` in `tests/terminal/cp949.test.ts`, `tests/terminal/parser.test.ts`, `tests/bbs/transport.test.ts` | 3 files |
+| Steering | `.kiro/steering/*.md` (4 always on: `journalism-grounding`, `product`, `structure`, `tech`; 5 loaded by file match) | 9 files |
+| Agent hooks | `.kiro/hooks/*.json` (11 after a file is saved or created, 2 before a tool runs) | 13 hooks in 10 files |
+| MCP | `.kiro/settings/mcp.json` → `scripts/mcp/lineage-mcp.ts` | 1 server, 6 tools (5 auto-approved, read-only) |
+| Property-based testing | `fast-check` in `tests/terminal/{cp949,parser}.test.ts`, `tests/bbs/transport.test.ts`, `tests/properties/citations.test.ts`, `tests/archivist/{compiler-properties,guard,contract}.test.ts` | 7 files |
+| Config guard | `tests/tools/kiro-config.test.ts`, `tests/tools/kiro-ignore.test.ts`: every hook target, hook matcher and steering pattern must match a real file; `.gitignore` must not hide `.kiro` | 2 files |
 
 ## Specs: requirements first, then code
 
@@ -58,32 +59,45 @@ event dates for SEC documents, no claims about the organization beyond the READM
 
 ## Hooks: checks that run without being asked
 
-| Hook | Trigger | Why it exists |
+| Hook (file) | Trigger | What it runs |
 |---|---|---|
-| Typecheck UI and engine code on save | After saving `components`, `app` or `lib` TypeScript | Reports a broken prop or data field when the file is saved, not at the next CI run |
-| Validate lineage JSON on save | After saving `data/groups/*.json` | Schema plus semantic checks: time order, succession cycles, mandatory Seoul Economic Daily sources, gaps |
-| Validate US corpus on save | After saving `data/global/*.json` | FY1998 baseline per company, quote length and hashes, owner-change counts |
-| Check i18n parity on save | After saving message catalogues or group files | Lists every key missing in an enabled locale |
-| Terminal and BBS tests on save | After saving `lib/terminal` or `backend/bbs` code | Keeps the web, SSH and telnet screens identical |
-| Block `.gitignore` edits that hide `.kiro` | Before a write tool runs | The competition requires `/.kiro` to stay committed |
-| Block private research from entering the repo | Before a shell command runs | Scans tracked, staged and new files for research IDs, private folder names and `.docx` files |
+| Typecheck UI and engine code (`typecheck-ui-on-save`) | save in `frontend/components`, `frontend/app`, `lib` | `npm run typecheck` |
+| Validate lineage JSON (`validate-lineage-json`) | save `data/groups/*.json` | `npm run validate:data` (time order, cycles, mandatory sources, gaps) |
+| Validate US corpus (`validate-us-corpus`) | save `data/global/*.json` | `npm run validate:data` |
+| Check i18n parity (`check-i18n-parity`) | save `data/groups/*.json` | `npm run check:i18n` |
+| Terminal and BBS tests (`test-terminal-transports`) | save in `lib/terminal`, `backend/bbs` | `vitest run tests/terminal tests/bbs` |
+| Archivist tests (`test-archivist-on-save`) | save in `lib/archivist`, `backend/api` | `vitest run tests/archivist` |
+| Validate research ingest (`validate-research-ingest`) | save `scripts/research/ingest*.ts` | `npm run validate:research` (a stub while spec 04 is deferred) |
+| Block `.gitignore` edits that hide `.kiro` (`guard-kiro-gitignore`) | before a write tool; save of `.gitignore` | `scripts/hooks/guard-gitignore.mjs`; `npm run check:gitignore` |
+| Block private research (`guard-private-research`) | before a shell command; save | `scripts/check-no-private.mjs`; `npm run check:private` |
+| Public-file guard (`public-file-guard`) | create or save of internal material | `npm run check:public` |
+
+**What is confirmed and what is not.** The commands each hook runs are executed by `npm run verify` and by CI
+on every pull request, and `tests/tools/kiro-config.test.ts` fails if a hook's target or matcher stops matching a
+real file. That the Kiro IDE itself fires these hooks was **not observed** in two probes (Kiro Crew and Kiro CLI
+3.1.0, see `docs/DEVLOG.md`); the open item is listed in spec 05 task 8.3 and a capture is to be added under
+`docs/kiro/evidence/`.
 
 ## MCP: the archive as a tool for the agent
 
 `lineage-archive` exposes six tools: `validate_lineage`, `search_archive`, `trace_affiliate`,
-`list_gaps`, `check_i18n` and `run_terminal_command`. It serves public data only, because MCP
+`list_gaps` and `check_i18n` (auto-approved, read-only) and `run_terminal_command` (asks first). It serves public data only, because MCP
 output enters the agent's context and the private research notes must not leave their folder.
 The same terminal command engine answers through MCP, the browser, SSH and telnet.
 
 ## Property-based testing
 
-`fast-check` properties cover the parts where typed or wide-character input could break the screen:
+`fast-check` properties cover the parts where typed or wide-character input could break the screen, and the parts where a model answer must never show an uncited sentence:
 
 | Property | File |
 |---|---|
 | `parse` and `runCommand` never throw on any input | `tests/terminal/parser.test.ts` |
 | Every wrapped line fits the requested width (CP949 two-cell Hangul) | `tests/terminal/cp949.test.ts` |
 | Any typed text followed by Enter gives the same screen over the transports | `tests/bbs/transport.test.ts` |
+| Any model draft is rejected or every sentence carries a supplied fact id and only grounded numbers (500 random drafts) | `tests/archivist/guard.test.ts` |
+| Every compiler answer cites a source that resolves to an archive event, and unknown subjects are not answered | `tests/archivist/compiler-properties.test.ts` |
+| Request validation never throws and every error has a status | `tests/archivist/contract.test.ts` |
+| Citations derived from events match the stored sources | `tests/properties/citations.test.ts` |
 
 ## Bugs found by tests
 
