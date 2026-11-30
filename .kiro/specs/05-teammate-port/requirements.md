@@ -26,7 +26,7 @@ this spec ports any file: the port starts only after the product owner approves 
 | Teammate commits at `a78df27` | 31 (26 by the teammate, 4 old commits of this project, 1 merge) |
 | Files at that commit | 171 |
 | `lib/terminal/` in the teammate repository / in this repository | 13 files, about 109 KB / 1 file (`engine.ts`) |
-| BBS (`server/bbs/`) | 4 files, 16,355 bytes |
+| BBS (`backend/bbs/`) | 4 files, 16,355 bytes |
 | Test files | 36: 24 test files, 4 helpers, 8 snapshots |
 | `data/groups/daewoo.json`: ids added or removed against ours | 0 (56 sources, 18 affiliates, 62 events, 21 gaps on both sides) |
 | `data/groups/daewoo.json`: field changes against ours | 381 (see Requirement 6) |
@@ -75,7 +75,7 @@ committer of every new commit and compare it with 2.1; the check is recorded in
 `docs/DEVLOG.md`.
 
 ## Requirement 3: What is ported
-3.1 THE SYSTEM SHALL port the BBS (`server/bbs/`, 4 files), its terminal parts (`lib/terminal/`
+3.1 THE SYSTEM SHALL port the BBS (`backend/bbs/`, 4 files), its terminal parts (`lib/terminal/`
 13 files, `lib/text/cp949.ts`, `lib/archive/` files the terminal needs) and its tests.
 3.2 THE SYSTEM SHALL port the MCP server `scripts/mcp/lineage-mcp.ts` so the
 `lineage-archive` entry in `.kiro/settings/mcp.json` points at a file that exists.
@@ -122,7 +122,7 @@ half-ported tree never has to be explained.
 BBS, BBS hardening, scripts and MCP, web terminal, specs and hooks, tests, documents), and
 SHALL NOT start a group before the previous group's checks pass.
 5.2 The BBS SHALL NOT be ported before the terminal core and the archive layer it imports are
-in place, because `server/bbs/` cannot run without them.
+in place, because `backend/bbs/` cannot run without them.
 5.3 FOR a file that exists in both repositories with different content THE SYSTEM SHALL NOT
 overwrite this repository's version with the teammate's. It SHALL apply the teammate's change
 as a reviewed merge on top of this repository's file, keep every change made here since
@@ -507,7 +507,7 @@ Confirmed with the approval (2026-11-24): the 2400 bps start supersedes requirem
    remote, never fetched, merged or cherry-picked. Files are copied in as new commits.
 2. Ported commits are authored by `gkfla2020-bit` (id 248151274); the committer is this
    repository's identity.
-3. Port: `server/bbs`; the MCP server; the tests; the scripts and tools that hooks and specs
+3. Port: `backend/bbs`; the MCP server; the tests; the scripts and tools that hooks and specs
    call; the 2400 bps terminal; the related specs and hooks; `daewoo.json` additions only where
    they comply with the 2026-11-23 08:55 decision and the official-record rule.
 4. Do not port: the BigKinds usage-basis sentence; the Yonhap excerpts and quotes; `meta.editor`

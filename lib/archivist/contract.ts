@@ -1,6 +1,6 @@
 /**
  * The contract of "Ask the archive": what the browser sends, what comes back, what a model adapter
- * looks like. The web panel, the serverless handler (server/api/ask.ts), the BBS and the tests all
+ * looks like. The web panel, the serverless handler (backend/api/ask.ts), the BBS and the tests all
  * import these types, so a change here breaks the build of every side that has not followed.
  * Isomorphic: no DOM, no Node, no AWS SDK (spec 03, Requirement 2.3 and steering tech.md).
  */
@@ -78,7 +78,7 @@ export interface LLMOutput {
   tokens: number;
 }
 
-/** A model adapter. BedrockLLM (server/api) and FakeLLM (tests, local dev) both implement this. */
+/** A model adapter. BedrockLLM (backend/api) and FakeLLM (tests, local dev) both implement this. */
 export interface ArchivistLLM {
   complete(input: LLMInput): Promise<LLMOutput>;
 }

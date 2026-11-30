@@ -15,7 +15,7 @@ Static Next.js app (S3 + CloudFront) with shared domain logic in `lib/`. A serve
 ### Commands
 | Task | Command |
 |---|---|
-| Dev server (port 3998) | `npm run dev` |
+| Dev server (port 3998; runs `next dev frontend`) | `npm run dev` |
 | Fast check | `npm run verify:fast` (typecheck + tests) |
 | Full check before a PR | `npm run verify` |
 | Static build (output `site/`) | `npm run build:static` |
@@ -24,10 +24,9 @@ Static Next.js app (S3 + CloudFront) with shared domain logic in `lib/`. A serve
 ### Folders
 | Folder | Holds | Rule |
 |---|---|---|
-| `app/` | Next entry points | thin; no domain logic |
-| `components/` | screens | import from `lib/`; `lib/` never imports from `components/` |
-| `lib/` | pure domain logic (graph, archive, terminal, text) | no DOM, no secrets, no network keys; reusable by a serverless handler |
-| `server/` | processes that run on a server (`bbs/`; future `api/`) | handlers stay thin and call `lib/` |
+| `frontend/` | the web app: `app/` (Next entry points, thin), `components/` (screens), config | imports from `lib/`; `lib/` never imports from `frontend/` or `backend/` |
+| `backend/` | code that runs on a server: `api/` (serverless Ask function), `bbs/` (SSH and telnet) | handlers stay thin and call `lib/`; the only place that may import the AWS SDK |
+| `lib/` | shared pure domain logic (graph, archive, terminal, archivist, text) | no DOM, no secrets, no network keys; used by frontend, backend and tests |
 | `scripts/` | checks and deploy (`scripts/deploy/`) | one job per script |
 | `data/` public, `private/` never committed | | nothing from `private/` may reach `site/` (`npm run check:private`) |
 

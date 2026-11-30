@@ -4,7 +4,7 @@
  * - 대상: data/groups/daewoo.json의 출처 중 서울경제가 쓴 것(국문 기사 · 영문판 · 마켓시그널 공시). 통신사 전재(wire)는 뺀다.
  * - 요청 사이 1.5초 이상(사이트 한도: 한 IP가 5분에 500회 넘으면 약 15분 차단). 이미 받은 페이지는 다시 받지 않는다(--refresh로 다시).
  * - 원본 HTML: .cache/pages/<id>.html · verify:sources용 사본: .cache/articles/<id>.json (둘 다 git 무시)
- * - 앱이 읽는 전문: public/fulltext/<id>.json (git 무시). 저장소에는 들어가지 않고, 빌드한 앱(배포 사이트)에만 들어간다.
+ * - 앱이 읽는 전문: frontend/public/fulltext/<id>.json (git 무시). 저장소에는 들어가지 않고, 빌드한 앱(배포 사이트)에만 들어간다.
  *
  *   npx tsx tools/fetch-fulltext.ts          # 받기 + 만들기
  *   npx tsx tools/fetch-fulltext.ts --build  # 받은 것만으로 다시 만들기(네트워크 안 씀)
@@ -16,7 +16,7 @@ import { decodeEntities, parseArticlePage } from '../lib/sources/article-page';
 const ROOT = process.cwd();
 const PAGES = resolve(ROOT, '.cache/pages');
 const ARTICLES = resolve(ROOT, '.cache/articles');
-const OUT = resolve(ROOT, 'public/fulltext');
+const OUT = resolve(ROOT, 'frontend/public/fulltext');
 const UA = 'ATLAS-Lineage (Kiroween 2026 prototype, Seoul Economic Daily)';
 const GAP_MS = 1500;
 

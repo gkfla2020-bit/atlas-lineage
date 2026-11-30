@@ -32,7 +32,7 @@ run aws iam put-role-policy --role-name "$ROLE" --policy-name "$FN-policy" --pol
 if [ "${YES:-}" = "1" ]; then sleep 10; fi   # a new role needs a few seconds before Lambda can use it
 
 OUT="$(mktemp -d)"
-npx esbuild server/api/ask.ts --bundle --platform=node --target=node22 --format=cjs --outfile="$OUT/index.js" --log-level=warning
+npx esbuild backend/api/ask.ts --bundle --platform=node --target=node22 --format=cjs --outfile="$OUT/index.js" --log-level=warning
 (cd "$OUT" && zip -q function.zip index.js)
 run aws lambda create-function --region "$REGION" --function-name "$FN" --runtime nodejs22.x --handler index.handler \
   --role "arn:aws:iam::$ACCOUNT:role/$ROLE" --timeout 30 --memory-size 512 --zip-file "fileb://$OUT/function.zip" \

@@ -7,7 +7,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import ssh2 from 'ssh2';
-import { generateReadableKey, hostKey } from '@/server/bbs/ssh';
+import { generateReadableKey, hostKey } from '@/backend/bbs/ssh';
 
 const { utils } = ssh2;
 

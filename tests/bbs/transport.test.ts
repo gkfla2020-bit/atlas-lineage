@@ -3,7 +3,7 @@ import fc from 'fast-check';
 import { VtRenderer } from '@/lib/terminal/vt';
 import { KeyDecoder } from '@/lib/terminal/keys';
 import { TerminalSession } from '@/lib/terminal/session';
-import { TelnetFilter } from '@/server/bbs/telnet';
+import { TelnetFilter } from '@/backend/bbs/telnet';
 import { FIXED_TODAY, fixtureRepo } from '../terminal/helpers';
 import { VtScreen } from './vt-screen';
 import { unicodeWidth } from '@/lib/text/width';
@@ -89,7 +89,7 @@ describe('telnet IAC filter', () => {
 });
 describe('BBS input while a page is open', () => {
   it('a whole command sent at once (BYE) is not cut to its first letter', async () => {
-    const { BbsConnection } = await import('@/server/bbs/connection');
+    const { BbsConnection } = await import('@/backend/bbs/connection');
     let ended = false;
     const conn = new BbsConnection(() => {}, () => (ended = true), { repo: fixtureRepo, lang: 'ko', fast: true, transport: 'test' });
     conn.start();

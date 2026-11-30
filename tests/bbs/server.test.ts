@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import ssh2 from 'ssh2';
 import { PublicRepo } from '@/lib/archive/repo';
-import { startBbs } from '@/server/bbs/index';
+import { startBbs } from '@/backend/bbs/index';
 import { VtScreen } from './vt-screen';
 
 let bbs: Awaited<ReturnType<typeof startBbs>>;

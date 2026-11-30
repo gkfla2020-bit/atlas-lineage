@@ -69,7 +69,7 @@ wire stories are left out). The texts are not in the repository. Before `npm run
 run once on the machine that deploys:
 
 ```
-npm run fetch:fulltext   # about 2 minutes, one page every 1.5 s; writes public/fulltext/ (git-ignored)
+npm run fetch:fulltext   # about 2 minutes, one page every 1.5 s; writes frontend/public/fulltext/ (git-ignored)
 ```
 
 Without this step the site still works; the full-text button and `FULL` simply do not appear.
