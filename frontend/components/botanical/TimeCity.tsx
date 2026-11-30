@@ -130,7 +130,7 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
     <div className={`archive-city time-city tone-ink ${now ? 'is-now' : ''}`}>
       <header className="ac-head">
         <div>
-          <div className="ac-kicker">{ko ? '세계 › 타임머신 도시' : 'World › Time machine city'} · {FIRST_YEAR} → {LAST_YEAR}</div>
+          <div className="ac-kicker">{onOpenWorld ? <button type="button" className="ac-crumb" onClick={onOpenWorld}>{ko ? '← 세계' : '← World'}</button> : (ko ? '세계' : 'World')} › {ko ? '타임머신 도시' : 'Time machine city'} · {FIRST_YEAR} → {LAST_YEAR}</div>
           <h1>{ko ? '사라진 그룹을 되살려, 조각이 간 곳까지 따라간다.' : 'Bring the vanished group back, then follow its pieces.'}</h1>
           <p>{ko ? '연도를 돌리면 그해 기록이 건물에 일어나고, 2026에 닿으면 건물이 지금 속한 그룹의 구역으로 옮겨 갑니다. 건물을 열면 층마다 기사가 있습니다.' : 'Turn the year and each recorded change happens to its building; at 2026 every building moves to the group it belongs to now. Open a building to find one article per floor.'}</p>
         </div>

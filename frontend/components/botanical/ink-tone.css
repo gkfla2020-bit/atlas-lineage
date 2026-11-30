@@ -76,3 +76,4 @@
 .tone-ink .lw-copy{color:#d9d2c4;font:16px/1.7 var(--serif)}
 .tone-ink .lw-usevent time{font:600 13px var(--sans);color:#efebe4}.tone-ink .lw-usevent b{font:600 15px/1.45 var(--sans)}.tone-ink .lw-usevent small{font:13px var(--sans)}.tone-ink .lw-usevent blockquote{border-left:0;padding-left:0;font:15px/1.65 var(--serif)}.tone-ink .lw-usevent a{color:#7d97f0;font:14px var(--sans)}
 .archive-city .ac-body[hidden]{display:none}
+.tone-ink .ac-crumb{padding:0;border:0;background:none;color:var(--ac-cyan);font:inherit;cursor:pointer}.tone-ink .ac-crumb:hover,.tone-ink .ac-crumb:focus-visible{text-decoration:underline;outline:none}
