@@ -614,3 +614,12 @@ the user one final time before the public repository is created.
 - `retro-ux-accessibility.md`, palettes: the SIGNAL restyle, the phone ring and the keycaps use amber `#FFB000` on `#120C00`. The keycap labels measure 10.0:1 and the F-numbers 7.1:1, replacing the `opacity .75` patch from #103 (PR #113).
 - `design-copy-rules.md`, rule 7: captures come only from `npm run shot`. `scripts/shot.ts` now starts `next dev frontend` and reuses a running server (PR #97).
 - Full account: `docs/worklog/2026-11/2026-11-30-arrival-versions-and-terminal-trim.md` and `docs/kiro/README.md`, "Design iterations".
+
+## 2026-11-30: spec 06 terminal object — what the spec and the tests caught
+- **The tokenizer did not know `ESC 7` / `ESC 8`.** `lib/terminal/ansi.ts` split them into ESC plus a visible digit. `tests/terminal/ansi-region.test.ts` failed first, and the pattern now covers them.
+- **A full-screen redraw would have wiped the bars.** `Grid.clear()` cleared all 25 rows. With a scrolling region it now clears only rows 2–24 (`tests/terminal/grid-region.test.ts`).
+- **The pager never released a pressed key.** The frame was redrawn only at the `ATLAS>` prompt. A long result (`HELP`, `ARTICLES`) ends at a pager prompt instead, so the clock froze and the pressed F-key stayed inverse. `tests/terminal/session-frame.test.ts` caught both; the pager prompt now redraws the frame too.
+- **The design assumed the wrong path to the SSH client.** The design said the client receives DECSTBM. Task 6.1 showed that `connection.ts` sends grid diffs through `VtRenderer`, so the client gets the bars as ordinary cells and parity holds by construction. `tests/properties/frame-parity.test.ts` checks it on 40 random input sequences. The design and its risk note were corrected.
+- **The glass was 60% full.** The older rule `.term-wrap .screen { height: … }` beat the 4:3 aspect ratio, so the grid used 640 of 869 px. A Playwright measurement found it; with the fix the grid fills 92% of the glass (requirement 6.2 asks for 90%).
+- **`check:public` flagged the font license.** `OFL.txt` names its author with an e-mail address and must ship verbatim. The guard now skips that one exact path.
+- Checks: `npm test` 69 files and 594 tests; `check:private` OK; `check:i18n` 0 issues; captures in `docs/design/terminal-object/v1/`.

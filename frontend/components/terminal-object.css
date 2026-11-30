@@ -1,0 +1,66 @@
+/* Terminal VER 3 · the terminal object (spec 06, direction C of the v9 study).
+   A 4:3 monitor whose glass fits the 80x25 grid, on a desk. The status line and the key bar are
+   characters in the grid (lib/terminal/frame.ts), so this file draws only the hardware.
+   Scanlines stay at or under 0.08, flicker stays off (retro-ux-accessibility). */
+@font-face {
+  font-family: GalmuriMono11;
+  src: url('/fonts/galmuri/GalmuriMono11.woff2') format('woff2');
+  font-display: swap;
+}
+
+.term-object { --plastic: #cbc3b0; --plastic-hi: #e4ddcc; --plastic-side: #b7ae99; --plastic-lo: #8f8673; --room: #0c0a07; --desk: #16120c;
+  position: relative; width: 100%; background: var(--room); padding: 20px 24px 0; gap: 0; overflow: hidden; }
+.tobj-room { position: relative; z-index: 1; width: min(1500px, 100%); display: grid; grid-template-columns: minmax(240px, 380px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.tobj-plaque { padding-top: 28px; }
+.tobj-plaque h1 { margin: 0 0 16px; color: #ffb000; font: 400 clamp(22px, 2.3vw, 33px)/1.4 GalmuriMono11, var(--mono); text-shadow: 0 0 6px rgba(255, 176, 0, .3); }
+.tobj-plaque h1 span { display: block; }
+.tobj-plaque p { margin: 0 0 18px; color: #b8ad98; font: 14px/1.6 Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif; }
+.phosphor-green .tobj-plaque h1 { color: #33ff66; text-shadow: 0 0 6px rgba(51, 255, 102, .3); }
+
+/* the monitor: plastic body, dark recess, glass, chin */
+.tobj-unit { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.tobj-monitor { width: min(100%, calc((100vh - 230px) * 4 / 3 + 76px)); max-width: 1060px; padding: 32px 38px 0; border-radius: 26px 26px 18px 18px; background: var(--plastic);
+  box-shadow: 0 60px 80px -20px rgba(0, 0, 0, .8), inset 0 2px 0 var(--plastic-hi), inset 0 -6px 0 var(--plastic-lo), inset 6px 0 0 #d6cfbd, inset -6px 0 0 var(--plastic-side); }
+.tobj-inset { padding: 12px; border-radius: 18px; background: #2a2620; box-shadow: inset 0 3px 8px rgba(0, 0, 0, .6); }
+/* height: auto wins over the older `.term-wrap .screen` height rule, so the glass stays 4:3 */
+.term-wrap.term-object .screen { flex: none; aspect-ratio: 4 / 3; width: 100%; height: auto; padding: 0; border-radius: 28px / 24px;
+  background: radial-gradient(ellipse 75% 70% at 50% 48%, #1c1300 0%, #120c00 58%, #060400 100%);
+  box-shadow: inset 0 0 0 3px #000, inset 0 0 90px 30px rgba(0, 0, 0, .85); }
+.phosphor-green.term-object .screen { background: radial-gradient(ellipse 75% 70% at 50% 48%, #03200d 0%, #001408 58%, #000a04 100%); }
+.term-object .grid-host { inset: 3.2% 3.6%; }
+.term-object .scanlines { background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, .08) 2px 3px); animation: none; }
+.tobj-chin { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 8px; color: #4b4538; font: 13px GalmuriMono11, var(--mono); }
+.tobj-plate { font-size: 16px; letter-spacing: 2px; color: #3c372c; }
+.tobj-spec { display: flex; align-items: center; gap: 12px; }
+.tobj-knob { display: inline-block; width: 24px; height: 24px; border-radius: 50%; background: var(--plastic-side); box-shadow: inset 0 -3px 0 var(--plastic-lo), inset 0 2px 0 #ddd6c4; }
+.tobj-power { display: flex; align-items: center; gap: 8px; }
+.tobj-led { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #3dff7a; box-shadow: 0 0 6px #3dff7a; }
+.tobj-skip { font: 12px GalmuriMono11, var(--mono); padding: 3px 8px; border: 1px solid var(--plastic-lo); border-radius: 4px; background: var(--plastic-hi); color: #3c372c; cursor: pointer; }
+.tobj-skip:focus-visible { outline: 2px solid #3c372c; outline-offset: 2px; }
+.tobj-stand { width: 300px; height: 22px; border-radius: 0 0 14px 14px; background: var(--plastic-side); box-shadow: inset 0 -4px 0 var(--plastic-lo); }
+.tobj-desk { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 0; background: var(--desk); border-top: 1px solid #2b241a; }
+.term-object .term-switch { margin-top: 4px; }
+
+/* power-on: the glass opens from a line, once (skipped with reduced motion) */
+.tobj-monitor.power-on .screen { animation: tobjPower .55s ease-out both; }
+@keyframes tobjPower { 0% { clip-path: inset(49.5% 0 49.5% 0); filter: brightness(2); } 60% { clip-path: inset(0 0 0 0); filter: brightness(1.4); } 100% { clip-path: inset(0 0 0 0); filter: none; } }
+@media (prefers-reduced-motion: reduce) { .tobj-monitor.power-on .screen { animation: none; } }
+
+/* narrow screens: headline above, monitor below, scaled as one unit */
+@media (max-width: 900px) {
+  .tobj-room { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .tobj-plaque { min-width: 0; }
+  /* the grid keeps a readable cell size; the glass grows to its height and scrolls sideways inside,
+     so the page itself never scrolls sideways (requirement 6.7) */
+  .term-wrap.term-object .screen { aspect-ratio: auto; height: auto; }
+  .term-object .grid-host { position: relative; inset: auto; padding: 10px 8px; overflow-x: auto; justify-content: flex-start; }
+  .tobj-plaque { padding-top: 0; }
+  .tobj-plaque h1 span { display: inline; }
+  .tobj-monitor { width: 100%; padding: 14px 14px 0; border-radius: 16px 16px 12px 12px; }
+  .tobj-inset { padding: 6px; border-radius: 12px; }
+  .term-object .screen { border-radius: 16px / 14px; }
+  .tobj-chin { min-height: 44px; font-size: 12px; }
+  .tobj-plate { font-size: 13px; }
+  .tobj-knob { display: none; }
+  .tobj-stand { width: 160px; height: 14px; }
+}

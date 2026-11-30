@@ -30,6 +30,8 @@ import ReadingRoom from './ReadingRoom';
 import { readingFor, type Reading } from '@/lib/terminal/reading';
 import './botanical/version-switch.css';
 import './terminal-gate.css';
+import './terminal-object.css';
+import { keyCells, type FKey } from '@/lib/terminal/frame';
 
 interface Props {
   visible: boolean;
@@ -51,7 +53,11 @@ interface Props {
 }
 
 const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas, "Malgun Gothic", monospace';
+/** VER 3(spec 06): 도트 글꼴 Galmuri(SIL OFL 1.1, frontend/public/fonts/galmuri/). 없으면 위 글꼴로. */
+const FONT_DOT = `"GalmuriMono11", ${FONT}`;
 const LINE = 1.2;
+/** VER 3에서 실제 키보드의 기능키(F2는 따로, 어디서나 속도 전환). */
+const FKEY_CODES: Partial<Record<string, FKey>> = { F1: 'F1', F3: 'F3', F4: 'F4', F5: 'F5', F6: 'F6', F10: 'F10' };
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
 /**
@@ -59,10 +65,14 @@ const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEn
  * as text inside the terminal (decision of 2026-11-30). Set to true to bring the side panel back.
  */
 const READING_ROOM_AUTO = false;
-/** Terminal designs. VER 1 keeps the earlier frame; VER 2 is the 1998 gate (CRT object + reading room). `?term=1|2`. */
+/**
+ * Terminal designs. VER 1 keeps the earlier frame; VER 2 is the 1998 gate (CRT object + reading room);
+ * VER 3 is the terminal object of spec 06 (4:3 monitor, status line and key bar inside the grid). `?term=1|2|3`.
+ */
 const TERM_VERSIONS = [
   { id: '1', ko: '이전 화면', en: 'Earlier frame' },
   { id: '2', ko: '1998 관문', en: '1998 gate' },
+  { id: '3', ko: '1998 단말기', en: '1998 terminal' },
 ] as const;
 type TermVersion = (typeof TERM_VERSIONS)[number]['id'];
 const isTermVersion = (v: string | null): v is TermVersion => TERM_VERSIONS.some((t) => t.id === v);
@@ -133,14 +143,22 @@ export default function Terminal1998(props: Props) {
     const rows = g.visibleRows();
     const ops = cellsToDrawOps(rows, propsRef.current.phosphor, m, cursor);
     ctx.textBaseline = 'alphabetic';
-    ctx.font = `${m.font}px ${FONT}`;
+    const dot = verRef.current === '3';
+    ctx.font = `${m.font}px ${dot ? FONT_DOT : FONT}`;
+    // VER 3: 형광 번짐은 CRT를 켰을 때 글자에만(1998 재질). 배경 칸에는 번짐이 없다.
+    const bloom = dot && propsRef.current.crt;
     const widths = glyphWidths.current;
     for (const o of ops) {
       if (o.op === 'rect') {
+        ctx.shadowBlur = 0;
         ctx.fillStyle = o.color;
         ctx.fillRect(o.x, o.y, o.w, o.h);
       } else if (o.op === 'text') {
         ctx.fillStyle = o.color;
+        if (bloom) {
+          ctx.shadowColor = o.color;
+          ctx.shadowBlur = 3;
+        }
         if (!o.wide) {
           ctx.fillText(o.ch, o.x, o.y, o.maxWidth);
           continue;
@@ -160,10 +178,12 @@ export default function Terminal1998(props: Props) {
           ctx.restore();
         }
       } else {
+        ctx.shadowBlur = 0;
         ctx.fillStyle = o.color;
         ctx.fillRect(o.x, o.y, o.w, 1);
       }
     }
+    ctx.shadowBlur = 0;
     const box = boxRef.current;
     if (narrowRef.current && box && g.viewOffset === 0) {
       const cx = Math.min(g.col, COLS - 1) * m.cellW;
@@ -184,7 +204,7 @@ export default function Terminal1998(props: Props) {
     if (!ctx) return;
     const bw = Math.max(200, box.clientWidth);
     const bh = Math.max(150, box.clientHeight);
-    ctx.font = `100px ${FONT}`;
+    ctx.font = `100px ${verRef.current === '3' ? FONT_DOT : FONT}`;
     const ratio = ctx.measureText('M').width / 100 || 0.6;
     const narrow = window.innerWidth < 720;
     narrowRef.current = narrow;
@@ -267,6 +287,10 @@ export default function Terminal1998(props: Props) {
           });
         }
         if (e.type === 'mode') p.onModern();
+        if (e.type === 'compare') {
+          compareOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setCompare(true);
+        }
         // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
         if (e.type === 'tui') setTui(e.on);
         if (e.type === 'sound-state') {
@@ -356,17 +380,26 @@ export default function Terminal1998(props: Props) {
     (e: React.MouseEvent<HTMLDivElement>) => {
       const s = sessionRef.current;
       const cv = canvasRef.current;
-      if (!s?.tm || !cv) return;
+      if (!s || !cv) return;
       const rect = cv.getBoundingClientRect();
       const m = metrics.current;
       const col = Math.floor((e.clientX - rect.left) / m.cellW);
       const row = Math.floor((e.clientY - rect.top) / m.cellH);
+      if (!s.tm) {
+        // VER 3: 25행 기능키 줄의 칸을 누르면 그 키(spec 06 요구 4.4).
+        if (!s.frame || row !== ROWS - 1) return;
+        const cell = keyCells({ fast: s.fast, elapsedMs: 0 }, s.lang).find((c) => col >= c.from && col <= c.to);
+        if (cell) pressFKeyRef.current(cell.k);
+        return;
+      }
       const hit = s.tmHot.find((h) => h.row === row && col >= h.start && col < h.end);
       if (hit) tmRun(hit.cmd);
     },
     [tmRun],
   );
 
+  /** 기능키(VER 3): 실제 키·25행 클릭·SSH 모두 같은 엔진 명령(lib/terminal/frame.ts). F2는 속도 전환. */
+  const pressFKeyRef = useRef<(k: FKey) => void>(() => {});
   const runChip = useCallback(
     (cmd: string) => {
       const s = sessionRef.current;
@@ -378,6 +411,17 @@ export default function Terminal1998(props: Props) {
     },
     [finish],
   );
+
+  pressFKeyRef.current = (k: FKey) => {
+    const s = sessionRef.current;
+    if (!s || bootingRef.current || s.tm) return;
+    if (k === 'F2') return setSpeed(!s.fast);
+    if (s.busy) s.flushAll();
+    const r = s.pressKey(k);
+    dirty.current = true;
+    if (r) void finish(r);
+    inputRef.current?.focus();
+  };
 
   // 다른 화면(질문 카드, 2026 화면)이 시킨 명령은 터미널이 보이고 접속이 끝난 뒤 실행한다.
   const { pending, onPendingDone } = props;
@@ -529,6 +573,15 @@ export default function Terminal1998(props: Props) {
     const id = window.setTimeout(() => layout(), 40);
     return () => window.clearTimeout(id);
   }, [reading, ver, layout]);
+  // VER 3: 세션이 상태줄·기능키 줄을 그린다(spec 06). 도트 글꼴이 내려오면 칸 크기를 다시 잰다.
+  useEffect(() => {
+    const s = sessionRef.current;
+    if (!s || !booted) return;
+    s.setFrame(ver === '3', todayKst());
+    if (s.fast) s.flushAll();
+    dirty.current = true;
+    if (ver === '3' && document.fonts?.load) void document.fonts.load('22px GalmuriMono11').then(() => layout());
+  }, [ver, booted, layout]);
   const pickVer = (id: TermVersion) => {
     setVer(id);
     if (id === '1') setReading(null);
@@ -594,6 +647,15 @@ export default function Terminal1998(props: Props) {
       e.preventDefault();
       if (key) tmRun(`TUI KEY ${key}`);
       return;
+    }
+    // VER 3: 실제 키보드의 기능키. 막대에 있는 키만 브라우저 기본 동작(F5 새로고침 등)을 막는다.
+    if (verRef.current === '3' && s.frame) {
+      const fk = FKEY_CODES[e.key];
+      if (fk) {
+        e.preventDefault();
+        pressFKeyRef.current(fk);
+        return;
+      }
     }
     // 접속 장면·출력 중: 아무 키 = 남은 글자 바로 쓰기
     if (bootingRef.current || s.busy) {
@@ -711,6 +773,46 @@ export default function Terminal1998(props: Props) {
       {TERM_VERSIONS.map((v) => <button key={v.id} type="button" aria-pressed={ver === v.id} className={ver === v.id ? 'on' : ''} onClick={() => pickVer(v.id)}><b>VER {v.id}</b>{ko ? v.ko : v.en}</button>)}
     </nav>
   );
+
+  if (ver === '3') {
+    return (
+      <section className={`term-wrap term-object phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
+        <div className="tobj-room">
+          <div className="tobj-plaque">
+            <h1>{ko ? <><span>1999년,</span> <span>끝났다고들 했다.</span> <span>그 조각들은</span> <span>지금 어디에?</span></> : <><span>In 1999</span> <span>it was said to be over.</span> <span>Where did</span> <span>its pieces go?</span></>}</h1>
+            <p>{ko ? '서울경제신문(1960년 창간)에서 만들었습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'Built at Seoul Economic Daily, founded in 1960. The same record as 2026, read the way 1998 would.'}</p>
+            {termSwitch}
+          </div>
+          <div className="tobj-unit">
+            <div className="tobj-monitor power-on">
+              <div className="tobj-inset">{screen}</div>
+              <div className="tobj-chin">
+                <span className="tobj-plate">ATLAS-98</span>
+                <span className="tobj-spec">
+                  80×25 · KS C 5601 · {fast ? 'FAST' : '2400 BPS'}
+                  {streaming && !fast && <button type="button" className="tobj-skip" onClick={skip}>▸▸ SKIP</button>}
+                  <i className="tobj-knob" aria-hidden />
+                  <i className="tobj-knob" aria-hidden />
+                </span>
+                <span className="tobj-power"><i className="tobj-led" aria-hidden />POWER</span>
+              </div>
+            </div>
+            <div className="tobj-stand" aria-hidden />
+          </div>
+        </div>
+        <div className="tobj-desk" aria-hidden />
+        {compare && (
+          <SourceCompare
+            lang={lang}
+            onClose={() => {
+              setCompare(false);
+              compareOpener.current?.focus();
+            }}
+          />
+        )}
+      </section>
+    );
+  }
 
   if (ver === '2') {
     const keys: { k: string; label: string; run: () => void; on?: boolean }[] = [

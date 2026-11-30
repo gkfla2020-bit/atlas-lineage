@@ -21,13 +21,13 @@ names on the same line.
 - [x] 4.1 Engine `COMPARE`: two verbatim quotes from the archive, with character counts and source lines, plus a `compare` effect; `SourceCompare` reads the same record ids. Test: `tests/terminal/compare.test.ts` (3 tests). Files: `lib/terminal/compare.ts`, `parser.ts`, `engine.ts`, `effects.ts`
 
 ## 5. Web VER 3 (requirements 6, 7)
-- [ ] 5.1 Self-host Galmuri woff2 files with `OFL.txt` in `frontend/public/fonts/galmuri/`. Check: `npm run check:public`, license file present
-- [ ] 5.2 Canvas renderer uses the dot font for VER 3; capture the main menu in ko and en and check the two-cell alignment. Check: `npm run shot`
-- [ ] 5.3 `TerminalObject` monitor (4:3 glass fitted to the grid, chin, stand, desk), no web F-key row; `?term=3`. Check: `npm run shot -- terminal-object v1` at 1440 and 390
-- [ ] 5.4 Physical F-keys and clicks on row 25. `preventDefault` only for keys on the bar. Check: Playwright probe
-- [ ] 5.5 Reduced motion: no power-on effect. Check: Playwright with `reducedMotion: 'reduce'`
+- [x] 5.1 Self-host Galmuri woff2 files with `OFL.txt` in `frontend/public/fonts/galmuri/`. Check: `npm run check:public`, license file present. Only `GalmuriMono11.woff2` (489 KB, v2.40.3) is shipped; it covers Hangul too. `check:public` skips `OFL.txt` by exact path because the license names its author with an e-mail address
+- [x] 5.2 Canvas renderer uses the dot font for VER 3; capture the main menu in ko and en and check the two-cell alignment. Check: `npm run shot -- terminal-object v1` (the `GO …` column lines up in both languages). At 1920×1080 the font lands on 22 px (2×); at 1440×900 it is 20 px
+- [x] 5.3 Monitor (4:3 glass fitted to the grid, chin, stand, desk), no web F-key row; `?term=3`. Built inside `Terminal1998.tsx` with `terminal-object.css`, not as a separate component. Check: grid fills 92% of the glass width at 1440 and 1920; at 390 the page does not scroll sideways (the glass scrolls inside)
+- [x] 5.4 Physical F-keys and clicks on row 25. `preventDefault` only for keys on the bar. Check: Playwright probe: F1 shows help, F5 does not reload the page (the ring plays, then 2026), a click on the F6 cell opens the comparison, typed `COMPARE` opens it too
+- [x] 5.5 Reduced motion: no power-on effect. Check: Playwright with `reducedMotion: 'reduce'` reads `animation-name: none` on the glass
 
 ## 6. Parity and records (requirement 8)
 - [x] 6.1 Property test: BBS bytes replayed into a fresh `Grid` show the same rows 1 and 25 as the session. Test: `tests/properties/frame-parity.test.ts` (40 random runs, the whole screen compared, frame checked outside the TUI)
 - [ ] 6.2 SSH capture of the main menu next to the VER 3 capture in `docs/DEMO.md`
-- [ ] 6.3 DEVLOG entry: what the spec, tests and hooks caught
+- [x] 6.3 DEVLOG entry: what the spec, tests and hooks caught (`docs/DEVLOG.md`, 2026-11-30, spec 06)

@@ -89,8 +89,8 @@ export class TerminalSession {
   private queue: string[] = [];
   private head = 0;
   private writer: AnsiWriter;
-  /** 화면 틀을 그리는가(spec 06). */
-  readonly frame: boolean;
+  /** 화면 틀을 그리는가(spec 06). setFrame()으로 바꾼다. */
+  frame: boolean;
   private startedAt: number;
   /** 방금 누른 기능키. 틀을 한 번 그린 뒤 비운다. */
   private pressed: FKey | null = null;
@@ -122,6 +122,22 @@ export class TerminalSession {
     for (const tok of tokenize(bytes)) this.writer.feed(tok);
     const g = this.grid;
     if (g.row < g.top || g.row > g.bottom) g.moveTo(g.top, 0);
+  }
+
+  /**
+   * 틀을 켜거나 끈다(웹의 단말기 VER 3 전환). 바뀌면 화면을 비우고 주메뉴부터 다시 그린다:
+   * 틀을 켜면 1행·25행에 있던 글자가 덮이므로, 반쯤 남은 화면을 두지 않는다.
+   */
+  setFrame(on: boolean, today: string): void {
+    if (on === this.frame) return;
+    this.queue = [];
+    this.head = 0;
+    this.pager = null;
+    if (!on) this.writer.feed(FRAME_OFF);
+    this.frame = on;
+    this.grid.clear();
+    if (this.tm) return; // 타임머신이 열려 있으면 닫힐 때 틀이 그려진다
+    this.boot(today);
   }
 
   /** 틀을 걷는다(스크롤 영역을 화면 전체로). 타임머신 TUI가 25줄을 다 쓸 때. */
