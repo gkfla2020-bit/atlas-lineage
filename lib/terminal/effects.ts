@@ -17,7 +17,7 @@ export type Effect =
   /** 원문 사이트를 새 탭으로 연다(웹 화면만; SSH/telnet은 주소만 보인다). 주소는 엔진이 확인한 것만. */
   | { type: 'open'; url: string }
   /** 서울경제 기사 전문을 터미널에 이어서 찍는다(웹 화면만, public/fulltext에 있을 때). */
-  | { type: 'fulltext'; sourceId: string }
+  | { type: 'fulltext'; sourceId: string; withTitle?: boolean }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
   | { type: 'bye' }

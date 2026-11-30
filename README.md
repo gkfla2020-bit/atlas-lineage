@@ -100,7 +100,7 @@ git history of that day, and ran on the branch `handoff/seunghow-1124` before th
 | Seoul Economic Daily English edition (en.sedaily.com) | 13 cited + 871 sitemap addresses | cited: excerpt of up to 30 words; sitemap: address and date, headline only where the sitemap gives one |
 | Seoul Economic Daily market notices | 2 | as articles |
 | Yonhap stories carried on sedaily.com | 3 | no excerpt: our own sentence, publisher, date, title, link |
-| Full text of the Seoul Economic Daily sources above (80) | not in the repository | shown in the app only, with Seoul Economic Daily's approval (2026-11-30): `npm run fetch:fulltext` writes the git-ignored `public/fulltext/` before a build; wire stories are left out |
+| Full text of the 80 Seoul Economic Daily sources above and of the en.sedaily.com articles the terminal lists (`NEWS`, `PATH`: the latest 8 per company, 118 on 2026-11-30) | not in the repository | shown in the app only, in the terminal and the microfilm reader, with Seoul Economic Daily's approval (2026-11-30): `npm run fetch:fulltext` writes the git-ignored `frontend/public/fulltext/` before a build; wire stories are left out |
 | SEC EDGAR filings | 85 | excerpt of up to 30 words, form, fiscal period, filing date, hashes |
 
 - **BIGKinds.** Not accessed by this software, and no BIGKinds content is stored. "An outlet

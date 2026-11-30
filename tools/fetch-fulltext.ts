@@ -9,6 +9,8 @@
  *   npx tsx tools/fetch-fulltext.ts          # 받기 + 만들기
  *   npx tsx tools/fetch-fulltext.ts --build  # 받은 것만으로 다시 만들기(네트워크 안 씀)
  */
+import { EN_INDEX, SHOWN_PER_COMPANY, articlesFor, enArticleKey } from '../lib/archive/en-articles';
+import { EN_TOPICS } from '../lib/archive/en-topics';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { decodeEntities, parseArticlePage } from '../lib/sources/article-page';
@@ -18,7 +20,7 @@ const PAGES = resolve(ROOT, '.cache/pages');
 const ARTICLES = resolve(ROOT, '.cache/articles');
 const OUT = resolve(ROOT, 'frontend/public/fulltext');
 const UA = 'ATLAS-Lineage (Kiroween 2026 prototype, Seoul Economic Daily)';
-const GAP_MS = 1500;
+const GAP_MS = 2000; // 운영 사이트(en.sedaily.com)에 요청을 몰지 않는다: 2초에 1건
 
 export const RIGHTS = {
   en: 'Full text © Seoul Economic Daily, shown in this app with its approval. Not part of the open-source repository.',
@@ -77,7 +79,17 @@ async function main() {
   const refresh = process.argv.includes('--refresh');
   for (const d of [PAGES, ARTICLES, OUT]) mkdirSync(d, { recursive: true });
   const group = JSON.parse(readFileSync(resolve(ROOT, 'data/groups/daewoo.json'), 'utf8')) as { sources: Src[] };
-  const targets = group.sources.filter((s) => !s.wire && /^https:\/\/(www|en)\.sedaily\.com\//.test(s.url));
+  const archive = group.sources.filter((s) => !s.wire && /^https:\/\/(www|en)\.sedaily\.com\//.test(s.url));
+  // 터미널 NEWS·PATH가 보여 주는 영문판 기사(회사별 최근 SHOWN_PER_COMPANY건)도 받는다. 제목은 받은 페이지에서.
+  const shown = new Map<string, Src>();
+  for (const t of EN_TOPICS) {
+    if (!t.company) continue;
+    for (const a of articlesFor(t.company, SHOWN_PER_COMPANY)) {
+      if (!archive.some((x) => x.url === a.url)) shown.set(a.url, { id: enArticleKey(a.url), url: a.url, title: '', publishedAt: a.publishedAt ?? '', byline: null, lang: 'en' });
+    }
+  }
+  const targets = [...archive, ...shown.values()];
+  console.log(`archive sources ${archive.length} + articles shown in NEWS/PATH ${shown.size} (of ${EN_INDEX.items.length} in the sitemap index)`);
   let last = 0;
   let fetched = 0;
   const report = { written: 0, empty: [] as string[], failed: [] as string[] };
@@ -109,7 +121,7 @@ async function main() {
     writeFileSync(join(ARTICLES, `${s.id}.json`), JSON.stringify({ status: 200, url: s.url, title: meta.title ?? s.title, publishedAtKst: meta.publishedAtKst ?? s.publishedAt, body }, null, 2));
     writeFileSync(
       join(OUT, `${s.id}.json`),
-      JSON.stringify({ id: s.id, url: s.url, title: s.title, publishedAt: s.publishedAt, byline: s.byline, lang: s.lang, paragraphs, chars: [...body].length, retrievedAt: new Date().toISOString().slice(0, 10), rights: RIGHTS }) + '\n',
+      JSON.stringify({ id: s.id, url: s.url, title: s.title || meta.title || '', publishedAt: s.publishedAt || meta.publishedAtKst || '', byline: s.byline, lang: s.lang, paragraphs, chars: [...body].length, retrievedAt: new Date().toISOString().slice(0, 10), rights: RIGHTS }) + '\n',
     );
     report.written++;
   }
