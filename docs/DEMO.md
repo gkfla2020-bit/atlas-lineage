@@ -22,8 +22,9 @@ research record IDs and must not be filmed.
 
 ## 3-minute judge path (web, no login)
 
-The whole story in one line of clicks. Visitors see the latest design only; the team adds
-`?ver=1|2|3|4` (2026 screens) or `?term=1|2|3` (terminal) to the address to bring back the version switch.
+The whole story in one line of clicks. The 2026 screen opens the latest design (VER 5) and always
+shows the `VER 1-5` switch above it; `?ver=1|2|3|4|5` opens one directly. The terminal switch stays
+hidden unless `?term=1|2|3` is in the address.
 
 | Step | Click | What it proves |
 |---|---|---|
