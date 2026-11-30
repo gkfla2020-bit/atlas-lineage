@@ -2,13 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
-import { MODEM_CONNECT_DELAY_MS, MODEM_SOUND_END_MS } from '@/lib/terminal/modem';
+import { HANGUP_LEAD_MS, MODEM_CONNECT_DELAY_MS, modemEndMs, modemSegments } from '@/lib/terminal/modem';
 import { playModem } from './modem-audio';
 import './dial-ring.css';
 
 /** 소리 설정(켬/끔). 방문자가 한 번 끄면 다음 방문에도 꺼져 있다. */
 export const SOUND_KEY = 'atlas.sound';
-const RING_MS = 1500;
+/** 소리를 끈 방문자가 기다리는 시간. */
+const QUIET_MS = 1500;
+/** CONNECT가 뜬 뒤 잠깐 머무는 시간. */
+const HOLD_MS = 350;
+/** 거는 번호는 가려는 해(연도)다. */
+const NUMBER = '2026';
 
 /** 2026으로 갈 때마다 접속음을 낸다(2026-11-30 결정: 첫 방문 제한 없음). 움직임 줄이기를 켠 방문자만 건너뛴다. */
 export function shouldRing(): boolean {
@@ -19,17 +24,48 @@ export function shouldRing(): boolean {
   }
 }
 
+interface ScriptLine {
+  at: number;
+  text: string;
+}
+
+/** 모뎀의 표준 응답어만 쓴다(화면의 연출이며 사실 주장이 아니다). */
+function script(sound: boolean): { lines: ScriptLine[]; end: number } {
+  if (!sound) {
+    return {
+      lines: [
+        { at: 0, text: 'ATH0' },
+        { at: 200, text: 'NO CARRIER' },
+        { at: 450, text: `ATDT ${NUMBER}` },
+        { at: 900, text: 'CONNECT 2400' },
+      ],
+      end: QUIET_MS,
+    };
+  }
+  const connect = modemEndMs(modemSegments(NUMBER, { hangup: true })) + MODEM_CONNECT_DELAY_MS;
+  return {
+    lines: [
+      { at: 0, text: 'ATH0' },
+      { at: 220, text: 'NO CARRIER' },
+      { at: HANGUP_LEAD_MS, text: `ATDT ${NUMBER}` },
+      { at: connect, text: 'CONNECT 2400' },
+    ],
+    end: connect + HOLD_MS,
+  };
+}
+
 /**
- * 1998에서 2026으로 건너가기 전 한 번 나는 모뎀 접속음(F5 · TO 2026). 소리는 DIAL 명령과 같다(modem-audio.ts).
- * 소리를 켠 방문자는 접속음이 끝날 때까지(7초대), 끈 방문자는 1.5초 뒤에 넘어간다.
+ * 1998에서 2026으로 건너가기 전의 다시 걸기(F5 · TO 2026). 끊고(ATH0, NO CARRIER) 번호 2026을 걸고(ATDT 2026)
+ * 접속음이 끝나면 CONNECT가 뜬 뒤 넘어간다. 소리는 DIAL 명령과 같다(modem-audio.ts).
  * 아무 키나 클릭으로 건너뛰면 onDone을 부른다.
  */
 export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => void }) {
   const ko = lang === 'ko';
   const audio = useRef<AudioContext | null>(null);
   const done = useRef(false);
-  const timer = useRef(0);
+  const timers = useRef<number[]>([]);
   const finishRef = useRef<(() => void) | null>(null);
+  const [shown, setShown] = useState<string[]>([]);
   /** 소리를 멈춘다. 이미 닫힌 컨텍스트는 다시 닫지 않는다. */
   const stopSound = () => {
     const a = audio.current;
@@ -51,18 +87,20 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
       stopSound();
       onDone();
     };
+    finishRef.current = finish;
     let playing = false;
     if (sound) {
       try {
         audio.current = new AudioContext();
-        playModem(audio.current);
+        playModem(audio.current, modemSegments(NUMBER, { hangup: true }));
         playing = true;
       } catch {
         /* 소리를 낼 수 없는 환경은 화면만 보여준다 */
       }
     }
-    finishRef.current = finish;
-    timer.current = window.setTimeout(finish, playing ? MODEM_SOUND_END_MS + MODEM_CONNECT_DELAY_MS : RING_MS);
+    const plan = script(playing);
+    for (const l of plan.lines) timers.current.push(window.setTimeout(() => setShown((s) => [...s, l.text]), l.at));
+    timers.current.push(window.setTimeout(finish, plan.end));
     const key = (ev: KeyboardEvent) => {
       ev.preventDefault();
       ev.stopPropagation();
@@ -76,20 +114,23 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
     };
     window.addEventListener('pointerdown', skip, true);
     return () => {
-      window.clearTimeout(timer.current);
+      timers.current.forEach((t) => window.clearTimeout(t));
+      timers.current = [];
       window.removeEventListener('keydown', key, true);
       window.removeEventListener('pointerdown', skip, true);
       stopSound();
     };
-    // 한 번만 울린다: 소리 설정이 바뀌어도 다시 시작하지 않는다.
+    // 한 번만 건다: 소리 설정이 바뀌어도 다시 시작하지 않는다.
   }, []);
 
   const mute = () => {
     setSound(false);
     stopSound();
-    // 소리를 끄면 접속음이 끝나길 기다리지 않고 소리를 끈 방문자와 같은 시간 뒤에 넘어간다.
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => finishRef.current?.(), RING_MS);
+    // 남은 줄을 바로 보여 주고 소리를 끈 방문자와 같은 시간 뒤에 넘어간다.
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+    setShown(['ATH0', 'NO CARRIER', `ATDT ${NUMBER}`, 'CONNECT 2400']);
+    timers.current.push(window.setTimeout(() => finishRef.current?.(), QUIET_MS));
     try {
       window.localStorage.setItem(SOUND_KEY, 'off');
     } catch {
@@ -99,18 +140,13 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
 
   return (
     <div className="dial-ring" role="status" aria-live="polite">
-      <svg viewBox="0 0 160 110" width="200" aria-hidden className="dial-handset">
-        <g transform="rotate(-24 80 60)">
-          <path d="M26 62 C 26 40, 134 40, 134 62" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" />
-          <path d="M16 58 h26 v26 a6 6 0 0 1 -6 6 h-14 a6 6 0 0 1 -6 -6 z" fill="currentColor" />
-          <path d="M118 58 h26 v26 a6 6 0 0 1 -6 6 h-14 a6 6 0 0 1 -6 -6 z" fill="currentColor" />
-        </g>
-        <path d="M6 22 q-6 12 0 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="dial-wave" />
-        <path d="M154 22 q6 12 0 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="dial-wave" />
-        <path d="M-4 14 q-10 20 0 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="dial-wave w2" />
-        <path d="M164 14 q10 20 0 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="dial-wave w2" />
-      </svg>
-      <div className="dial-text">{ko ? '삐-지지직… 2026으로 접속합니다' : 'DIALING … connecting to 2026'}</div>
+      <div className="dial-screen">
+        {shown.map((t, i) => (
+          <div key={i} className={t.startsWith('CONNECT') ? 'dial-line connect' : 'dial-line'}>
+            {t}
+          </div>
+        ))}
+      </div>
       <small>{ko ? '아무 키나 누르면 건너뜁니다' : 'Press any key to skip'}</small>
       {sound && (
         <button type="button" className="dial-mute" onClick={mute}>
