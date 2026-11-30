@@ -1,5 +1,7 @@
 # Tasks: 04 Research Ingest
 
+> Status 2026-11-30: DEFERRED, outside the submission scope. Only 8.1 and 8.2 exist (the public-file guard and the `.kiro` ignore guard, with their npm scripts and hooks); `lib/ingest/`, `data/ingest/` and the ingest script body are not built. `scripts/research/ingest.ts` is a stub that exits 0 so the hook and `npm run validate:research` do not fail. The spec stays as design material. A separate, simpler path (`tools/import-research.ts`, private folder only) is what the project uses today.
+
 **Status:** amended on 2026-11-23 for the 08:55 decision (other outlets' citations carry no
 excerpt); approved by the product owner on 2026-11-23 (first approval of this file).
 
