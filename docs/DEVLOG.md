@@ -607,3 +607,65 @@ the user one final time before the public repository is created.
 - Added `tests/bbs/limits-properties.test.ts`. P2 generates up to 200 connect/close steps across eight address keys, checks the global and per-address invariants after every step, and releases all accepted handles to require final active count zero. P3 generates up to 120 arrival deltas for one IPv6-/64 key and compares every result with an independent rolling-minute oracle.
 - Proof: fast-check ran 200 cases for each property. `npm run typecheck` passed; the property and unit limit suites passed 8/8 tests.
 - `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.9 changes no deploy file.
+
+## 2026-11-30: design iterations — what the steering caught
+- `journalism-grounding.md`, "The `verified` field": the case card printed "2026-10 확인 / verified" for a record's as-of date. It now reads "기준 / as of" (PR #112).
+- `journalism-grounding.md`, excerpt rules: the floor room and the reading room share one gate, `isQuotable` in `lib/terminal/reading.ts`. Only non-wire Seoul Economic Daily articles and SEC filings show an excerpt; `tests/terminal-reading.test.ts` covers it (PR #107).
+- `retro-ux-accessibility.md`, palettes: the SIGNAL restyle, the phone ring and the keycaps use amber `#FFB000` on `#120C00`. The keycap labels measure 10.0:1 and the F-numbers 7.1:1, replacing the `opacity .75` patch from #103 (PR #113).
+- `design-copy-rules.md`, rule 7: captures come only from `npm run shot`. `scripts/shot.ts` now starts `next dev frontend` and reuses a running server (PR #97).
+- Full account: `docs/worklog/2026-11/2026-11-30-arrival-versions-and-terminal-trim.md` and `docs/kiro/README.md`, "Design iterations".
+
+## 2026-11-30: spec 06 terminal object — what the spec and the tests caught
+- **The tokenizer did not know `ESC 7` / `ESC 8`.** `lib/terminal/ansi.ts` split them into ESC plus a visible digit. `tests/terminal/ansi-region.test.ts` failed first, and the pattern now covers them.
+- **A full-screen redraw would have wiped the bars.** `Grid.clear()` cleared all 25 rows. With a scrolling region it now clears only rows 2–24 (`tests/terminal/grid-region.test.ts`).
+- **The pager never released a pressed key.** The frame was redrawn only at the `ATLAS>` prompt. A long result (`HELP`, `ARTICLES`) ends at a pager prompt instead, so the clock froze and the pressed F-key stayed inverse. `tests/terminal/session-frame.test.ts` caught both; the pager prompt now redraws the frame too.
+- **The design assumed the wrong path to the SSH client.** The design said the client receives DECSTBM. Task 6.1 showed that `connection.ts` sends grid diffs through `VtRenderer`, so the client gets the bars as ordinary cells and parity holds by construction. `tests/properties/frame-parity.test.ts` checks it on 40 random input sequences. The design and its risk note were corrected.
+- **The glass was 60% full.** The older rule `.term-wrap .screen { height: … }` beat the 4:3 aspect ratio, so the grid used 640 of 869 px. A Playwright measurement found it; with the fix the grid fills 92% of the glass (requirement 6.2 asks for 90%).
+- **`check:public` flagged the font license.** `OFL.txt` names its author with an e-mail address and must ship verbatim. The guard now skips that one exact path.
+- Checks: `npm test` 69 files and 594 tests; `check:private` OK; `check:i18n` 0 issues; captures in `docs/design/terminal-object/v1/`.
+
+## 2026-11-30: spec 07 PC tongsin screen
+- **Why.** The terminal looked like a generic amber CRT. 1990s Korean PC tongsin services used light grey on DOS blue, boxed menus drawn with KS X 1001 line characters, and numbered board lists. Spec 07 (`.kiro/specs/07-pc-tongsin-screen/`) moves the engine to that idiom, so the web canvas and SSH/telnet clients get the same screen.
+- **Steering changed first.** `retro-ux-accessibility.md` allowed only ASCII boxes and listed amber and green only. The amendment adds the `pc` palette as the default and allows `┌─┐│└┘` around menus; trees stay ASCII.
+- **Contrast is a test.** `tests/terminal/pc-tongsin.test.ts` measures every colour of the blue palette against `#0000AA` (lowest: red 4.9:1).
+- **Width is a test.** The boxed menu and the board-style `ARTICLES` are checked line by line with `displayWidth()` in both languages; below 79 columns the menu falls back to the plain list.
+- **Font.** Neo둥근모 Code (OFL, 8×16 DOS Hangul) replaces Galmuri in VER 3. `check:public` keeps its license exemption on the new `fonts/neodgm/OFL.txt` path.
+- Known limit: on a 390 px phone the 80-column grid pans sideways (spec 06), so the right-hand menu boxes start off screen.
+- Checks: `npm test` 70 files and 602 tests; `check:private` OK; `check:i18n` 0 issues; captures in `docs/design/pc-tongsin/v1/`.
+
+## 2026-11-30: modem connect sound (`DIAL` / `ATDT`)
+- **Why.** The 1990s Korean PC tongsin experience starts with the modem's connect sound. Two reference videos were used for the order of events only. No audio from them is used; the sound is synthesised in the browser (Web Audio), so there is no third-party audio in the repository or the site.
+- **Score as data.** `lib/terminal/modem.ts` lists what plays when: dial tone (350+440 Hz), DTMF "1998" with the standard pairs, a relay click, one ring, the 2100 Hz answer tone with a phase reversal every 450 ms, the 2400 Hz and 1200 Hz V.22bis carriers, a training burst of noise around both carriers, then a quieter data-mode hiss. The player (`frontend/components/modem-audio.ts`) cuts everything outside 300–3400 Hz, like a phone line. Total 7.5 s; any key skips it.
+- **Browser rule.** Browsers block sound without a key press, so the sound is tied to the command (`DIAL`, `ATDT`, `접속음`) and not to page load. The existing sound switch (`atlas.sound` in localStorage) is respected; with it off, `CONNECT 2400` appears at once.
+- **SSH/telnet.** The command prints `ATZ / OK / ATDT 1998 / CONNECT 2400` as text; only the browser plays the sound.
+- **Checked.** `tests/terminal/modem.test.ts` (DTMF pairs, order, 2100 Hz reversal, carriers, duration under 9 s, gains). A Playwright run rendered the real player offline and measured the expected frequencies at the expected times (350/440 Hz at 0.4 s, 697/1209 Hz for the digit 1, 2100 Hz at 4.0 s, 2400 and 1200 Hz carriers). Not checked: how it sounds through real speakers; a person has to listen.
+- **F5 / TO 2026 uses the same sound.** `DialRing` now plays the modem connect sound instead of the two-burst phone ring, and lasts until the sound ends (7.5 s; any key or click skips). With sound off it still lasts 1.5 s, and pressing "Sound off" mid-sound shortens the wait to 1.5 s. The handset shakes slower (0.32 s) because it now shakes for 7 s. A Playwright run on the dev server showed the new text, and the overlay closed at 7.7 s.
+- **No first-visit limit (owner request).** The sound used to play once per tab (`atlas.dial.seen` in sessionStorage). It now plays on every F5 / `TO 2026`; only visitors with reduced motion skip it, and any key or click skips the wait. A Playwright run pressed F5 twice in one page and both times showed the overlay.
+
+## 2026-11-30: connect prologue proposal (`?prologue=connect`, awaiting approval)
+- **Proposal, off by default.** `ConnectPrologue` shows a black modem screen (`ATZ`, `OK`, `ATDT 1998`) and "Press any key to connect". The first key or click plays the connect sound, then `CONNECT 2400` appears, the screen turns DOS blue and the terminal follows. A second key skips; sound-off visitors wait 0.5 s; reduced motion skips it all. Only `?prologue=connect` shows it; the default first screen is unchanged until the team lead approves (plan: `docs/design/prologue-connect/v1/plan.html`).
+- **Why a key press.** Browsers block sound without a key or click, so the press is the only moment the sound can start.
+- **A harness lesson.** The first version started on `pointerdown` and removed its own button before the click finished; `npm run shot --click` waited until it timed out. It now starts on `click`, which also means a press that is dragged away does not start it.
+## 2026-11-30: deploy on every merge to main (CI/CD)
+- **Problem.** Each release needed a person to ask for a manual deploy from a laptop with AWS credentials.
+- **Change.** `.github/workflows/deploy.yml` runs on every push to `main`: typecheck and tests, AWS sign-in with GitHub's OIDC token (no stored key), build, upload, invalidate, and a live-site check. `scripts/deploy/ci-setup.sh` creates the role once (`DRY_RUN=1` prints the policies). `scripts/deploy/front.sh` takes `DISTRIBUTION_ID` from the environment.
+- **A trap avoided.** The upload mirrors `site/` with `--delete`, so a CI build without `frontend/public/fulltext/` would delete the 188 full texts from the live site. The workflow copies them back from the bucket first and stops if fewer than 150 are found. It never scrapes sedaily.com from GitHub's servers (the 2 s per request limit and the site's request cap were meant for one person's laptop).
+- **Least privilege.** The role can be assumed only from `refs/heads/main` of this repository and can only list and write the bucket and invalidate the one distribution. The other `atlas-gha-*` roles in the account belong to other projects and are not used.
+- **Checked.** The setup script's two JSON documents parse; the workflow YAML parses; both shell scripts pass `bash -n`; 188 full texts are in the bucket today. `shellcheck` and `actionlint` are not installed here (unverified).
+- **Not done.** The role does not exist yet and the variable is not set, so the workflow has never run end to end. A person with IAM rights has to run `ci-setup.sh` (steps in `docs/DEPLOY.md`, section 8).
+## 2026-11-30: the line drops at 1999-08-26 (storyline step 2)
+- **STORY paged on the framed screen.** `STORY` drew 22 lines, but with the status line and the F-key bar a page holds 21 (`PAGE_LINES_FRAMED`), so the default VER 3 screen showed `-- 1/2 [N]ext` and the bottom of the page was on page 2. The existing test only ran without the frame. The content area is now 9 rows (22 → 21 lines), and `tests/terminal/story.test.ts` runs every year in both languages on the framed screen and expects one page.
+- **NO CARRIER.** On the 1999 screen (workout of 12 affiliates, 1999-08-26) the last line is `NO CARRIER  ATDT 2026 to redial`: the collapse is not explained, the line just drops (storyline act 2). 1998 and 2000 keep the old hint line. No sound.
+- **ATDT 2026 is a real command** and means the same as `TO 2026` and F5. `ATDT` or `ATDT 1998` still plays the first connect sound.
+- Plan: `docs/design/narrative/pc-tongsin-storyline.md` (PR #123). The drop is per screen, not a session state: going back to `STORY 1998` shows the connected hint again.
+## 2026-11-30: F5 redials 2026 (storyline step 1)
+- **What was wrong.** F5 played the connect sound with the number 1998 while going to 2026, and it did so from a screen that was already connected, behind a phone icon that did not match the PC tongsin screen.
+- **Now.** The overlay is the DOS-blue screen with modem words: `ATH0`, `NO CARRIER`, `ATDT 2026`, then `CONNECT 2400` when the sound ends. The dialled tones are 2-0-2-6 (`modemSegments('2026', { hangup: true })` adds a hang-up click and shifts the dial by 450 ms). The number is the destination year. The lines are the modem's standard replies, not a claim about any real network (`design-copy-rules.md` 5).
+- **Checked.** `tests/terminal/modem.test.ts` (digits 2-0-2-6, hang-up lead, non-digits ignored). A Playwright run rendered the player offline and measured 697+1336 Hz (2), 941+1336 Hz (0), 770+1477 Hz (6), no 852 Hz (9); the overlay closed at 8.4 s. Not checked: how it sounds through real speakers.
+- Plan: `docs/design/narrative/pc-tongsin-storyline.md` (PR #123), act 3.
+
+## 2026-11-30: the connect prologue is the default first screen
+- **Approved** (option A of `docs/design/prologue-connect/v1/plan.html`). A new tab now starts with the black modem screen; one key or click plays the connect sound, `CONNECT 2400` turns the screen blue and the terminal follows.
+- **Rules.** Once per tab session (`atlas.prologue.seen`). Not with `?concept=...`. `?prologue=0` skips it, `?prologue=connect` always shows it, `?prologue=1` is the old black prologue. Reduced motion skips it. Automated browsers (`navigator.webdriver`) skip it by default so `npm run shot`, the video tools and checks do not wait for a key.
+- **Checked** in a browser that does not report automation: the default shows it; a key plus a second key reaches the terminal; a reload in the same tab skips it; `?prologue=0` and `?concept=case` skip it; an automated browser skips it.
+- **Rollback.** Revert this commit, or redeploy `5c605da` (the state before this change).

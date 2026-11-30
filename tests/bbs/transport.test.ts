@@ -62,7 +62,7 @@ describe('transport parity: the remote screen equals the web grid', () => {
 describe('key decoder', () => {
   it('Enter once for CR, CRLF, CRNUL and LF; arrows, PgUp/PgDn, F2, backspace', () => {
     const d = new KeyDecoder();
-    const ks = (s: string) => d.feed(s).map((k) => (k.k === 'text' ? `t:${k.text}` : k.k));
+    const ks = (s: string) => d.feed(s).map((k) => (k.k === 'text' ? `t:${k.text}` : k.k === 'fkey' ? k.key.toLowerCase() : k.k));
     expect(ks('HELP\r\n')).toEqual(['t:HELP', 'enter']);
     expect(ks('a\r\0b\n')).toEqual(['t:a', 'enter', 't:b', 'enter']);
     expect(ks('\x1b[A\x1b[B\x1b[5~\x1b[6~\x1bOQ\x7f\x08')).toEqual(['up', 'down', 'pgup', 'pgdn', 'f2', 'backspace', 'backspace']);

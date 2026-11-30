@@ -3,7 +3,7 @@
  * 메인 명령: HELP, TRACE, WHOIS, LINEAGE, SOURCE, TO 2026.
  * PC통신 탐색: GO <코드|번호>, 번호만 입력(번호 선택 메뉴), N/P/Q(쪽 넘기기), SPEED 2400|FAST.
  * 1998 타임머신 TUI: TUI [연도|KEY <키>|SEL <n>|GAP|CMD <명령>|SAVE TXT|OFF].
- * 보조 명령(목업에서 이어 온 것): LIST, EVENT, READ, ASK, GAPS, LANG, COLOR, CRT, CLS, MODERN, BYE.
+ * 보조 명령(목업에서 이어 온 것): LIST, EVENT, READ, ASK, GAPS, LANG, COLOR, DIAL, CRT, CLS, MODERN, BYE.
  */
 
 export const MAX_INPUT = 500;
@@ -35,17 +35,18 @@ export type Command =
   | { kind: 'TEXT'; url: string }
   | { kind: 'ARTICLES'; q: string }
   | { kind: 'LANG'; lang: 'en' | 'ko' }
-  | { kind: 'COLOR'; theme: 'amber' | 'green' | 'ansi' }
+  | { kind: 'COLOR'; theme: 'pc' | 'amber' | 'green' | 'ansi' }
   | { kind: 'STORY'; year: number | null }
-  | { kind: 'SIGNAL' }
   | { kind: 'CRT'; on: boolean }
+  | { kind: 'DIAL' }
   | { kind: 'CLS' }
+  | { kind: 'COMPARE' }
   | { kind: 'MODERN' }
   | { kind: 'BYE' }
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'ARTICLES', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'SIGNAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'ARTICLES', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'COMPARE', 'DIAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -71,6 +72,8 @@ const ALIASES: Record<string, string> = {
   기사: 'ARTICLES',
   연대기: 'ARTICLES',
   TM: 'TUI',
+  ATDT: 'DIAL',
+  접속음: 'DIAL',
   타임머신: 'TUI',
 };
 
@@ -108,6 +111,8 @@ export function parse(line: string): Command {
   const [head = '', ...rest] = raw.split(/\s+/);
   const arg = rest.join(' ');
   const up = head.toUpperCase();
+  // 모뎀 명령으로 다시 걸기: ATDT 2026은 TO 2026과 같다(F5와 같은 길).
+  if (up === 'ATDT' && /^2026$/.test(arg.trim())) return parse('TO 2026');
   const cmd = ALIASES[up] ?? ALIASES[head] ?? up;
 
   switch (cmd) {
@@ -162,9 +167,7 @@ export function parse(line: string): Command {
     case 'LANG':
       return { kind: 'LANG', lang: /^k/i.test(arg) || arg.startsWith('한') ? 'ko' : 'en' };
     case 'COLOR':
-      return { kind: 'COLOR', theme: /^g/i.test(arg) ? 'green' : /^(an|pc)/i.test(arg) ? 'ansi' : 'amber' };
-    case 'SIGNAL':
-      return { kind: 'SIGNAL' };
+      return { kind: 'COLOR', theme: /^g/i.test(arg) ? 'green' : /^an/i.test(arg) ? 'ansi' : /^(pc|bl|파)/i.test(arg) ? 'pc' : 'amber' };
     case 'STORY': {
       const n = Number(arg.trim());
       if (!arg.trim()) return { kind: 'STORY', year: null };
@@ -173,6 +176,10 @@ export function parse(line: string): Command {
       if (Number.isInteger(n) && n >= 1 && n <= 3) return { kind: 'STORY', year: years[n - 1]! };
       return { kind: 'STORY', year: Number.isInteger(n) ? n : -1 };
     }
+    case 'COMPARE':
+      return { kind: 'COMPARE' };
+    case 'DIAL':
+      return { kind: 'DIAL' };
     case 'CRT':
       return { kind: 'CRT', on: !/^off/i.test(arg) };
     case 'CLS':

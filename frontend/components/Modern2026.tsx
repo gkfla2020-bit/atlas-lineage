@@ -36,12 +36,14 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
   const [layer, setLayer] = useState<'arrival' | 'explore'>('arrival');
   const [tab, setTab] = useState<'evidence' | 'archivist'>('evidence');
   const [ver, setVer] = useState<VersionId>(LATEST);
+  /** The switch is for the team: visitors see the latest version only; `?ver=` shows the switch. */
+  const [showSwitch, setShowSwitch] = useState(false);
   const [companyKey, setCompanyKey] = useState<string | null>(initialCompanyKey ?? null);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('v') === 'old') setLayer('explore');
     const fromUrl = params.get('ver');
-    if (isVersion(fromUrl)) setVer(fromUrl);
+    if (isVersion(fromUrl)) { setVer(fromUrl); setShowSwitch(true); }
   }, []);
   useEffect(() => {
     if (!initialCompanyKey) return;
@@ -51,8 +53,10 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
     if (!DAEWOO_KEYS.has(initialCompanyKey)) { setTab('evidence'); setLayer('explore'); }
   }, [initialCompanyKey]);
   const onSelect = useCallback((key: string) => setCompanyKey(key), []);
-  const pick = (id: VersionId) => {
+  /** `share` writes the version into the URL (the team switch); moves inside the story do not. */
+  const pick = (id: VersionId, share = true) => {
     setVer(id);
+    if (!share) return;
     const url = new URL(window.location.href);
     url.searchParams.set('ver', id);
     window.history.replaceState(null, '', url);
@@ -69,13 +73,13 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
       onAsk: () => { setTab('archivist'); setLayer('explore'); },
     };
     return <>
-      <nav className="lv-switch" aria-label={ko ? '화면 버전' : 'Screen version'}>
+      {showSwitch && <nav className="lv-switch" aria-label={ko ? '화면 버전' : 'Screen version'}>
         <span>{ko ? '화면 버전' : 'Version'}</span>
         {VERSIONS.map((version) => <button key={version.id} aria-pressed={ver === version.id} className={ver === version.id ? 'on' : ''} onClick={() => pick(version.id)}>
           <b>VER {version.id}</b>{ko ? version.ko : version.en}
         </button>)}
-      </nav>
-      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} /> : ver === '4' ? <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3'); }} /> : <World3DHost lang={lang} onFilm={onFilm} onTerminal={onTerminal} onExplore={shared.onExplore} onSelect={onSelect} initialCompanyKey={companyKey} onNoWebgl={() => pick('4')} />}
+      </nav>}
+      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} onOpenWorld={() => pick('4', false)} /> : ver === '4' ? <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3', false); }} /> : <World3DHost lang={lang} onFilm={onFilm} onTerminal={onTerminal} onExplore={shared.onExplore} onSelect={onSelect} initialCompanyKey={companyKey} onNoWebgl={() => pick('4', false)} />}
     </>;
   }
   return <Dashboard2026 lang={lang} onFilm={onFilm} initialTab={tab} initialCompanyKey={companyKey} onBack={() => setLayer('arrival')} />;

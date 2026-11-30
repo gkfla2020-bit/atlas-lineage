@@ -9,9 +9,7 @@ export type Effect =
   | { type: 'clear' }
   | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
   | { type: 'lang'; lang: Lang }
-  | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
-  /** 신호(SIGNAL) 화면을 연다(main, 2026-11-29). */
-  | { type: 'signal' }
+  | { type: 'color'; theme: 'pc' | 'amber' | 'green' | 'ansi' }
   /** 방금 조회한 회사(spec 04, PR #68). TO 2026·상단 전환에서 그 회사를 선택한 채로 연다. */
   | { type: 'company-context'; companyKey: string }
   /** 원문 사이트를 새 탭으로 연다(웹 화면만; SSH/telnet은 주소만 보인다). 주소는 엔진이 확인한 것만. */
@@ -19,7 +17,11 @@ export type Effect =
   /** 서울경제 기사 전문을 터미널에 이어서 찍는다(웹 화면만, public/fulltext에 있을 때). */
   | { type: 'fulltext'; sourceId: string; withTitle?: boolean }
   | { type: 'crt'; on: boolean }
+  /** 모뎀 접속음(lib/terminal/modem.ts). 웹은 소리를 내고 끝에 CONNECT 줄을 찍는다. SSH/telnet은 CONNECT 줄만 바로 찍는다. */
+  | { type: 'dial' }
   | { type: 'microfilm'; eventId: string }
+  /** 웹: 원문 대조 모달을 연다(spec 06 요구 5.3). 글자 화면은 엔진이 따로 찍는다. */
+  | { type: 'compare' }
   | { type: 'bye' }
   | { type: 'speed'; fast: boolean | null }
   /** 1998 타임머신 TUI가 켜지고 꺼진다(CRT 질감·시계 갱신용). */

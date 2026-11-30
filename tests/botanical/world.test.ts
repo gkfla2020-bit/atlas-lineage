@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PublicRepo } from '@/lib/archive/repo';
 import { usCorpus } from '@/lib/archive/global';
 import { buildBotanicalModel } from '@/lib/botanical/model';
-import { ATLAS_GROUP_COUNT, CAMERAS, WORLD, layoutWorld, outcomeOf, tweenViewBox } from '@/lib/botanical/world';
+import { ATLAS_GROUP_COUNT, CAMERAS, WORLD, labelSides, layoutWorld, outcomeOf, tweenViewBox } from '@/lib/botanical/world';
 
 describe('Lineage world (version 4)', () => {
   const model = buildBotanicalModel('ko', PublicRepo);
@@ -29,6 +29,23 @@ describe('Lineage world (version 4)', () => {
     expect(byId['us-kodak']).toMatchObject({ type: 'emergence' });
     expect(byId['us-apple']).toMatchObject({ type: 'current_state' });
     expect(world.us.lots).toHaveLength(usCorpus.companies.length);
+  });
+
+  it('places district names so that none overlap, in Korean and in English', () => {
+    const width = (t: string) => [...t].reduce((w, ch) => w + (/[\u3131-\uD79D]/.test(ch) ? 15 : 8.4), 0);
+    for (const lang of ['ko', 'en'] as const) {
+      const w = layoutWorld(buildBotanicalModel(lang, PublicRepo), PublicRepo, lang);
+      const sides = labelSides(w.districts, width);
+      const boxes = w.districts.map((d) => {
+        const half = width(d.group) / 2 + 4;
+        const y = sides.get(d.id) === 'above' ? d.y - 78 : d.y + 20;
+        return { x0: d.x - half, x1: d.x + half, y0: y - 14, y1: y + 4 };
+      });
+      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i]!, b = boxes[j]!;
+        expect(a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, `${w.districts[i]!.group} / ${w.districts[j]!.group}`).toBe(false);
+      }
+    }
   });
 
   it('keeps every camera inside the world and tweens between them', () => {

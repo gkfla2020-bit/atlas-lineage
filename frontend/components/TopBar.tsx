@@ -8,15 +8,14 @@ interface Props {
   mode: Mode;
   lang: Lang;
   crt: boolean;
-  phosphor: 'amber' | 'green' | 'ansi';
+  phosphor: 'pc' | 'amber' | 'green' | 'ansi';
   onMode: (m: Mode) => void;
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
-  onPhosphor: (p: 'amber' | 'green' | 'ansi') => void;
-  onSignal: () => void;
+  onPhosphor: (p: 'pc' | 'amber' | 'green' | 'ansi') => void;
 }
 
-export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCrt, onPhosphor, onSignal }: Props) {
+export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCrt, onPhosphor }: Props) {
   const ko = lang === 'ko';
   return (
     <header className={`topbar topbar-${mode} topbar-ph-${phosphor}`}>
@@ -53,9 +52,6 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
       </div>
 
       <div className="top-tools">
-        <button className="tool tool-signal" onClick={onSignal} title={ko ? '1998 전화선에서 갈라지는 신호' : 'The 1998 line and where its signals went'}>
-          {ko ? '신호' : 'SIGNAL'}
-        </button>
         {mode === 'terminal' && (
           <>
             <button className="tool" onClick={() => onCrt(!crt)} aria-pressed={crt} title="CRT">
@@ -63,11 +59,11 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
             </button>
             <button
               className="tool"
-              onClick={() => onPhosphor(phosphor === 'amber' ? 'green' : phosphor === 'green' ? 'ansi' : 'amber')}
+              onClick={() => onPhosphor(phosphor === 'pc' ? 'amber' : phosphor === 'amber' ? 'green' : phosphor === 'green' ? 'ansi' : 'pc')}
               title={ko ? '화면 색' : 'Phosphor colour'}
               aria-label={`${ko ? '화면 색' : 'Phosphor colour'}: ${phosphor.toUpperCase()}`}
             >
-              <span className={`swatch ${phosphor}`} /> {phosphor === 'amber' ? 'AMBER' : phosphor === 'green' ? 'GREEN' : 'ANSI'}
+              <span className={`swatch ${phosphor}`} /> {phosphor === 'pc' ? (ko ? 'PC통신' : 'PC BLUE') : phosphor === 'amber' ? 'AMBER' : phosphor === 'green' ? 'GREEN' : 'ANSI'}
             </button>
           </>
         )}

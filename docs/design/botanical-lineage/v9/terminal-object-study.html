@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS Lineage · Terminal object study (v9)</title>
+<!-- BRIEF: 1998 관문(터미널 VER 2)을 "어두운 웹 카드"에서 "실물 단말기"로. 세 방향 A 책상 위 단말기 / B 화면만 / C 모니터 + 화면 속 기능키 줄.
+     화면 글자는 엔진 출력 그대로(welcome, 80x25, 2026-11-30). 글꼴 Galmuri는 SIL OFL 1.1(2019-2025 Lee Minseo), 1990년대 도트 한글의 재현용.
+     팔레트는 retro-ux-accessibility.md: 앰버 #FFB000 on #120C00. 번짐·주사선은 1998 재질에만, 주사선 0.08 이하, 깜빡임 없음. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<style>
+:root{--room:#0c0a07;--desk:#16120c;--plastic:#cbc3b0;--plastic2:#b7ae99;--plastic3:#8f8673;--glass:#120c00;--amber:#ffb000;--amber-dim:#b88a3a;--type:#efebe4;--sub:#a9a59d;--rule:#3a3f44;--accent:#7d97f0}
+*{box-sizing:border-box}html,body{margin:0;background:#070605;color:var(--type)}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.sheet{width:1920px;margin:0 auto}
+.frame{position:relative;height:1080px;overflow:hidden;background:var(--room)}
+.frame+.frame{border-top:8px solid #070605}
+.crumb{position:absolute;left:64px;top:36px;z-index:5;color:var(--sub);font-size:14px}.crumb b{color:var(--type);font-weight:600}.crumb i{font-style:normal;margin:0 10px;color:#6c6f73}
+.note{position:absolute;left:64px;right:64px;bottom:30px;z-index:5;display:flex;gap:40px;color:var(--sub);font-size:14px;line-height:1.55}.note b{color:var(--type);font-weight:600}
+.note div{flex:1}
+
+/* the screen: engine text in a dot font, phosphor bloom only here */
+pre.tty{margin:0;font:22px/26px GalmuriMono11,Galmuri11,monospace;color:var(--amber);white-space:pre;text-shadow:0 0 1px rgba(255,176,0,.9),0 0 6px rgba(255,176,0,.35);-webkit-font-smoothing:none}
+pre.tty .inv{background:var(--amber);color:var(--glass);text-shadow:none}
+pre.tty .hi{color:#ffe2a0}
+pre.tty .cur{background:var(--amber);color:var(--glass)}
+.glass{position:relative;overflow:hidden;background:radial-gradient(ellipse 75% 70% at 50% 48%,#1c1300 0%,#120c00 58%,#060400 100%)}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.08) 2px 3px)}
+.glass::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 90px 30px rgba(0,0,0,.85);border-radius:inherit}
+
+/* ---------- 0 diagnosis ---------- */
+.diag{padding:96px 64px 0}
+.diag h1,.cmp h1{margin:0;font:600 40px/1.15 "Noto Serif KR",Georgia,serif}
+.diag .lede,.cmp .lede{margin:10px 0 30px;color:var(--sub);font-size:16px}
+.diag .cols{display:grid;grid-template-columns:1100px 1fr;gap:56px;align-items:start}
+.diag img{width:1100px;display:block;border:1px solid #2a2724}
+.diag ol{margin:0;padding:0;list-style:none;counter-reset:d}
+.diag li{counter-increment:d;padding:13px 0;border-bottom:1px solid #2a2724;font-size:16px;line-height:1.5}
+.diag li::before{content:counter(d);display:inline-block;width:28px;color:var(--amber);font-weight:700}
+.diag li small{display:block;margin-left:28px;color:var(--sub);font-size:13px}
+
+/* ---------- A desk terminal ---------- */
+.desk{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(#1a150e,#0f0c08)}
+.desk::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#2b241a}
+.monitor{position:absolute;left:50%;transform:translateX(-50%);background:var(--plastic);border-radius:26px 26px 18px 18px;box-shadow:0 60px 80px -20px rgba(0,0,0,.8),inset 0 2px 0 #e4ddcc,inset 0 -6px 0 var(--plastic3),inset 6px 0 0 #d6cfbd,inset -6px 0 0 var(--plastic2)}
+.monitor .inset{position:absolute;background:#2a2620;border-radius:18px;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+.monitor .glass{position:absolute;border-radius:28px/24px}
+.chin{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:0 44px;color:#4b4538;font:13px Galmuri11,monospace}
+.chin .plate{font:16px Galmuri11,monospace;letter-spacing:2px;color:#3c372c}
+.chin .led{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3dff7a;box-shadow:0 0 6px #3dff7a;margin-right:8px;vertical-align:-1px}
+.chin .knob{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--plastic2);box-shadow:inset 0 -3px 0 var(--plastic3),inset 0 2px 0 #ddd6c4;margin-left:14px;vertical-align:middle}
+.stand{position:absolute;left:50%;transform:translateX(-50%);background:var(--plastic2);border-radius:0 0 14px 14px;box-shadow:inset 0 -4px 0 var(--plastic3)}
+.kb-wrap{position:absolute;left:50%;transform:translateX(-50%);perspective:900px}
+.kb{transform:rotateX(46deg);transform-origin:50% 0;background:var(--plastic);border-radius:12px;padding:16px 22px 22px;box-shadow:0 30px 30px -10px rgba(0,0,0,.7),inset 0 -6px 0 var(--plastic3)}
+.krow{display:flex;gap:8px;margin-bottom:8px}.krow.gap{margin-bottom:16px}
+.key{flex:0 0 auto;height:44px;min-width:52px;padding:4px 7px;border-radius:5px;background:#e2dbca;color:#3b362b;font:12px Galmuri11,monospace;box-shadow:0 4px 0 #9c937f,inset 0 1px 0 #f3eee2;display:flex;flex-direction:column;justify-content:space-between}
+.key b{font:11px GalmuriMono11,monospace;color:#6b6453}
+.key.off{opacity:.42}
+.key.down{transform:translateY(3px);box-shadow:0 1px 0 #9c937f;background:#d8d0bd}
+.key.sp{flex:1}
+.fgap{width:22px}
+
+/* ---------- B full glass ---------- */
+.full{position:absolute;inset:0;border-radius:60px/48px;margin:16px}
+.full pre.tty{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:33px;line-height:36px}
+
+/* ---------- C monitor + in-screen key bar ---------- */
+.caption{position:absolute;left:64px;top:96px;width:440px;z-index:5}
+.caption h2{margin:0 0 18px;font:33px/1.4 Galmuri11,monospace;color:var(--amber);text-shadow:0 0 6px rgba(255,176,0,.3)}
+.caption p{margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+
+/* ---------- comparison ---------- */
+.cmp{padding:96px 64px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;color:var(--sub);font-weight:500;font-size:13px;padding:0 16px 12px 0;border-bottom:1px solid var(--rule)}
+td{padding:16px 16px 16px 0;border-bottom:1px solid #262a2e;vertical-align:top;line-height:1.5}
+td:first-child{color:var(--sub);width:220px}
+td.rec{color:var(--type)}
+.pick{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--accent);color:var(--accent);font-size:13px;border-radius:3px}
+.steps{margin:34px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.steps li{font-size:15px;line-height:1.6;border-top:2px solid var(--amber);padding-top:12px}.steps b{display:block;color:var(--type);margin-bottom:4px}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<!-- 0 · diagnosis -->
+<section class="frame diag" id="now">
+ <div class="crumb">터미널 시안 v9 <i>›</i> <b>0 · 지금의 관문(VER 2)</b></div>
+ <h1>지금은 “앰버 터미널을 넣은 어두운 웹 카드”</h1>
+ <p class="lede">구성(BBS 관문, 기능키, 상태줄, 속도)은 맞음. 물건, 손맛, 위계가 약함. 캡처: npm run shot (fkey-keycaps v1).</p>
+ <div class="cols">
+  <img src="../../fkey-keycaps/v1/after/prologue-0-desktop.png" alt="지금의 터미널 VER 2, 데스크톱 1440x900">
+  <ol>
+   <li>모니터가 약 2:1 가로형<small>1998 모니터는 4:3. 80×25 글자판이 유리 너비의 약 60%만 씀(1440 화면)</small></li>
+   <li>틀이 세 겹<small>베젤 · 유리 · 글자판 선. 모서리 반경이 모두 다름</small></li>
+   <li>기능키가 모니터 베젤 안<small>실물은 키보드에 있음. 키보드의 F키는 연결돼 있지 않음</small></li>
+   <li>글자가 웹 글자처럼 평평<small>D2Coding(현대 코딩 글꼴). 형광 번짐 없음</small></li>
+   <li>위계가 평평<small>상단바 · 제목 · 화면이 같은 모노 글꼴, 같은 앰버</small></li>
+   <li>입체감이 엇갈림<small>키캡(3px 두께)이 모니터보다 입체적. 바닥 그림자·유리 곡면 없음</small></li>
+   <li>설명 11px 회색<small>최소 12px 규칙 위반</small></li>
+  </ol>
+ </div>
+</section>
+
+<!-- A · desk terminal -->
+<section class="frame" id="a">
+ <div class="crumb">터미널 시안 v9 <i>›</i> <b>A · 책상 위 단말기</b> <i>›</i> 영어(첫 방문 기본)</div>
+ <div class="desk"></div>
+ <div class="monitor" style="top:72px;width:1020px;height:740px">
+  <div class="inset" style="left:38px;top:34px;width:944px;height:642px"></div>
+  <div class="glass" style="left:50px;top:46px;width:920px;height:618px">
+<pre class="tty" style="position:absolute;left:20px;top:28px">    _  _____ _        _    ____
+   / \|_   _| |      / \  / ___|
+  / _ \ | | | |     / _ \ \___ \
+ / ___ \| | | |___ / ___ \ ___) |
+/_/   \_\_| |_____/_/   \_\____/   L I N E A G E
+==============================================================================
+ SEOUL ECONOMIC DAILY ARCHIVE BBS
+ DAEWOO GROUP 1967-2000 · GUEST · 2026-11-30
+ 18 COMPANY RECORDS · 87 EVENTS · 83 SOURCES (PUBLIC DATA)
+==============================================================================
+<span class="inv"> ATLAS LINEAGE :: MAIN MENU                                                   </span>
+<span class="hi"> &gt; 1. Daewoo Group 1998: 37 on the KFTC list        GO DAEWOO</span>
+   2. Where is it now? (pick a company)             GO WHOIS
+   3. Lineage tree 1998 -&gt; 2026                     GO LINEAGE
+   4. Primary sources                               GO SOURCE
+   5. Korea vs 10 selected U.S. case studies        GO US
+   6. Open the 2026 knowledge graph                 GO 2026
+   7. Daewoo in Seoul Economic Daily articles       GO ARTICLES
+   8. All commands                                  GO HELP
+  Start with 1. Type a number, or GO &lt;code&gt;. GO MAIN = this menu.
+ATLAS&gt; <span class="cur"> </span></pre>
+  </div>
+  <div class="chin" style="height:64px"><span class="plate">ATLAS-98</span><span>80×25 · KS C 5601 · 2400 BPS <span class="knob"></span><span class="knob"></span></span><span><span class="led"></span>POWER</span></div>
+ </div>
+ <div class="stand" style="top:812px;width:300px;height:22px"></div>
+ <div class="kb-wrap" style="top:838px;width:1240px">
+  <div class="kb">
+   <div class="krow gap">
+    <div class="key"><b>Esc</b></div><div class="fgap"></div>
+    <div class="key"><b>F1</b>Help</div><div class="key down"><b>F2</b>2400</div><div class="key"><b>F3</b>Articles</div><div class="key"><b>F4</b>Trace</div><div class="fgap"></div>
+    <div class="key"><b>F5</b>2026</div><div class="key"><b>F6</b>Compare</div><div class="key off"><b>F7</b></div><div class="key off"><b>F8</b></div><div class="fgap"></div>
+    <div class="key off"><b>F9</b></div><div class="key"><b>F10</b>Main</div><div class="key off"><b>F11</b></div><div class="key off"><b>F12</b></div>
+   </div>
+   <div class="krow"><div class="key sp"></div></div>
+  </div>
+ </div>
+ <div class="note">
+  <div><b>물건</b> 80×25에 맞춘 4:3 유리, 두꺼운 턱(이름판 ATLAS-98, 속도, 전원 LED), 받침, 책상. 키보드는 따로, 기울여 둠</div>
+  <div><b>손맛</b> 진짜 F키를 연결. 누르면 화면의 키가 3px 내려감(위 F2). 안 쓰는 F7·F8·F9·F11·F12는 흐리게 남김</div>
+  <div><b>약점</b> 키보드가 세로 공간을 먹어 글자가 작아짐. 모바일에선 키보드를 숨겨야 함. 구현량 가장 큼</div>
+ </div>
+</section>
+
+<!-- B · full glass -->
+<section class="frame" id="b">
+ <div class="crumb">터미널 시안 v9 <i>›</i> <b>B · 화면만</b> <i>›</i> 한국어</div>
+ <div class="glass full">
+<pre class="tty"><span class="inv"> ATLAS-98 | 2400 BPS | 접속 00:00:06 | 손님 | 공개 데이터만                  CRT </span>
+    _  _____ _        _    ____
+   / \|_   _| |      / \  / ___|
+  / _ \ | | | |     / _ \ \___ \
+ / ___ \| | | |___ / ___ \ ___) |
+/_/   \_\_| |_____/_/   \_\____/   L I N E A G E
+==============================================================================
+ 서울경제 아카이브 BBS
+ 대우그룹 1967-2000 · 손님 · 2026-11-30
+ 회사 기록 18곳 · 사건 87건 · 사료 83건 (공개 데이터)
+==============================================================================
+<span class="inv"> ATLAS LINEAGE :: 주메뉴                                                      </span>
+<span class="hi"> &gt; 1. 대우그룹 1998: 공정위 지정 37곳               GO DAEWOO</span>
+   2. 지금 어디에? (회사 고르기)                    GO WHOIS
+   3. 계보 나무 1998 -&gt; 2026                        GO LINEAGE
+   4. 근거 사료                                     GO SOURCE
+   5. 한국 vs 미국 사례 10곳                        GO US
+   6. 2026 지식 그래프 열기                         GO 2026
+   7. 서울경제 기사로 읽는 대우                     GO ARTICLES
+   8. 명령어 전체                                   GO HELP
+  1번부터 시작하세요. 번호를 누르거나 GO &lt;코드&gt;. GO MAIN = 이 메뉴
+ATLAS&gt; <span class="cur"> </span>
+
+<span class="inv">F1</span> 도움말 <span class="inv">F2</span> 2400 <span class="inv">F3</span> 기사 <span class="inv">F4</span> 추적 <span class="inv">F5</span> 2026 <span class="inv">F6</span> 원문대조 <span class="inv">F10</span> 메인</pre>
+ </div>
+ <div class="note" style="bottom:40px;left:96px;right:96px">
+  <div><b>소프트웨어 그대로</b> 웹 버튼 없음. 맨 위 상태줄과 맨 아래 기능키 줄이 80×25 안의 글자. 셀을 누르거나 실제 F키로 실행</div>
+  <div><b>장점</b> 글자가 가장 큼(33px, 도트 3배). 모바일에 가장 잘 맞음. SSH·telnet 화면과 같은 모습. 구현량 가장 작음</div>
+  <div><b>약점</b> 물건이 없음: 모니터·키보드가 사라져 “부활”이 화면 효과로만 남음. 제목 문장은 화면 첫 줄로 옮겨야 함</div>
+ </div>
+</section>
+
+<!-- C · monitor + in-screen key bar -->
+<section class="frame" id="c">
+ <div class="crumb">터미널 시안 v9 <i>›</i> <b>C · 모니터 + 화면 속 기능키 줄</b> <i>›</i> 한국어</div>
+ <div class="desk" style="height:250px"></div>
+ <div class="caption">
+  <h2>1999년,<br>끝났다고들 했다.<br>그 조각들은<br>지금 어디에?</h2>
+  <p>서울경제신문(1960년 창간)에서 만들었습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.</p>
+ </div>
+ <div class="monitor" style="top:64px;left:1180px;width:1060px;height:880px">
+  <div class="inset" style="left:38px;top:34px;width:984px;height:774px"></div>
+  <div class="glass" style="left:50px;top:46px;width:960px;height:750px">
+<pre class="tty" style="position:absolute;left:40px;top:34px;font-size:22px;line-height:28px"><span class="inv"> ATLAS-98 | 2400 BPS | 접속 00:00:06 | 손님 | 공개 데이터만                  CRT </span>
+    _  _____ _        _    ____
+   / \|_   _| |      / \  / ___|
+  / _ \ | | | |     / _ \ \___ \
+ / ___ \| | | |___ / ___ \ ___) |
+/_/   \_\_| |_____/_/   \_\____/   L I N E A G E
+==============================================================================
+ 서울경제 아카이브 BBS
+ 대우그룹 1967-2000 · 손님 · 2026-11-30
+ 회사 기록 18곳 · 사건 87건 · 사료 83건 (공개 데이터)
+==============================================================================
+<span class="inv"> ATLAS LINEAGE :: 주메뉴                                                      </span>
+<span class="hi"> &gt; 1. 대우그룹 1998: 공정위 지정 37곳               GO DAEWOO</span>
+   2. 지금 어디에? (회사 고르기)                    GO WHOIS
+   3. 계보 나무 1998 -&gt; 2026                        GO LINEAGE
+   4. 근거 사료                                     GO SOURCE
+   5. 한국 vs 미국 사례 10곳                        GO US
+   6. 2026 지식 그래프 열기                         GO 2026
+   7. 서울경제 기사로 읽는 대우                     GO ARTICLES
+   8. 명령어 전체                                   GO HELP
+  1번부터 시작하세요. 번호를 누르거나 GO &lt;코드&gt;. GO MAIN = 이 메뉴
+ATLAS&gt; <span class="cur"> </span>
+
+<span class="inv">F1</span> 도움말 <span class="inv">F2</span> 2400 <span class="inv">F3</span> 기사 <span class="inv">F4</span> 추적 <span class="inv">F5</span> 2026 <span class="inv">F6</span> 원문대조 <span class="inv">F10</span> 메인</pre>
+  </div>
+  <div class="chin" style="height:72px"><span class="plate">ATLAS-98</span><span>80×25 · KS C 5601 <span class="knob"></span><span class="knob"></span></span><span><span class="led"></span>POWER</span></div>
+ </div>
+ <div class="note">
+  <div><b>물건 + 소프트웨어</b> A의 모니터(4:3, 턱, 받침, 책상)에 B의 화면 속 상태줄·기능키 줄. 웹 버튼과 키보드는 없음</div>
+  <div><b>위계</b> 제목은 화면 밖 왼쪽, 도트 글꼴 33px(3배) 네 줄. 모니터는 오른쪽으로 비켜 크게: 80×25가 유리 너비의 약 92%</div>
+  <div><b>손맛</b> 실제 F키를 누르면 화면 속 그 칸이 한 번 반전. 접속 시 유리가 가로줄에서 펼쳐짐(움직임 줄이기면 생략)</div>
+ </div>
+</section>
+
+<!-- D · comparison -->
+<section class="frame cmp" id="pick">
+ <div class="crumb">터미널 시안 v9 <i>›</i> <b>비교와 권고</b></div>
+ <h1>세 방향 비교</h1>
+ <p class="lede">기준: 실물감, 레트로 손맛, 글자 크기, 모바일, 구현량, 규칙(형광 0.08 이하·깜빡임 없음·12px 이상·4.5:1)</p>
+ <table>
+  <tr><th></th><th>A · 책상 위 단말기</th><th>B · 화면만</th><th>C · 모니터 + 화면 속 기능키 줄 <span class="pick">권고</span></th></tr>
+  <tr><td>실물감</td><td>가장 강함(모니터·키보드·책상)</td><td>없음(화면 효과뿐)</td><td class="rec">강함(모니터·책상), 키보드 생략</td></tr>
+  <tr><td>레트로 손맛</td><td>키보드 키가 눌림</td><td>화면 속 기능키 칸 반전</td><td class="rec">화면 속 칸 반전 + 유리 펼침</td></tr>
+  <tr><td>화면 글자</td><td>22px(2배), 키보드가 세로를 나눠 씀</td><td>33px(3배)</td><td class="rec">22px(2배), 80×25가 유리 너비의 약 92%</td></tr>
+  <tr><td>모바일</td><td>키보드 숨김, 모니터 축소</td><td>가장 좋음</td><td class="rec">제목 위, 모니터 아래로 쌓음. 기능키 줄은 화면 안이라 그대로</td></tr>
+  <tr><td>SSH·telnet과 같음</td><td>아님(웹 키보드)</td><td>같음</td><td class="rec">같음(상태줄·기능키 줄이 글자)</td></tr>
+  <tr><td>구현량</td><td>큼(3D 키보드, 키 연결, 레이아웃)</td><td>작음</td><td class="rec">중간(모니터 외형, 화면 속 줄, 키 연결)</td></tr>
+  <tr><td>확인 필요</td><td colspan="3">Galmuri(SIL OFL 1.1)의 한글 2칸·영문 1칸 정렬을 캔버스 렌더러에서 확인. 1990년대 PC통신 프로그램의 상단 상태줄·하단 기능키 줄은 참고한 방식이며 사료로 확인하지 않음</td></tr>
+ </table>
+ <ol class="steps">
+  <li><b>1 · 고르기</b>A·B·C 중 하나, 또는 섞기(예: C에 A의 키보드를 데스크톱에서만)</li>
+  <li><b>2 · 터미널 VER 3</b>?term=3 으로 구현. 방문자 화면은 고를 때까지 VER 2 유지</li>
+  <li><b>3 · 검증</b>npm run shot 1440·390, 대비 실측, 실제 F키, 움직임 줄이기, SSH 화면과 나란히</li>
+ </ol>
+</section>
+
+</main>
+</body>
+</html>

@@ -23,6 +23,7 @@ import type { Hotspot, TmState } from '@/lib/timemachine/screen';
 import { tmApply, tmEnter, type TmRunCtx } from '@/lib/timemachine/tui';
 import type { TmYear } from '@/lib/timemachine/model';
 import { storyPage } from './story';
+import { compareLines } from './compare';
 
 export { A };
 
@@ -429,14 +430,37 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
             if (tp) lines.push(...para(L(tp.headline, lang), cols, '  ', A.hi));
           }
           const kindLabel = (k: string, wire: boolean) =>
-            wire ? t(lang, 'Yonhap, summary only', '연합, 요약만') : k === 'contemporary' ? t(lang, 'at the time', '당시 기사') : k === 'status' ? t(lang, '2026 status', '2026 현황') : t(lang, 'looking back', '회고 기사');
+            wire ? t(lang, 'Yonhap', '연합') : k === 'contemporary' ? t(lang, 'then', '당시') : k === 'status' ? t(lang, '2026', '현황') : t(lang, 'later', '회고');
+          // PC통신 게시판처럼(spec 07): 머리줄 + 한 건에 두 줄. 1줄 = 번호·사건일·사건·기사 입력일·구분,
+          // 2줄 = 그 사건을 전한 기사 제목과 매체·기자. 구분 "연합"은 요약만 보이는 통신 기사다.
+          const W = { no: 5, date: 11, kind: 6, pub: 11 };
+          const titleW = Math.max(16, cols - 2 - W.no - W.date - W.pub - W.kind);
+          if (cols >= 64) {
+            lines.push(
+              A.hi(
+                ` ${padEndToWidth(t(lang, 'No.', '번호'), W.no)}${padEndToWidth(t(lang, 'Event', '사건일'), W.date)}${padEndToWidth(t(lang, 'What happened', '사건'), titleW)}${padEndToWidth(t(lang, 'Article', '기사일'), W.pub)}${t(lang, 'Kind', '구분')}`,
+              ),
+            );
+            lines.push(A.cy(` ${'─'.repeat(Math.floor(Math.min(cols - 2, 78) / 2))}`));
+          }
           for (const e of ch.entries) {
             menu.push(e.fullText ? `FULL ${e.sourceId}` : `READ ${e.eventId} TEXT`);
-            // 1줄: 사건(날짜·제목) · 2줄: 그 사건을 전한 기사 제목 · 3줄: 매체·기자·입력일·종류
-            lines.push(...para(`${A.b(`${String(menu.length).padStart(2, ' ')}.`)} ${e.eventDate}  ${L(e.eventTitle, lang)}`, cols, '  '));
-            lines.push(...para(`「${e.title}」`, cols, '      ', A.b));
-            lines.push(...para([e.publisher, e.byline, e.publishedAt, kindLabel(e.kind, e.wire)].filter(Boolean).join(' · '), cols, '      ', A.d));
+            if (cols >= 64) {
+              const no = padEndToWidth(String(menu.length).padStart(2, ' '), W.no);
+              const date = padEndToWidth(e.eventDate, W.date);
+              const what = padEndToWidth(truncateToWidth(L(e.eventTitle, lang), titleW - 1), titleW);
+              const pub = padEndToWidth(e.publishedAt, W.pub);
+              lines.push(` ${A.hi(A.b(no))}${date}${what}${A.d(pub)}${A.cy(kindLabel(e.kind, e.wire))}`);
+              const by = [e.publisher, e.byline].filter(Boolean).join(' · ');
+              lines.push(A.d(truncateToWidth(`      ${by}  「${e.title}」`, cols - 1)));
+            } else {
+              lines.push(...para(`${A.b(`${String(menu.length).padStart(2, ' ')}.`)} ${e.eventDate}  ${L(e.eventTitle, lang)}`, cols, '  '));
+              lines.push(...para(`「${e.title}」`, cols, '      ', A.b));
+              lines.push(...para([e.publisher, e.byline, e.publishedAt, kindLabel(e.kind, e.wire)].filter(Boolean).join(' · '), cols, '      ', A.d));
+            }
           }
+          if (ch.entries.some((e) => e.wire))
+            lines.push(...para(t(lang, 'Yonhap = a Yonhap story carried by Seoul Economic Daily; only our summary is shown.', '연합 = 서울경제에 실린 연합뉴스 기사. 우리 요약만 보입니다.'), cols, '  ', A.d));
         }
         lines.push(...para(t(lang, 'Type a number to read the article here.', '번호를 치면 기사 본문이 여기 나옵니다.'), cols, '  ', A.hi));
         return out(lines, menu.length ? menu : undefined);
@@ -474,18 +498,21 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'COLOR':
         effects.push({ type: 'color', theme: c.theme });
         return out([` PHOSPHOR: ${c.theme.toUpperCase()}`]);
+      case 'DIAL':
+        effects.push({ type: 'dial' });
+        return out([' ATZ', ' OK', ' ATDT 1998']);
       case 'CRT':
         effects.push({ type: 'crt', on: c.on });
         return out([` CRT ${c.on ? 'ON' : 'OFF'}`]);
       case 'CLS':
         effects.push({ type: 'clear' });
         return out([]);
-      case 'SIGNAL':
-        effects.push({ type: 'signal' });
-        return out([t(lang, ' SIGNAL: opening the signal view (web version). On SSH or telnet, use STORY.', ' SIGNAL: 신호 화면을 엽니다(웹 버전). SSH, telnet에서는 STORY를 쓰세요.')]);
+      case 'COMPARE':
+        effects.push({ type: 'compare' });
+        return out(compareLines(lang, cols));
       case 'STORY': {
         const page = storyPage(c.year, lang, cols, repo);
-        if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'ansi' });
+        if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'pc' });
         return out(page.lines, page.menu);
       }
       case 'MODERN':

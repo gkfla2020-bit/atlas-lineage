@@ -4,9 +4,8 @@
  * 틀은 ASCII(+ - |)만 쓴다: CP949의 선 문자는 두 칸으로 계산되어 격자가 어긋나기 때문이다.
  *
  * 화면의 역할(겹치지 않게 나눈 것):
- *   1막 해체(이 화면): 그 시점의 사건과 그때의 계열사 상태. 오늘의 운명(8/3/2/5)은 보여주지 않는다.
- *   2막 여정(SIGNAL 화면): 1998에서 2026까지 신호가 어디로 갔는지와 신호 현황.
- *   3막 도착(2026 대시보드): 오늘의 지도.
+ *   1998-2000 해체(이 화면): 그 시점의 사건과 그때의 계열사 상태. 오늘의 운명(8/3/2/5)은 보여주지 않는다.
+ *   그 뒤(TO 2026): 2026 화면의 월드와 타임머신 도시가 해마다의 변화와 오늘의 지도를 보여준다.
  * 내용은 전부 아카이브에서 온다: 사건, 그 해의 사건 목록, 사건의 출처 기사 발췌.
  */
 import type { Lang } from '@/lib/types';
@@ -29,11 +28,14 @@ const ACTIVE_STAGE = '30;46';
 export const STORY_WIDTH = 79;
 const LW = 44;
 const RW = 32;
-const CONTENT_ROWS = 10;
+/** 본문 줄 수. 화면 틀이 있으면 한 쪽이 21줄이라(session.ts PAGE_LINES_FRAMED) 전체가 21줄 안에 들어야 쪽이 넘어가지 않는다. */
+const CONTENT_ROWS = 9;
 
-/** 1막이 다루는 해. 이후(2005, 2023, 2026)는 SIGNAL 화면이 다룬다. */
+/** 이 화면이 다루는 해. 그 뒤의 해는 TO 2026(타임머신 도시)이 다룬다. */
 export const STORY_YEARS = [1998, 1999, 2000] as const;
 const ACT1 = STAGES.slice(0, 3);
+/** 회선이 끊기는 단계(0=1998, 1=1999, 2=2000): 1999-08-26 워크아웃. */
+const DROP_STAGE = 1;
 
 /** 계열사의 그 해 기록 유형을 짧은 표시로. */
 const TAG: Record<string, { tag: string; color: string }> = {
@@ -50,11 +52,11 @@ const cell = (text: string, w: number, code?: string) => {
   return code ? paint(code, body) : body;
 };
 
-/** 시간선: 1막의 해만 고르고, 끝에 2막으로 가는 길(SIGNAL)을 안내한다. */
+/** 시간선: 1998-2000만 고르고, 끝에 2026으로 가는 길(TO 2026)을 안내한다. */
 function timeline(stage: number): string {
   const parts = ACT1.map((s, i) => (i === stage ? paint(ACTIVE_STAGE, `[>${s.year}<]`) : `[${s.year}]`));
   const bar = parts.join(paint(WHITE, '----'));
-  const next = paint(CYAN, '--> 2005-2026: SIGNAL');
+  const next = paint(CYAN, '--> 2026: TO 2026');
   return ` ${bar}${paint(WHITE, '--')}${next}`;
 }
 
@@ -106,8 +108,7 @@ function rightRows(ev: Ev | null, lang: Lang): string[] {
     const line = sum[i];
     rows.push(line === undefined ? '' : ` ${i === 1 && sum.length > 2 ? truncateToWidth(sum.slice(1).join(' '), RW - 2) : line}`);
   }
-  rows.push(` ${paint(GREEN, `[3. ${t(lang, 'FOLLOW THE SIGNAL', '신호를 따라')}]`)}`);
-  rows.push(` ${paint(CYAN, 'SIGNAL')} ${t(lang, 'where it went', '어디로 갔나')}`);
+  rows.push(` ${paint(GREEN, `[3. ${t(lang, 'NEXT', '다음')}]`)}`);
   rows.push(` ${paint(CYAN, 'TO 2026')} ${t(lang, "today's map", '오늘의 지도')}`);
   while (rows.length < CONTENT_ROWS) rows.push('');
   return rows.slice(0, CONTENT_ROWS);
@@ -126,7 +127,7 @@ export function storyPage(year: number | null, lang: Lang, cols: number, _repo: 
     return {
       lines: [
         t(lang, ` STORY covers the breakup: ${STORY_YEARS.join(', ')}.  Example: STORY 1999`, ` STORY는 해체의 순간(${STORY_YEARS.join(', ')})을 보여줍니다.  예: STORY 1999`),
-        t(lang, ' For 2005-2026 follow the signal: SIGNAL (web), or TO 2026.', ' 2005-2026은 신호를 따라가세요: SIGNAL(웹), 또는 TO 2026.'),
+        t(lang, ' For 2005-2026 use TO 2026.', ' 2005-2026은 TO 2026에서 이어집니다.'),
       ],
     };
   }
@@ -166,7 +167,15 @@ export function storyPage(year: number | null, lang: Lang, cols: number, _repo: 
     lines.push(boxLine(t(lang, 'No article is linked to this stage.', '이 단계에 연결된 기사가 없습니다.')), boxLine(''), boxLine(''), boxLine(''), boxLine(''));
   }
   lines.push(bar + dash(STORY_WIDTH - 2) + bar);
-  lines.push(' ' + truncateToWidth(t(lang, '1-3 pick a year  |  SIGNAL (2005-2026)  |  TO 2026  |  GO MAIN', '1-3 연도 선택  |  SIGNAL (2005-2026)  |  TO 2026  |  GO MAIN'), STORY_WIDTH - 1));
+  const hint = t(lang, '1-3 pick a year  |  TO 2026  |  GO MAIN', '1-3 연도 선택  |  TO 2026  |  GO MAIN');
+  // 1999-08-26(워크아웃) 화면에서 회선이 끊긴다: 붕괴를 풀어 쓰지 않고 모뎀의 응답어 한 줄만 남긴다(narrative/pc-tongsin-storyline.md 막 2).
+  // 다시 걸려면 TO 2026(F5) 또는 ATDT 2026.
+  if (idx === DROP_STAGE) {
+    const redial = t(lang, 'ATDT 2026 to redial', 'ATDT 2026으로 다시 걸기');
+    lines.push(' ' + paint(RED, 'NO CARRIER') + '  ' + truncateToWidth(redial, STORY_WIDTH - 14));
+  } else {
+    lines.push(' ' + truncateToWidth(hint, STORY_WIDTH - 1));
+  }
   return { lines, menu: STORY_YEARS.map((y) => `STORY ${y}`) };
 }
 

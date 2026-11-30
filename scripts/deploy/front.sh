@@ -2,14 +2,20 @@
 # Updates the live static site: build, upload to the existing bucket, invalidate the CloudFront cache.
 # Does not create anything. First time on an account: scripts/deploy/first-setup.sh. Domain: scripts/deploy/attach-domain.sh.
 #   YES=1 bash scripts/deploy/front.sh     (or: npm run deploy:front, it still asks unless YES=1)
-# Needs: aws CLI, Node 20.9+, npm ci already run, and .deploy-aws.json (written by first-setup.sh; copy it if you deploy from another folder).
+# Needs: aws CLI, Node 20.9+, npm ci already run, and .deploy-aws.json (written by first-setup.sh; copy it if you deploy from another folder)
+# or the environment variable DISTRIBUTION_ID (what .github/workflows/deploy.yml does).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 REGION="${AWS_REGION:-ap-northeast-2}"
 STATE=".deploy-aws.json"
-[ -f "$STATE" ] || { echo "No $STATE: run scripts/deploy/first-setup.sh first, or copy the file from the folder that ran it."; exit 1; }
-ID="$(python3 -c "import json;print(json.load(open('$STATE'))['id'])")"
+# CI passes the distribution id in DISTRIBUTION_ID; a local run reads it from the state file.
+if [ -n "${DISTRIBUTION_ID:-}" ]; then
+  ID="$DISTRIBUTION_ID"
+else
+  [ -f "$STATE" ] || { echo "No $STATE: run scripts/deploy/first-setup.sh first, copy the file from the folder that ran it, or set DISTRIBUTION_ID."; exit 1; }
+  ID="$(python3 -c "import json;print(json.load(open('$STATE'))['id'])")"
+fi
 ACCOUNT="$(aws sts get-caller-identity --query Account --output text)"
 BUCKET="${BUCKET:-atlas-lineage-demo-$ACCOUNT}"
 echo "AWS identity: $(aws sts get-caller-identity --query Arn --output text)"

@@ -1,7 +1,11 @@
 /**
  * 진짜 터미널에서 오는 바이트(UTF-8 글자열)를 키로 바꾼다. SSH·telnet이 함께 쓴다.
- * Enter는 CR, CR LF, CR NUL, LF 어느 것이 와도 한 번. 화살표·PgUp/PgDn·F2는 VT100/xterm 시퀀스.
+ * Enter는 CR, CR LF, CR NUL, LF 어느 것이 와도 한 번. 화살표·PgUp/PgDn·기능키는 VT100/xterm 시퀀스.
+ * 기능키(spec 06 요구 4.1): F1–F4는 SS3(ESC O P…S)와 CSI(ESC [ 11~…14~), F5·F6·F10은 CSI 15~·17~·21~.
+ * 리눅스 콘솔의 ESC [ [ A…E(F1–F5)도 받는다.
  */
+import type { FKey } from './frame';
+
 export type Key =
   | { k: 'text'; text: string }
   | { k: 'enter' }
@@ -10,7 +14,7 @@ export type Key =
   | { k: 'down' }
   | { k: 'pgup' }
   | { k: 'pgdn' }
-  | { k: 'f2' }
+  | { k: 'fkey'; key: FKey }
   | { k: 'esc' }
   | { k: 'ctrl-c' }
   | { k: 'ctrl-d' }
@@ -23,9 +27,23 @@ const SEQS: [string, Key][] = [
   ['\x1bOB', { k: 'down' }],
   ['\x1b[5~', { k: 'pgup' }],
   ['\x1b[6~', { k: 'pgdn' }],
-  ['\x1bOQ', { k: 'f2' }],
-  ['\x1b[12~', { k: 'f2' }],
-  ['\x1b[1;2Q', { k: 'f2' }],
+  ['\x1bOP', { k: 'fkey', key: 'F1' }],
+  ['\x1bOQ', { k: 'fkey', key: 'F2' }],
+  ['\x1bOR', { k: 'fkey', key: 'F3' }],
+  ['\x1bOS', { k: 'fkey', key: 'F4' }],
+  ['\x1b[11~', { k: 'fkey', key: 'F1' }],
+  ['\x1b[12~', { k: 'fkey', key: 'F2' }],
+  ['\x1b[13~', { k: 'fkey', key: 'F3' }],
+  ['\x1b[14~', { k: 'fkey', key: 'F4' }],
+  ['\x1b[15~', { k: 'fkey', key: 'F5' }],
+  ['\x1b[17~', { k: 'fkey', key: 'F6' }],
+  ['\x1b[21~', { k: 'fkey', key: 'F10' }],
+  ['\x1b[1;2Q', { k: 'fkey', key: 'F2' }],
+  ['\x1b[[A', { k: 'fkey', key: 'F1' }],
+  ['\x1b[[B', { k: 'fkey', key: 'F2' }],
+  ['\x1b[[C', { k: 'fkey', key: 'F3' }],
+  ['\x1b[[D', { k: 'fkey', key: 'F4' }],
+  ['\x1b[[E', { k: 'fkey', key: 'F5' }],
 ];
 
 export class KeyDecoder {

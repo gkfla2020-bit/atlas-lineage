@@ -33,9 +33,13 @@ export function readingFor(result: { ran: string; effects: Effect[] }, repo: Arc
  * article that is not a wire story, or an SEC filing. Other outlets show title, date and link only.
  */
 export function printableQuote(doc: SourceDoc): string | null {
-  if (!doc.quote) return null;
+  return doc.quote && isQuotable(doc) ? doc.quote : null;
+}
+
+/** Whether a document's outlet may be quoted on screen: non-wire Seoul Economic Daily stories and SEC filings. */
+export function isQuotable(doc: SourceDoc): boolean {
   const sed = doc.doc_id.startsWith('sed-') || doc.doc_id.startsWith('en-');
   const sec = doc.doc_id.startsWith('sec-');
   const wire = /연합뉴스|yonhap/i.test(doc.publisher) || /연합뉴스|yonhap/i.test(doc.byline ?? '');
-  return (sed && !wire) || sec ? doc.quote : null;
+  return (sed && !wire) || sec;
 }

@@ -9,8 +9,11 @@ import { CITY, lotOutline, routePath, routePoint, searchCity, shortLabel } from 
 import { FIRST_YEAR, LAST_YEAR, cityTransitions, eventsPerYear, layoutTimeCity, pathAt } from '@/lib/botanical/timecity';
 import { EVENT_KIND_LABEL, STATE_LABEL, eventKind } from './BotanicalCanvas';
 import { Building } from './ArchiveCity';
+import FloorRoom from './FloorRoom';
+import { floorsOf, roomFor } from '@/lib/botanical/room';
 import './archive-city.css';
 import './time-city.css';
+import './ink-tone.css';
 
 interface Props {
   lang: Lang;
@@ -20,6 +23,8 @@ interface Props {
   onTerminal?: (cmd: string) => void;
   initialCompanyKey?: string | null;
   onSelect?: (companyKey: string) => void;
+  /** Back to the lineage world (VER 4). */
+  onOpenWorld?: () => void;
 }
 
 const TRANSITION_LABEL: Record<string, { ko: string; en: string }> = {
@@ -57,7 +62,7 @@ function useReducedMotion() {
   return reduce;
 }
 
-export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, initialCompanyKey, onSelect }: Props) {
+export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, initialCompanyKey, onSelect, onOpenWorld }: Props) {
   const ko = lang === 'ko';
   const stateLabel = (state: BotanicalPathState) => STATE_LABEL[state][ko ? 'ko' : 'en'];
   const model = useMemo(() => buildBotanicalModel(lang, PublicRepo), [lang]);
@@ -70,6 +75,8 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
   const [playing, setPlaying] = useState(false);
   const [floorId, setFloorId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  /** The floor (event id) the visitor walked into, or null outside the building. */
+  const [inside, setInside] = useState<string | null>(null);
   const reduce = useReducedMotion();
 
   useEffect(() => { if (known(initialCompanyKey)) setSelectedKey(initialCompanyKey!); }, [initialCompanyKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -120,10 +127,10 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
   const routeEvents = events.filter((event) => Number(event.date.slice(0, 4)) <= year);
 
   return (
-    <div className={`archive-city time-city ${now ? 'is-now' : ''}`}>
+    <div className={`archive-city time-city tone-ink ${now ? 'is-now' : ''}`}>
       <header className="ac-head">
         <div>
-          <div className="ac-kicker">ATLAS LINEAGE · TIME MACHINE CITY · {FIRST_YEAR} → {LAST_YEAR}</div>
+          <div className="ac-kicker">{onOpenWorld ? <button type="button" className="ac-crumb" onClick={onOpenWorld}>{ko ? '← 세계' : '← World'}</button> : (ko ? '세계' : 'World')} › {ko ? '타임머신 도시' : 'Time machine city'} · {FIRST_YEAR} → {LAST_YEAR}</div>
           <h1>{ko ? '사라진 그룹을 되살려, 조각이 간 곳까지 따라간다.' : 'Bring the vanished group back, then follow its pieces.'}</h1>
           <p>{ko ? '연도를 돌리면 그해 기록이 건물에 일어나고, 2026에 닿으면 건물이 지금 속한 그룹의 구역으로 옮겨 갑니다. 건물을 열면 층마다 기사가 있습니다.' : 'Turn the year and each recorded change happens to its building; at 2026 every building moves to the group it belongs to now. Open a building to find one article per floor.'}</p>
         </div>
@@ -143,7 +150,33 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
         {(['live', 'last', 'ended', 'gap'] as const).map((state) => <span key={state} className={`s-${state}`}><b>{model.counts[state]}</b>{stateLabel(state)}</span>)}
       </div>
 
-      <div className="ac-body">
+      {inside && (() => {
+        const room = roomFor(selected.key, inside, selected.eventIds, model.paths.map((p) => p.key), PublicRepo);
+        if (!room) return null;
+        const company = selected.to || selected.from;
+        const group = district.get(selected.key)?.group ?? null;
+        const exit = () => setInside(null);
+        const crumbs = [
+          ...(onOpenWorld ? [{ label: ko ? '세계' : 'World', onClick: onOpenWorld }] : []),
+          { label: group ?? (ko ? '기록이 끝난 자리' : 'Where the record ends'), onClick: exit },
+          { label: company, onClick: exit },
+          { label: ko ? `${room.floor}층 · ${room.event.date}` : `Floor ${room.floor} · ${room.event.date}` },
+        ];
+        return <FloorRoom
+          lang={lang}
+          room={room}
+          floors={floorsOf(selected.key, selected.eventIds, PublicRepo).map((e) => ({ id: e.id, date: e.date }))}
+          company={company}
+          crumbs={crumbs}
+          nameOf={(key) => { const p = model.paths.find((x) => x.key === key); return p ? (p.to || p.from) : key; }}
+          onFloor={(id) => { setInside(id); setFloorId(id); }}
+          onDoor={(key) => { choose(key, inside); }}
+          onExit={exit}
+          onFilm={onFilm}
+        />;
+      })()}
+
+      <div className="ac-body" hidden={inside !== null && roomFor(selected.key, inside, selected.eventIds, model.paths.map((p) => p.key), PublicRepo) !== null}>
         <div className="tc-left">
           <section className="tc-dial" aria-label={ko ? '연도 다이얼' : 'Year dial'}>
             <button className="tc-play" onClick={play} aria-label={playing ? (ko ? '멈춤' : 'Pause') : (ko ? '1998부터 2026까지 재생' : 'Play 1998 to 2026')}>{playing ? '❚❚' : '▶'}</button>
@@ -271,8 +304,9 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
             })}
           </svg>
 
+          {floor && <button type="button" className="tc-enter" onClick={() => setInside(floor.id)}>{ko ? `${events.indexOf(floor) + 1}층 안으로 들어가기 →` : `Walk into floor ${events.indexOf(floor) + 1} →`}</button>}
           {floor && <section className="tc-film">
-            <div className="tc-film-kicker">MICROFILM · {floor.date} · {EVENT_KIND_LABEL[eventKind(floor.type)][ko ? 'ko' : 'en']}</div>
+            <div className="tc-film-kicker">{ko ? '원문' : 'Source'} · {floor.date} · {EVENT_KIND_LABEL[eventKind(floor.type)][ko ? 'ko' : 'en']}</div>
             <h3>{ko ? floor.title.ko : (floor.title.en ?? floor.title.ko)}</h3>
             <ol>{floor.sources.slice(0, 3).map((ref, index) => {
               const source = PublicRepo.source(ref.doc_id);
