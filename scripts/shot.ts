@@ -11,7 +11,7 @@
  */
 import { chromium, type Page } from 'playwright';
 import { spawn, execFileSync, type ChildProcess } from 'node:child_process';
-import { mkdirSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -57,13 +57,21 @@ function listenerCwd(port: number): string | null {
  * 다른 폴더의 서버가 그 포트를 쓰고 있으면(다른 체크아웃) 다음 포트로 넘어간다.
  */
 async function startDev(cwd: string, basePort: number): Promise<string> {
+  // Next 16 은 한 폴더에 개발 서버 하나만 허용한다. 이미 떠 있으면(포트 무관) lock 에 적힌 주소를 쓴다.
+  const lock = join(cwd, 'frontend', '.next', 'dev', 'lock');
+  if (existsSync(lock)) {
+    try {
+      const { appUrl } = JSON.parse(readFileSync(lock, 'utf8')) as { appUrl?: string };
+      if (appUrl && (await up(appUrl))) return appUrl;
+    } catch { /* 깨진 lock 은 무시하고 새로 띄운다 */ }
+  }
   for (let port = basePort; port < basePort + 10; port++) {
     const url = `http://127.0.0.1:${port}`;
     if (await up(url)) {
       if (listenerCwd(port) === cwd) return url;
       continue;
     }
-    const p = spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', String(port)], { cwd, stdio: 'ignore', detached: true });
+    const p = spawn('npx', ['next', 'dev', 'frontend', '-H', '127.0.0.1', '-p', String(port)], { cwd, stdio: 'ignore', detached: true });
     children.push(p);
     for (let i = 0; i < 120; i++) {
       if (await up(url)) return url;
