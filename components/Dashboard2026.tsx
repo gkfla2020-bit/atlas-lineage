@@ -11,6 +11,7 @@ import { PublicRepo, type ArchiveRepo, type Company } from '@/lib/archive/repo';
 import { loadRepo } from '@/lib/archive/client-private';
 import { FATE_LABEL } from '@/lib/archive/summary';
 import { buildGraph, YEAR0, YEAR_END, type Country } from '@/lib/graph/build';
+import { focusNodeForCompany } from '@/lib/graph/focus';
 import { inspect } from '@/lib/graph/inspector';
 import { companySummary } from '@/lib/terminal/commands';
 import { buildBranches, countStates } from '@/lib/story/model';
@@ -29,6 +30,8 @@ interface Props {
   lang: Lang;
   onFilm: (eventId: string, sourceIndex?: number) => void;
   initialTab?: 'evidence' | 'archivist' | 'gaps';
+  /** Stable archive key carried from the 1998 terminal. */
+  initialCompanyKey?: string | null;
   /** Back to the arrival layer */
   onBack?: () => void;
 }
@@ -50,16 +53,18 @@ function useNarrow() {
   return narrow;
 }
 
-export default function Dashboard2026({ lang, onFilm, initialTab, onBack }: Props) {
+export default function Dashboard2026({ lang, onFilm, initialTab, initialCompanyKey, onBack }: Props) {
   const ko = lang === 'ko';
   const narrow = useNarrow();
+  const initialCompany = initialCompanyKey ? PublicRepo.findCompany(initialCompanyKey).match : null;
   const [repo, setRepo] = useState<ArchiveRepo>(PublicRepo);
   const [year, setYear] = useState(YEAR_END);
   const [playing, setPlaying] = useState(false);
-  const [country, setCountry] = useState<CountryF>('KR');
+  const [country, setCountry] = useState<CountryF>(initialCompany?.country ?? 'KR');
   const [cohort, setCohort] = useState<CohortF>('all');
   const [selected, setSelected] = useState<string | null>(null);
-  const [stateFilter, setStateFilter] = useState<'live' | 'last' | 'ended' | 'gap' | null>('live');
+  const [stateFilter, setStateFilter] = useState<'live' | 'last' | 'ended' | 'gap' | null>(initialCompany ? null : 'live');
+  const initialApplied = useRef<string | null>(null);
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -88,6 +93,20 @@ export default function Dashboard2026({ lang, onFilm, initialTab, onBack }: Prop
 
   const graph = useMemo(() => buildGraph(repo, { year, country, cohort: country === 'KR' ? 'all' : cohort }), [repo, year, country, cohort]);
   const nodeById = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph]);
+  useEffect(() => {
+    if (!initialCompanyKey || initialApplied.current === initialCompanyKey) return;
+    const company = repo.findCompany(initialCompanyKey).match;
+    if (!company) return; // The private archive may still be loading.
+    if (country !== company.country) {
+      setCountry(company.country);
+      setCohort('all');
+      setStateFilter(null);
+      return;
+    }
+    initialApplied.current = initialCompanyKey;
+    setStateFilter(null);
+    setSelected(focusNodeForCompany(graph, initialCompanyKey));
+  }, [cohort, country, graph, initialCompanyKey, repo]);
   const selNode = selected ? nodeById.get(selected) : undefined;
   const companyKey = selNode?.companyKey ?? (selected?.startsWith('c:') ? selected.slice(2) : null);
   const insp = useMemo(() => (companyKey ? inspect(repo, companyKey) : null), [repo, companyKey]);

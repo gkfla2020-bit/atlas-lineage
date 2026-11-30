@@ -140,11 +140,11 @@ h3 { font-size:20px; margin:34px 0 10px; }
     <div class="info">
       <div class="sid"><span class="pill">S8</span><b>2:00-2:15</b> · 15초</div>
       <h2>2026으로 건너간다</h2>
-      <h4>화면 동작</h4><ol><li>&quot;TO 2026&quot; 클릭 → 글자가 노드로 모이는 전환(약 3초) → 2026 대시보드</li></ol>
-      <h4>내레이션(영어)</h4><p class="nar">“Then step into 2026, where the same records become a map.”</p>
-      <h4>자막</h4><p class="cap">TO 2026</p>
-      <h4>근거</h4><p>전환은 현재 화면 글자를 그래프 노드로 모으는 연출. 도착 화면의 선택 회사 유지는 스펙 04(Kiro 실험) 구현 후 반영</p>
-      <h4>주의</h4><p class="note">스펙 04가 구현되면 &quot;보던 회사가 그대로 선택됨&quot;을 이 장면에서 보여줄 수 있음</p>
+      <h4>화면 동작</h4><ol><li>&quot;TO 2026&quot; 클릭 → 글자가 노드로 모이는 전환 → 터미널에서 보던 Daewoo International이 이미 선택된 2026 탐색기와 근거 패널</li></ol>
+      <h4>내레이션(영어)</h4><p class="nar">“Then step into 2026. The company you were following is already selected, and the same records become a map.”</p>
+      <h4>자막</h4><p class="cap">TO 2026 · same company, same evidence</p>
+      <h4>근거</h4><p>스펙 04: 터미널 엔진의 회사 맥락 효과 → App 메모리 → 2026 그래프의 결정적 노드 선택. 출력 문자열과 모핑은 바꾸지 않음</p>
+      <h4>주의</h4><p class="note">리허설: 클릭 뒤 Daewoo International 선택·근거 표시까지 3.41초. 사용자가 2026에서 회사를 다시 찾지 않음</p>
     </div>
   </section>
   <section class="scene">
@@ -175,10 +175,10 @@ h3 { font-size:20px; margin:34px 0 10px; }
   <h3>리허설 결과 (실제 제품, 첫 방문자 흐름)</h3>
   <table>
     <tr><th>흐름</th><th>측정</th><th>판단</th></tr>
-    <tr><td>첫 화면 → Trace Daewoo → 출처 ID가 있는 계보</td><td>클릭 1회, 0.14초</td><td>30초 테스트 기준에 충분. 단 사람이 결과를 읽는 시간은 별도</td></tr>
-    <tr><td>질문 카드 → "See the other 17 lines" → 신호 선 → 계보 → 번호 2(원문)</td><td>클릭 3회, 카드 4.3초 + 지도 5.4초 + 계보 1.4초 + 원문 1.2초(대기 포함 약 14초)</td><td>영상 S1~S4 흐름을 그대로 재현함. 카드 답까지 4.3초가 첫 10초 훅 안에 들어옴</td></tr>
-    <tr><td>마이크로필름 판독기까지</td><td>계보 결과에서 번호 2 선택(v2 개선 후). 이전에는 READ 명령 직접 입력</td><td>해결: 흐름이 신호 선 → 계보 → 원문으로 3동작에 이어짐</td></tr>
-    <tr><td>TO 2026 → 대시보드</td><td>약 3.5초</td><td>정상. 보던 회사가 이어지지 않음(스펙 04 대기)</td></tr>
+    <tr><td>첫 화면 → Trace Daewoo → 출처 ID가 있는 계보</td><td>클릭 1회, 0.063초</td><td>30초 테스트 기준에 충분. 단 사람이 결과를 읽는 시간은 별도</td></tr>
+    <tr><td>질문 카드 → "See the other 17 lines" → 신호 선 → 계보 → 번호 2(원문)</td><td>클릭 3회, 카드 4.5초 + 지도 3.9초 + 계보 1.3초(대기 포함 약 12.5초)</td><td>영상 S1~S4 흐름을 그대로 재현함. 카드 답까지 4.5초가 첫 10초 훅 안에 들어옴</td></tr>
+    <tr><td>마이크로필름 판독기까지</td><td>계보 결과에서 번호 2 선택. 이전에는 READ 명령 직접 입력</td><td>신호 선 → 계보 → 원문이 3동작에 이어짐</td></tr>
+    <tr><td>TO 2026 → 탐색기</td><td>약 3.41초</td><td>Daewoo International 선택과 근거 패널을 모핑 종료 뒤 확인. 회사를 다시 찾지 않음</td></tr>
   </table>
 
   <h3>사용자 준비물과 열린 항목</h3>
@@ -188,7 +188,7 @@ h3 { font-size:20px; margin:34px 0 10px; }
     <tr><td>실제 SSH 녹화(S7)</td><td>별도 터미널 창에서 `npm run bbs` 후 `ssh -p 1998 guest@127.0.0.1`</td></tr>
     <tr><td>공개 URL(S10)</td><td>배포가 정해지면 입력</td></tr>
     <tr><td>내레이션</td><td>영어 대본(위)을 기준으로 직접 녹음 또는 확인. 제가 지은 문장은 모두 아카이브 사실에 근거하도록 점검함</td></tr>
-    <tr><td>스펙 04(선택 회사 유지)</td><td>구현되면 S8을 "같은 회사가 이어진다"로 교체</td></tr>
+    <tr><td>스펙 04(선택 회사 유지)</td><td>구현·검증 완료. S8에 같은 회사와 근거가 이어지는 장면 반영</td></tr>
   </table>
 </main>
 <div class="bar"></div>

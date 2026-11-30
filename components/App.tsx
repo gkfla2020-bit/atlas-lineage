@@ -27,6 +27,8 @@ export default function App() {
   const [signal, setSignal] = useState(false);
   const [prologue, setPrologue] = useState(false);
   const [caseOpen, setCaseOpen] = useState(false);
+  const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
+  const [modernCompanyKey, setModernCompanyKey] = useState<string | null>(null);
   const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
   const pendingSeq = useRef(0);
 
@@ -41,9 +43,10 @@ export default function App() {
     [mode],
   );
 
-  /** TO 2026: 대시보드를 바로 그리고, 그 위에서 1998 글자가 노드로 모이는 막을 띄운다. */
-  const toModern = useCallback(
-    (snap?: GridSnapshot) => {
+  /** Show modern mode with optional terminal company context. A snapshot enables the glyph morph. */
+  const showModern = useCallback(
+    (companyKey: string | null, snap?: GridSnapshot) => {
+      setModernCompanyKey(companyKey);
       if (!snap || mode === 'modern') return switchMode('modern');
       setMode('modern');
       setShown('modern');
@@ -51,6 +54,9 @@ export default function App() {
     },
     [mode, switchMode],
   );
+
+  /** TO 2026 and the top-bar toggle continue the last unambiguous terminal lookup. */
+  const toModern = useCallback((snap?: GridSnapshot) => showModern(lastCompanyKey, snap), [lastCompanyKey, showModern]);
 
   /** 신호 화면에서 시킨 터미널 명령: 터미널이 아니면 먼저 터미널로 돌아온다. */
   const runInTerminal = useCallback(
@@ -63,8 +69,8 @@ export default function App() {
   );
   const openModern = useCallback(() => {
     setSignal(false);
-    if (mode !== 'modern') toModern();
-  }, [mode, toModern]);
+    showModern(null);
+  }, [showModern]);
   const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
 
   // 첫 화면 시안 비교용: ?concept=signal(신호 지도 먼저) / ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
@@ -115,7 +121,7 @@ export default function App() {
         lang={lang}
         crt={crt}
         phosphor={phosphor}
-        onMode={switchMode}
+        onMode={(m) => (m === 'modern' ? toModern() : switchMode(m))}
         onLang={setLang}
         onCrt={setCrt}
         onPhosphor={setPhosphor}
@@ -133,6 +139,7 @@ export default function App() {
             onCrt={setCrt}
             onPhosphor={setPhosphor}
             onModern={toModern}
+            onCompanyContext={setLastCompanyKey}
             onFilm={openFilm}
             onSignal={() => setSignal(true)}
             onCase={() => setCaseOpen(true)}
@@ -140,7 +147,7 @@ export default function App() {
             onPendingDone={onPendingDone}
           />
         </div>
-        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} />}
+        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} />}
       </main>
       {prologue && <Prologue onDone={endPrologue} />}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
