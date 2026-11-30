@@ -5,6 +5,7 @@ import BotanicalCanvas from './botanical/BotanicalCanvas';
 import ArchiveCity from './botanical/ArchiveCity';
 import TimeCity from './botanical/TimeCity';
 import LineageWorld from './botanical/LineageWorld';
+import World3DHost from './atlas-2026/World3DHost';
 import Dashboard2026 from './Dashboard2026';
 import { daewoo } from '@/lib/archive/load';
 import './botanical/version-switch.css';
@@ -22,9 +23,10 @@ const VERSIONS = [
   { id: '2', ko: '아카이브 도시', en: 'Archive city' },
   { id: '3', ko: '타임머신 도시', en: 'Time machine city' },
   { id: '4', ko: '리니지 월드', en: 'Lineage world' },
+  { id: '5', ko: '3D 세계', en: '3D world' },
 ] as const;
 type VersionId = (typeof VERSIONS)[number]['id'];
-const LATEST: VersionId = '4';
+const LATEST: VersionId = '5';
 const DAEWOO_KEYS = new Set(daewoo.affiliates.map((a) => a.id));
 const isVersion = (value: string | null): value is VersionId => VERSIONS.some((version) => version.id === value);
 
@@ -73,7 +75,7 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
           <b>VER {version.id}</b>{ko ? version.ko : version.en}
         </button>)}
       </nav>
-      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} /> : <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3'); }} />}
+      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} /> : ver === '4' ? <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3'); }} /> : <World3DHost lang={lang} onFilm={onFilm} onTerminal={onTerminal} onExplore={shared.onExplore} onSelect={onSelect} initialCompanyKey={companyKey} onNoWebgl={() => pick('4')} />}
     </>;
   }
   return <Dashboard2026 lang={lang} onFilm={onFilm} initialTab={tab} initialCompanyKey={companyKey} onBack={() => setLayer('arrival')} />;

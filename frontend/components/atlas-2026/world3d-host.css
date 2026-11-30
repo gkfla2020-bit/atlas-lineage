@@ -1,0 +1,14 @@
+/* Host of the 3D world inside the 2026 stage: the top bar (60 px) and the version switch (38 px) sit above it. */
+.w3d-host { position: relative; flex: none; height: calc(100dvh - 98px); min-height: 560px; background: #05080f; }
+.w3d-loading { position: absolute; inset: 0; background: #05080f; }
+/* Design fonts (next/font) with the app's Korean fonts behind them. */
+.w3d-host .al-root {
+  --al-sans: var(--font-w3d-sans), 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --al-serif: var(--font-w3d-serif), 'Batang', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, serif;
+  --al-mono: var(--font-w3d-mono), 'D2Coding', 'Malgun Gothic', ui-monospace, monospace;
+}
+/* The events list is the archive's own now: a count, not a placeholder tag. */
+.w3d-host .al-tag { border-style: solid; border-color: rgba(159, 176, 200, 0.35); color: #9fb0c8; }
+.w3d-host a.al-event-act { text-decoration: none; color: inherit; }
+/* Bright 3D labels showed through the 90 % panels where backdrop blur is not drawn. */
+.w3d-host .al-panel, .w3d-host .al-index { background: rgba(8, 12, 22, 0.97); }
