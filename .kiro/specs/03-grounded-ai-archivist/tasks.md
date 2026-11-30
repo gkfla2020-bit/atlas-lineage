@@ -20,7 +20,7 @@
 - [ ] 4. API endpoint and limits (revised: Lambda, see design "Revision 2026-11-30")
   - [x] 4.1 `server/api/ask.ts` (Lambda entry) and `server/api/handle.ts`: validation, rate limit, token budget, compiler fallback. Cache and the model path are not wired yet (need tasks 1, 3, 5)
   - [x] 4.2 Tests: 429 + Retry-After, 500-character limit, fallback when the model path fails or is rejected (`tests/archivist/handle.test.ts`)
-  - [x] 4.3 `scripts/deploy/back-setup.sh` and `back.sh`. Run on 2026-11-30: role, function `atlas-lineage-ask` (model path off), reserved concurrency 5, Function URL created. Function URL checked: POST 200 in 0.5 s, GET 405, 413 over 500 characters, 429 after the tenth request in a minute. Still open: CloudFront `/api/*` behavior, turning the model path on (set `BEDROCK_MODEL_ID`), budget alert (waived)
+  - [x] 4.3 `scripts/deploy/back-setup.sh` and `back.sh`. Run on 2026-11-30: role, function `atlas-lineage-ask` (model path off), reserved concurrency 5, Function URL created. Function URL checked: POST 200 in 0.5 s, GET 405, 413 over 500 characters, 429 after the tenth request in a minute. Still open: the CloudFront `/api/*` behavior (script `scripts/deploy/back-route.sh` written, not run: it changes the live distribution), turning the model path on (set `BEDROCK_MODEL_ID`), budget alert (waived)
   - _Requirements: 4.1–4.4_
 - [ ] 5. Cache
   - [ ] 5.1 `scripts/build-cache.ts` → `data/cache/answers.json` (16 questions × en/ko)

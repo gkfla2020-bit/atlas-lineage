@@ -64,3 +64,5 @@ This repository is an independent work. Hosting it on company infrastructure and
 
 ## Ask function (serverless backend, frame)
 Spec 03 task 4.3. `scripts/deploy/back-setup.sh` is a frame: without `YES=1` it prints the AWS calls it would make (IAM role limited to Bedrock invoke and logs, Lambda `atlas-lineage-ask`, reserved concurrency, Function URL, monthly budget alert) and changes nothing. `BUDGET_USD` and `BUDGET_EMAIL` (alert) and `BEDROCK_MODEL_ID` (model path on) are optional. It does not touch CloudFront; the `/api/*` behavior is a separate step. Code updates later: `YES=1 npm run deploy:back`. Status 2026-11-30: created with the model path off (no `BEDROCK_MODEL_ID`); the budget alert was waived by the owner. To turn the model on later: set `ARCHIVIST_LLM=bedrock` and `BEDROCK_MODEL_ID` on the function (`aws lambda update-function-configuration`).
+
+Routing `/api/*` to the function: `YES=1 bash scripts/deploy/back-route.sh` adds one origin and one behavior to the live distribution (`--detach` removes them). Not run yet as of 2026-11-30; until then the web panel answers with the local compiler.
