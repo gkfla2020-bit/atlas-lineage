@@ -6,6 +6,7 @@ import ArchiveCity from './botanical/ArchiveCity';
 import TimeCity from './botanical/TimeCity';
 import LineageWorld from './botanical/LineageWorld';
 import Dashboard2026 from './Dashboard2026';
+import { daewoo } from '@/lib/archive/load';
 import './botanical/version-switch.css';
 
 interface Props {
@@ -24,6 +25,7 @@ const VERSIONS = [
 ] as const;
 type VersionId = (typeof VERSIONS)[number]['id'];
 const LATEST: VersionId = '4';
+const DAEWOO_KEYS = new Set(daewoo.affiliates.map((a) => a.id));
 const isVersion = (value: string | null): value is VersionId => VERSIONS.some((version) => version.id === value);
 
 /** 2026 has two layers: the arrival (a correction notice: who is alive) and, one step down, the explorer (graph, sources, Ask). `?v=old` opens the explorer directly; `?ver=1|2|3|4` picks the arrival design. */
@@ -39,7 +41,13 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
     const fromUrl = params.get('ver');
     if (isVersion(fromUrl)) setVer(fromUrl);
   }, []);
-  useEffect(() => { if (initialCompanyKey) setCompanyKey(initialCompanyKey); }, [initialCompanyKey]);
+  useEffect(() => {
+    if (!initialCompanyKey) return;
+    setCompanyKey(initialCompanyKey);
+    // The arrival shows the 18 Daewoo paths only. A U.S. case study from the terminal (WHOIS Apple, TO 2026)
+    // opens the explorer, where the graph keeps it selected.
+    if (!DAEWOO_KEYS.has(initialCompanyKey)) { setTab('evidence'); setLayer('explore'); }
+  }, [initialCompanyKey]);
   const onSelect = useCallback((key: string) => setCompanyKey(key), []);
   const pick = (id: VersionId) => {
     setVer(id);

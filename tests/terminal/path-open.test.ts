@@ -38,6 +38,14 @@ describe('PATH, NEWS and OPEN in the terminal', () => {
     const s = session();
     expect((s.run('TEXT https://example.com/fake') as any).effects).toEqual([]);
   });
+  it('TEXT on an article the archive cites reads the full text saved under its source id (#100)', () => {
+    const s = session();
+    // 현대카드의 최근 영문 기사 1번은 아카이브 출처 en-2026-11-18-hyundai-card와 같은 주소다.
+    const news: any = s.run('NEWS 현대카드');
+    expect(news.text).toContain('JPMorgan, Hyundai Card Test AI Agents');
+    const r: any = s.run('1');
+    expect(r.effects).toContainEqual({ type: 'fulltext', sourceId: 'en-2026-11-18-hyundai-card', withTitle: true });
+  });
   it('a Seoul Economic Daily step asks for its full text; a wire step and FULL on a wire story do not', () => {
     const s = session();
     s.run('PATH Daewoo International');

@@ -101,15 +101,16 @@ export function pageTitle(url: string): string | null {
   return t && t.length <= 200 ? t : null;
 }
 
-export function buildIndex(entries: SitemapEntry[], checkedAt: string) {
+export function buildIndex(entries: SitemapEntry[], checkedAt: string, archiveTitles: ReadonlyMap<string, string> = new Map()) {
   const items = entries
     .map((e) => ({ e, topics: matchTopics(`${e.title ?? ''} ${e.url}`) }))
     // 기사 주소(/섹션/yyyy/mm/dd/슬러그)만. /company/... 같은 회사 페이지는 기사가 아니다.
     .filter((x) => x.topics.length > 0 && urlDate(x.e.url) !== null)
     .map(({ e, topics }) => ({
       url: e.url,
-      // 제목: 사이트맵(news:title), 없으면 받아 둔 기사 페이지의 제목(tools/fetch-fulltext.ts, .cache/pages/).
-      title: e.title ?? pageTitle(e.url),
+      // 제목: 사이트맵(news:title), 없으면 아카이브(daewoo.json)가 이 주소를 인용하며 적은 제목,
+      // 없으면 받아 둔 기사 페이지의 제목(tools/fetch-fulltext.ts, .cache/pages/).
+      title: e.title ?? archiveTitles.get(e.url) ?? pageTitle(e.url),
       // 날짜: news:publication_date가 있으면 그것, 없으면 사이트맵의 lastmod(월별 사이트맵).
       publishedAt: (e.publishedAt ?? e.lastmod)?.slice(0, 10) ?? null,
       dateBasis: e.publishedAt ? 'news:publication_date' : e.lastmod ? 'lastmod' : null,
@@ -141,11 +142,12 @@ async function main() {
   }
   if (cmd === 'build') {
     const entries = readCache();
-    const idx: Record<string, unknown> = buildIndex(entries, new Date().toISOString().slice(0, 10));
+    const group = JSON.parse(readFileSync(resolve(process.cwd(), 'data/groups/daewoo.json'), 'utf8')) as { sources: { id: string; url: string; title?: string }[] };
+    const cited = group.sources.filter((x) => /^https:\/\/en\.sedaily\.com\//.test(x.url));
+    const titles = new Map(cited.filter((x) => x.title && x.title.length <= 200).map((x) => [x.url, x.title!] as const));
+    const idx: Record<string, unknown> = buildIndex(entries, new Date().toISOString().slice(0, 10), titles);
     // 아카이브(daewoo.json)가 인용한 en.sedaily.com 주소가 사이트맵에 있는지(가짜 주소 검사).
     const all = new Set(entries.map((e) => e.url));
-    const group = JSON.parse(readFileSync(resolve(process.cwd(), 'data/groups/daewoo.json'), 'utf8')) as { sources: { id: string; url: string }[] };
-    const cited = group.sources.filter((x) => /^https:\/\/en\.sedaily\.com\//.test(x.url));
     idx.archiveUrls = cited.map((x) => ({ id: x.id, url: x.url, inSitemap: all.has(x.url) }));
     mkdirSync(resolve(process.cwd(), 'data/sources'), { recursive: true });
     writeFileSync(OUT, JSON.stringify(idx, null, 2) + '\n');

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import type { Lang } from '@/lib/types';
+import { publisherIn } from '@/lib/archive/load';
 import { PublicRepo } from '@/lib/archive/repo';
 import { buildBotanicalModel, type BotanicalPathState } from '@/lib/botanical/model';
 import { CITY, lotOutline, routePath, routePoint, searchCity, shortLabel } from '@/lib/botanical/city';
@@ -227,7 +228,7 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
                   const on = path.key === selected.key;
                   const group = district.get(path.key)?.group;
                   const text = now ? (group ?? path.from) : path.from;
-                  return <text key={path.key} x={lot.x} y={lot.y + CITY.labelOffset} textAnchor="middle" className={`lot-label ${on ? 'is-selected' : ''} ${now && group ? 'group' : ''}`} onClick={() => choose(path.key)}>{shortLabel(text)}</text>;
+                  return <text key={path.key} x={lot.x} y={lot.y + CITY.labelOffset} textAnchor="middle" className={`lot-label ${on ? 'is-selected' : ''} ${now && group ? 'group' : ''}`} onClick={() => choose(path.key)}><title>{text}</title>{shortLabel(text)}</text>;
                 })}
               </g>
             </svg>
@@ -264,7 +265,8 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
                 <path d={`M${x} ${y + FLOOR.hh}L${x + FLOOR.hw} ${y}V${y + FLOOR.depth}L${x} ${y + FLOOR.hh + FLOOR.depth}Z`} className="side-r" />
                 <path d={rhomb(x, y, FLOOR.hw, FLOOR.hh)} className="slab" />
                 <text x={146} y={y - 2} className="f-date">{event.date} · {kind}</text>
-                <text x={146} y={y + 11} className="f-title">{shortLabel(title, 20)}</text>
+                <title>{`${event.date} · ${title}`}</title>
+                <text x={146} y={y + 12} className="f-title">{shortLabel(title, 28)}</text>
               </g>;
             })}
           </svg>
@@ -275,7 +277,7 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
             <ol>{floor.sources.slice(0, 3).map((ref, index) => {
               const source = PublicRepo.source(ref.doc_id);
               return <li key={`${ref.doc_id}-${index}`}>
-                <small>{source ? `${source.publisher} · ${source.published_at}` : ref.doc_id}</small>
+                <small>{source ? `${publisherIn(source.publisher, lang)} · ${source.published_at}` : ref.doc_id}</small>
                 {source && <b>{source.title}</b>}
                 {ref.quote && <blockquote>{ref.quote}<span>{[...ref.quote].length}{ko ? '자 · 원문 그대로' : ' characters · verbatim'}</span></blockquote>}
                 <button onClick={() => onFilm(floor.id, index)}>{ko ? '원문 열기' : 'Open the article'} ▸</button>

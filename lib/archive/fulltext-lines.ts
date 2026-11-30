@@ -25,7 +25,8 @@ export const gridSafe = (s: string) =>
 export function fullTextLines(ft: FullTextLike | null, lang: Lang, withTitle = false, width = 76): string[] {
   const ko = lang === 'ko';
   if (!ft) {
-    return [ko ? '  전문 파일이 없습니다(npm run fetch:fulltext 뒤에 보입니다). OPEN으로 원문 페이지를 여세요.' : '  No full-text file here (run npm run fetch:fulltext first). OPEN opens the original page.'];
+    const note = ko ? '전문 파일이 없습니다(npm run fetch:fulltext 뒤에 보입니다). OPEN으로 원문 페이지를 여세요.' : 'No full-text file here (run npm run fetch:fulltext first). OPEN opens the original page.';
+    return wrapToWidth(note, width).map((l) => `  ${l}`);
   }
   const out: string[] = [''];
   if (withTitle) out.push(...wrapToWidth(gridSafe(ft.title), width).map((l) => `  \x1b[1m${l}\x1b[22m`), '');
