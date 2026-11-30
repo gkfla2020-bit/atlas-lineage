@@ -36,7 +36,8 @@ export default function FloorRoom({ lang, room, floors, company, crumbs, nameOf,
     if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
   }, [room.event.id, company]);
   const desk = room.documents[Math.min(deskIndex, room.documents.length - 1)];
-  const drawers = room.documents.map((d, i) => ({ d, i })).filter(({ i }) => i !== deskIndex).slice(0, 3);
+  // Two drawers fit the cabinet; every source is also listed beside the room.
+  const drawers = room.documents.map((d, i) => ({ d, i })).filter(({ i }) => i !== deskIndex).slice(0, 2);
   const doors = room.doors.slice(0, 3);
   const extraDoors = room.doors.slice(3);
   const title = ko ? room.event.title.ko : (room.event.title.en ?? room.event.title.ko);
