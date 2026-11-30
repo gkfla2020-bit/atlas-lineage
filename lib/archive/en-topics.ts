@@ -20,10 +20,13 @@ export const EN_TOPICS: readonly EnTopic[] = [
   { id: 'kai', company: 'daewoo-heavy-aerospace', label: { en: 'Korea Aerospace Industries', ko: '한국항공우주산업' }, pattern: /korea[ -]aerospace|\bkai\b/i },
   { id: 'hd-construction-equipment', company: 'daewoo-machinery', label: { en: 'HD Hyundai Construction Equipment', ko: 'HD현대건설기계' }, pattern: /hd[ -]hyundai[ -](infracore|construction[ -]equipment)|doosan[ -]infracore/i },
   { id: 'gm-korea', company: 'daewoo-motor', label: { en: 'GM Korea', ko: '한국GM' }, pattern: /gm[ -]korea|general[ -]motors[ -]korea/i },
-  { id: 'kg-mobility', company: 'ssangyong-motor', label: { en: 'KG Mobility', ko: 'KG 모빌리티' }, pattern: /kg[ -]mobility|ssangyong/i },
+  { id: 'kg-mobility', company: 'ssangyong-motor', label: { en: 'KG Mobility', ko: 'KG 모빌리티' }, pattern: /kg[ -]mobility|ssangyong[ -]motor/i },
   { id: 'mirae-asset-securities', company: 'daewoo-securities', label: { en: 'Mirae Asset Securities', ko: '미래에셋증권' }, pattern: /mirae[ -]asset[ -]securities/i },
   { id: 'hyundai-card', company: 'diners-club-korea', label: { en: 'Hyundai Card', ko: '현대카드' }, pattern: /hyundai[ -]card/i },
   { id: 'winia', company: 'daewoo-electronics', label: { en: 'Winia', ko: '위니아' }, pattern: /\bwinia\b/i },
+  { id: 'woori-financial-capital', company: 'daewoo-capital', label: { en: 'Woori Financial Capital', ko: '우리금융캐피탈' }, pattern: /woori[ -](financial[ -])?capital/i },
+  { id: 'kyungnam-enterprises', company: 'kyungnam-enterprises', label: { en: 'Kyungnam Enterprises', ko: '경남기업' }, pattern: /kyungnam[ -]enterprises/i },
+  { id: 'ajin-electronic-components', company: 'daewoo-electronic-components', label: { en: 'AJIN Electronic Components', ko: '아진전자부품' }, pattern: /ajin[ -]electronic/i },
   { id: 'apple', company: 'us-apple', label: { en: 'Apple', ko: '애플' }, pattern: /\bapple\b/i, exclude: /apple (farm|orchard|crack|grower|harvest|price)|miryang|fruit/i },
   { id: 'microsoft', company: 'us-microsoft', label: { en: 'Microsoft', ko: '마이크로소프트' }, pattern: /\bmicrosoft\b/i },
   { id: 'amazon', company: 'us-amazon', label: { en: 'Amazon', ko: '아마존' }, pattern: /\bamazon\b/i },
@@ -32,7 +35,7 @@ export const EN_TOPICS: readonly EnTopic[] = [
   { id: 'enron', company: 'us-enron', label: { en: 'Enron', ko: '엔론' }, pattern: /\benron\b/i },
   { id: 'worldcom', company: 'us-worldcom', label: { en: 'WorldCom', ko: '월드컴' }, pattern: /\bworldcom\b/i },
   { id: 'lehman', company: 'us-lehman', label: { en: 'Lehman Brothers', ko: '리먼 브러더스' }, pattern: /\blehman\b/i, exclude: /lehman (level|collection)/i },
-  { id: 'blockbuster', company: 'us-blockbuster', label: { en: 'Blockbuster', ko: '블록버스터' }, pattern: /\bblockbuster\b/i },
+  { id: 'blockbuster', company: 'us-blockbuster', label: { en: 'Blockbuster', ko: '블록버스터' }, pattern: /blockbuster[ -](inc|video|entertainment|llc)\b/i },
   { id: 'kodak', company: 'us-kodak', label: { en: 'Kodak', ko: '코닥' }, pattern: /\bkodak\b/i, exclude: /kodak (apparel|t shirts)|t shirts/i },
 ];
 

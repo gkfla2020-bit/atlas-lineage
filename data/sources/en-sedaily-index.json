@@ -18,6 +18,9 @@
     "mirae-asset-securities",
     "hyundai-card",
     "winia",
+    "woori-financial-capital",
+    "kyungnam-enterprises",
+    "ajin-electronic-components",
     "apple",
     "microsoft",
     "amazon",
@@ -254,16 +257,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/realestate/2026/11/23/ssangyong-ec-wins-238-billion-won-busan-rebuilding-project",
-      "title": null,
-      "publishedAt": "2026-11-23",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-11-23",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/society/2026/11/23/kai-signs-research-ties-with-dgist-unist-to-train-aerospace",
       "title": null,
       "publishedAt": "2026-11-23",
@@ -433,16 +426,6 @@
       "topics": [
         "daewoo",
         "daewoo-enc"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/society/2026/11/18/returning-power-equipment-maker-ssangyong-electric-to",
-      "title": null,
-      "publishedAt": "2026-11-18",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-11-18",
-      "topics": [
-        "kg-mobility"
       ]
     },
     {
@@ -827,16 +810,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/realestate/2026/11/05/ssangyong-ec-partners-with-dubais-wasl-on-25-billion",
-      "title": null,
-      "publishedAt": "2026-11-05",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-11-05",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/world/2026/11/05/democrats-senate-win-puts-apple-meta-intel-on-edge-as-ai",
       "title": null,
       "publishedAt": "2026-11-05",
@@ -1147,16 +1120,6 @@
       "urlDate": "2026-10-29",
       "topics": [
         "hyundai-card"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/culture/2026/10/29/blockbuster-musicals-crowd-korean-stages-this-winter",
-      "title": null,
-      "publishedAt": "2026-10-29",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-10-29",
-      "topics": [
-        "blockbuster"
       ]
     },
     {
@@ -1507,16 +1470,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/realestate/2026/10/16/daechi-ssangyong-1-and-jamsil-woosung-4-win-approval-for-49",
-      "title": null,
-      "publishedAt": "2026-10-16",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-10-16",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/society/2026/10/16/cheongsong-apple-festival-draws-224-million-online-visitors",
       "title": null,
       "publishedAt": "2026-10-16",
@@ -1574,16 +1527,6 @@
       "urlDate": "2026-10-15",
       "topics": [
         "apple"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/business/2026/10/15/ssangyong-ce-moves-headquarters-to-donghae-in-gangwon-state",
-      "title": null,
-      "publishedAt": "2026-10-15",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-10-15",
-      "topics": [
-        "kg-mobility"
       ]
     },
     {
@@ -1828,16 +1771,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/realestate/2026/10/07/ssangyong-ec-opens-sales-for-333-unit-complex-near",
-      "title": null,
-      "publishedAt": "2026-10-07",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-10-07",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/society/2026/10/07/kai-takes-6g-low-orbit-satellite-to-antalya-in-export-push",
       "title": null,
       "publishedAt": "2026-10-07",
@@ -1895,16 +1828,6 @@
       "urlDate": "2026-09-30",
       "topics": [
         "microsoft"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/realestate/2026/10/06/ssangyong-ec-wins-8065-billion-won-rail-contract-in-south",
-      "title": null,
-      "publishedAt": "2026-10-06",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-10-06",
-      "topics": [
-        "kg-mobility"
       ]
     },
     {
@@ -2353,16 +2276,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/realestate/2026/09/17/ssangyong-wins-215-billion-singapore-hospital-order-its",
-      "title": null,
-      "publishedAt": "2026-09-17",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-09-17",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/society/2026/09/17/kr-hanwha-ocean-to-develop-large-18k-lng-bunkering-vessel",
       "title": null,
       "publishedAt": "2026-09-17",
@@ -2666,16 +2579,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/culture/2026/09/04/beyond-blockbuster-shows-seoul-art-week-lifts-overlooked",
-      "title": null,
-      "publishedAt": "2026-09-04",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-09-04",
-      "topics": [
-        "blockbuster"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/business/2026/09/04/lg-opens-ai-festival-with-nvidia-google-microsoft",
       "title": null,
       "publishedAt": "2026-09-04",
@@ -2683,16 +2586,6 @@
       "urlDate": "2026-09-04",
       "topics": [
         "microsoft"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/culture/2026/09/04/yoo-hae-jins-prime-extends-from-blockbuster-hit-to-two-new",
-      "title": null,
-      "publishedAt": "2026-09-04",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-09-04",
-      "topics": [
-        "blockbuster"
       ]
     },
     {
@@ -2734,16 +2627,6 @@
       "urlDate": "2026-09-03",
       "topics": [
         "kai"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/market/2026/09/02/korea-leads-biologics-capacity-but-has-no-blockbuster-drug",
-      "title": null,
-      "publishedAt": "2026-09-02",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-09-02",
-      "topics": [
-        "blockbuster"
       ]
     },
     {
@@ -2818,16 +2701,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/realestate/2026/09/01/ssangyong-to-launch-333-unit-riverside-complex-in",
-      "title": null,
-      "publishedAt": "2026-09-01",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-09-01",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/business/2026/09/01/regulator-clears-hanwhas-kai-stake-boosting-korean-spacex",
       "title": null,
       "publishedAt": "2026-09-01",
@@ -2897,6 +2770,16 @@
       "topics": [
         "daewoo",
         "daewoo-enc"
+      ]
+    },
+    {
+      "url": "https://en.sedaily.com/finance/2026/08/27/woori-financial-capital-holds-in-house-billiards-tournament",
+      "title": null,
+      "publishedAt": "2026-08-27",
+      "dateBasis": "lastmod",
+      "urlDate": "2026-08-27",
+      "topics": [
+        "woori-financial-capital"
       ]
     },
     {
@@ -3395,16 +3278,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/culture/2026/08/05/korea-to-boost-blockbuster-ip-investment-target-40-million",
-      "title": null,
-      "publishedAt": "2026-08-05",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-08-05",
-      "topics": [
-        "blockbuster"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/business/2026/08/05/samsung-reclaims-no-1-in-smartphone-shipments-beating-apple",
       "title": null,
       "publishedAt": "2026-08-05",
@@ -3674,8 +3547,7 @@
       "dateBasis": "lastmod",
       "urlDate": "2026-07-31",
       "topics": [
-        "microsoft",
-        "blockbuster"
+        "microsoft"
       ]
     },
     {
@@ -4098,16 +3970,6 @@
       "urlDate": "2026-07-22",
       "topics": [
         "hanwha-ocean"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/realestate/2026/07/22/ssangyong-ec-to-launch-ssangyong-the-platinum-seodaemun-in",
-      "title": null,
-      "publishedAt": "2026-07-22",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-07-22",
-      "topics": [
-        "kg-mobility"
       ]
     },
     {
@@ -5401,16 +5263,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/culture/2026/06/04/new-strengthens-lineup-with-blockbuster-directors-and",
-      "title": null,
-      "publishedAt": "2026-06-04",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-06-04",
-      "topics": [
-        "blockbuster"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/economy/2026/06/04/microsoft-closes-gap-with-anthropic-in-six-months-launches",
       "title": null,
       "publishedAt": "2026-06-04",
@@ -5448,16 +5300,6 @@
       "urlDate": "2026-06-03",
       "topics": [
         "berkshire"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/realestate/2026/06/02/ssangyong-shindongah-win-small-scale-redevelopment-projects",
-      "title": null,
-      "publishedAt": "2026-06-02",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-06-02",
-      "topics": [
-        "kg-mobility"
       ]
     },
     {
@@ -6541,16 +6383,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/business/2026/04/17/kddf-targets-fda-approval-and-1-trillion-won-blockbuster",
-      "title": null,
-      "publishedAt": "2026-04-17",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-04-17",
-      "topics": [
-        "blockbuster"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/society/2026/04/16/hanwha-ocean-ruled-employer-of-cafeteria-contractors-union",
       "title": null,
       "publishedAt": "2026-04-16",
@@ -6642,16 +6474,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/culture/2026/04/14/blockbuster-stars-and-hit-producers-heat-up-tv-drama",
-      "title": null,
-      "publishedAt": "2026-04-14",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-04-14",
-      "topics": [
-        "blockbuster"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/business/2026/04/14/hanwha-ocean-strengthens-local-partnerships-in-canada-to",
       "title": null,
       "publishedAt": "2026-04-14",
@@ -6722,6 +6544,16 @@
       "topics": [
         "daewoo",
         "daewoo-enc"
+      ]
+    },
+    {
+      "url": "https://en.sedaily.com/finance/2026/04/09/woori-financial-capital-aims-to-become-ai-leading-capital",
+      "title": null,
+      "publishedAt": "2026-04-09",
+      "dateBasis": "lastmod",
+      "urlDate": "2026-04-09",
+      "topics": [
+        "woori-financial-capital"
       ]
     },
     {
@@ -7048,16 +6880,6 @@
       "urlDate": "2026-03-25",
       "topics": [
         "hyundai-card"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/business/2026/03/25/korea-targets-1-billion-blockbuster-drugs-30-trillion-won",
-      "title": null,
-      "publishedAt": "2026-03-25",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-03-25",
-      "topics": [
-        "blockbuster"
       ]
     },
     {
@@ -7590,16 +7412,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/society/2026/03/07/blockbuster-film-drives-30-minute-waits-at-king-danjongs",
-      "title": null,
-      "publishedAt": "2026-03-07",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-03-07",
-      "topics": [
-        "blockbuster"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/market/2026/03/06/mirae-asset-securities-named-top-investment-bank-at-2025",
       "title": null,
       "publishedAt": "2026-03-06",
@@ -7628,16 +7440,6 @@
       "urlDate": "2026-03-05",
       "topics": [
         "apple"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/realestate/2026/03/05/ssangyong-ec-to-hire-35-new-graduates-across-8-divisions",
-      "title": null,
-      "publishedAt": "2026-03-05",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-03-05",
-      "topics": [
-        "kg-mobility"
       ]
     },
     {
@@ -7681,16 +7483,6 @@
       "topics": [
         "daewoo",
         "daewoo-enc"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/culture/2026/03/05/man-who-lives-with-the-king-blockbuster-triples-book-sales",
-      "title": null,
-      "publishedAt": "2026-03-05",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-03-05",
-      "topics": [
-        "blockbuster"
       ]
     },
     {
@@ -7935,16 +7727,6 @@
       ]
     },
     {
-      "url": "https://en.sedaily.com/realestate/2026/02/22/bucheon-ssangyong-the-platinum-onsu-station-opens-priority",
-      "title": null,
-      "publishedAt": "2026-02-22",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-02-22",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
       "url": "https://en.sedaily.com/opinion/2026/02/22/kai-manager-lee-joo-chans-father-passes-away",
       "title": null,
       "publishedAt": "2026-02-22",
@@ -8015,16 +7797,6 @@
       "urlDate": "2026-02-20",
       "topics": [
         "amazon"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/realestate/2026/02/19/ssangyong-ec-opens-model-home-for-759-unit-bucheon-project",
-      "title": null,
-      "publishedAt": "2026-02-19",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-02-19",
-      "topics": [
-        "kg-mobility"
       ]
     },
     {
@@ -8206,6 +7978,16 @@
       "topics": [
         "daewoo",
         "daewoo-enc"
+      ]
+    },
+    {
+      "url": "https://en.sedaily.com/finance/2026/02/10/woori-financial-capital-strengthens-accountability-one-team",
+      "title": null,
+      "publishedAt": "2026-02-10",
+      "dateBasis": "lastmod",
+      "urlDate": "2026-02-10",
+      "topics": [
+        "woori-financial-capital"
       ]
     },
     {
@@ -8815,26 +8597,6 @@
       "urlDate": "2026-01-26",
       "topics": [
         "mirae-asset-securities"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/realestate/2026/01/26/ssangyong-ec-wins-250-million-dubai-high-rise-residential",
-      "title": null,
-      "publishedAt": "2026-01-26",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-01-26",
-      "topics": [
-        "kg-mobility"
-      ]
-    },
-    {
-      "url": "https://en.sedaily.com/sports/2026/01/26/new-york-mets-eye-championship-after-another-blockbuster",
-      "title": null,
-      "publishedAt": "2026-01-26",
-      "dateBasis": "lastmod",
-      "urlDate": "2026-01-26",
-      "topics": [
-        "blockbuster"
       ]
     }
   ],

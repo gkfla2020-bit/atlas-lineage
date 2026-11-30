@@ -11,7 +11,7 @@
  */
 import { EN_INDEX, SHOWN_PER_COMPANY, articlesFor, enArticleKey } from '../lib/archive/en-articles';
 import { EN_TOPICS } from '../lib/archive/en-topics';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { decodeEntities, parseArticlePage } from '../lib/sources/article-page';
 
@@ -125,6 +125,11 @@ async function main() {
     );
     report.written++;
   }
+  // 더 이상 화면에 나오지 않는 기사 파일은 지운다(앱에 들어가는 것 = 터미널이 보여 주는 것).
+  const keep = new Set(targets.map((t) => `${t.id}.json`));
+  let pruned = 0;
+  for (const f of readdirSync(OUT)) if (f.endsWith('.json') && !keep.has(f)) { unlinkSync(join(OUT, f)); pruned++; }
+  if (pruned) console.log(`removed ${pruned} full-text files no longer listed`);
   console.log(`targets ${targets.length} (wire stories left out: ${group.sources.filter((s) => s.wire).length}) · fetched now ${fetched} · full texts written ${report.written} -> frontend/public/fulltext/`);
   if (report.empty.length) console.log(`no body found: ${report.empty.join(', ')}`);
   if (report.failed.length) console.log(`failed: ${report.failed.join('; ')}`);
