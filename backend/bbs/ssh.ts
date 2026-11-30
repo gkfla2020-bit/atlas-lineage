@@ -9,6 +9,8 @@ import { join } from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
 import ssh2 from 'ssh2';
 import { BbsConnection, type ConnectionOptions } from './connection';
+import type { AdmissionController } from './limits';
+import { DEFAULT_LIMITS } from './limits';
 
 const { Server, utils } = ssh2;
 
@@ -35,8 +37,31 @@ export function hostKey(dir: string): Buffer {
   return readFileSync(file);
 }
 
-export function startSsh(port: number, host: string, keyDir: string, base: Omit<ConnectionOptions, 'transport'>, limits: { maxSessions: number; active: Set<unknown> }) {
-  const server = new Server({ hostKeys: [hostKey(keyDir)], banner: 'ATLAS Lineage BBS - guest access, no password needed.\r\n' }, (client) => {
+export function startSsh(port: number, host: string, keyDir: string, base: Omit<ConnectionOptions, 'transport'>, admission: AdmissionController) {
+  const server = new Server({ hostKeys: [hostKey(keyDir)], banner: 'ATLAS Lineage BBS - guest access, no password needed.\r\n' }, (client, info) => {
+    const ticket = admission.admit(info.ip);
+    if (!ticket.ok) {
+      client.on('error', () => {});
+      client.end();
+      return;
+    }
+    const timers = base.timers ?? {
+      setTimeout: (handler: () => void, ms: number) => setTimeout(handler, ms),
+      clearTimeout: (handle: unknown) => clearTimeout(handle as ReturnType<typeof setTimeout>),
+    };
+    let beforeShell: unknown | null = timers.setTimeout(() => client.end(), base.beforeShellMs ?? DEFAULT_LIMITS.beforeShellMs);
+    const clearBeforeShell = () => {
+      if (beforeShell === null) return;
+      timers.clearTimeout(beforeShell);
+      beforeShell = null;
+    };
+    const release = () => {
+      clearBeforeShell();
+      ticket.release();
+    };
+    client.on('end', release);
+    client.on('close', release);
+    client.on('error', release);
     client.on('authentication', (ctx) => {
       if (ctx.method === 'none' || ctx.method === 'password' || ctx.method === 'keyboard-interactive') return ctx.accept();
       return ctx.reject(['none', 'password', 'keyboard-interactive']);
@@ -62,11 +87,7 @@ export function startSsh(port: number, host: string, keyDir: string, base: Omit<
         session.on('auth-agent', (_a, reject) => reject?.());
         session.on('x11', (_a, reject) => reject?.());
         session.on('shell', (ok) => {
-          if (limits.active.size >= limits.maxSessions) {
-            const ch = ok();
-            ch.end('Too many sessions. Try again later.\r\n');
-            return;
-          }
+          clearBeforeShell();
           const ch = ok();
           const dec = new StringDecoder('utf8');
           conn = new BbsConnection(
@@ -83,10 +104,8 @@ export function startSsh(port: number, host: string, keyDir: string, base: Omit<
             },
             { ...base, transport: 'ssh' },
           );
-          limits.active.add(conn);
           ch.on('data', (d: Buffer) => conn!.input(dec.write(d)));
           ch.on('close', () => {
-            limits.active.delete(conn);
             conn?.close();
           });
           conn.start();

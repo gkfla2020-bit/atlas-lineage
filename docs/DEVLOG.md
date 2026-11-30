@@ -577,3 +577,33 @@ the user one final time before the public repository is created.
   snapshots updated for the public data change); `validate:data` issues 0 (Daewoo 87, US 44);
   `check:private`, `check:i18n`, `check:gitignore` pass; `check:public` still lists only the SEC
   contact address in three files; `npm run build` passes, no research id in `.next`.
+
+## 2026-11-30: spec 05 task 4.3 — public-only BBS archive
+- `backend/bbs/index.ts` no longer imports the private loader, reads `ATLAS_PRIVATE_DIR`, creates a combined repository or returns `privateOn`; a caller may still inject an `ArchiveRepo` for tests, and the default stays `PublicRepo` on `127.0.0.1`.
+- Proof: `tests/bbs/server.test.ts` checks that the private option/imports and result field are absent. `npm run typecheck` passed; the BBS server suite passed 4/4 tests.
+- Commit `ba61bc7` records the adaptation. The product owner instructed work to continue despite two pre-existing `check:public` findings in `scripts/deploy/back-setup.sh`; this task did not edit that file, and it is byte-identical to `origin/main`.
+
+## 2026-11-30: spec 05 task 5.2 — in-memory BBS admission table
+- Added `backend/bbs/limits.ts` with the proposed product-owner defaults, IPv4 and IPv6-/64 address keys, global and per-key concurrency limits, a sliding one-minute admission window, idempotent release, bounded inactive-entry eviction, and numeric-only statistics. The module has no logging or file writes.
+- Proof: `tests/bbs/limits.test.ts` covers address normalization, concurrent caps, the sliding minute, expiry, fixed table size, numeric-only stats and the fixed refusal line. `npm run typecheck` passed; the limits suite passed 6/6 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; no allowed file in task 5.2 can change them.
+
+## 2026-11-30: spec 05 task 5.3 — admission at transport accept
+- `backend/bbs/index.ts` creates one admission controller shared by SSH and telnet. `backend/bbs/ssh.ts` admits from ssh2's pre-authentication connection callback and closes a refused client before handlers or a session exist. `backend/bbs/telnet.ts` admits at TCP accept and sends the one fixed refusal line before negotiation; both transports release exactly once on close or error.
+- Proof: `tests/bbs/admission.test.ts` holds one telnet connection against a global limit of one, observes the exact second-telnet refusal, observes SSH refusal before ready, then proves that release permits SSH. `npm run typecheck` passed; admission, server and limits suites passed 11/11 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.3 changes no deploy file.
+
+## 2026-11-30: spec 05 task 5.5 — root startup guard
+- `backend/bbs/index.ts` calls the injectable `assertNotRoot()` before repository, host-key or listener work. User id 0 throws the fixed one-line reason consumed by the existing CLI error path; a missing `process.getuid` is explicitly documented and skipped for Windows.
+- Proof: `tests/bbs/server.test.ts` checks user id 0, user id 1, unavailable user ids and `startBbs()` rejection. `npm run typecheck` passed; the server suite passed 5/5 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.5 changes no deploy file.
+
+## 2026-11-30: spec 05 task 5.8 — injected security-timer tests
+- `backend/bbs/ssh.ts` starts a pre-shell timer at accepted SSH connection and clears it only at shell or connection end. `backend/bbs/connection.ts` uses an injected timer scheduler for idle and total-session deadlines, and closes idempotently. `backend/bbs/index.ts` passes the proposed limits and scheduler without exposing address data.
+- Proof: `tests/bbs/timeouts.test.ts` uses a deterministic injected scheduler to close an authenticated client that never requests a shell and a connected BBS session exactly at their configured deadlines; the proposed defaults remain 30 seconds and 30 minutes. Together with `tests/bbs/server.test.ts`, `limits.test.ts` and `admission.test.ts`, task 5.8 covers injected user id, global and per-address caps, pre-shell timeout and total session time. `npm run typecheck` passed; the focused suites passed 14/14 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.8 changes no deploy file.
+
+## 2026-11-30: spec 05 task 5.9 — admission properties P2 and P3
+- Added `tests/bbs/limits-properties.test.ts`. P2 generates up to 200 connect/close steps across eight address keys, checks the global and per-address invariants after every step, and releases all accepted handles to require final active count zero. P3 generates up to 120 arrival deltas for one IPv6-/64 key and compares every result with an independent rolling-minute oracle.
+- Proof: fast-check ran 200 cases for each property. `npm run typecheck` passed; the property and unit limit suites passed 8/8 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.9 changes no deploy file.

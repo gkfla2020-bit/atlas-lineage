@@ -6,6 +6,7 @@
 import net from 'node:net';
 import { StringDecoder } from 'node:string_decoder';
 import { BbsConnection, type ConnectionOptions } from './connection';
+import { REFUSAL_LINE, type AdmissionController } from './limits';
 
 const IAC = 255;
 const SB = 250;
@@ -65,10 +66,12 @@ export class TelnetFilter {
   }
 }
 
-export function startTelnet(port: number, host: string, base: Omit<ConnectionOptions, 'transport'>, limits: { maxSessions: number; active: Set<unknown> }) {
+export function startTelnet(port: number, host: string, base: Omit<ConnectionOptions, 'transport'>, admission: AdmissionController) {
   const server = net.createServer((sock) => {
-    if (limits.active.size >= limits.maxSessions) {
-      sock.end('Too many sessions. Try again later.\r\n');
+    const ticket = admission.admit(sock.remoteAddress ?? '');
+    if (!ticket.ok) {
+      sock.on('error', () => {});
+      sock.end(REFUSAL_LINE);
       return;
     }
     sock.setNoDelay(true);
@@ -80,12 +83,14 @@ export function startTelnet(port: number, host: string, base: Omit<ConnectionOpt
       () => sock.end(),
       { ...base, transport: 'telnet' },
     );
-    limits.active.add(conn);
-    const filter = new TelnetFilter((c, r) => conn.resize(c, r));
-    const dec = new StringDecoder('utf8');
-    sock.on('data', (buf) => conn.input(dec.write(filter.feed(buf))));
+    const filter = new TelnetFilter((cols, rows) => conn.resize(cols, rows));
+    const decoder = new StringDecoder('utf8');
+    sock.on('data', (buffer) => conn.input(decoder.write(filter.feed(buffer))));
+    let closed = false;
     const done = () => {
-      limits.active.delete(conn);
+      if (closed) return;
+      closed = true;
+      ticket.release();
       conn.close();
     };
     sock.on('close', done);

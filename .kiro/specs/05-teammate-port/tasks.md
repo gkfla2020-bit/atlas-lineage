@@ -72,8 +72,8 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
 - [~] 4. BBS
   - [x] 4.1 **Port** `backend/bbs/connection.ts`, `index.ts`, `ssh.ts`, `telnet.ts` — `backend/bbs/{connection,index,ssh,telnet}.ts` (path was `server/bbs`)
   - [x] 4.2 **Port** `tests/bbs/server.test.ts`, `transport.test.ts`, `vt-screen.ts` — `tests/bbs/{server,transport,vt-screen,hostkey}`
-  - [ ] 4.3 Adaptation: cut the private archive attachment and the `ATLAS_PRIVATE_DIR` option from
-    `index.ts`; keep the loopback default — `ATLAS_PRIVATE_DIR` is still mentioned in `backend/bbs/index.ts`
+  - [x] 4.3 Adaptation: cut the private archive attachment and the `ATLAS_PRIVATE_DIR` option from
+    `index.ts`; keep the loopback default — `backend/bbs/index.ts` now always uses `PublicRepo`; `tests/bbs/server.test.ts` proves the private option/imports and `privateOn` result are absent; typecheck and 4 BBS server tests pass; commit blocked by two pre-existing `check:public` findings in `scripts/deploy/back-setup.sh`
   - [ ] 4.4 Run `npm run bbs` and connect with the system `ssh` client and a raw TCP client on
     `127.0.0.1`; note the result in `docs/DEVLOG.md` (the transcript file waits for task 11)
   - [ ] 4.5 Run the group checks; one DEVLOG line
@@ -81,20 +81,20 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
 - [ ] 5. BBS hardening
   - [ ] 5.1 Read the installed `ssh2` 1.17.0 and `@types/ssh2` 1.15.6 for the pre-authentication
     hook point and for a handshake timeout option; write the finding into the DEVLOG line
-  - [ ] 5.2 `backend/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
-    sliding minute and the fixed table (design, "New: `backend/bbs/limits.ts`")
-  - [ ] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line
+  - [x] 5.2 `backend/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
+    sliding minute and the fixed table (design, "New: `backend/bbs/limits.ts`") — `backend/bbs/limits.ts`; `tests/bbs/limits.test.ts` proves IPv4/IPv6 keys, global and per-address caps, sliding-minute expiry, idempotent release, fixed-table eviction, numeric-only stats and the fixed refusal line; typecheck and 6/6 tests pass; defaults are marked as proposed for product-owner confirmation
+  - [x] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line — `backend/bbs/{index,ssh,telnet}.ts` share one admission controller and count before SSH authentication or telnet session creation; `tests/bbs/admission.test.ts` proves the cross-transport global cap, exact telnet refusal, SSH pre-auth refusal and release; typecheck and 11 focused BBS tests pass
   - [ ] 5.4 Time to reach the shell, the cap on connections before the shell, the total session
     timer
-  - [ ] 5.5 Root guard in `index.ts` (`process.getuid?.() === 0` prints one line, exit 1)
+  - [x] 5.5 Root guard in `index.ts` (`process.getuid?.() === 0` prints one line, exit 1) — `backend/bbs/index.ts` calls the injectable `assertNotRoot()` before any key or listener work; Windows without user ids is explicitly skipped; `tests/bbs/server.test.ts` proves root refusal, non-root acceptance, missing-user-id acceptance and `startBbs()` rejection; typecheck and 5/5 server tests pass
   - [ ] 5.6 Remove every place that prints an error text from a socket; handle errors silently;
     cap the telnet subnegotiation buffer and test an over-long one (Requirement 11.6)
   - [ ] 5.7 Tests with a real `ssh2` client: `exec`, subsystem (SFTP), `direct-tcpip`,
     `tcpip-forward`, a global request, agent and X11 each refused; the `shell` request opens no
     process
-  - [ ] 5.8 Tests for the root guard (injected user id), the global and per-address limits, the
-    pre-shell timeout and the total session time (injected clock)
-  - [ ] 5.9 Write property tests for **P2** (limits) and **P3** (sliding minute)
+  - [x] 5.8 Tests for the root guard (injected user id), the global and per-address limits, the
+    pre-shell timeout and the total session time (injected clock) — `tests/bbs/{server,limits,admission,timeouts}.test.ts`; `backend/bbs/{index,ssh,connection}.ts` expose only injected user-id, clock and timer seams needed by the tests; typecheck and 14/14 focused tests pass
+  - [x] 5.9 Write property tests for **P2** (limits) and **P3** (sliding minute) — `tests/bbs/limits-properties.test.ts`; P2 generates up to 200 connect/close steps across eight address keys and checks global/per-address caps plus final zero active; P3 generates up to 120 arrival deltas and checks the exact sliding-minute oracle; 200 runs per property, typecheck and 8 focused limit tests pass
   - [ ] 5.10 Write the test of **P5**: no console, stdout, stderr or file write holds a client
     address during connect, refusal, close and error; the only file written is the host key
   - [ ] 5.11 Checkpoint with the product owner: confirm or change the default numbers (OQ 5),

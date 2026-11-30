@@ -3,12 +3,12 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import net from 'node:net';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import ssh2 from 'ssh2';
 import { PublicRepo } from '@/lib/archive/repo';
-import { startBbs } from '@/backend/bbs/index';
+import { assertNotRoot, ROOT_REFUSAL, startBbs } from '@/backend/bbs/index';
 import { VtScreen } from './vt-screen';
 
 let bbs: Awaited<ReturnType<typeof startBbs>>;
@@ -33,6 +33,26 @@ const until = (get: () => string, re: RegExp, ms = 8000) =>
       }
     }, 20);
   });
+
+describe('BBS process guard', () => {
+  it('refuses user id 0 and skips the check when user ids are unavailable', async () => {
+    expect(() => assertNotRoot(() => 0)).toThrow(ROOT_REFUSAL);
+    expect(() => assertNotRoot(() => 1)).not.toThrow();
+    expect(() => assertNotRoot(() => undefined)).not.toThrow();
+    await expect(startBbs({ userId: () => 0 })).rejects.toThrow(ROOT_REFUSAL);
+  });
+});
+
+describe('BBS public-only data boundary', () => {
+  it('has no private archive attachment or ATLAS_PRIVATE_DIR option', () => {
+    const source = readFileSync(new URL('../../backend/bbs/index.ts', import.meta.url), 'utf8');
+    expect(source).not.toContain('ATLAS_PRIVATE_DIR');
+    expect(source).not.toContain('private-load.server');
+    expect(source).not.toContain('loadPrivateArchive');
+    expect(source).not.toContain('createRepo');
+    expect('privateOn' in bbs).toBe(false);
+  });
+});
 
 describe('BBS over telnet', () => {
   it('negotiates, shows the menu, answers WHOIS AAPL, BYE closes', async () => {
