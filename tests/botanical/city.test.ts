@@ -27,6 +27,13 @@ describe('Archive city (version 2) layout', () => {
     }
   });
 
+  it('keeps each name clear of its own building and of the building two rows ahead', () => {
+    const bh = CITY.buildingHalfWidth * (CITY.hh / CITY.hw);
+    const capHeight = 10;
+    expect(CITY.labelOffset - capHeight).toBeGreaterThan(bh);
+    expect(2 * CITY.hh - CITY.buildingHeight - bh).toBeGreaterThan(CITY.labelOffset + 2);
+  });
+
   it('takes the illustration motif only from the industry word in the former name', () => {
     expect(motifFor('Daewoo Shipbuilding & Marine Engineering (DSME)')).toBe('ship');
     expect(motifFor('Daewoo Heavy Industries aviation division')).toBe('aero');
@@ -57,6 +64,6 @@ describe('Archive city (version 2) layout', () => {
 
   it('shortens long labels by code point without breaking Hangul', () => {
     expect(shortLabel('한국항공우주산업(KAI)')).toBe('한국항공우주산업(KAI)');
-    expect([...shortLabel('Korea Aerospace Industries (KAI)')].length).toBe(22);
+    expect([...shortLabel('Korea Aerospace Industries (KAI)')].length).toBe(18);
   });
 });

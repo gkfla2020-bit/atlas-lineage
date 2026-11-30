@@ -18,7 +18,7 @@ interface Props {
   onSelect?: (companyKey: string) => void;
 }
 
-const BW = 30;
+const BW = CITY.buildingHalfWidth;
 const H = CITY.buildingHeight;
 
 /** Line drawings per industry word. Decorative: aria-hidden, captioned as an illustration. */
@@ -88,8 +88,8 @@ export default function ArchiveCity({ lang, onFilm, onExplore, onAsk, onTerminal
     if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); step(-1); }
   };
   const { top, right, bottom, left } = city.plate;
-  const earth = CITY.plateDepth + 150;
-  const strata: [number, string][] = [[0, '2026 · NOW'], [CITY.plateDepth + 28, '2015'], [CITY.plateDepth + 82, '2000 · BREAKUP'], [CITY.plateDepth + 128, '1998 · ONE GROUP']];
+  const earth = CITY.plateDepth + 120;
+  const strata: [number, string][] = [[0, '2026 · NOW'], [CITY.plateDepth + 20, '2015'], [CITY.plateDepth + 58, '2000 · BREAKUP'], [CITY.plateDepth + 96, '1998 · ONE GROUP']];
 
   return (
     <div className="archive-city">
@@ -187,15 +187,16 @@ export default function ArchiveCity({ lang, onFilm, onExplore, onAsk, onTerminal
               })}
             </g>
 
-            {/* Labels sit above every building so a front tower never hides a name behind it. */}
+            {/* The selected route again, dashed, above the buildings: it stays traceable behind front towers. */}
+            <path d={routePath(city.root, selectedLot)} className="ac-route-through" aria-hidden />
+
+            {/* Each name sits on its own lot, in front of its building. The lot spacing leaves this strip clear
+                of the building two rows ahead, and the layer is drawn last so nothing paints over it. */}
             <g className="ac-labels" aria-hidden>
               {city.lots.map((lot) => {
                 const path = pathByKey.get(lot.key)!;
                 const on = path.key === selected.key;
-                return <g key={lot.key} className={`${on ? 'is-selected' : ''}`} onClick={() => choose(path.key)}>
-                  <text x={lot.x} y={lot.y + CITY.hh * 0.86 + 14} textAnchor="middle" className="lot-label">{lot.label}</text>
-                  <text x={lot.x} y={lot.y + CITY.hh * 0.86 + 26} textAnchor="middle" className="lot-note">{stateLabel(path.state)} · {path.asOf ?? path.recordThrough}</text>
-                </g>;
+                return <text key={lot.key} x={lot.x} y={lot.y + CITY.labelOffset} textAnchor="middle" className={`lot-label ${on ? 'is-selected' : ''}`} onClick={() => choose(path.key)}>{lot.label}</text>;
               })}
             </g>
           </svg>

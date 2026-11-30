@@ -10,15 +10,18 @@ import type { BotanicalModel, BotanicalPath } from './model';
 
 export const CITY = {
   width: 1100,
-  height: 780,
+  height: 840,
   cols: 6,
   /** Half the lot diagonal on screen. */
   hw: 86,
-  hh: 47,
+  hh: 56,
   originX: 430,
   originY: 150,
-  /** One height for every building. */
+  /** One footprint and one height for every building. */
+  buildingHalfWidth: 30,
   buildingHeight: 58,
+  /** Baseline of a lot's name below the lot centre, on the ground in front of its building. */
+  labelOffset: 30,
   /** Extra rise of the selected building (interaction focus, not data). */
   selectedLift: 20,
   plateDepth: 44,
@@ -66,7 +69,7 @@ export function motifFor(englishName: string): Motif {
   return 'trade';
 }
 
-export function shortLabel(text: string, max = 22): string {
+export function shortLabel(text: string, max = 18): string {
   const chars = [...text];
   return chars.length > max ? `${chars.slice(0, max - 1).join('')}…` : text;
 }
@@ -95,7 +98,7 @@ export function layoutCity(model: BotanicalModel, repo: ArchiveRepo): CityLayout
   return {
     lots,
     rows,
-    root: { x: bx, y: by + CITY.plateDepth + 96 },
+    root: { x: bx, y: by + CITY.plateDepth + 70 },
     plate: { top: iso(0, 0), right: iso(CITY.cols, 0), bottom: [bx, by], left: iso(0, rows) },
   };
 }
