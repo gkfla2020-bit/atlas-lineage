@@ -669,3 +669,8 @@ the user one final time before the public repository is created.
 - **Rules.** Once per tab session (`atlas.prologue.seen`). Not with `?concept=...`. `?prologue=0` skips it, `?prologue=connect` always shows it, `?prologue=1` is the old black prologue. Reduced motion skips it. Automated browsers (`navigator.webdriver`) skip it by default so `npm run shot`, the video tools and checks do not wait for a key.
 - **Checked** in a browser that does not report automation: the default shows it; a key plus a second key reaches the terminal; a reload in the same tab skips it; `?prologue=0` and `?concept=case` skip it; an automated browser skips it.
 - **Rollback.** Revert this commit, or redeploy `5c605da` (the state before this change).
+
+## 2026-11-30: cinematic plan draft (research and design of the interactive film)
+- `docs/design/narrative/cinematic-plan.md`: the domain arc the archive already holds (seven beats, 87 sourced events), the concepts each beat carries, a shot list (acts 0 to 8), an 11-chapter Watch mode, a motion vocabulary keyed to the 17 transition types, sound map, controls, accuracy checks and priorities.
+- **Findings.** (1) The time-machine city moves buildings in one way only (a 0.9 s translate). (2) 19 events carry a `policyContext` (debt-ratio mandate, creditor-led restructuring, big deal) that the screens barely show, and it is not yet checked against excerpts. (3) Wikipedia dates the workout to October 1999 and the breakup to 1999-11-01; the archive, built from Seoul Economic Daily articles, has 1999-08-26 and April 2000. Wikipedia is not an accepted source, so it is not used for dates.
+- Draft for review; nothing in the app changed.
