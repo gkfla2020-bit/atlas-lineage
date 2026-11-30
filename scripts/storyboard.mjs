@@ -30,7 +30,7 @@ try {
     await page.keyboard.type(cmd);
     await page.keyboard.press('Enter');
   };
-  // S1 질문 카드 → S2 카드의 "See the other 17 lines"(벨) → S3 신호 지도 → S4 선 클릭 → 계보 → 원문
+  // S1 질문 카드 → S2 카드의 "Read the original article"(터미널이 READ <사건>을 실행)
   const tLoad = Date.now();
   await page.goto(`${base}/?concept=case`, { waitUntil: 'networkidle' });
   await page.waitForSelector('.cs-answer.on', { timeout: 12000 });
@@ -38,24 +38,20 @@ try {
   await page.waitForTimeout(600);
   await shot('s1-case');
   let t0 = Date.now();
-  await page.getByText(/See the other 17 lines/).click();
-  await page.waitForTimeout(500);
-  await shot('s2-dial-ring');
-  await page.waitForSelector('.sg-branch.click', { timeout: 8000 });
-  log.push(`S2 카드 → 신호 지도 완성: 벨 포함 ${(Date.now() - t0) / 1000}s, 클릭 1회`);
-  await page.waitForTimeout(500);
-  await shot('s3-signal-map');
+  await page.getByText(/Read the original article/).click();
+  await page.waitForTimeout(1500);
+  await shot('s2-read');
+  log.push(`S2 카드 → 터미널의 원문 기사: ${(Date.now() - t0) / 1000}s, 클릭 1회`);
+
+  // S3 TO 2026: 세션의 첫 이동에서 1998 전화벨이 한 번 울린 뒤 2026으로 간다
   t0 = Date.now();
-  const tgt = page.getByRole('button', { name: /Daewoo Shipbuilding/ }).first();
-  await tgt.click({ force: true });
-  await page.waitForTimeout(1200);
-  await shot('s4-lineage');
-  log.push(`S4 신호 선 클릭 → 계보: ${(Date.now() - t0) / 1000}s, 클릭 1회`);
-  await typeCmd('2'); // 계보 결과의 "2.original article" 번호 선택
-  await page.waitForTimeout(1200);
-  await shot('s4b-microfilm');
-  await page.keyboard.press('Escape');
-  log.push(`S1→S4 카드에서 원문 기사까지 클릭 3회(카드 CTA, 선, 번호 2), 합계 ${(Date.now() - tLoad) / 1000}s(대기 포함)`);
+  await typeCmd('TO 2026');
+  await page.waitForSelector('.dial-ring', { timeout: 4000 });
+  await shot('s3-dial-ring');
+  await page.waitForSelector('.dial-ring', { state: 'detached', timeout: 6000 });
+  await page.waitForTimeout(1500);
+  await shot('s3b-2026');
+  log.push(`S3 TO 2026: 벨 포함 2026 화면까지 ${(Date.now() - t0) / 1000}s`);
 
   // 터미널 첫 화면과 "Trace Daewoo" 한 번으로 근거까지 걸리는 시간
   await page.goto(`${base}/?concept=terminal`, { waitUntil: 'networkidle' });
