@@ -150,14 +150,18 @@ Design decisions with before/after images: [docs/design](docs/design).
 ## Folder structure
 
 ```
-app/                 Next.js app router: layout, page, global styles, icon
-components/          UI: App shell, TopBar, Terminal1998 (own 80×25 canvas), FirstScreenHero,
+frontend/            The web app (Next.js; `next dev frontend`, `next build frontend`)
+  app/               app router: layout, page, global styles, icon
+  components/        UI: App shell, TopBar, Terminal1998 (own 80×25 canvas), FirstScreenHero,
                      Dashboard2026, dash/ (graph and inspector), Microfilm, story and signal screens
+backend/             Code that runs on a server
+  api/               Ask the archive as a serverless function (validation, limits, Bedrock behind a citation check)
+  bbs/               SSH and telnet servers on the same terminal session
+lib/                 Shared by frontend, backend and tests (no DOM, no secrets)
 lib/archive/         Loads the Daewoo and US data, resolves citations, SEC labels, sitemap articles
 lib/graph/           2026 graph model, inspector, terminal-to-dashboard focus
 lib/terminal/        80×25 grid, ANSI, parser, commands, session, VT output for SSH/telnet
 lib/timemachine/, lib/story/   1998 time machine and story screens
-server/bbs/          SSH and telnet servers on the same terminal session
 data/groups/         daewoo.json: 83 sources, 18 companies, 87 events, 21 gaps
 data/global/         us-corpus.json: 10 US companies from SEC EDGAR
 data/sources/        en-sedaily-index.json: en.sedaily.com sitemap addresses (no article text)

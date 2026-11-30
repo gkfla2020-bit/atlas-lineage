@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { handleAsk, type AskDeps } from '../../server/api/handle';
-import { DailyTokenBudget, SlidingWindowLimiter } from '../../server/api/limits';
+import { handleAsk, type AskDeps } from '../../backend/api/handle';
+import { DailyTokenBudget, SlidingWindowLimiter } from '../../backend/api/limits';
 import { ask } from '@/lib/archivist/compose';
 
 const mk = (over: Partial<AskDeps> = {}): AskDeps => ({ limiter: new SlidingWindowLimiter(10), budget: new DailyTokenBudget(1000), ...over });

@@ -61,7 +61,7 @@ event dates for SEC documents, no claims about the organization beyond the READM
 | Validate lineage JSON on save | After saving `data/groups/*.json` | Schema plus semantic checks: time order, succession cycles, mandatory Seoul Economic Daily sources, gaps |
 | Validate US corpus on save | After saving `data/global/*.json` | FY1998 baseline per company, quote length and hashes, owner-change counts |
 | Check i18n parity on save | After saving message catalogues or group files | Lists every key missing in an enabled locale |
-| Terminal and BBS tests on save | After saving `lib/terminal` or `server/bbs` code | Keeps the web, SSH and telnet screens identical |
+| Terminal and BBS tests on save | After saving `lib/terminal` or `backend/bbs` code | Keeps the web, SSH and telnet screens identical |
 | Block `.gitignore` edits that hide `.kiro` | Before a write tool runs | The competition requires `/.kiro` to stay committed |
 | Block private research from entering the repo | Before a shell command runs | Scans tracked, staged and new files for research IDs, private folder names and `.docx` files |
 
@@ -89,7 +89,7 @@ The same terminal command engine answers through MCP, the browser, SSH and telne
   were lengthened (still at most 200 characters).
 - Over SSH and telnet, a command that arrived in one packet while a page was open lost every
   letter but the first (`BYE` became `B`). The longer WHOIS output made a live BBS test hit it. The
-  fix is in `server/bbs/connection.ts` and a regression test fails without it.
+  fix is in `backend/bbs/connection.ts` and a regression test fails without it.
 
 Counts of Kiro specs, hooks and steering above come from the files in `.kiro/`.
 

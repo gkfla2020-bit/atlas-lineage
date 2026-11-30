@@ -119,7 +119,7 @@ citation that resolves to a source in the archive, or is one of the fixed notice
 ## Revision 2026-11-30: serverless endpoint (decision)
 | Question | Decision | Why |
 |---|---|---|
-| Where does `/api/ask` run? | One Lambda function, `server/api/ask.ts`, Function URL (no API Gateway) | The site is static on S3 + CloudFront; fastest path that keeps one domain |
+| Where does `/api/ask` run? | One Lambda function, `backend/api/ask.ts`, Function URL (no API Gateway) | The site is static on S3 + CloudFront; fastest path that keeps one domain |
 | How does the browser reach it? | CloudFront behavior `/api/*` to the Function URL, same domain | No CORS, no second URL to publish |
 | Shared logic | `lib/archivist/*` (facts, compiler, guard, llm) imported by the handler; the handler only parses, limits and calls | Same code in browser, BBS, MCP and function (Requirement 2.3) |
 | Model | Bedrock Converse, model id from `BEDROCK_MODEL_ID` (required, no default in the repository) | A call to the configured model succeeded in ap-northeast-2 on 2026-11-30 (22 tokens); speed not measured |
@@ -130,7 +130,7 @@ citation that resolves to a source in the archive, or is one of the fixed notice
 sequenceDiagram
   participant B as Browser
   participant CF as CloudFront al.sedaily.ai
-  participant F as Lambda server/api/ask.ts
+  participant F as Lambda backend/api/ask.ts
   participant M as Bedrock
   B->>CF: POST /api/ask
   CF->>F: /api/* behavior

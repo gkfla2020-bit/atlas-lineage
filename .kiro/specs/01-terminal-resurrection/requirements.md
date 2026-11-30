@@ -8,7 +8,7 @@ working technology. One command engine serves three transports: the browser (thr
 real terminal emulator), SSH and telnet. A modern analysis mode sits one switch away.
 
 Glossary: *engine* = `lib/terminal/` (parser, commands, renderer, session); *transport* =
-web, SSH or telnet adapter; *BBS server* = `server/bbs/`.
+web, SSH or telnet adapter; *BBS server* = `backend/bbs/`.
 
 ## Requirement 1: Dual-mode switch (F1)
 **User story:** As a visitor, I want to flip between the 1998 terminal and the modern

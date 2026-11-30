@@ -11,7 +11,11 @@ const privateDir = process.env.ATLAS_PRIVATE_DIR ?? '';
 
 export default defineConfig({
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./', import.meta.url)) },
+    alias: [
+      { find: /^@\/components\//, replacement: fileURLToPath(new URL('./frontend/components/', import.meta.url)) },
+      { find: /^@\/app\//, replacement: fileURLToPath(new URL('./frontend/app/', import.meta.url)) },
+      { find: /^@\//, replacement: fileURLToPath(new URL('./', import.meta.url)) },
+    ],
   },
   test: {
     include: ['tests/private/**/*.test.ts'],

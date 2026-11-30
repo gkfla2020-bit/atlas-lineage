@@ -3,7 +3,7 @@ import { ask } from '@/lib/archivist/compose';
 import { FakeLLM } from '@/lib/archivist/contract';
 import { factsFromAnswer } from '@/lib/archivist/facts';
 import { buildUserMessage } from '@/lib/archivist/prompt';
-import { makeAnswerWithModel } from '../../server/api/model-path';
+import { makeAnswerWithModel } from '../../backend/api/model-path';
 
 const req = { question: 'Where is Daewoo Shipbuilding & Marine Engineering now?', lang: 'en' as const };
 const base = ask(req.question, req.lang);

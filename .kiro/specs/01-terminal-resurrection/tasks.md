@@ -17,9 +17,9 @@
   - [ ] 4.2 Write property test for **Property 4b** (session never crashes, width respected)
   - _Requirements: 3.1–3.4, 8.1, 8.2_
 - [ ] 5. BBS server
-  - [ ] 5.1 `server/bbs/telnet.ts`: IAC negotiation (ECHO, SGA, NAWS), CR handling
-  - [ ] 5.2 `server/bbs/ssh.ts`: guest auth, pty/shell only, refuse exec/subsystem/forwarding, host key in `.bbs/`
-  - [ ] 5.3 `server/bbs/index.ts`: loopback bind, limits (32 sessions, 10-minute idle, 4 KB/s input)
+  - [ ] 5.1 `backend/bbs/telnet.ts`: IAC negotiation (ECHO, SGA, NAWS), CR handling
+  - [ ] 5.2 `backend/bbs/ssh.ts`: guest auth, pty/shell only, refuse exec/subsystem/forwarding, host key in `.bbs/`
+  - [ ] 5.3 `backend/bbs/index.ts`: loopback bind, limits (32 sessions, 10-minute idle, 4 KB/s input)
   - [ ] 5.4 Write property test for **Property 6** (transport parity) and integration tests for SSH and telnet
   - _Requirements: 4.1–4.8_
 - [ ] 6. Web terminal and mode switch
@@ -59,8 +59,8 @@
 - [x] T7. Graph data layer (`lib/graph/build.ts`, `inspector.ts`) — spec 02 Step 2
 - [x] T8. Dark dashboard (`components/Dashboard2026.tsx`, `components/dash/*`) — spec 02 Step 2
 - [x] T9. TO 2026 morph (`lib/terminal/morph.ts`, `components/MorphOverlay.tsx`) — spec 02 Step 2
-- [x] T10. Real SSH (1998) and telnet (2323) BBS on the same session (`server/bbs/*`, `lib/terminal/vt.ts`, `keys.ts`); transport-parity property test and live ssh2/TCP tests (`tests/bbs/*`) — _Requirement 4_
+- [x] T10. Real SSH (1998) and telnet (2323) BBS on the same session (`backend/bbs/*`, `lib/terminal/vt.ts`, `keys.ts`); transport-parity property test and live ssh2/TCP tests (`tests/bbs/*`) — _Requirement 4_
 - [x] T11. MCP server `lineage-archive` (`scripts/mcp/lineage-mcp.ts`), public data only
 - [x] T12. Human review ledger (`tools/review.ts`, private folder only); verdict labels in terminal and dashboard
-- [x] T13. WHOIS year-by-year flow (`lib/terminal/commands.ts`, `affiliateSteps()` in `lib/archive/summary.ts`); BBS pager input fix (`server/bbs/connection.ts`) — _S8_
+- [x] T13. WHOIS year-by-year flow (`lib/terminal/commands.ts`, `affiliateSteps()` in `lib/archive/summary.ts`); BBS pager input fix (`backend/bbs/connection.ts`) — _S8_
 - [ ] Next. Teammate content review of research events (human, `npm run review`; reviewer not assigned yet); decide whether to expose the BBS beyond loopback (7.2, agenda issue #1)

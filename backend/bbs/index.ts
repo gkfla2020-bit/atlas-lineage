@@ -53,7 +53,7 @@ export async function startBbs(o: BbsOptions = {}) {
   };
 }
 
-if (process.argv[1] && /server[\\/]bbs[\\/]index/.test(process.argv[1])) {
+if (process.argv[1] && /backend[\\/]bbs[\\/]index/.test(process.argv[1])) {
   startBbs({
     host: process.env.BBS_HOST,
     sshPort: process.env.BBS_SSH_PORT ? Number(process.env.BBS_SSH_PORT) : undefined,

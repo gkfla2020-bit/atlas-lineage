@@ -89,9 +89,9 @@ class TerminalSession {
 Adapters:
 - `components/terminal/WebTerminal.tsx`: creates xterm, `term.onData(d => session.feed(d))`,
   `write: s => term.write(s)`.
-- `server/bbs/ssh.ts`: `ssh2.Server`, accepts `none`/`password`/`keyboard-interactive`, accepts
+- `backend/bbs/ssh.ts`: `ssh2.Server`, accepts `none`/`password`/`keyboard-interactive`, accepts
   `pty` and `shell`, rejects `exec`, `subsystem`, `env` mutation, forwarding.
-- `server/bbs/telnet.ts`: `net.Server`; sends `IAC WILL ECHO`, `IAC WILL SGA`, `IAC DO NAWS`;
+- `backend/bbs/telnet.ts`: `net.Server`; sends `IAC WILL ECHO`, `IAC WILL SGA`, `IAC DO NAWS`;
   a small state machine strips `IAC` commands, parses `SB NAWS`, and maps `CR LF`/`CR NUL` to Enter.
 
 ## Data flow for one command

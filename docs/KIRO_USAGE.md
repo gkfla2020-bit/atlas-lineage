@@ -229,7 +229,7 @@ the table):
 | License and first files | `LICENSE` | `68f3c80`, `dd4a4fb` |
 | Merge of the handoff mockup | `.gitattributes`, `.gitignore`, `.kiro/hooks`, `.kiro/settings`, `.kiro/specs`, `.kiro/steering`, `LICENSE`, `README.md` | `da71112` (a merge commit) |
 | Terminal text layer, canvas renderer, commands, dial-up stream | `lib/terminal/`, `lib/text/`, `components/Terminal1998.tsx`, `tests/terminal/` | `62e2c55`, `f70aadc`, `834c774`, `bfc7fa5`, `6ec650f`, `832b54c` |
-| BBS (SSH and telnet) | `server/bbs/`, `tests/bbs/`, `lib/terminal/` | `d178259`, `92e2546` |
+| BBS (SSH and telnet) | `backend/bbs/`, `tests/bbs/`, `lib/terminal/` | `d178259`, `92e2546` |
 | Archive layer, validator, data scripts | `lib/archive/`, `data/groups/`, `scripts/validate-data.ts`, `scripts/migrate-sources.ts`, `tests/data/` | `0de2942` |
 | US comparison data | `data/global/`, `tools/collect-sec.ts`, `docs/source-access-check.md` | `2b16e24`, `b80ed4e`, `b97d204` |
 | Graph and 2026 dashboard | `lib/graph/`, `components/Dashboard2026.tsx`, `components/dash/`, `components/MorphOverlay.tsx`, `tests/graph/` | `fa9d8fb`, `7af840e`, `7fcfe33`, `d003def` |

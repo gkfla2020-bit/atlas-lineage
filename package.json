@@ -9,10 +9,10 @@
     "node": ">=20.9"
   },
   "scripts": {
-    "dev": "next dev -H 127.0.0.1 -p 3998",
-    "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 3998",
-    "bbs": "tsx server/bbs/index.ts",
+    "dev": "next dev frontend -H 127.0.0.1 -p 3998",
+    "build": "next build frontend",
+    "start": "next start frontend -H 127.0.0.1 -p 3998",
+    "bbs": "tsx backend/bbs/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",

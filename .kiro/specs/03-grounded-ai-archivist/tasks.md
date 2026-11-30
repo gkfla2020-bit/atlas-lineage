@@ -15,10 +15,10 @@
 - [ ] 3. Citation guard and LLM adapter
   - [x] 3.1 `lib/archivist/guard.ts` (+ `prompt.ts`)
   - [x] 3.2 Write property test for **Property 5** (guard) in `tests/archivist/guard.test.ts`
-  - [x] 3.3 Bedrock Converse adapter in `server/api/bedrock.ts` (not `lib/`: steering keeps the AWS SDK out of the isomorphic archivist), off unless `ARCHIVIST_LLM=bedrock`; `FakeLLM` in `contract.ts`. Live call checked 2026-11-30: 2.9 s (en), 3.9 s (ko), 717-884 tokens, guard accepted
+  - [x] 3.3 Bedrock Converse adapter in `backend/api/bedrock.ts` (not `lib/`: steering keeps the AWS SDK out of the isomorphic archivist), off unless `ARCHIVIST_LLM=bedrock`; `FakeLLM` in `contract.ts`. Live call checked 2026-11-30: 2.9 s (en), 3.9 s (ko), 717-884 tokens, guard accepted
   - _Requirements: 3.1–3.4_
 - [ ] 4. API endpoint and limits (revised: Lambda, see design "Revision 2026-11-30")
-  - [x] 4.1 `server/api/ask.ts` (Lambda entry) and `server/api/handle.ts`: validation, rate limit, token budget, compiler fallback. Cache and the model path are not wired yet (need tasks 1, 3, 5)
+  - [x] 4.1 `backend/api/ask.ts` (Lambda entry) and `backend/api/handle.ts`: validation, rate limit, token budget, compiler fallback. Cache and the model path are not wired yet (need tasks 1, 3, 5)
   - [x] 4.2 Tests: 429 + Retry-After, 500-character limit, fallback when the model path fails or is rejected (`tests/archivist/handle.test.ts`)
   - [x] 4.3 `scripts/deploy/back-setup.sh` and `back.sh`. Run on 2026-11-30: role, function `atlas-lineage-ask` (model path off), reserved concurrency 5, Function URL created. Function URL checked: POST 200 in 0.5 s, GET 405, 413 over 500 characters, 429 after the tenth request in a minute. Still open: the CloudFront `/api/*` behavior (script `scripts/deploy/back-route.sh` written, not run: it changes the live distribution), turning the model path on (set `BEDROCK_MODEL_ID`), budget alert (waived)
   - _Requirements: 4.1–4.4_

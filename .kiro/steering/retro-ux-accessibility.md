@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["components/**/*", "app/**/*", "lib/terminal/**/*", "server/bbs/**/*"]
+fileMatchPattern: ["frontend/components/**/*", "frontend/app/**/*", "lib/terminal/**/*", "backend/bbs/**/*"]
 ---
 
 # Retro UX with accessibility

@@ -68,7 +68,7 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
   - [ ] 3.9 Run the group checks, including `perf` (300 ms); one DEVLOG line
   - _Requirements: 3.3, 5.3, 7.1–7.6, 9.1–9.7, 14.1, 14.3–14.5_
 - [ ] 4. BBS
-  - [ ] 4.1 **Port** `server/bbs/connection.ts`, `index.ts`, `ssh.ts`, `telnet.ts`
+  - [ ] 4.1 **Port** `backend/bbs/connection.ts`, `index.ts`, `ssh.ts`, `telnet.ts`
   - [ ] 4.2 **Port** `tests/bbs/server.test.ts`, `transport.test.ts`, `vt-screen.ts`
   - [ ] 4.3 Adaptation: cut the private archive attachment and the `ATLAS_PRIVATE_DIR` option from
     `index.ts`; keep the loopback default
@@ -79,8 +79,8 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
 - [ ] 5. BBS hardening
   - [ ] 5.1 Read the installed `ssh2` 1.17.0 and `@types/ssh2` 1.15.6 for the pre-authentication
     hook point and for a handshake timeout option; write the finding into the DEVLOG line
-  - [ ] 5.2 `server/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
-    sliding minute and the fixed table (design, "New: `server/bbs/limits.ts`")
+  - [ ] 5.2 `backend/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
+    sliding minute and the fixed table (design, "New: `backend/bbs/limits.ts`")
   - [ ] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line
   - [ ] 5.4 Time to reach the shell, the cap on connections before the shell, the total session
     timer

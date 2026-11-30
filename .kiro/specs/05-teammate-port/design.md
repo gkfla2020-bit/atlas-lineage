@@ -37,8 +37,8 @@ content (Requirement 5.3).
 | 1. Text and grid | `lib/text/cp949.ts` 3,674; `lib/text/width.ts` 5,501 (*merge*); `lib/terminal/grid.ts` 7,000, `ansi.ts` 4,010, `format.ts` 1,901, `parser.ts` 5,069; tests `cp949`, `grid`, `ansi`, `parser` | none |
 | 2. Archive layer | `lib/archive/archive-types.ts` 3,980 (public types only), `repo.ts` 10,101, `summary.ts` 7,816; `lib/archive/load.ts` and `lib/mock/lineage-state.ts` are identical in both repositories, so only the derived view of Requirement 6.3 is added; no `global.ts` | 1 |
 | 3. Terminal core | `lib/terminal/commands.ts` 39,595, `navigation.ts` 9,275, `engine.ts` 16,378 (*merge* with this repository's 19,047), `session.ts` 11,208, `stream.ts` 1,372, `keys.ts` 2,389, `vt.ts` 3,616; `lib/mock/archivist.ts` (*merge*); tests `stream`, `ksc5601-boundary`, `perf`, `perf-measure`, `helpers`, five snapshot tests | 1, 2 |
-| 4. BBS | `server/bbs/connection.ts` 6,341, `index.ts` 2,957, `ssh.ts` 3,801, `telnet.ts` 3,256; `tests/bbs/` 3 files | 3 |
-| 5. BBS hardening | new `server/bbs/limits.ts` and edits to the four BBS files; new tests | 4 |
+| 4. BBS | `backend/bbs/connection.ts` 6,341, `index.ts` 2,957, `ssh.ts` 3,801, `telnet.ts` 3,256; `tests/bbs/` 3 files | 3 |
+| 5. BBS hardening | new `backend/bbs/limits.ts` and edits to the four BBS files; new tests | 4 |
 | 6. Scripts, validator, MCP | `scripts/validate-data.ts` 10,687 (adapted), `check-i18n.ts` 3,000, `check-gitignore.mjs` 664, `hooks/guard-gitignore.mjs` 1,945, `lib/kiro-ignore.mjs` 734, `mcp/lineage-mcp.ts` 5,837; two packages; `mcp.json`; tests `mcp`, `validate` | 2, 3 |
 | 7. Web terminal (needs OQ 1) | `lib/terminal/render.ts` 3,840, `components/Terminal1998.tsx` 18,794 (*merge*), terminal rules in `app/globals.css` (*merge*), `components/App.tsx` (*merge*), `app/layout.tsx` (*merge*); render test | 3 |
 | 8. Specs, hooks, steering | Requirement 16 | 3, 4, 6 |
@@ -50,7 +50,7 @@ Groups 1 to 6 do not depend on OQ 1, so the BBS, the terminal core and the MCP s
 approved and ported while the renderer question waits.
 
 ### Why the BBS cannot go first
-`server/bbs/connection.ts` imports the session, the output stream, the key decoder and the VT
+`backend/bbs/connection.ts` imports the session, the output stream, the key decoder and the VT
 renderer of `lib/terminal/`; `index.ts` imports the archive repository. Those import the grid,
 the ANSI writer, the parser and the commands, and the commands import the summary and the
 repository. This repository has only `lib/terminal/engine.ts`. The port therefore goes bottom
@@ -172,7 +172,7 @@ request; shell requests only attach `BbsConnection`; guest login for three metho
 `.bbs/`; binding to `127.0.0.1` unless `BBS_HOST` says otherwise; 10-minute idle timer; 4,096
 input bytes per second. The private archive attachment in `index.ts` is cut (Requirement 4.8).
 
-### New: `server/bbs/limits.ts`
+### New: `backend/bbs/limits.ts`
 One module, no dependency, used by SSH and telnet:
 
 ```ts
@@ -294,7 +294,7 @@ none, and `vitest.config.ts` stays as it is.
 ## Hooks and guards
 | Teammate item | Decision |
 |---|---|
-| `test-terminal-transports.json` (runs terminal and BBS tests on save, 120 s) | Port; matcher `lib/terminal` and `server/bbs` |
+| `test-terminal-transports.json` (runs terminal and BBS tests on save, 120 s) | Port; matcher `lib/terminal` and `backend/bbs` |
 | `validate-us-corpus.json` | Not ported (no corpus) |
 | `guard-private-research.json`, `scripts/check-no-private.mjs`, `check:private` | Not ported; `check:public` is the one guard |
 | `validate-lineage-json.json` | Keep ours |

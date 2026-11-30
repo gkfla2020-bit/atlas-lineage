@@ -1,6 +1,6 @@
 /**
  * Static build for S3 + CloudFront: `npm run build:static` -> site/ (HTML, JS, CSS, data; no server).
- * The only server route (app/api/private-archive, local development only) is moved aside during the build and put back afterwards.
+ * The only server route (frontend/app/api/private-archive, local development only) is moved aside during the build and put back afterwards.
  * Then the output is scanned: no private-research material may be in site/.
  */
 import { spawnSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { existsSync, renameSync, readdirSync, readFileSync, statSync, rmSync } f
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const api = join(root, 'app', 'api');
+const api = join(root, 'frontend', 'app', 'api');
 const aside = join(root, '.api-aside');
 const outDir = join(root, 'site');
 let moved = false;
@@ -16,7 +16,7 @@ let code = 1;
 try {
   if (existsSync(api)) { renameSync(api, aside); moved = true; }
   rmSync(outDir, { recursive: true, force: true });
-  const r = spawnSync('npx', ['next', 'build'], { cwd: root, stdio: 'inherit', env: { ...process.env, STATIC_EXPORT: '1', NODE_ENV: 'production' } });
+  const r = spawnSync('npx', ['next', 'build', 'frontend'], { cwd: root, stdio: 'inherit', env: { ...process.env, STATIC_EXPORT: '1', NODE_ENV: 'production' } });
   code = r.status ?? 1;
 } finally {
   if (moved) renameSync(aside, api);
