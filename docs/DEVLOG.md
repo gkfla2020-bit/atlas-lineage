@@ -577,3 +577,8 @@ the user one final time before the public repository is created.
   snapshots updated for the public data change); `validate:data` issues 0 (Daewoo 87, US 44);
   `check:private`, `check:i18n`, `check:gitignore` pass; `check:public` still lists only the SEC
   contact address in three files; `npm run build` passes, no research id in `.next`.
+
+## 2026-11-30: spec 05 task 4.3 — public-only BBS archive
+- `backend/bbs/index.ts` no longer imports the private loader, reads `ATLAS_PRIVATE_DIR`, creates a combined repository or returns `privateOn`; a caller may still inject an `ArchiveRepo` for tests, and the default stays `PublicRepo` on `127.0.0.1`.
+- Proof: `tests/bbs/server.test.ts` checks that the private option/imports and result field are absent. `npm run typecheck` passed; the BBS server suite passed 4/4 tests.
+- Commit is blocked: `npm run check:public` reports two pre-existing e-mail-pattern findings in `scripts/deploy/back-setup.sh`. This task does not edit that file, and it is byte-identical to `origin/main`.

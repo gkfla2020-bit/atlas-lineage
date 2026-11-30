@@ -6,18 +6,15 @@
  *   telnet 127.0.0.1 2323              (macOS: nc 127.0.0.1 2323 도 됨)
  *
  * 환경변수: BBS_HOST(기본 127.0.0.1), BBS_SSH_PORT(1998), BBS_TELNET_PORT(2323), BBS_FAST=1,
- * BBS_WEB_URL(TO 2026 안내용 주소). 비공개 리서치는 루프백에 묶였고 ATLAS_PRIVATE_DIR이 있을 때만 붙인다.
+ * BBS_WEB_URL(TO 2026 안내용 주소). 데이터는 공개 아카이브만 사용한다.
  * 외부 공개(0.0.0.0 등)는 사람이 결정한다(spec 01 tasks 7.2).
  */
 import { resolve } from 'node:path';
-import { createRepo, PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
-import { daewoo } from '@/lib/archive/load';
-import { loadPrivateArchive } from '@/lib/archive/private-load.server';
+import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { startSsh } from './ssh';
 import { startTelnet } from './telnet';
 
 export const MAX_SESSIONS = 32;
-const LOOPBACK = /^(127\.\d+\.\d+\.\d+|::1|localhost)$/;
 
 export interface BbsOptions {
   host?: string;
@@ -31,13 +28,7 @@ export interface BbsOptions {
 
 export async function startBbs(o: BbsOptions = {}) {
   const host = o.host ?? '127.0.0.1';
-  let repo = o.repo;
-  let privateOn = false;
-  if (!repo) {
-    const priv = LOOPBACK.test(host) ? loadPrivateArchive() : null;
-    repo = priv ? createRepo(daewoo, priv) : PublicRepo;
-    privateOn = !!priv;
-  }
+  const repo = o.repo ?? PublicRepo;
   const base = { repo, fast: o.fast ?? false, webUrl: o.webUrl, lang: 'en' as const };
   const limits = { maxSessions: MAX_SESSIONS, active: new Set<unknown>() };
   const ssh = await startSsh(o.sshPort ?? 1998, host, o.keyDir ?? resolve(process.cwd(), '.bbs'), base, limits);
@@ -45,7 +36,6 @@ export async function startBbs(o: BbsOptions = {}) {
   const addr = (s: { address(): unknown }) => (s.address() as { port: number }).port;
   return {
     host,
-    privateOn,
     sshPort: addr(ssh),
     telnetPort: addr(telnet),
     sessions: () => limits.active.size,
@@ -65,7 +55,7 @@ if (process.argv[1] && /backend[\\/]bbs[\\/]index/.test(process.argv[1])) {
       console.log(`ATLAS Lineage BBS on ${b.host}`);
       console.log(`  ssh -p ${b.sshPort} guest@${b.host}`);
       console.log(`  telnet ${b.host} ${b.telnetPort}`);
-      console.log(`  data: ${b.privateOn ? 'public + private research (loopback only)' : 'public'}`);
+      console.log('  data: public');
     })
     .catch((e) => {
       console.error(String(e?.message ?? e));

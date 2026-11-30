@@ -72,8 +72,8 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
 - [~] 4. BBS
   - [x] 4.1 **Port** `backend/bbs/connection.ts`, `index.ts`, `ssh.ts`, `telnet.ts` — `backend/bbs/{connection,index,ssh,telnet}.ts` (path was `server/bbs`)
   - [x] 4.2 **Port** `tests/bbs/server.test.ts`, `transport.test.ts`, `vt-screen.ts` — `tests/bbs/{server,transport,vt-screen,hostkey}`
-  - [ ] 4.3 Adaptation: cut the private archive attachment and the `ATLAS_PRIVATE_DIR` option from
-    `index.ts`; keep the loopback default — `ATLAS_PRIVATE_DIR` is still mentioned in `backend/bbs/index.ts`
+  - [x] 4.3 Adaptation: cut the private archive attachment and the `ATLAS_PRIVATE_DIR` option from
+    `index.ts`; keep the loopback default — `backend/bbs/index.ts` now always uses `PublicRepo`; `tests/bbs/server.test.ts` proves the private option/imports and `privateOn` result are absent; typecheck and 4 BBS server tests pass; commit blocked by two pre-existing `check:public` findings in `scripts/deploy/back-setup.sh`
   - [ ] 4.4 Run `npm run bbs` and connect with the system `ssh` client and a raw TCP client on
     `127.0.0.1`; note the result in `docs/DEVLOG.md` (the transcript file waits for task 11)
   - [ ] 4.5 Run the group checks; one DEVLOG line
