@@ -139,7 +139,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
   };
 
   return (
-    <div className={`botanical has-selection ${narrow ? 'narrow' : ''}`}>
+    <div className={`botanical bt-relief has-selection ${narrow ? 'narrow' : ''}`}>
       <header className="bt-head">
         <div className="bt-kicker">ATLAS LINEAGE · ROOT MAP · 2026</div>
         <h1>{ko ? '열여덟 갈래의 현재.' : 'Where eighteen paths stand today.'}</h1>
@@ -163,7 +163,13 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
           <g aria-hidden>
             {[1998, 1999, 2000, 2005, 2010, 2015, 2020, 2023, 2026].map((tick) => {
               const y = yearToY(tick, layout.mode);
-              return <g key={tick}><line x1={narrow ? 20 : 280} y1={y} x2={layout.dimensions.width - (narrow ? 15 : 60)} y2={y} className="bt-strata" /><text x={narrow ? 8 : 284} y={y - 7} className="bt-year">{tick}</text></g>;
+              const startX = narrow ? 20 : 280;
+              const endX = layout.dimensions.width - (narrow ? 15 : 60);
+              return <g key={tick}>
+                {!narrow && <path d={`M${startX} ${y}H${endX}L${endX + 24} ${y - 12}H${startX + 24}Z`} className="bt-strata-plane" />}
+                <line x1={startX} y1={y} x2={endX} y2={y} className="bt-strata" />
+                <text x={narrow ? 8 : 284} y={y - 7} className="bt-year">{tick}</text>
+              </g>;
             })}
           </g>
 
