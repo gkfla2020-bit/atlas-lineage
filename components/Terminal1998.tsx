@@ -7,6 +7,8 @@
  *   오른쪽 위 [FAST] 또는 F2로 즉시 끄고, 출력 중 아무 키나 누르면 남은 글자가 바로 다 나온다.
  *   고른 속도는 localStorage에 기억한다. 스피너는 없다.
  */
+import { loadFullText } from '@/lib/archive/fulltext';
+import { wrapToWidth } from '@/lib/text/width';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { fetchPrivateArchive } from '@/lib/archive/client-private';
@@ -240,6 +242,20 @@ export default function Terminal1998(props: Props) {
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
         if (e.type === 'focus') p.onFocus?.(e.company);
         if (e.type === 'open' && /^https:\/\//.test(e.url)) window.open(e.url, '_blank', 'noopener,noreferrer');
+        if (e.type === 'fulltext') {
+          const sid = e.sourceId;
+          void loadFullText(sid).then((ft) => {
+            const ss = sessionRef.current;
+            if (!ss) return;
+            const ko = propsRef.current.lang === 'ko';
+            const lines = ft
+              ? ['', ...ft.paragraphs.flatMap((pp) => [...wrapToWidth(pp, 76).map((l) => `  ${l}`), '']), ...wrapToWidth(`${(ko ? ft.rights.ko : ft.rights.en).replace(/©/g, '(c)')} ${ft.url}`, 76).map((l) => `  \x1b[2m${l}\x1b[22m`)]
+              : [ko ? '  전문 파일이 없습니다(배포판에서만 보입니다). OPEN으로 원문 페이지를 여세요.' : '  No full-text file here (it ships with the deployed app only). Use OPEN for the original page.'];
+            ss.print([...lines, '']);
+            ss.prompt();
+            dirty.current = true;
+          });
+        }
         if (e.type === 'mode') p.onModern(snapshot());
         // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
         if (e.type === 'tui') setTui(e.on);

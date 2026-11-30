@@ -61,3 +61,16 @@ This repository is an independent work. Hosting it on company infrastructure and
 
 ## Custom domain (al.sedaily.ai)
 `YES=1 bash scripts/attach-domain.sh` points `al.sedaily.ai` at the distribution. It adds the name and the already issued `*.sedaily.ai` certificate (us-east-1) to this one distribution and creates two alias records (A, AAAA) in the `sedaily.ai` Route 53 zone. It stops without changing anything if the name already has a record that is not this distribution. `--detach` undoes it (the certificate is left alone). Checked before writing the script: the zone `sedaily.ai` is in this AWS account, the wildcard certificate is ISSUED, and `al.sedaily.ai` had no record.
+
+## Seoul Economic Daily full texts (2026-11-30)
+
+The app shows the full text of its 80 Seoul Economic Daily sources (approved for the app only;
+wire stories are left out). The texts are not in the repository. Before `npm run build:static`,
+run once on the machine that deploys:
+
+```
+npm run fetch:fulltext   # about 2 minutes, one page every 1.5 s; writes public/fulltext/ (git-ignored)
+```
+
+Without this step the site still works; the full-text button and `FULL` simply do not appear.
+`npx tsx tools/fetch-fulltext.ts --build` rebuilds the files from the saved pages without the network.

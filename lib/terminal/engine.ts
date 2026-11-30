@@ -174,6 +174,8 @@ function read(argIn: string, lang: Lang, cols: number, effects: Effect[]): strin
   const e = Number.isInteger(n) ? events[n - 1] : events.find((x) => x.id === arg);
   if (!e) return para(t(lang, `No event #${arg}. Event numbers run 1-${events.length}.`, `#${arg} 사건이 없습니다. 번호는 1-${events.length}.`), cols, ' ');
   if (!textOnly) effects.push({ type: 'microfilm', eventId: e.id });
+  // PATH 단계 번호: 서울경제 기사면 전문을 터미널에 이어서(웹 화면, 결재 2026-11-30). 통신사 전재는 우리 문장만.
+  else if (!e.sourceArticle.wire && /^https:\/\/(www|en)\.sedaily\.com\//.test(e.sourceArticle.url)) effects.push({ type: 'fulltext', sourceId: e.sourceArticle.id });
   const s = e.sourceArticle;
   const out = [...header(t(lang, `MICROFILM READER :: REEL ${e.date.slice(0, 7)}  FRAME #${eventNo.get(e.id)}`, `마이크로필름 판독기 :: ${e.date.slice(0, 7)} 릴  #${eventNo.get(e.id)}`), cols)];
   out.push(...para(s.title, cols, '  ', A.b));
@@ -184,7 +186,7 @@ function read(argIn: string, lang: Lang, cols: number, effects: Effect[]): strin
   if (s.editorNote) out.push(...para(L(s.editorNote, lang), cols, '    ', A.hi));
   out.push('');
   out.push(`  ${A.link(s.url)}`);
-  if (textOnly) out.push(...para(t(lang, `OPEN ${s.id} opens the original page. READ ${eventNo.get(e.id)} opens the microfilm reader.`, `OPEN ${s.id} = 원문 페이지, READ ${eventNo.get(e.id)} = 마이크로필름 판독기`), cols, '  ', A.d));
+  if (textOnly) out.push(...para(t(lang, `${s.wire ? '' : `FULL ${s.id} = full text here. `}OPEN ${s.id} = original page. READ ${eventNo.get(e.id)} = microfilm reader.`, `${s.wire ? '' : `FULL ${s.id} = 전문을 여기에. `}OPEN ${s.id} = 원문 페이지. READ ${eventNo.get(e.id)} = 마이크로필름.`), cols, '  ', A.hi));
   else out.push(...para(t(lang, '(Microfilm viewer opened. Esc closes it.)', '(마이크로필름 뷰어가 열렸습니다. Esc로 닫기)'), cols, '  ', A.d));
   return out;
 }
@@ -382,6 +384,16 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         }
         lines.push(...para(t(lang, 'Type a number: steps show the source text here; articles open on the site.', '번호: 단계는 출처 글을 여기 글자로, 기사는 사이트로 엽니다.'), cols, '  ', A.hi));
         return out(lines, menu);
+      }
+      case 'FULL': {
+        // 기사 전문(결재: 앱에서만). 서울경제가 쓴 출처만, 통신사 전재는 빼고. 글자는 웹 터미널이 파일에서 읽어 찍는다.
+        const doc = repo.allSources().find((s) => s.doc_id.toLowerCase() === c.target.toLowerCase());
+        const raw = doc ? daewoo.sources.find((x) => x.id === doc.doc_id) : undefined;
+        if (!doc || !raw || raw.wire || !/^https:\/\/(www|en)\.sedaily\.com\//.test(raw.url)) {
+          return out(para(t(lang, 'FULL <source id>: Seoul Economic Daily articles only (not wire stories). e.g. FULL sed-10827577', 'FULL <출처 번호>: 서울경제 기사만(통신사 전재 제외). 예) FULL sed-10827577'), cols, ' '));
+        }
+        effects.push({ type: 'fulltext', sourceId: doc.doc_id });
+        return out([...header(t(lang, `FULL TEXT :: ${doc.doc_id}`, `기사 전문 :: ${doc.doc_id}`), cols), ...para(raw.title, cols, '  ', A.b), ...para(`${publisherLabel(raw, lang)} · ${bylineLabel(raw, lang)} · ${raw.publishedAt}`, cols, '  ', A.d)]);
       }
       case 'OPEN': {
         // 확인된 주소만 연다: 아카이브 출처의 주소, 또는 사이트맵 색인의 기사 주소. 출처 번호(doc id)도 받는다.

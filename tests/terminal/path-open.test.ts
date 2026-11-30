@@ -32,4 +32,13 @@ describe('PATH, NEWS and OPEN in the terminal', () => {
     const open = r.effects.find((e: { type: string }) => e.type === 'open');
     expect(open?.url).toMatch(/^https:\/\/en\.sedaily\.com\/[a-z-]+\/\d{4}\/\d{2}\/\d{2}\//);
   });
+  it('a Seoul Economic Daily step asks for its full text; a wire step and FULL on a wire story do not', () => {
+    const s = session();
+    s.run('PATH Daewoo International');
+    expect((s.run('3') as any).effects).toContainEqual({ type: 'fulltext', sourceId: 'sed-10827577' });
+    s.run('PATH Daewoo International');
+    expect((s.run('1') as any).effects.some((e: { type: string }) => e.type === 'fulltext')).toBe(false);
+    expect((s.run('FULL sed-10162736') as any).effects.some((e: { type: string }) => e.type === 'fulltext')).toBe(false);
+    expect((s.run('FULL sed-10827577') as any).effects).toContainEqual({ type: 'fulltext', sourceId: 'sed-10827577' });
+  });
 });

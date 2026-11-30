@@ -1648,3 +1648,11 @@ html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name {
 *::-webkit-scrollbar-thumb { background: rgba(163,173,194,.38); border-radius: 3px; }
 *::-webkit-scrollbar-thumb:hover { background: rgba(163,173,194,.65); }
 *::-webkit-scrollbar-corner { background: transparent; }
+
+/* full text in the microfilm reader (2026-11-30, shown in the app only) */
+.paper-full { margin: 10px 0 4px; }
+.paper-full-toggle { font-family: var(--sans); font-size: 12.5px; padding: 4px 10px; border: 1px solid #5b4325; border-radius: 3px; background: #f6ead2; color: #2a1d0e; cursor: pointer; }
+.paper-full-toggle:focus-visible, .paper-full-toggle:hover { outline: 2px solid #5b4325; outline-offset: 1px; }
+.paper-full-body { margin-top: 8px; max-height: 42vh; overflow: auto; padding-right: 6px; font-size: 14px; line-height: 1.7; }
+.paper-full-body p { margin: 0 0 8px; }
+.paper-full-body small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 11px; color: #7a6142; }

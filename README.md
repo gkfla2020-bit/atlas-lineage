@@ -97,6 +97,7 @@ git history of that day, and ran on the branch `handoff/seunghow-1124` before th
 | Seoul Economic Daily English edition (en.sedaily.com) | 13 cited + 871 sitemap addresses | cited: excerpt of up to 30 words; sitemap: address and date, headline only where the sitemap gives one |
 | Seoul Economic Daily market notices | 2 | as articles |
 | Yonhap stories carried on sedaily.com | 3 | no excerpt: our own sentence, publisher, date, title, link |
+| Full text of the Seoul Economic Daily sources above (80) | not in the repository | shown in the app only, with Seoul Economic Daily's approval (2026-11-30): `npm run fetch:fulltext` writes the git-ignored `public/fulltext/` before a build; wire stories are left out |
 | SEC EDGAR filings | 85 | excerpt of up to 30 words, form, fiscal period, filing date, hashes |
 
 - **BIGKinds.** Not accessed by this software, and no BIGKinds content is stored. "An outlet
@@ -112,7 +113,7 @@ Usage by channel:
 | Channel | What it may show |
 |---|---|
 | Repository | Code under MIT; titles and excerpts as in the table, with attribution; no private research, no other outlet's excerpt, no article body |
-| Public demo | The production build only (`npm run build` and `npm start`): public data; `/api/private-archive` answers 404 |
+| Public demo | The production build only (`npm run build` and `npm start`, or the static site): public data; `/api/private-archive` answers 404. Seoul Economic Daily full texts are included when `npm run fetch:fulltext` ran before the build |
 | Video | Recorded from the production build, never from a development server connected to private research. Seoul Economic Daily articles and the approved BIGKinds use may appear (approved by the team lead, 2026-11-27) |
 
 ## Clone and run

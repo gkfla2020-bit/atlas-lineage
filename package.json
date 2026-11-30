@@ -32,7 +32,8 @@
     "migrate:sources": "tsx scripts/migrate-sources.ts",
     "review": "tsx tools/review.ts",
     "shot": "tsx scripts/shot.ts",
-    "build:static": "node scripts/build-static.mjs"
+    "build:static": "node scripts/build-static.mjs",
+    "fetch:fulltext": "tsx tools/fetch-fulltext.ts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",
