@@ -102,6 +102,9 @@ function companyName(c: Company, lang: Lang) {
 
 // ---------------------------------------------------------------- TRACE <수>
 
+/** TRACE 37 without the private roster: the Korean companies the public archive traces (the same list as GO WHOIS). */
+export const publicTraceList = (repo: ArchiveRepo) => repo.companiesIn('KR');
+
 export function traceCount(n: number | null, raw: string, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
   const roster = repo.roster();
   const basisKo = '기준: 공정위 1998-04-15 대규모기업집단 지정(04-16 게시), 대우 37개사';
@@ -126,18 +129,37 @@ export function traceCount(n: number | null, raw: string, repo: ArchiveRepo, lan
       );
     }
     if (!roster) {
+      // Public edition: the 37-company roster is research data and is not shipped. List what the archive does trace.
+      const list = publicTraceList(repo);
+      const un = lb('unverified', lang);
+      const nameW = 38;
       out.push('');
       out.push(
         ...para(
           t(
             lang,
-            'Private roster not connected: the company-by-company list is not in this build. Sources checked for the count:',
-            '비공개 명단 미연결: 회사별 명단은 이 배포본에 없습니다. 계열사 수를 확인할 때 본 출처:',
+            `The list of all 37 companies is not in this public edition. This archive traces ${list.length} of them through cited articles and filings:`,
+            `37곳 전체 명단은 이 공개판에 넣지 않았습니다. 이 아카이브가 기사·공시로 추적하는 ${list.length}곳:`,
           ),
           cols,
           '  ',
         ),
       );
+      out.push(A.u(`  ${padEndToWidth(t(lang, 'NO', '번호'), 5)}${padEndToWidth('1998', nameW)}${t(lang, 'NOW', '지금')}`));
+      list.forEach((c, i) => {
+        const s = companySummary(c, repo);
+        const nowName = s.now.name ? L(s.now.name, lang) : null;
+        const now =
+          s.now.state === 'exists'
+            ? (nowName ?? t(lang, 'still here', '아직 여기에'))
+            : s.now.state === 'gone'
+              ? t(lang, 'no entity', '법인 없음')
+              : `${un}${nowName ? ` · ${nowName}` : ''}`;
+        const name = truncateToWidth(lang === 'en' && c.name_en ? c.name_en : c.name_ko, nameW - 1);
+        out.push(`  ${A.b(padEndToWidth(String(i + 1).padStart(2, '0'), 5))}${padEndToWidth(name, nameW)}${truncateToWidth(now, Math.max(12, cols - nameW - 8))}`);
+      });
+      out.push('');
+      out.push(...para(t(lang, 'Sources checked for the count of 37:', '계열사 수 37을 확인할 때 본 출처:'), cols, '  '));
       out.push(...sourceList(repo.countClaimSources(), lang, cols));
       return out;
     }

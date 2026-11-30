@@ -227,6 +227,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
                 <li><small>1998</small><span>{d.from}</span></li>
                 <li><small>{d.date}</small><span>{d.to || `${d.from} · ${d.stateLabel}`}</span></li>
               </ol>
+              <RecordLog key={`${d.id}-${lang}`} d={d} s={s} onArticle={(eventId) => navigate('#article', { id: d.id, eventId })} />
               <dl className="al-facts">
                 <div><dt>{s.stateLabel}</dt><dd><i className="al-dot" data-state={d.state} aria-hidden="true" />{d.stateLabel}</dd></div>
                 <div><dt>{d.dateLabel}</dt><dd>{d.date}</dd></div>
@@ -241,6 +242,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
                 <div className="al-wide"><dt>{s.dateLabel.still}</dt><dd>{d.date}</dd></div>
               </dl>
               <p className="al-note">{d.note}</p>
+              <RecordLog key={`${d.id}-${lang}`} d={d} s={s} onArticle={(eventId) => navigate('#article', { id: d.id, eventId })} />
             </>)}
 
             {d.kind === 'chamber' && (<>
@@ -252,20 +254,6 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
               </ul>
             </>)}
 
-            {d.events && (<>
-              <div className="al-events-head"><h3>{s.events.toUpperCase()}</h3><span className="al-tag">{d.events.length}</span></div>
-              <ul className="al-events">
-                {d.events.map((e, i) => (
-                  <li key={i} className="al-event">
-                    <span className="al-event-date">{e.date}</span>
-                    <span className="al-event-title">{e.title}{e.meta && <i> · {e.meta}</i>}</span>
-                    {e.action && e.url && <a className="al-event-act" href={e.url} target="_blank" rel="noopener noreferrer">{e.action}</a>}
-                    {e.action && !e.url && <button type="button" className="al-event-act" onClick={() => navigate('#article', { id: d.id, eventId: e.eventId })}>{e.action}</button>}
-                  </li>
-                ))}
-              </ul>
-              <p className="al-note">{s.placeholderNote}</p>
-            </>)}
           </div>
           <div className="al-panel-foot">
             <button type="button" className="al-cta" onClick={() => navigate('/graph', { id: d.id })}>{s.graph}</button>
@@ -306,4 +294,47 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
       <div className="al-sr" aria-live="polite">{announce}</div>
     </div>
   );
+}
+
+/* Record log: opening a building prints its record like a terminal, line by line (about 40 ms a line),
+   then each event keeps its button. Reduced motion prints everything at once. */
+const LOG_MS = 40;
+function RecordLog({ d, s, onArticle }) {
+  const total = 1 + d.events.reduce((n, e) => n + 1 + (e.src?.length || 0), 0) + 1;
+  const [shown, setShown] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? total : 1);
+  useEffect(() => {
+    if (shown >= total) return undefined;
+    const id = setTimeout(() => setShown((n) => Math.min(total, n + 1)), LOG_MS);
+    return () => clearTimeout(id);
+  }, [shown, total]);
+  // Like a terminal: while lines arrive, the box keeps the newest line in view.
+  const box = useRef(null);
+  useEffect(() => { if (shown < total && box.current) box.current.scrollTop = box.current.scrollHeight; }, [shown, total]);
+  let line = 1; // line 0 is the command
+  const busy = shown < total;
+  return (<>
+    <div className="al-events-head"><h3>{s.recordLog.toUpperCase()}</h3><span className="al-tag">{d.events.length}</span></div>
+    <div ref={box} className="al-log" role="log" aria-live="off" aria-label={s.recordLog} aria-busy={busy} tabIndex={0}>
+      <p className="al-log-cmd">{d.logCmd}{busy && <i className="al-log-cursor" aria-hidden="true" />}</p>
+      <ul className="al-events">
+        {d.events.map((e, i) => {
+          const at = line; line += 1 + (e.src?.length || 0);
+          if (at >= shown) return null;
+          const src = (e.src || []).slice(0, Math.max(0, shown - at - 1));
+          return (
+            <li key={i} className="al-event">
+              <span className="al-event-date">{e.date}</span>
+              <span className="al-event-title">{e.title}</span>
+              {src.map((x, k) => <span key={k} className="al-log-src">└ {x}</span>)}
+              {e.action && e.url && <a className="al-event-act" href={e.url} target="_blank" rel="noopener noreferrer">{e.action}</a>}
+              {e.action && !e.url && <button type="button" className="al-event-act" onClick={() => onArticle(e.eventId)}>{e.action}</button>}
+            </li>
+          );
+        })}
+      </ul>
+      {!busy && <p className="al-log-end">{d.logEnd}</p>}
+    </div>
+    <p className="al-note al-log-note">{s.placeholderNote}</p>
+  </>);
 }

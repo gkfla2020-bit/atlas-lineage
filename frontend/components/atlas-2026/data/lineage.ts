@@ -40,6 +40,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     pathLabel: 'Path', stateLabel: 'State', events: 'Events', placeholder: 'Placeholder',
     placeholderNote: 'Each event opens its source in the microfilm reader, with the full text of Seoul Economic Daily articles.',
     eventTitleTbd: 'Event title', inGroup1998: 'in the Daewoo Group',
+    recordLog: 'Record log', logEnd: (n: number, m: number) => `END OF RECORD · ${n} events · ${m} sources`, towerTitle: 'ATLAS group', towerSub: 'No former Daewoo piece in this archive',
     readArticle: 'Read the article', readFiling: 'Open the filing ↗', noSource: 'No source yet', source: 'source', sources: 'sources',
     graph: 'Graph and all sources →', terminal: 'Read it in the 1998 terminal ▸',
     chamber: 'DAEWOO GROUP · 1998', chamberKicker: 'THE CHAMBER', chamberDek: `One group in 1998. ${N.paths} lineage lines rise from here.`,
@@ -81,6 +82,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     pathLabel: '경로', stateLabel: '상태', events: '사건', placeholder: '임시 문구',
     placeholderNote: '사건을 누르면 출처가 마이크로필름 판독기로 열립니다. 서울경제 기사는 전문이 나옵니다.',
     eventTitleTbd: '사건 제목', inGroup1998: '대우그룹 소속',
+    recordLog: '기록 로그', logEnd: (n: number, m: number) => `기록 끝 · 사건 ${n}건 · 출처 ${m}건`, towerTitle: 'ATLAS 그룹', towerSub: '이 아카이브에 대우 계열 기록 없음',
     readArticle: '기사 읽기', readFiling: '공시 원문 ↗', noSource: '출처 확인 중', source: '출처', sources: '출처',
     graph: '그래프와 전체 출처 →', terminal: '1998 단말기에서 읽기 ▸',
     chamber: '대우그룹 · 1998', chamberKicker: '체임버', chamberDek: `1998년의 한 그룹. ${N.paths}개의 계보선이 여기서 올라갑니다.`,
@@ -136,6 +138,7 @@ export function hoverText(id: string | null, lang: Lang): any {
   }
   const u = usById(id);
   if (u) return { title: L(u, lang), sub: `${L(US_EVENTS[u.event], lang)} · ${u.date}`, state: 'us' };
+  if (id.startsWith('tower:')) return { title: s.towerTitle, sub: s.towerSub, state: 'gap' };
   return null;
 }
 
@@ -209,7 +212,10 @@ export function detail(id: string | null, lang: Lang): any {
         date: e.date, title: L(e.title, lang), eventId: e.eventId,
         meta: e.sourceCount ? `${e.sourceCount} ${e.sourceCount === 1 ? s.source : s.sources}` : s.noSource,
         action: e.sourceCount ? s.readArticle : null,
+        src: e.sources.map((x) => `${x.id} · ${L(x.publisher, lang)} · ${x.date}`),
       })),
+      logCmd: `ATLAS> TRACE ${from}`,
+      logEnd: s.logEnd(p.events.length, new Set(p.events.flatMap((e) => e.sources.map((x) => x.id))).size),
     };
   }
   const u = usById(id);
@@ -220,7 +226,10 @@ export function detail(id: string | null, lang: Lang): any {
       events: u.filings.map((f) => ({
         date: f.date, title: L(f.title, lang), url: f.url, meta: f.form ?? '',
         action: f.url ? s.readFiling : null,
+        src: [`SEC EDGAR${f.form ? ` · ${f.form}` : ''} · ${f.date}`],
       })),
+      logCmd: `ATLAS> TRACE ${u.full}`,
+      logEnd: s.logEnd(u.filings.length, u.filings.length),
     };
   }
   return null;

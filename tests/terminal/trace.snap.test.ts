@@ -45,9 +45,12 @@ describe('TRACE <count>', () => {
     expect(run('TRACE 6').result.text).toContain('LINEAGE #6');
   });
 
-  it('public data only: TRACE 37 states the roster is not connected, does not fail', () => {
+  it('public data only: TRACE 37 lists the companies the archive traces, with no error wording', () => {
     const r = run('TRACE 37', { repo: publicRepo });
-    expect(r.result.text).toContain('비공개 명단 미연결');
+    expect(r.result.text).toContain('37곳 전체 명단은 이 공개판에 넣지 않았습니다');
+    expect(r.result.text).not.toMatch(/미연결|not connected/);
+    expect(r.result.text.match(/^ {2}\d{2} {3}/gm)).toHaveLength(18);
+    expect(r.result.text).toContain('한화오션');
     expect(r.result.text).toContain('sed-12499840');
     expect(r.screen).toMatchSnapshot();
   });
