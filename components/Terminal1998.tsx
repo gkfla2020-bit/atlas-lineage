@@ -30,6 +30,7 @@ interface Props {
   onCrt: (on: boolean) => void;
   onPhosphor: (p: Theme) => void;
   onModern: (snapshot?: GridSnapshot) => void;
+  onCompanyContext: (companyKey: string) => void;
   onFilm: (eventId: string) => void;
   /** 신호 화면 열기(앱 수준) */
   onSignal: () => void;
@@ -213,6 +214,7 @@ export default function Terminal1998(props: Props) {
       setLive(r.text);
       const p = propsRef.current;
       for (const e of r.effects as Effect[]) {
+        if (e.type === 'company-context') p.onCompanyContext(e.companyKey);
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
         if (e.type === 'signal') p.onSignal();

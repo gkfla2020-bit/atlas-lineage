@@ -20,6 +20,7 @@ export { A };
 
 export type Effect =
   | { type: 'clear' }
+  | { type: 'company-context'; companyKey: string }
   | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
   | { type: 'lang'; lang: Lang }
   | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
@@ -213,6 +214,20 @@ function gaps(lang: Lang, cols: number): string[] {
 }
 
 
+function sourceCompanyContext(repo: ArchiveRepo, docId: string): string | null {
+  const source = repo.source(docId);
+  if (!source) return null;
+  const keys = new Set<string>();
+  for (const event of repo.allEvents()) {
+    if (!event.sources.some((ref) => ref.doc_id === source.doc_id)) continue;
+    for (const id of event.company_ids) {
+      const company = repo.findCompany(id).match;
+      if (company) keys.add(company.key);
+    }
+  }
+  return keys.size === 1 ? [...keys][0]! : null;
+}
+
 export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineOutput {
   const effects: Effect[] = [];
   const { lang, cols } = ctx;
@@ -244,6 +259,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
         if (!f.match && f.candidates.length > 1) return out(lines, f.candidates.map((x) => `${c.kind} ${companyRef(x)}`));
         if (!f.match) return out(lines);
+        effects.push({ type: 'company-context', companyKey: f.match.key });
         const other = c.kind === 'WHOIS' ? 'LINEAGE' : 'WHOIS';
         const firstDoc = c.kind === 'WHOIS' ? companySummary(f.match, repo).evidenceDocs[0] : undefined;
         // 계보에서는 가장 최근 사건의 원문 기사를 마이크로필름 판독기로 바로 열 수 있다(READ).
@@ -254,8 +270,11 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         lines.push(...para(labels.map((l, i) => `${i + 1}.${l}`).join('  '), cols, '  ', A.hi));
         return out(lines, menu);
       }
-      case 'SOURCE':
+      case 'SOURCE': {
+        const companyKey = sourceCompanyContext(repo, c.docId);
+        if (companyKey) effects.push({ type: 'company-context', companyKey });
         return out(sourcePanel(c.docId, repo, lang, cols));
+      }
       case 'TO': {
         const r = toYear(c.year, c.raw, lang, cols);
         if (r.go) effects.push({ type: 'mode', mode: 'modern', year: 2026, requestedAt: (ctx.now ?? Date.now)() });
