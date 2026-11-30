@@ -1,9 +1,11 @@
 /**
  * AWS Lambda entry (Function URL, payload format 2.0). Thin: it adapts the event and calls handleAsk.
- * Environment: ARCHIVIST_DAILY_TOKENS (default 200000). The model path is wired in a later change.
+ * Environment: ARCHIVIST_LLM=bedrock turns the model path on, BEDROCK_MODEL_ID, BEDROCK_REGION, ARCHIVIST_DAILY_TOKENS (default 200000).
  */
 import { ASK_RATE_PER_MIN } from '@/lib/archivist/contract';
+import { BedrockLLM } from './bedrock';
 import { handleAsk } from './handle';
+import { makeAnswerWithModel } from './model-path';
 import { DailyTokenBudget, SlidingWindowLimiter } from './limits';
 
 interface FunctionUrlEvent {
@@ -13,9 +15,16 @@ interface FunctionUrlEvent {
   isBase64Encoded?: boolean;
 }
 
+// The model path is on only when ARCHIVIST_LLM=bedrock and BEDROCK_MODEL_ID names the model; without an id it stays off.
+const modelId = process.env.BEDROCK_MODEL_ID;
+const llm = process.env.ARCHIVIST_LLM === 'bedrock' && modelId
+  ? new BedrockLLM(modelId, process.env.BEDROCK_REGION ?? process.env.AWS_REGION ?? 'ap-northeast-2')
+  : null;
+
 const deps = {
   limiter: new SlidingWindowLimiter(ASK_RATE_PER_MIN),
   budget: new DailyTokenBudget(Number(process.env.ARCHIVIST_DAILY_TOKENS ?? 200_000)),
+  answerWithModel: llm ? makeAnswerWithModel(llm) : undefined,
 };
 
 export async function handler(event: FunctionUrlEvent) {

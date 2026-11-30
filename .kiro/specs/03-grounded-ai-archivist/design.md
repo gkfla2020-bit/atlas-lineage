@@ -76,7 +76,7 @@ function guardAnswer(draft: string, facts: Fact[]):
 
 ## LLM adapter (`lib/archivist/llm.ts`)
 - `ArchivistLLM` interface; `BedrockLLM` uses `@aws-sdk/client-bedrock-runtime` `ConverseCommand`
-  with model ID from `BEDROCK_MODEL_ID`, temperature 0, max 600 output tokens.
+  with model ID from `BEDROCK_MODEL_ID`, max 600 output tokens (no `temperature`: Sonnet 5.5 on Bedrock rejects it, found by a live call on 2026-11-30; the citation guard, not sampling settings, bounds the output).
 - System prompt: answer only from the numbered facts, cite after every sentence, say "not
   recorded" otherwise; facts and question are wrapped in delimiters and labelled as data.
 - Off unless `ARCHIVIST_LLM=bedrock`. Calling Bedrock costs money and needs AWS credentials,
