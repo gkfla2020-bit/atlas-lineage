@@ -14,7 +14,7 @@ function noiseBuffer(ctx: AudioContext): AudioBuffer {
  * 모뎀 접속음 재생(lib/terminal/modem.ts의 악보). 전화 회선처럼 300~3400 Hz 밖은 잘라서 낸다.
  * 돌려준 함수를 부르면 바로 멈춘다. 실패하면 조용히 넘어가므로 화면 쪽은 소리가 나는지 몰라도 된다.
  */
-export function playModem(ctx: AudioContext): () => void {
+export function playModem(ctx: AudioContext, segments: readonly ModemSegment[] = MODEM_SEGMENTS): () => void {
   const t0 = ctx.currentTime + 0.05;
   const nodes: AudioScheduledSourceNode[] = [];
 
@@ -91,7 +91,7 @@ export function playModem(ctx: AudioContext): () => void {
     }
   };
 
-  for (const seg of MODEM_SEGMENTS) schedule(seg);
+  for (const seg of segments) schedule(seg);
 
   let stopped = false;
   return () => {

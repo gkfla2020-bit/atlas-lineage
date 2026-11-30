@@ -111,6 +111,8 @@ export function parse(line: string): Command {
   const [head = '', ...rest] = raw.split(/\s+/);
   const arg = rest.join(' ');
   const up = head.toUpperCase();
+  // 모뎀 명령으로 다시 걸기: ATDT 2026은 TO 2026과 같다(F5와 같은 길).
+  if (up === 'ATDT' && /^2026$/.test(arg.trim())) return parse('TO 2026');
   const cmd = ALIASES[up] ?? ALIASES[head] ?? up;
 
   switch (cmd) {

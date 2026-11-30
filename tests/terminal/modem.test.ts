@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { DIAL_NUMBER, DTMF, MODEM_SEGMENTS, MODEM_SOUND_END_MS, MODEM_TOTAL_MS } from '@/lib/terminal/modem';
+import {
+  DIAL_NUMBER,
+  DTMF,
+  HANGUP_LEAD_MS,
+  MODEM_CONNECT_DELAY_MS,
+  MODEM_SEGMENTS,
+  MODEM_SOUND_END_MS,
+  MODEM_TOTAL_MS,
+  modemEndMs,
+  modemSegments,
+} from '@/lib/terminal/modem';
 import { parse } from '@/lib/terminal/parser';
 import { publicRepo, run } from './helpers';
 
@@ -38,6 +48,29 @@ describe('modem connect sound score', () => {
       expect(s.gain).toBeLessThanOrEqual(0.1);
       expect(s.at).toBeGreaterThanOrEqual(0);
     }
+  });
+});
+
+describe('redial to 2026 (F5)', () => {
+  const dtmfOf = (segs: ReturnType<typeof modemSegments>) =>
+    segs.filter((s) => s.kind === 'tone' && s.freqs.length === 2 && s.freqs[0]! >= 697 && s.freqs[0]! <= 941).map((s) => (s.kind === 'tone' ? s.freqs : []));
+
+  it('presses 2-0-2-6, not 1998', () => {
+    expect(dtmfOf(modemSegments('2026', { hangup: true }))).toEqual([DTMF['2'], DTMF['0'], DTMF['2'], DTMF['6']]);
+    expect(dtmfOf(modemSegments())).toEqual([...DIAL_NUMBER].map((d) => DTMF[d]));
+  });
+
+  it('starts with a hang-up click, then shifts the whole dial by the lead', () => {
+    const plain = modemSegments('2026');
+    const redial = modemSegments('2026', { hangup: true });
+    expect(redial[0]).toEqual({ kind: 'click', at: 0, gain: 0.06 });
+    expect(redial).toHaveLength(plain.length + 1);
+    expect(modemEndMs(redial) - modemEndMs(plain)).toBe(HANGUP_LEAD_MS);
+    expect(modemEndMs(redial) + MODEM_CONNECT_DELAY_MS).toBeLessThan(9000);
+  });
+
+  it('ignores characters that are not digits', () => {
+    expect(dtmfOf(modemSegments('2-0 2x6'))).toEqual([DTMF['2'], DTMF['0'], DTMF['2'], DTMF['6']]);
   });
 });
 

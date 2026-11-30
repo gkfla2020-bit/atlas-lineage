@@ -1,12 +1,7 @@
-/* The ring before 1998 hands over to 2026: amber phosphor on #120C00 (retro-ux-accessibility.md). */
-.dial-ring { position: fixed; inset: 0; z-index: 220; display: grid; place-content: center; justify-items: center; gap: 10px; background: #120c00; color: #ffb000; font-family: var(--mono); cursor: pointer; }
-.dial-handset { animation: dialShake .32s ease-in-out infinite; transform-origin: 50% 60%; overflow: visible; }
-.dial-wave { animation: dialWave .5s ease-in-out infinite alternate; }
-.dial-wave.w2 { animation-delay: .25s; }
-.dial-text { font-size: 22px; font-weight: 700; }
-.dial-ring small { font-size: 12.5px; color: #b88a3a; }
-.dial-mute { margin-top: 6px; font: 13px var(--mono); background: transparent; color: #f3e2be; border: 1px solid #3a2a08; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
-.dial-mute:hover { border-color: #ffb000; color: #ffb000; }
-@keyframes dialShake { 0% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 100% { transform: rotate(-4deg); } }
-@keyframes dialWave { from { opacity: .25; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .dial-handset, .dial-wave { animation: none; } }
+/* The redial before 1998 hands over to 2026: light grey on DOS blue, the PC tongsin palette (retro-ux-accessibility.md; contrast 10.1:1). */
+.dial-ring { position: fixed; inset: 0; z-index: 220; display: grid; place-content: center; justify-items: start; gap: 18px; background: #0000aa; color: #e0e0e0; font-family: 'NeoDunggeunmo Code', var(--mono); cursor: pointer; }
+.dial-screen { min-width: min(86vw, 360px); min-height: 7.2em; font-size: 28px; line-height: 1.8; }
+.dial-line.connect { color: #ffff55; font-weight: 700; }
+.dial-ring small { font-size: 16px; color: #9999ff; }
+.dial-mute { font: 16px 'NeoDunggeunmo Code', var(--mono); background: transparent; color: #e0e0e0; border: 1px solid #9999ff; border-radius: 0; padding: 6px 14px; cursor: pointer; }
+.dial-mute:hover { border-color: #ffff55; color: #ffff55; }
