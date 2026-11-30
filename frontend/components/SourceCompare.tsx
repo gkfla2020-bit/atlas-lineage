@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import type { Lang } from '@/lib/types';
 import { eventById, L, publisherLabel, bylineLabel } from '@/lib/archive/load';
 import { usCorpus } from '@/lib/archive/global';
+import { COMPARE_KR_EVENT_ID, COMPARE_US_DOC_ID, COMPARE_US_EVENT_ID } from '@/lib/terminal/compare';
 
 /**
  * 원문 대조 화면(시안 source-compare v1).
@@ -12,9 +13,10 @@ import { usCorpus } from '@/lib/archive/global';
  * 왼쪽: 미국 SEC 공시(Enron Chapter 11), 오른쪽: 서울경제 당시 기사(대우 12개 계열사 워크아웃).
  * 두 칸 모두 아카이브에 이미 검증되어 있는 인용문만 쓰며, 새로 쓴 문장은 없다.
  */
-const KR_EVENT_ID = 'evt-1999-08-26-workout';
-const US_DOC_ID = 'sec-1024401-000102440101500046';
-const US_EVENT_ID = 'us-enron-2001-ch11';
+// 터미널의 COMPARE 명령과 같은 두 기록(lib/terminal/compare.ts).
+const KR_EVENT_ID = COMPARE_KR_EVENT_ID;
+const US_DOC_ID = COMPARE_US_DOC_ID;
+const US_EVENT_ID = COMPARE_US_EVENT_ID;
 
 interface Props {
   lang: Lang;

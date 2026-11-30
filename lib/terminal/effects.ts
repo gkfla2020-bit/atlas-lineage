@@ -18,6 +18,8 @@ export type Effect =
   | { type: 'fulltext'; sourceId: string; withTitle?: boolean }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
+  /** 웹: 원문 대조 모달을 연다(spec 06 요구 5.3). 글자 화면은 엔진이 따로 찍는다. */
+  | { type: 'compare' }
   | { type: 'bye' }
   | { type: 'speed'; fast: boolean | null }
   /** 1998 타임머신 TUI가 켜지고 꺼진다(CRT 질감·시계 갱신용). */

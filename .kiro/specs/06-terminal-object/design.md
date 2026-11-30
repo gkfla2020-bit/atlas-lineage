@@ -40,8 +40,11 @@ lib/terminal/engine.ts     + COMPARE (text) and its `compare` effect
 4. `CSI 2;24 r` to set the scrolling region;
 5. `ESC 8` to restore the cursor.
 
-Real VT100 and xterm terminals interpret the same sequence, so SSH and telnet need no special path.
-`connection.ts` writes what the session queues, as it does today.
+The session feeds these bytes into its own grid. The BBS does not forward them: `connection.ts`
+renders the grid with `VtRenderer` (changed cells only, absolute cursor moves), as it already did.
+The SSH or telnet client therefore receives the frame as ordinary cells and never needs DECSTBM, so
+a client that ignores scrolling regions still shows the bars. Found during task 6.1: parity holds by
+construction, and the property test proves it on random input.
 
 ### Redraw policy
 - The frame is redrawn on connect, after `CLS` / Ctrl-L, on a speed change and at each prompt (the
@@ -90,6 +93,6 @@ two-cell Hangul alignment holding in HTML. The canvas renderer still has to be c
   and en; one SSH capture for `docs/DEMO.md`.
 
 ## Risks
-- Old terminal programs that ignore DECSTBM would scroll the bars away. The 80×25 gate already
-  assumes a VT100-class client, and real VT100s support DECSTBM.
+- ~~Old terminal programs that ignore DECSTBM would scroll the bars away.~~ This does not apply:
+  the client receives rendered cells, not DECSTBM (see "Drawing the frame").
 - Losing two content rows changes page counts. Tests that assert counts are updated in the same task.

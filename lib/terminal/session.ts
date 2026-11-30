@@ -15,6 +15,7 @@ import type { ArchiveRepo } from '@/lib/archive/repo';
 import { sanitizeForGrid } from '@/lib/text/cp949';
 import { displayWidth } from '@/lib/text/width';
 import { COLS, Grid, ROWS } from './grid';
+import { fkeyCommand, frameBytes, FRAME_OFF, type FKey } from './frame';
 import { AnsiWriter, isVisibleToken, stripAnsi, tokenize } from './ansi';
 import { runCommand, welcome, type Effect } from './engine';
 import { parse } from './parser';
@@ -26,6 +27,10 @@ export const PROMPT = 'ATLAS> ';
 export const INPUT_MAX_WIDTH = COLS - PROMPT.length - 1;
 /** 한 쪽에 들어가는 내용 줄 수: 25줄 중 명령 줄 1, 쪽 안내 1을 뺀다. */
 export const PAGE_LINES = ROWS - 2;
+/** 화면 틀(상태줄·기능키 줄)이 있을 때 한 쪽 줄 수: 두 줄을 더 뺀다(spec 06 요구 3.4). */
+export const PAGE_LINES_FRAMED = ROWS - 4;
+/** 대기열 안의 표시: 여기까지 쓰였을 때 화면 틀을 다시 그린다(보이는 글자가 아니다). */
+const FRAME_TOKEN = '\x1b]atlas-frame\x07';
 export const BPS = 2400;
 /** 8N1 직렬 전송: 글자당 10비트 */
 export const CPS = BPS / 10;
@@ -43,6 +48,8 @@ export interface SessionOptions {
   repo?: ArchiveRepo;
   now?: () => number;
   fast?: boolean;
+  /** 1행 상태줄과 25행 기능키 줄을 그린다(spec 06). 끄면 25줄 전체가 내용이다. */
+  frame?: boolean;
 }
 
 export interface SubmitResult {
@@ -82,13 +89,61 @@ export class TerminalSession {
   private queue: string[] = [];
   private head = 0;
   private writer: AnsiWriter;
+  /** 화면 틀을 그리는가(spec 06). */
+  readonly frame: boolean;
+  private startedAt: number;
+  /** 방금 누른 기능키. 틀을 한 번 그린 뒤 비운다. */
+  private pressed: FKey | null = null;
 
   constructor(opts: SessionOptions = {}) {
     this.lang = opts.lang ?? 'en';
     this.repo = opts.repo;
     this.now = opts.now ?? Date.now;
     this.fast = opts.fast ?? false;
+    this.frame = opts.frame ?? false;
+    this.startedAt = this.now();
     this.writer = new AnsiWriter(this.grid);
+  }
+
+  /** 한 쪽에 들어가는 내용 줄 수. */
+  get pageLines(): number {
+    return this.frame ? PAGE_LINES_FRAMED : PAGE_LINES;
+  }
+
+  // ---------------------------------------------------------------- 화면 틀(spec 06)
+
+  /**
+   * 상태줄과 기능키 줄을 지금 상태로 그린다. 대기열을 거치지 않는다(2400bps에서도 틀은 바로 바뀐다).
+   * 타임머신 TUI가 열려 있으면 그리지 않는다. 그린 뒤 커서가 영역 밖이면 영역 맨 위로 옮긴다.
+   */
+  private drawFrame(): void {
+    if (!this.frame || this.tm) return;
+    const bytes = frameBytes({ fast: this.fast, elapsedMs: this.now() - this.startedAt, pressed: this.pressed }, this.lang);
+    for (const tok of tokenize(bytes)) this.writer.feed(tok);
+    const g = this.grid;
+    if (g.row < g.top || g.row > g.bottom) g.moveTo(g.top, 0);
+  }
+
+  /** 틀을 걷는다(스크롤 영역을 화면 전체로). 타임머신 TUI가 25줄을 다 쓸 때. */
+  private dropFrame(): void {
+    if (!this.frame) return;
+    this.writer.feed(FRAME_OFF);
+  }
+
+  /**
+   * 기능키 하나(spec 06 요구 4). 그 칸을 한 번 반전해 그리고, 키의 명령을 실행한다.
+   * F2는 속도만 바꾼다(null). 타임머신이 열려 있으면 틀이 없으므로 명령만 실행한다.
+   */
+  pressKey(k: FKey): SubmitResult | null {
+    this.pressed = k;
+    this.drawFrame();
+    this.pressed = null;
+    const cmd = fkeyCommand(k, this.lang);
+    if (cmd === null) {
+      this.setFast(!this.fast);
+      return null;
+    }
+    return this.enter(cmd);
   }
 
   // ---------------------------------------------------------------- 출력 대기열
@@ -111,6 +166,11 @@ export class TerminalSession {
     let left = Math.max(0, Math.floor(n));
     while (this.head < this.queue.length) {
       const tok = this.queue[this.head]!;
+      if (tok === FRAME_TOKEN) {
+        this.head++;
+        this.drawFrame();
+        continue;
+      }
       if (isVisibleToken(tok)) {
         if (left === 0) break;
         left--;
@@ -141,11 +201,13 @@ export class TerminalSession {
   setFast(fast: boolean): void {
     this.fast = fast;
     if (fast) this.flushAll();
+    this.drawFrame();
   }
 
   // ---------------------------------------------------------------- 화면 흐름
 
   boot(today: string): void {
+    this.drawFrame();
     const w = welcome(this.lang, COLS, today, this.repo);
     this.menu = w.menu ?? null;
     this.enqueueLines(w.lines);
@@ -154,6 +216,8 @@ export class TerminalSession {
   }
 
   prompt(): void {
+    // 프롬프트가 화면에 나올 때 틀을 다시 그린다: 접속 시간이 이때만 움직이고, 누른 키 반전이 풀린다.
+    if (this.frame) this.queue.push(FRAME_TOKEN);
     this.enqueue(`\x1b[1m${PROMPT}\x1b[22m`);
   }
 
@@ -164,6 +228,7 @@ export class TerminalSession {
     this.queue = [];
     this.head = 0;
     this.pager = null;
+    this.dropFrame();
     this.grid.clear();
     for (const l of lines) {
       for (const tok of tokenize(`${l}\x1b[0m\n`)) this.writer.feed(tok);
@@ -202,12 +267,16 @@ export class TerminalSession {
       if (e.type === 'lang') this.lang = e.lang;
       if (e.type === 'sound-state') this.tmSound = e.on;
     }
+    if (out.effects.some((e) => e.type === 'clear' || e.type === 'lang')) this.drawFrame();
     if (out.tm !== undefined) this.tm = out.tm;
     this.tmHot = out.hotspots ?? [];
     if (out.menu) this.menu = out.menu;
     if (this.tm) this.paintTm(out.lines);
     else {
-      if (wasTm) this.grid.clear();
+      if (wasTm) {
+        this.grid.clear();
+        this.drawFrame();
+      }
       this.show(out.lines);
       if (wasTm || this.fast) this.flushAll();
     }
@@ -233,6 +302,8 @@ export class TerminalSession {
       : ko
         ? '[N]다음  [P]이전  [Q]그만'
         : '[N]ext  [P]rev  [Q]uit';
+    // 쪽 안내도 프롬프트와 같다: 여기서 틀을 다시 그린다(시계, 누른 키 반전 풀기).
+    if (this.frame) this.queue.push(FRAME_TOKEN);
     this.enqueue(`\x1b[7m -- ${pos}  ${keys} -- \x1b[27m`);
   }
 
@@ -260,14 +331,14 @@ export class TerminalSession {
   }
 
   private show(lines: string[]): number {
-    if (lines.length <= PAGE_LINES) {
+    if (lines.length <= this.pageLines) {
       this.pager = null;
       this.enqueueLines(lines);
       this.prompt();
       return 1;
     }
     const pages: string[][] = [];
-    for (let i = 0; i < lines.length; i += PAGE_LINES) pages.push(lines.slice(i, i + PAGE_LINES));
+    for (let i = 0; i < lines.length; i += this.pageLines) pages.push(lines.slice(i, i + this.pageLines));
     this.pager = { pages, index: 0 };
     this.showPage(0, false);
     return pages.length;
@@ -396,6 +467,7 @@ export class TerminalSession {
       if (e.type === 'speed') this.fast = e.fast ?? !this.fast;
       if (e.type === 'sound-state') this.tmSound = e.on;
     }
+    if (out.effects.some((e) => e.type === 'clear' || e.type === 'lang' || e.type === 'speed')) this.drawFrame();
     // 목록이 아닌 출력은 앞 목록을 그대로 둔다(번호 선택이 이어지게). 새 목록이 오면 바꾼다.
     if (out.menu) this.menu = out.menu;
     else if (parsed.kind !== 'NUMBER' && parsed.kind !== 'EMPTY' && parsed.kind !== 'PAGE') this.menu = null;
@@ -406,6 +478,7 @@ export class TerminalSession {
       // 타임머신에서 나오면 화면을 비우고 메뉴를 위에서부터 바로 그린다(화면 전환은 즉시).
       if (wasTm) {
         this.grid.clear();
+        this.drawFrame();
         pages = this.show(out.lines);
         this.flushAll();
       } else pages = this.show(out.lines);

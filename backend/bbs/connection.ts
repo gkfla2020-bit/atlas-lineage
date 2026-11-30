@@ -8,7 +8,7 @@
 import type { Lang } from '@/lib/types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
 import { todayKst } from '@/lib/lineage/dates';
-import { CPS, HANDSHAKE, TerminalSession } from '@/lib/terminal/session';
+import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
 import { charsDue } from '@/lib/terminal/stream';
 import { KeyDecoder, type Key } from '@/lib/terminal/keys';
 import { VtRenderer } from '@/lib/terminal/vt';
@@ -39,6 +39,8 @@ export interface ConnectionOptions {
   fast?: boolean;
   /** 2026 화면 주소(웹). TO 2026을 치면 안내한다. */
   webUrl?: string;
+  /** 1행 상태줄과 25행 기능키 줄(spec 06). 기본은 켬. */
+  frame?: boolean;
   transport: 'ssh' | 'telnet' | 'test';
   now?: () => number;
   beforeShellMs?: number;
@@ -67,7 +69,7 @@ export class BbsConnection {
     private end: () => void,
     private opts: ConnectionOptions,
   ) {
-    this.session = new TerminalSession({ repo: opts.repo, lang: opts.lang ?? 'en', fast: opts.fast ?? false, now: opts.now });
+    this.session = new TerminalSession({ repo: opts.repo, lang: opts.lang ?? 'en', fast: opts.fast ?? false, now: opts.now, frame: opts.frame ?? true });
   }
 
   start(): void {
@@ -106,8 +108,16 @@ export class BbsConnection {
 
   private key(k: Key): void {
     const s = this.session;
-    if (k.k === 'f2') {
-      s.setFast(!s.fast);
+    if (k.k === 'fkey') {
+      // 기능키(spec 06 요구 4.2): 웹과 같은 명령. F2는 속도만 바꾼다. 타임머신 TUI 안에서는 그 화면의 키가 아니다.
+      if (k.key === 'F2') {
+        s.setFast(!s.fast);
+        return;
+      }
+      if (s.tm) return;
+      if (s.busy) s.flushAll();
+      const r = s.pressKey(k.key);
+      if (r) this.afterRun(r);
       return;
     }
     if (s.busy) {
@@ -161,23 +171,27 @@ export class BbsConnection {
       case 'ctrl-d':
         this.hangup();
         break;
-      case 'enter': {
-        const r = s.submit();
-        for (const e of r.effects) {
-          if (e.type === 'mode') {
-            const url = this.opts.webUrl;
-            s.notice([
-              ' The 2026 knowledge graph needs a browser.',
-              url ? ` Open ${url} and type TO 2026 there.` : ' Open the web app and type TO 2026 there.',
-            ]);
-          }
-          if (e.type === 'fulltext') this.printFullText(e.sourceId, e.withTitle === true);
-          if (e.type === 'bye') this.hangup();
-        }
+      case 'enter':
+        this.afterRun(s.submit());
         break;
-      }
       default:
         break;
+    }
+  }
+
+  /** 명령 실행 뒤 접속 쪽에서 처리할 효과(웹 전용 화면 안내, 기사 전문, 접속 끊기). */
+  private afterRun(r: SubmitResult): void {
+    const s = this.session;
+    for (const e of r.effects) {
+      if (e.type === 'mode') {
+        const url = this.opts.webUrl;
+        s.notice([
+          ' The 2026 knowledge graph needs a browser.',
+          url ? ` Open ${url} and type TO 2026 there.` : ' Open the web app and type TO 2026 there.',
+        ]);
+      }
+      if (e.type === 'fulltext') this.printFullText(e.sourceId, e.withTitle === true);
+      if (e.type === 'bye') this.hangup();
     }
   }
 

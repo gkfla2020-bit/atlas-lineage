@@ -39,12 +39,13 @@ export type Command =
   | { kind: 'STORY'; year: number | null }
   | { kind: 'CRT'; on: boolean }
   | { kind: 'CLS' }
+  | { kind: 'COMPARE' }
   | { kind: 'MODERN' }
   | { kind: 'BYE' }
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'ARTICLES', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'ARTICLES', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'COMPARE', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -170,6 +171,8 @@ export function parse(line: string): Command {
       if (Number.isInteger(n) && n >= 1 && n <= 3) return { kind: 'STORY', year: years[n - 1]! };
       return { kind: 'STORY', year: Number.isInteger(n) ? n : -1 };
     }
+    case 'COMPARE':
+      return { kind: 'COMPARE' };
     case 'CRT':
       return { kind: 'CRT', on: !/^off/i.test(arg) };
     case 'CLS':
