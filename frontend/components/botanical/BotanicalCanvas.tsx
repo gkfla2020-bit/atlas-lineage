@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { Lang } from '@/lib/types';
+import { publisherIn } from '@/lib/archive/load';
 import { PublicRepo } from '@/lib/archive/repo';
 import { layoutBotanical, yearToY, type BotanicalPathLayout } from '@/lib/botanical/layout';
 import { buildBotanicalModel, type BotanicalEvent, type BotanicalPathState } from '@/lib/botanical/model';
@@ -227,7 +228,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
             const kind = eventKind(event.type);
             const kindLabel = EVENT_KIND_LABEL[kind][ko ? 'ko' : 'en'];
             const source = PublicRepo.source(event.sourceIds[0] ?? '');
-            const sourceLabel = source ? `${source.publisher} · ${source.published_at}` : (event.sourceIds[0] ?? '');
+            const sourceLabel = source ? `${publisherIn(source.publisher, lang)} · ${source.published_at}` : (event.sourceIds[0] ?? '');
             return <g key={`${point.companyKey ?? 'context'}-${index}`} className={showLabel ? 'bt-event-labelled' : undefined} role={showLabel ? 'button' : undefined} tabIndex={showLabel ? 0 : undefined} onClick={showLabel ? () => onFilm(event.id) : undefined} onKeyDown={showLabel ? (keyEvent) => { if (keyEvent.key === 'Enter' || keyEvent.key === ' ') { keyEvent.preventDefault(); onFilm(event.id); } } : undefined}>
               {eventMarker(event, point.x, point.y, on)}
               <line x1={point.x} y1={point.y + 5} x2={point.x} y2={point.y + 9} className={on ? 'is-selected' : ''} />

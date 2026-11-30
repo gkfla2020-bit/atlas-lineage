@@ -19,7 +19,7 @@ interface Props {
 export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCrt, onPhosphor, onSignal }: Props) {
   const ko = lang === 'ko';
   return (
-    <header className={`topbar topbar-${mode}`}>
+    <header className={`topbar topbar-${mode} topbar-ph-${phosphor}`}>
       <div className="brand">
         <span className="brand-mark" aria-hidden>
           AL
@@ -65,16 +65,17 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
               className="tool"
               onClick={() => onPhosphor(phosphor === 'amber' ? 'green' : phosphor === 'green' ? 'ansi' : 'amber')}
               title={ko ? '화면 색' : 'Phosphor colour'}
+              aria-label={`${ko ? '화면 색' : 'Phosphor colour'}: ${phosphor.toUpperCase()}`}
             >
               <span className={`swatch ${phosphor}`} /> {phosphor === 'amber' ? 'AMBER' : phosphor === 'green' ? 'GREEN' : 'ANSI'}
             </button>
           </>
         )}
         <div className="lang" role="group" aria-label="Language">
-          <button className={lang === 'en' ? 'on' : ''} onClick={() => onLang('en')}>
+          <button className={lang === 'en' ? 'on' : ''} aria-pressed={lang === 'en'} onClick={() => onLang('en')}>
             EN
           </button>
-          <button className={lang === 'ko' ? 'on' : ''} onClick={() => onLang('ko')}>
+          <button className={lang === 'ko' ? 'on' : ''} aria-pressed={lang === 'ko'} onClick={() => onLang('ko')}>
             한국어
           </button>
         </div>

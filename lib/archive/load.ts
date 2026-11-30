@@ -121,6 +121,13 @@ export function publisherLabel(s: SourceRecord, lang: Lang): string {
   return ko ? '서울경제' : 'Seoul Economic Daily';
 }
 
+/** Source documents keep the Korean publisher label (repo.ts); this gives the label in the screen language (#103). */
+const PUBLISHER_EN = new Map(
+  ([{ wire: 'yonhap' }, { via: 'naver-news' }, { lang: 'en' }, {}] as unknown as SourceRecord[]).map((x) => [publisherLabel(x, 'ko'), publisherLabel(x, 'en')] as const),
+);
+export function publisherIn(publisher: string, lang: Lang): string {
+  return lang === 'ko' ? publisher : (PUBLISHER_EN.get(publisher) ?? publisher);
+}
 export function bylineLabel(s: SourceRecord, lang: Lang): string {
   if (s.byline) return s.byline;
   return lang === 'ko' ? '기자명 표기 없음' : 'No byline on page';

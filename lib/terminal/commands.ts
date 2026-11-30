@@ -705,9 +705,9 @@ export function help(lang: Lang, cols: number): string[] {
     ['READ <no>', 'open an article on microfilm', '기사를 마이크로필름으로'],
     ['ASK <question>', 'ask the archive (records only, cited)', '아카이브에 묻기 (기록만, 출처 표시)'],
     ['GAPS', 'what is not verified yet', '아직 확인하지 못한 항목'],
-    ['ARTICLES <company>', 'Seoul Economic Daily articles, full text', '서울경제 기사로 읽기(전문)'],
-    ['PATH|NEWS|OPEN', 'path · English articles · open page', '경로 · 영문판 기사 · 원문 열기'],
-    ['TUI 1998', '1998 time machine TUI (6 snapshots, water flow, 3 layers)', '1998 타임머신 TUI (6개 시점 · 물줄기 · 3겹 이야기)'],
+    ['ARTICLES <company>', 'Seoul Economic Daily articles · FULL <id> = full text', '서울경제 기사로 읽기 · FULL <번호> = 전문'],
+    ['PATH|NEWS|TEXT|OPEN', 'path · English articles · read · open page', '경로 · 영문판 기사 · 본문 · 원문 열기'],
+    ['TUI 1998', '1998 time machine (6 years, 3 layers)', '1998 타임머신 (6개 시점 · 3겹 이야기)'],
     ['LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE', '', ''],
   ];
   const w = 20;

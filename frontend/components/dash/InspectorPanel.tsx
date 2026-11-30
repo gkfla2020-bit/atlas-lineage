@@ -4,7 +4,7 @@
  * 숫자는 터미널 WHOIS와 같은 함수(lib/graph/inspector.ts → companySummary)에서 온다.
  */
 import { chronicleFor } from '@/lib/archive/chronicle';
-import { eventById } from '@/lib/archive/load';
+import { eventById, publisherIn } from '@/lib/archive/load';
 import { PublicRepo } from '@/lib/archive/repo';
 import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor } from '@/lib/archive/en-articles';
 import { secLabel } from '@/lib/archive/sec-label';
@@ -50,7 +50,7 @@ function SourceCard({ s, lang, focus }: { s: SourceDoc; lang: Lang; focus: boole
       <h4>{s.title}</h4>
       <dl>
         <dt>{ko ? '발행' : 'Publisher'}</dt>
-        <dd>{[s.publisher, s.byline].filter(Boolean).join(' · ')}</dd>
+        <dd>{[publisherIn(s.publisher, ko ? 'ko' : 'en'), s.byline].filter(Boolean).join(' · ')}</dd>
         <dt>{ko ? '발행일' : 'Published'}</dt>
         <dd className="num">{sec.form ? secLabel(sec, lang) : s.published_at}</dd>
         <dt>{ko ? '열람일' : 'Retrieved'}</dt>
@@ -78,7 +78,7 @@ function SourceCard({ s, lang, focus }: { s: SourceDoc; lang: Lang; focus: boole
 /** Chip text for a source: publisher and date. The internal doc id stays in the tooltip. */
 function docLabel(s: SourceDoc | undefined, fallback: string, ko: boolean): string {
   if (!s) return fallback;
-  const pub = ko ? s.publisher : s.publisher.replace(/^(Seoul Economic Daily|서울경제\S*)/, 'Sedaily');
+  const pub = ko ? s.publisher : publisherIn(s.publisher, 'en').replace(/^Seoul Economic Daily \(English edition\)/, 'Sedaily English').replace(/^Seoul Economic Daily/, 'Sedaily');
   return `${pub} ${s.published_at}`.trim();
 }
 

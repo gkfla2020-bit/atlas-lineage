@@ -61,6 +61,8 @@ const LINE = 1.2;
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
 const CHIPS = ['GO MAIN', 'ARTICLES DAEWOO', 'STORY 1999', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
+/** Company names in the chips follow the screen language (#103): an English reader should not meet Hangul on a button. */
+const CHIP_EN: Record<string, string> = { 'WHOIS 대우조선해양': 'WHOIS Daewoo Shipbuilding', 'LINEAGE 대우중공업': 'LINEAGE Daewoo Heavy Industries' };
 
 
 export default function Terminal1998(props: Props) {
@@ -467,8 +469,14 @@ export default function Terminal1998(props: Props) {
     return () => cancelAnimationFrame(raf);
   }, [draw]);
 
+  const shownLang = useRef(lang);
   useEffect(() => {
     if (sessionRef.current) sessionRef.current.lang = lang;
+    // 위쪽 EN/한국어를 바꾸면 메뉴를 그 언어로 다시 띄운다(이전 출력은 스크롤백에 남는다). 접속 전·TUI 중에는 하지 않는다.
+    if (shownLang.current === lang) return;
+    shownLang.current = lang;
+    if (booted && !tmState) runChip('GO MAIN');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
   useEffect(() => {
@@ -730,11 +738,14 @@ export default function Terminal1998(props: Props) {
 
       <div className="chips" aria-label={ko ? '빠른 명령' : 'Quick commands'}>
         <span className="chips-label">{ko ? '눌러서 실행 ▸' : 'Click to run ▸'}</span>
-        {CHIPS.map((c) => (
-          <button key={c} className="chip" disabled={!booted} onClick={() => runChip(c)}>
-            {c}
-          </button>
-        ))}
+        {CHIPS.map((c) => {
+          const cmd = ko ? c : (CHIP_EN[c] ?? c);
+          return (
+            <button key={c} className="chip" disabled={!booted} onClick={() => runChip(cmd)}>
+              {cmd}
+            </button>
+          );
+        })}
       </div>
     </section>
   );

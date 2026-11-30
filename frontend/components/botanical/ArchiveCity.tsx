@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import type { Lang } from '@/lib/types';
+import { publisherIn } from '@/lib/archive/load';
 import { PublicRepo } from '@/lib/archive/repo';
 import { buildBotanicalModel, type BotanicalPathState } from '@/lib/botanical/model';
 import { CITY, blockFaces, faceStrip, layoutCity, lotOutline, routePath, routePoint, searchCity, type BuildingStyle, type CityLot, type Motif } from '@/lib/botanical/city';
@@ -216,7 +217,7 @@ export default function ArchiveCity({ lang, onFilm, onExplore, onAsk, onTerminal
                 <button onClick={() => onFilm(event.id)}>
                   <time>{event.date}</time>
                   <b>{ko ? event.title.ko : (event.title.en ?? event.title.ko)}</b>
-                  <small>{source ? `${source.publisher} · ${source.published_at}` : sourceId} · {ko ? '원문' : 'Article'} ▸</small>
+                  <small>{source ? `${publisherIn(source.publisher, lang)} · ${source.published_at}` : sourceId} · {ko ? '원문' : 'Article'} ▸</small>
                 </button>
               </li>;
             })}
