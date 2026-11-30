@@ -26,7 +26,7 @@ English and Korean.
 | **Existing service (Seoul Economic Daily ATLAS, en.sedaily.com/atlas)** | Used only in two ways: the 102 public group IDs were read once, read-only, into `data/verification/atlas-groups.json`, and some company records link out to the ATLAS group page. Lineage is an independent work and does not call ATLAS at run time |
 | **Data used** | Seoul Economic Daily articles (publisher, reporter, input date and link are always shown; excerpts at most 200 characters), SEC EDGAR filings for the U.S. comparison, and date cross-check records from other publishers (labelled as not being Seoul Economic Daily sources). Details: [data/notes/daewoo-source-ledger.md](data/notes/daewoo-source-ledger.md) |
 
-See [docs/DEVLOG.md](docs/DEVLOG.md), [docs/kiro/README.md](docs/kiro/README.md) (how Kiro specs, steering, hooks and MCP shaped the project; it also records where Claude Code was used instead) and [docs/source-access-check.md](docs/source-access-check.md). Design decisions with before/after images: [docs/design](docs/design).
+See [docs/DEVLOG.md](docs/DEVLOG.md), [docs/kiro/README.md](docs/kiro/README.md) (how Kiro specs, steering, hooks and MCP shaped the project) and [docs/source-access-check.md](docs/source-access-check.md). Design decisions with before/after images: [docs/design](docs/design).
 
 ## Working URL
 https://d2bj9wyw7f27vv.cloudfront.net/ (static site on S3 + CloudFront; the SSH and telnet terminal is separate and local). The name is temporary: a company domain can be pointed at the same distribution later (docs/DEPLOY.md).
