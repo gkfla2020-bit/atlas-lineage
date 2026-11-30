@@ -94,7 +94,7 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
     process
   - [x] 5.8 Tests for the root guard (injected user id), the global and per-address limits, the
     pre-shell timeout and the total session time (injected clock) — `tests/bbs/{server,limits,admission,timeouts}.test.ts`; `backend/bbs/{index,ssh,connection}.ts` expose only injected user-id, clock and timer seams needed by the tests; typecheck and 14/14 focused tests pass
-  - [ ] 5.9 Write property tests for **P2** (limits) and **P3** (sliding minute)
+  - [x] 5.9 Write property tests for **P2** (limits) and **P3** (sliding minute) — `tests/bbs/limits-properties.test.ts`; P2 generates up to 200 connect/close steps across eight address keys and checks global/per-address caps plus final zero active; P3 generates up to 120 arrival deltas and checks the exact sliding-minute oracle; 200 runs per property, typecheck and 8 focused limit tests pass
   - [ ] 5.10 Write the test of **P5**: no console, stdout, stderr or file write holds a client
     address during connect, refusal, close and error; the only file written is the host key
   - [ ] 5.11 Checkpoint with the product owner: confirm or change the default numbers (OQ 5),
