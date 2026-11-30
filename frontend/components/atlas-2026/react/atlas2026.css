@@ -317,7 +317,20 @@
 .al-watch-dots { display: flex; gap: 5px; margin: 10px 0 0; padding: 0; list-style: none; }
 .al-watch-dots button { display: block; width: 22px; height: 6px; padding: 0; border: 0; border-radius: 3px; background: var(--al-line-2); cursor: pointer; }
 .al-watch-dots button.on { background: var(--al-cyan); }
-.al-watch-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 0; font-size: 13px; color: var(--al-ink); }
+/* the seam: one line on the first chapter after a redial */
+.al-watch-continued { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: -2px 0 10px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--al-line); font-family: var(--al-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--al-amber); }
+.al-linkbtn { padding: 0; border: 0; background: none; color: var(--al-ink-2); font: inherit; letter-spacing: 0.04em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.al-linkbtn:hover { color: var(--al-ink); }
+.al-linkbtn:focus-visible { outline: 2px solid var(--al-cyan); outline-offset: 2px; }
+/* the answer: the opening question and the four states, counted from the paths */
+.al-answer .al-watch-meta span:first-child { color: var(--al-amber); }
+.al-answer-rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 8px; padding: 0; list-style: none; }
+.al-answer-rows li { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
+.al-answer-rows b { font-family: var(--al-serif); font-size: 26px; font-weight: 500; line-height: 1; color: var(--al-ink); }
+.al-answer-rows span { grid-column: 1 / -1; margin-top: 6px; font-size: 13px; color: var(--al-ink-2); }
+.al-watch-ctl .al-chip[data-kind="bye"] { border-color: rgba(255, 176, 0, 0.55); color: var(--al-amber); }
+.al-root[data-mobile="true"] .al-answer-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @container al (max-width: 1279px) { .al-watch { bottom: 214px; } }
 /* like a film: while the story plays the title block steps back, so no 3D label lands on it */
 .al-header { transition: opacity 0.3s; }

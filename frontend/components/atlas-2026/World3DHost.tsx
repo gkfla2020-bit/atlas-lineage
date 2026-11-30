@@ -27,17 +27,19 @@ interface Props {
   initialCompanyKey?: string | null;
   /** No WebGL in this browser: show another version instead. */
   onNoWebgl?: () => void;
+  /** The visitor redialed from the terminal: Watch starts by itself after the line drop (lib/world3d/watch.ts). */
+  continueStory?: boolean;
 }
 
-export default function World3DHost({ lang, onFilm, onTerminal, onExplore, onSelect, initialCompanyKey, onNoWebgl }: Props) {
+export default function World3DHost({ lang, onFilm, onTerminal, onExplore, onSelect, initialCompanyKey, onNoWebgl, continueStory = false }: Props) {
   const ui = lang === 'ko' ? 'ko' : 'en';
   const navigate = useCallback(
-    (href: '#article' | '/graph' | '/terminal', ctx: { id: string; eventId?: string }) => {
+    (href: '#article' | '/graph' | '/terminal', ctx: { id: string; eventId?: string; cmd?: string }) => {
       if (href === '#article' && ctx.eventId) onFilm(ctx.eventId);
       else if (href === '/graph') {
         if (KNOWN.has(ctx.id)) onSelect?.(ctx.id);
         onExplore();
-      } else if (href === '/terminal') onTerminal?.(terminalCommand(ctx.id, ui));
+      } else if (href === '/terminal') onTerminal?.(ctx.cmd ?? terminalCommand(ctx.id, ui));
     },
     [onFilm, onSelect, onExplore, onTerminal, ui],
   );
@@ -49,6 +51,7 @@ export default function World3DHost({ lang, onFilm, onTerminal, onExplore, onSel
         initialSelect={initialCompanyKey && KNOWN.has(initialCompanyKey) ? initialCompanyKey : null}
         onNavigate={navigate}
         onNoWebgl={onNoWebgl}
+        continueStory={continueStory}
       />
     </div>
   );

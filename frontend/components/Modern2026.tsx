@@ -15,6 +15,8 @@ interface Props {
   onFilm: (eventId: string, sourceIndex?: number) => void;
   onTerminal?: (cmd: string) => void;
   initialCompanyKey?: string | null;
+  /** `redial`: the visitor came from the terminal's line drop; the 3D world continues the story after it. */
+  arrival?: 'redial' | 'switch';
 }
 
 /** Design versions of the arrival screen. Each stays selectable, so a new version never replaces an old one. */
@@ -32,7 +34,7 @@ const isVersion = (value: string | null): value is VersionId => VERSIONS.some((v
 
 /** 2026 has two layers: the arrival (a correction notice: who is alive) and, one step down, the explorer (graph, sources, Ask). `?v=old` opens the explorer directly; `?ver=1|2|3|4|5` picks the arrival design.
  * The version switch is always shown (2026-11-30 owner decision); without `?ver` the latest version opens. */
-export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey }: Props) {
+export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey, arrival = 'switch' }: Props) {
   const ko = lang === 'ko';
   const [layer, setLayer] = useState<'arrival' | 'explore'>('arrival');
   const [tab, setTab] = useState<'evidence' | 'archivist'>('evidence');
@@ -78,7 +80,7 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
           <b>VER {version.id}</b><span className="lv-name">{ko ? version.ko : version.en}</span>
         </button>)}
       </nav>
-      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} onOpenWorld={() => pick('4', false)} /> : ver === '4' ? <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3', false); }} /> : <World3DHost lang={lang} onFilm={onFilm} onTerminal={onTerminal} onExplore={shared.onExplore} onSelect={onSelect} initialCompanyKey={companyKey} onNoWebgl={() => pick('4', false)} />}
+      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} onOpenWorld={() => pick('4', false)} /> : ver === '4' ? <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3', false); }} /> : <World3DHost lang={lang} continueStory={arrival === 'redial' && !companyKey} onFilm={onFilm} onTerminal={onTerminal} onExplore={shared.onExplore} onSelect={onSelect} initialCompanyKey={companyKey} onNoWebgl={() => pick('4', false)} />}
     </>;
   }
   return <Dashboard2026 lang={lang} onFilm={onFilm} initialTab={tab} initialCompanyKey={companyKey} onBack={() => setLayer('arrival')} />;

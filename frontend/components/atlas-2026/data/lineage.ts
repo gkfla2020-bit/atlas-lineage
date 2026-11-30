@@ -5,7 +5,8 @@
 import type { Lang } from '@/lib/types';
 import { EVENT_KIND_LABEL, STATE_LABEL, eventKind } from '@/components/botanical/BotanicalCanvas';
 import { GROUPS, PATHS, US, US_EVENTS, TOTALS, terminalCommand } from '@/lib/world3d/data';
-import { worldChapters } from '@/lib/world3d/watch';
+import { answerCounts, continueIndex, worldChapters } from '@/lib/world3d/watch';
+export { answerCounts, continueIndex };
 export { GROUPS, PATHS, US, US_EVENTS, TOTALS, terminalCommand };
 
 /** Watch chapters with the event-kind label the other 2026 views use. */
@@ -59,7 +60,12 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     paths18: `${N.paths} paths`, list: 'List',
     watch: 'Watch the story', watchLabel: 'Watching the story', watchPause: 'Pause', watchResume: 'Resume', watchPrev: 'Previous', watchNext: 'Next',
     watchArticle: 'Open the article', watchExit: 'Exit (Esc)', watchLater: 'Later article', watchAgain: 'Watch again',
-    watchEnd: 'That is the end. Watch again, or pick any piece to explore.', watchChapter: (i: number, n: number) => `Chapter ${i} of ${n}`,
+    watchChapter: (i: number, n: number) => `Chapter ${i} of ${n}`,
+    watchContinued: (y: string) => `CONNECT 2026 · continuing from ${y}`, watchFromStart: 'From 1998',
+    // The question is the 1998 terminal's own plaque line; the answer is counted from the paths.
+    answerKicker: 'THE ANSWER · 2026', answerQuestion: 'In 1999 it was said to be over. Where did its pieces go?',
+    answerNote: `${N.paths} pieces of the Daewoo Group, each counted by its own last record in this archive.`,
+    answerIndex: 'See every piece', answerBye: 'Hang up (BYE)',
   },
   ko: {
     langName: '한국어', langSwitch: 'EN', langSwitchLabel: '영어로 전환',
@@ -104,7 +110,12 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     paths18: `경로 ${N.paths}`, list: '목록',
     watch: '이야기 보기', watchLabel: '이야기 보는 중', watchPause: '멈춤', watchResume: '이어서', watchPrev: '이전', watchNext: '다음',
     watchArticle: '원문 열기', watchExit: '나가기 (Esc)', watchLater: '회고 기사', watchAgain: '다시 보기',
-    watchEnd: '여기까지입니다. 다시 보거나 아무 조각이나 눌러 둘러보세요.', watchChapter: (i: number, n: number) => `${n}장 중 ${i}장`,
+    watchChapter: (i: number, n: number) => `${n}장 중 ${i}장`,
+    watchContinued: (y: string) => `CONNECT 2026 · ${y}년부터 이어서`, watchFromStart: '1998부터 보기',
+    // 질문은 1998 단말기 안내판의 문장 그대로, 답은 경로에서 센 수.
+    answerKicker: '답 · 2026', answerQuestion: '1999년, 끝났다고들 했다. 그 조각들은 지금 어디에?',
+    answerNote: `대우그룹의 조각 ${N.paths}개를, 이 아카이브에 남은 각자의 마지막 기록으로 셌습니다.`,
+    answerIndex: '조각 모두 보기', answerBye: '회선 끊기 (BYE)',
   },
 };
 

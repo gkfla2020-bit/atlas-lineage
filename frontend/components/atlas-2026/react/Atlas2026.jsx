@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createAtlasWorld } from '../engine/AtlasWorld.js';
-import { t, search as searchArchive, indexSections, detail as getDetail, hoverText, chapters as getChapters } from '../data/lineage';
+import { t, search as searchArchive, indexSections, detail as getDetail, hoverText, chapters as getChapters, continueIndex, answerCounts, STATE_ORDER } from '../data/lineage';
 import './atlas2026.css';
 
 const VIEWS = ['world', 'groups', 'underground', 'us'];
@@ -37,7 +37,7 @@ export const LegendGlyph = ({ kind }) => <span className="al-glyph" data-kind={k
  * @param {boolean} [props.hideLang]  the host page has its own language switch
  * @param {() => void} [props.onNoWebgl]  WebGL is not available: the host shows another view
  */
-export default function Atlas2026({ lang: langProp = 'en', initialView = 'world', initialSelect = null, initialYear = 2026, still = false, onNavigate, hideLang = false, onNoWebgl }) {
+export default function Atlas2026({ lang: langProp = 'en', initialView = 'world', initialSelect = null, initialYear = 2026, still = false, onNavigate, hideLang = false, onNoWebgl, continueStory = false }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const worldRef = useRef(null);
@@ -129,17 +129,34 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
 
   // ── Watch: the eleven chapters (lib/world3d/watch.ts). Time runs forward to each chapter's year,
   // the camera flies to the chapter's object (the engine's own focus), the card holds, then the next one. ──
-  const startWatch = () => {
+  /** `from` > 0 continues the story: time starts at the previous chapter's year (the line drop) and runs on. */
+  const startWatch = useCallback((from = 0) => {
     const w = worldRef.current; if (!w || !chapters.length) return;
+    const startYear = from > 0 ? chapters[from - 1].year : chapters[0].year;
     w.pause(); setIndexOpen(false); setQuery(''); setSearchOpen(false);
-    w.setYear(chapters[0].year, { instant: true }); setYearState(chapters[0].year);
-    setWatch({ index: 0, year: chapters[0].year, paused: false, done: false });
-  };
+    w.setYear(startYear, { instant: true }); setYearState(startYear);
+    setWatch({ index: from, year: startYear, paused: false, done: false, from });
+  }, [chapters]);
+  // the seam: a visitor who redialed from the terminal's line drop continues after it, once, when the world is ready
+  const continued = useRef(false);
+  useEffect(() => {
+    if (!continueStory || continued.current || status !== 'ready') return;
+    continued.current = true;
+    startWatch(continueIndex(chapters));
+  }, [continueStory, status, chapters, startWatch]);
   const gotoChapter = useCallback((i) => {
     const n = Math.max(0, Math.min(chapters.length - 1, i));
     worldRef.current?.setYear(chapters[n].year); setYearState(chapters[n].year);
-    setWatch({ index: n, year: chapters[n].year, paused: false, done: false });
+    setWatch((cur) => ({ index: n, year: chapters[n].year, paused: false, done: false, from: cur ? cur.from : 0 }));
   }, [chapters]);
+  // the answer: after the last chapter the camera pulls back to the whole world and the panel closes
+  const watchDone = !!(watch && watch.done);
+  useEffect(() => {
+    const w = worldRef.current;
+    if (!watchDone || !w) return;
+    setSelected(null); w.select(null); w.goTo('world');
+  }, [watchDone]);
+  const counts = useMemo(() => answerCounts(), []);
   const watchRef = useRef(null);
   useEffect(() => { watchRef.current = watch; }, [watch]);
   const watchIndex = watch ? watch.index : -1;
@@ -147,10 +164,10 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
   // a new chapter: fly to its object and open its record
   useEffect(() => {
     const c = chapters[watchIndex]; const w = worldRef.current;
-    if (!c || !w) return;
+    if (!c || !w || watchDone) return;
     setSelected(c.focus);
     w.select(c.focus, { focus: true });
-  }, [watchIndex, chapters]);
+  }, [watchIndex, watchDone, chapters]);
   // the clock: step the year toward the chapter, then hold the card
   useEffect(() => {
     if (!watch || watch.paused) return undefined;
@@ -219,13 +236,34 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
         <h1 className="al-title">{s.title}</h1>
         <p className="al-dek">{s.dek}</p>
         <p className="al-totals"><span>{s.totals}</span><span>{s.atlasLine}</span></p>
-        {!watching && status === 'ready' && <button type="button" className="al-watch-start" onClick={startWatch}>{Icon.play}<span>{s.watch}</span></button>}
+        {!watching && status === 'ready' && <button type="button" className="al-watch-start" onClick={() => startWatch(0)}>{Icon.play}<span>{s.watch}</span></button>}
       </header>
 
-      {watch && chapters[watch.index] && (() => {
+      {watch && watch.done && (
+        <section ref={watchCardRef} className="al-watch al-answer" aria-label={s.answerKicker}>
+          <div aria-live="polite">
+            <p className="al-watch-meta"><span>{s.answerKicker}</span></p>
+            <h2 className="al-watch-title">{s.answerQuestion}</h2>
+            <ul className="al-answer-rows">
+              {STATE_ORDER.map((k) => <li key={k}><LegendGlyph kind={k} /><b>{counts[k]}</b><span>{s.states[k]}</span></li>)}
+            </ul>
+            <p className="al-watch-src">{s.answerNote}</p>
+          </div>
+          <div className="al-watch-ctl">
+            <button type="button" className="al-chip" onClick={() => startWatch(0)}>{s.watchAgain}</button>
+            <button type="button" className="al-chip" onClick={() => { setWatch(null); setIndexOpen(true); }}>{s.answerIndex}</button>
+            <button type="button" className="al-chip" data-kind="bye" onClick={() => { setWatch(null); navigate('/terminal', { id: '', cmd: 'BYE' }); }}>{s.answerBye} ▸</button>
+            <button type="button" className="al-chip" data-kind="reset" onClick={() => setWatch(null)}>{s.watchExit}</button>
+          </div>
+        </section>
+      )}
+      {watch && !watch.done && chapters[watch.index] && (() => {
         const c = chapters[watch.index];
         return (
           <section ref={watchCardRef} className="al-watch" aria-label={s.watchLabel}>
+            {watch.from > 0 && watch.index === watch.from && (
+              <p className="al-watch-continued"><span>{s.watchContinued(c.date.slice(0, 4))}</span><button type="button" className="al-linkbtn" onClick={() => startWatch(0)}>{s.watchFromStart}</button></p>
+            )}
             <div aria-live="polite">
               <p className="al-watch-meta"><span>{watch.index + 1} / {chapters.length}</span><span>{c.date}</span><span>{c.kind}</span></p>
               <h2 className="al-watch-title">{c.title}</h2>
@@ -243,7 +281,6 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
                 <li key={x.eventId}><button type="button" className={i === watch.index ? 'on' : ''} aria-label={`${s.watchChapter(i + 1, chapters.length)}: ${x.date} ${x.title}`} aria-current={i === watch.index ? 'step' : undefined} onClick={() => gotoChapter(i)} /></li>
               ))}
             </ol>
-            {watch.done && <p className="al-watch-end">{s.watchEnd} <button type="button" className="al-chip" onClick={startWatch}>{s.watchAgain}</button></p>}
           </section>
         );
       })()}

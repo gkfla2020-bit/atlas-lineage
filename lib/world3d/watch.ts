@@ -35,3 +35,26 @@ export interface WorldChapter extends WatchCard {
 export function worldChapters(lang: Lang): WorldChapter[] {
   return watchCards(lang, PublicRepo).map((card) => ({ ...card, focus: WATCH_FOCUS[card.eventId] ?? 'chamber' }));
 }
+
+/**
+ * The seam between the two acts. The 1998 terminal tells the story up to the line drop
+ * (`NO CARRIER` on the 1999-08-26 workout, lib/terminal/story.ts DROP_STAGE), and F5 redials
+ * with `ATH0 → NO CARRIER → ATDT 2026`. A visitor who arrives that way continues with the
+ * chapter after the drop instead of hearing 1998–1999 a second time.
+ */
+export const LINE_DROP_EVENT = 'evt-1999-08-26-workout';
+
+/** Index of the first chapter after the line drop. */
+export function continueIndex(chapters: { eventId: string }[]): number {
+  const drop = chapters.findIndex((c) => c.eventId === LINE_DROP_EVENT);
+  return drop < 0 ? 0 : Math.min(chapters.length - 1, drop + 1);
+}
+
+export type PieceState = (typeof PATHS)[number]['state'];
+
+/** The answer card: how many of the pieces stand in each state today, counted from the paths. */
+export function answerCounts(): Record<PieceState, number> {
+  const out = { still: 0, last: 0, ended: 0, gap: 0 } as Record<PieceState, number>;
+  for (const p of PATHS) out[p.state] += 1;
+  return out;
+}
