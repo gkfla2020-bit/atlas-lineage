@@ -19,7 +19,7 @@ https://al.sedaily.ai/ (static site on S3 + CloudFront, deployed from `main`; As
 serverless function behind `/api/ask`). The SSH and telnet terminal is separate and local
 ([docs/DEPLOY.md](docs/DEPLOY.md)).
 ## Try it in 30 seconds
-1. Open https://al.sedaily.ai/. No login, no modem intro.
+1. Open https://al.sedaily.ai/. No login. A black modem screen waits: press any key (or click) to connect, about 7 seconds with the connect sound, and any key skips it. `?prologue=0` opens the terminal directly.
 2. Press **F4** (Trace) on the keyboard or on the screen's bottom row (in the earlier frame, `?term=1`,
    click **Trace Daewoo**): the trading arm's
    path, Daewoo International → POSCO International, one numbered step per recorded event.

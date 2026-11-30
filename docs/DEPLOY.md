@@ -36,7 +36,7 @@ Upload the **contents** of `site/` to the bucket root (not the folder itself). N
 ## 6. After a deploy, check
 | Check | Expect |
 |---|---|
-| Open `/` in a new window | The question, the two cases and `Trace Daewoo`, then the terminal main menu (the black prologue only with `?prologue=1`) |
+| Open `/` in a new window | The question, the two cases and `Trace Daewoo`, then the terminal main menu. A new tab first shows the connect screen (`ATDT 1998`): press a key; `?prologue=0` skips it |
 | `?concept=terminal` then the "2026 NOW" tab | The arrival with 18 rows |
 | Arrival, "Ask the archive", click the first example | An answer with a source link |
 | Browser network tab | No failed request. The static build does not ask `/api/private-archive` (only a development server can have private data) |

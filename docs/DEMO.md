@@ -1,16 +1,16 @@
 # Demo paths
 
-The web first screen opens without the modem intro; the SSH and telnet dial-in below keeps it.
+The web first screen starts with the connect screen: a black modem screen (`ATZ`, `OK`, `ATDT 1998`) that waits for one key or click, plays the connect sound for about 7 seconds and ends with `CONNECT 2400`. Any key skips it, it plays once per browser tab session, and `?prologue=0` opens the terminal directly (automated browsers skip it by default; `?prologue=connect` always shows it). The SSH and telnet dial-in below keeps its own text intro.
 Record every demo and the video from the production build (`npm run build` and `npm start`),
 which shows public data only. A development server connected to private research shows
 research record IDs and must not be filmed.
 
 ## 30-second web path (no login)
 
-1. Open https://al.sedaily.ai/ (or http://127.0.0.1:3998 from the production build). The first
-   screen is the 1998 terminal on a desk: a 4:3 monitor whose screen carries a status line on row 1
-   and the function keys on row 25. Press the keys on the keyboard or click them on row 25; there is
-   no modem intro. (`?term=2` brings back the 1998 gate with web F-key buttons, `?term=1` the earlier
+1. Open https://al.sedaily.ai/ (or http://127.0.0.1:3998 from the production build) and press a key at
+   the connect screen. The terminal is the 1998 terminal on a desk: a 4:3 monitor whose screen carries
+   a status line on row 1 and the function keys on row 25. Press the keys on the keyboard or click
+   them on row 25. (`?term=2` brings back the 1998 gate with web F-key buttons, `?term=1` the earlier
    frame with the case banner.)
 2. `F4 Trace` → the terminal runs `PATH Daewoo International`: the trading arm's events in
    Seoul Economic Daily articles, in date order, ending with the 2026 status.
