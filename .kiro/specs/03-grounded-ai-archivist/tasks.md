@@ -13,9 +13,10 @@
   - [ ] 3.2 Write property test for **Property 5** (guard)
   - [ ] 3.3 `lib/archivist/llm.ts` (Bedrock Converse, off by default) with a fake for tests
   - _Requirements: 3.1–3.4_
-- [ ] 4. API route and limits
-  - [ ] 4.1 `app/api/ask/route.ts`: validation, rate limit, token budget, cache, fallback
+- [ ] 4. API endpoint and limits (revised: Lambda, see design "Revision 2026-11-30")
+  - [ ] 4.1 `server/api/ask.ts` (Lambda handler): validation, rate limit, token budget, cache, fallback
   - [ ] 4.2 Tests: 429 + Retry-After, 500-character limit, guard fallback
+  - [ ] 4.3 `scripts/deploy/back-setup.sh` and `back.sh`: bundle, create or update the function, reserved concurrency, CloudFront `/api/*` behavior, budget alert
   - _Requirements: 4.1–4.4_
 - [ ] 5. Cache
   - [ ] 5.1 `scripts/build-cache.ts` → `data/cache/answers.json` (16 questions × en/ko)
@@ -26,4 +27,4 @@
   - [ ] 6.2 Offline fallback in the browser with an "offline archivist" label
   - [ ] 6.3 Terminal `ASK` uses the same compiler, footnote citations with URLs
   - _Requirements: 1.2, 6.1, 6.2_
-- [ ] 7. (Needs approval) Enable Bedrock: model choice, AWS account, budget, and a cost estimate before the first call
+- [ ] 7. Enable Bedrock. Approved 2026-11-30 by the owner: model `global.anthropic.claude-sonnet-5-5`, public records only. Still required before the first call from the deployed function: a cost estimate and the budget alert (Requirement 7.4)
