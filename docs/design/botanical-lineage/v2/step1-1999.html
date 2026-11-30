@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botanical Lineage v2 · Step 1 · 1999</title>
+<style>
+:root {
+  --bg:#020407;
+  --ink:#e9e5dc;
+  --sub:#788596;
+  --quiet:#445160;
+  --strata:#172230;
+  --root:#526174;
+  --cyan:#55dce5;
+  --amber:#d4aa58;
+}
+* { box-sizing:border-box }
+html,body { margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink) }
+body { font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+button { font:inherit }
+.scene { position:relative;width:100vw;height:100vh;min-height:720px;background:var(--bg);isolation:isolate }
+.mast,.edition,.scale-note,.next,.replay,.legend { position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,monospace }
+.mast { left:38px;top:30px;color:#687687;font-size:10px;font-weight:700;letter-spacing:.2em }
+.edition { right:38px;top:30px;color:#4e5a69;font-size:9px;letter-spacing:.14em }
+.copy { position:absolute;z-index:2;left:50%;top:5.5%;width:min(880px,82vw);transform:translateX(-50%);text-align:center }
+.year { color:var(--amber);font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.28em;opacity:0;animation:appear .55s .2s forwards }
+.copy h1 { margin:12px 0 0;color:var(--ink);font:400 clamp(25px,2.55vw,42px)/1.2 Georgia,"Noto Serif KR",serif;opacity:0;transform:translateY(8px);animation:rise .85s .45s forwards }
+.copy p { margin:10px 0 0;color:#8a939f;font:400 clamp(13px,1.05vw,16px)/1.5 Georgia,"Noto Serif KR",serif;opacity:0;animation:appear .75s .8s forwards }
+.map { position:absolute;inset:0;width:100%;height:100% }
+.strata { stroke:var(--strata);stroke-width:1 }
+.strata.primary { stroke:#223044 }
+.strata-label { fill:#536172;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em }
+.origin-ring { fill:#050a10;stroke:var(--cyan);stroke-width:1.5 }
+.origin-core { fill:var(--cyan) }
+.origin-label { fill:var(--ink);font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em }
+.origin-sub { fill:var(--sub);font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em }
+.trunk,.support-root { fill:none;stroke:var(--cyan);stroke-linecap:round }
+.trunk { stroke-width:2.2 }
+.support-root { stroke-width:1.7;stroke-dasharray:170;stroke-dashoffset:170;animation:grow .8s 1.15s ease-out forwards }
+.event { opacity:0;animation:appear .4s var(--event-delay) forwards }
+.event-ring { fill:var(--bg);stroke:var(--amber);stroke-width:1.6 }
+.event-core { fill:var(--amber) }
+.event-date { fill:var(--amber);font:700 8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em }
+.event-title { fill:#9ba6b4;font:9px ui-monospace,SFMono-Regular,Menlo,monospace }
+.event-source { fill:#596777;font:8px ui-monospace,SFMono-Regular,Menlo,monospace }
+.branch { fill:none;stroke:var(--root);stroke-width:1.25;stroke-linecap:round;stroke-dasharray:650;stroke-dashoffset:650;opacity:.84;animation:grow 1.65s var(--delay) cubic-bezier(.22,1,.36,1) forwards }
+.branch.workout { stroke:#675b45 }
+.branch.selected { stroke:var(--cyan);stroke-width:2.7;opacity:1 }
+.branch.exception { stroke:#718198;stroke-dasharray:5 5;stroke-dashoffset:650 }
+.tip,.bank-dot,.exception-mark { opacity:0;animation:appear .3s var(--tip-delay) forwards }
+.tip { fill:var(--root) }
+.tip.workout { fill:var(--amber) }
+.tip.selected { fill:var(--cyan) }
+.bank-dot { fill:var(--bg);stroke:var(--amber);stroke-width:1.3 }
+.exception-mark { fill:var(--bg);stroke:#91a1b4;stroke-width:1.3 }
+.company { fill:#9ea8b5;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;opacity:0;animation:appear .4s var(--label-delay) forwards }
+.company.selected { fill:var(--ink);font-weight:700 }
+.company.exception { fill:#aeb8c4 }
+.company-note { fill:#687687;font:7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;opacity:0;animation:appear .4s var(--label-delay) forwards }
+.kai-branch { fill:none;stroke:var(--cyan);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:190;stroke-dashoffset:190;animation:grow .75s 4.2s ease-out forwards }
+.kai-node,.kai-copy { opacity:0;animation:appear .45s 4.75s forwards }
+.kai-node { fill:var(--bg);stroke:var(--cyan);stroke-width:1.5 }
+.kai-title { fill:var(--ink);font:700 8px ui-monospace,SFMono-Regular,Menlo,monospace }
+.kai-sub { fill:var(--sub);font:7px ui-monospace,SFMono-Regular,Menlo,monospace }
+.scale-note { left:38px;bottom:83px;color:#3f4b59;font-size:7px;letter-spacing:.1em;opacity:0;animation:appear .5s 5.25s forwards }
+.legend { left:50%;bottom:28px;display:flex;gap:22px;transform:translateX(-50%);white-space:nowrap;color:#697686;font-size:8px;letter-spacing:.08em;opacity:0;animation:appear .65s 5.2s forwards }
+.legend b { color:var(--ink);font-size:10px;margin-right:5px }
+.legend .amber { color:var(--amber) }
+.legend .cyan { color:var(--cyan) }
+.next { right:38px;bottom:28px;color:#455262;font-size:8px;letter-spacing:.14em;opacity:0;animation:appear .6s 5.45s forwards }
+.replay { left:38px;bottom:25px;border:0;border-bottom:1px solid #344252;background:transparent;color:#6f7d8e;padding:5px 0;font-size:9px;letter-spacing:.1em;cursor:pointer;opacity:0;animation:appear .6s 5.45s forwards }
+.progress { position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--amber);animation:progress 6.4s linear forwards }
+.skip * { animation:none!important }
+.skip .year,.skip .copy h1,.skip .copy p,.skip .event,.skip .tip,.skip .bank-dot,.skip .exception-mark,.skip .company,.skip .company-note,.skip .kai-node,.skip .kai-copy,.skip .scale-note,.skip .legend,.skip .next,.skip .replay { opacity:1 }
+.skip .support-root,.skip .branch,.skip .kai-branch { stroke-dashoffset:0 }
+.skip .progress { width:100% }
+@keyframes appear { to { opacity:1 } }
+@keyframes rise { to { opacity:1;transform:translateY(0) } }
+@keyframes grow { to { stroke-dashoffset:0 } }
+@keyframes progress { to { width:100% } }
+@media (prefers-reduced-motion:reduce) {
+  * { animation:none!important }
+  .year,.copy h1,.copy p,.event,.tip,.bank-dot,.exception-mark,.company,.company-note,.kai-node,.kai-copy,.scale-note,.legend,.next,.replay { opacity:1 }
+  .support-root,.branch,.kai-branch { stroke-dashoffset:0 }
+  .progress { width:100% }
+}
+</style>
+</head>
+<body>
+<main class="scene" id="scene" aria-label="1999년 대우 계열의 첫 분기와 워크아웃 계보 지도">
+  <div class="mast">ATLAS LINEAGE · ROOT MAP</div>
+  <div class="edition">ACT I · 01 / 06</div>
+
+  <header class="copy">
+    <div class="year">1999</div>
+    <h1>첫 균열.</h1>
+    <p>채권단은 4조 원을 지원했고, 열두 계열사를 워크아웃에 넣었다.</p>
+  </header>
+
+  <svg class="map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="map-title map-desc">
+    <title id="map-title">1999년 대우그룹 계보 지도</title>
+    <desc id="map-desc">1998년 대우그룹 한 점에서 1999년 지원, 워크아웃, 은행관리, 한국항공우주산업 출범 사건을 지나 당시 존재하던 계열사 경로가 펼쳐진다.</desc>
+
+    <g aria-hidden="true">
+      <line class="strata" x1="76" y1="300" x2="1364" y2="300"/>
+      <text class="strata-label" x="82" y="291">1999.07.19 · CREDITOR SUPPORT</text>
+      <line class="strata primary" x1="76" y1="405" x2="1364" y2="405"/>
+      <text class="strata-label" x="82" y="396">1999.08.26 · WORKOUT</text>
+      <line class="strata" x1="76" y1="590" x2="1364" y2="590"/>
+      <text class="strata-label" x="82" y="581">1999.09.06 · BANK MANAGEMENT</text>
+      <line class="strata" x1="76" y1="720" x2="1364" y2="720"/>
+      <text class="strata-label" x="82" y="711">1999.10.01 · AEROSPACE BIG DEAL</text>
+    </g>
+
+    <g>
+      <circle class="origin-ring" cx="720" cy="198" r="18"/>
+      <circle class="origin-core" cx="720" cy="198" r="3"/>
+      <text class="origin-label" x="748" y="197" text-anchor="start">DAEWOO GROUP</text>
+      <text class="origin-sub" x="748" y="211" text-anchor="start">ONE ROOT · 1998</text>
+      <path class="trunk" d="M720 216 C719 242 722 266 720 286"/>
+      <path class="support-root" d="M720 286 C718 330 723 365 720 393"/>
+    </g>
+
+    <g class="event" style="--event-delay:1.05s">
+      <circle class="event-ring" cx="720" cy="300" r="8"/>
+      <circle class="event-core" cx="720" cy="300" r="2.5"/>
+      <text class="event-date" x="738" y="291">1999-07-19</text>
+      <text class="event-title" x="738" y="305">4조 신규지원</text>
+      <text class="event-source" x="738" y="318">sed-10095095</text>
+    </g>
+
+    <g class="event" style="--event-delay:1.55s">
+      <circle class="event-ring" cx="720" cy="405" r="11"/>
+      <circle class="event-core" cx="720" cy="405" r="3"/>
+      <text class="event-date" x="740" y="395">1999-08-26</text>
+      <text class="event-title" x="740" y="410">12개 계열사 워크아웃</text>
+      <text class="event-source" x="740" y="423">sed-10099961</text>
+    </g>
+
+    <g id="branches"></g>
+
+    <g class="event" style="--event-delay:3.75s">
+      <text class="event-date" x="1120" y="578">1999-09-06</text>
+      <text class="event-title" x="1120" y="593">10개사 은행관리</text>
+      <text class="event-source" x="1120" y="606">sed-10444915</text>
+    </g>
+
+    <g id="kai">
+      <path class="kai-branch" d="M720 590 C690 635 645 672 602 720"/>
+      <circle class="kai-node" cx="602" cy="720" r="5"/>
+      <g class="kai-copy">
+        <text class="kai-title" x="586" y="678" text-anchor="end">KOREA AEROSPACE INDUSTRIES</text>
+        <text class="kai-sub" x="586" y="691" text-anchor="end">3 AIRCRAFT DIVISIONS · EQUAL STAKES</text>
+        <text class="event-source" x="586" y="704" text-anchor="end">sed-10104455 · sed-10097943</text>
+      </g>
+    </g>
+  </svg>
+
+  <div class="scale-note">EVENT STEPS · NOT TO CALENDAR SCALE</div>
+  <div class="legend" aria-label="1999 상태 요약">
+    <span><b class="amber">12</b>WORKOUT</span>
+    <span><b class="amber">10</b>BANK-MANAGED</span>
+    <span><b>1</b>OUTSIDE WORKOUT</span>
+    <span><b class="cyan">1</b>AVIATION SPIN-OFF</span>
+  </div>
+  <button class="replay" id="replay" type="button">REPLAY</button>
+  <div class="next">NEXT · 2000 / THE BREAKUP</div>
+  <i class="progress" aria-hidden="true"></i>
+</main>
+
+<script>
+const roots = [
+  { id:'daewoo-corp', label:'DAEWOO CORP', workout:true, bank:false },
+  { id:'daewoo-telecom', label:'DAEWOO TELECOM', workout:true, bank:true },
+  { id:'daewoo-electronics', label:'DAEWOO ELECTRONICS', workout:true, bank:true },
+  { id:'daewoo-electronic-components', label:'ELECTRONIC PARTS', workout:true, bank:true },
+  { id:'daewoo-securities', label:'DAEWOO SECURITIES', workout:false, bank:false, exception:true, note:'OUTSIDE WORKOUT' },
+  { id:'daewoo-capital', label:'DAEWOO CAPITAL', workout:true, bank:true },
+  { id:'daewoo-heavy', label:'DAEWOO HEAVY', workout:true, bank:true, selected:true },
+  { id:'daewoo-motor', label:'DAEWOO MOTOR', workout:true, bank:false },
+  { id:'daewoo-motor-sales', label:'MOTOR SALES', workout:true, bank:true },
+  { id:'ssangyong-motor', label:'SSANGYONG MOTOR', workout:true, bank:true },
+  { id:'diners-club-korea', label:'DINERS CLUB', workout:true, bank:true },
+  { id:'orion-electric', label:'ORION ELECTRIC', workout:true, bank:true },
+  { id:'kyungnam-enterprises', label:'KYUNGNAM ENT.', workout:true, bank:true }
+];
+const NS = 'http://www.w3.org/2000/svg';
+const group = document.querySelector('#branches');
+const mk = (tag, attrs = {}, text = '') => {
+  const el = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+  if (text) el.textContent = text;
+  return el;
+};
+const left = 92;
+const right = 1348;
+const centerIndex = 6;
+roots.forEach((root, index) => {
+  const x = left + index * (right - left) / (roots.length - 1);
+  const distance = Math.abs(index - centerIndex) / centerIndex;
+  const endY = 770 - distance * 42;
+  const delay = `${(1.9 + index * .035).toFixed(2)}s`;
+  const tipDelay = `${(3.25 + index * .035).toFixed(2)}s`;
+  const labelDelay = `${(3.55 + index * .035).toFixed(2)}s`;
+  const classes = ['branch'];
+  if (root.workout) classes.push('workout');
+  if (root.selected) classes.push('selected');
+  if (root.exception) classes.push('exception');
+  const path = `M720 417 C720 490 ${x} 505 ${x} 590 C${x} 645 ${x} 700 ${x} ${endY}`;
+  group.append(mk('path', { d:path, class:classes.join(' '), style:`--delay:${delay}` }));
+
+  if (root.bank) {
+    group.append(mk('circle', { cx:x, cy:590, r:3.5, class:'bank-dot', style:`--tip-delay:${tipDelay}` }));
+  }
+  if (root.exception) {
+    group.append(mk('rect', { x:x-3.5, y:586.5, width:7, height:7, class:'exception-mark', style:`--tip-delay:${tipDelay}` }));
+  }
+
+  const tipClasses = ['tip'];
+  if (root.workout) tipClasses.push('workout');
+  if (root.selected) tipClasses.push('selected');
+  group.append(mk('circle', { cx:x, cy:endY, r:root.selected ? 4 : 2.6, class:tipClasses.join(' '), style:`--tip-delay:${tipDelay}` }));
+
+  const labelClasses = ['company'];
+  if (root.selected) labelClasses.push('selected');
+  if (root.exception) labelClasses.push('exception');
+  group.append(mk('text', { x:x, y:endY+17, 'text-anchor':'middle', class:labelClasses.join(' '), style:`--label-delay:${labelDelay}` }, root.label));
+  if (root.note) {
+    group.append(mk('text', { x:x, y:endY+29, 'text-anchor':'middle', class:'company-note', style:`--label-delay:${labelDelay}` }, root.note));
+  }
+});
+
+const scene = document.querySelector('#scene');
+document.querySelector('#replay').addEventListener('click', () => {
+  scene.classList.add('skip');
+  void scene.offsetWidth;
+  scene.classList.remove('skip');
+});
+if (new URLSearchParams(location.search).get('still') === '1') scene.classList.add('skip');
+</script>
+</body>
+</html>

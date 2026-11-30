@@ -14,14 +14,8 @@ import { buildGraph, YEAR0, YEAR_END, type Country } from '@/lib/graph/build';
 import { focusNodeForCompany } from '@/lib/graph/focus';
 import { inspect } from '@/lib/graph/inspector';
 import { companySummary } from '@/lib/terminal/commands';
-import { buildBranches, countStates } from '@/lib/story/model';
+import { buildBranches } from '@/lib/story/model';
 
-const STATE_LABEL = {
-  live: { en: 'still here', ko: '아직 여기에' },
-  last: { en: 'last known', ko: '마지막 확인' },
-  ended: { en: 'ended', ko: '끝남' },
-  gap: { en: 'empty seat (no record)', ko: '빈자리 (기록 없음)' },
-} as const;
 import LineageFlow from './dash/LineageFlow';
 import EventStrip from './dash/EventStrip';
 import InspectorPanel from './dash/InspectorPanel';
@@ -63,9 +57,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
   const [country, setCountry] = useState<CountryF>(initialCompany?.country ?? 'KR');
   const [cohort, setCohort] = useState<CohortF>('all');
   const [selected, setSelected] = useState<string | null>(null);
-  // The old-name-to-new-name list repeats the arrival screen, so it opens only after a state chip is pressed.
-  const [chipUsed, setChipUsed] = useState(false);
-  const [stateFilter, setStateFilter] = useState<'live' | 'last' | 'ended' | 'gap' | null>(initialCompany ? null : 'live');
+  const [railOpen, setRailOpen] = useState(false);
   const initialApplied = useRef<string | null>(null);
   const timer = useRef<number | null>(null);
 
@@ -102,11 +94,9 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
     if (country !== company.country) {
       setCountry(company.country);
       setCohort('all');
-      setStateFilter(null);
       return;
     }
     initialApplied.current = initialCompanyKey;
-    setStateFilter(null);
     setSelected(focusNodeForCompany(graph, initialCompanyKey));
   }, [cohort, country, graph, initialCompanyKey, repo]);
   const selNode = selected ? nodeById.get(selected) : undefined;
@@ -132,16 +122,9 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
     };
   }, [repo]);
 
-  // 이야기 화면(신호 지도)과 같은 분류와 같은 숫자: lib/story/model.ts
   const branchesAll = useMemo(() => buildBranches('en', repo), [repo]);
-  const sig = useMemo(() => countStates(branchesAll), [branchesAll]);
-  const total = branchesAll.length;
-  const branchesLang = useMemo(() => buildBranches(lang, repo), [lang, repo]);
-  const group = useMemo(
-    () => (stateFilter ? { state: stateFilter, items: branchesLang.filter((b) => b.state === stateFilter).map((b) => ({ key: b.key, from: b.from, to: b.to, asOf: b.asOf })) } : null),
-    [stateFilter, branchesLang],
-  );
   const stateByKey = useMemo(() => Object.fromEntries(branchesAll.map((b) => [b.key, b.state])), [branchesAll]);
+  const group = null;
 
   const gapsAll = useMemo(
     () => [
@@ -162,56 +145,24 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
     setSelected(out ? out.id : `c:${c.key}`);
   };
 
-  // A selected company outside the chosen state would be dimmed: drop the filter then.
-  useEffect(() => {
-    if (!selected || !stateFilter) return;
-    const k = nodeById.get(selected)?.companyKey;
-    if (k && stateByKey[k] !== stateFilter) setStateFilter(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected]);
-
   const fitKey = `${country}|${cohort}|${narrow}`;
 
   return (
-    <div className={`dash ${narrow ? 'narrow' : ''}`}>
-      <section className="dash-hero" aria-label={ko ? '도착: 대우의 지금' : 'Arrival: where Daewoo is now'}>
-        <div className="dh-copy">
-          <h1>
-            {ko
-              ? <span className="sent">대우그룹 {total}개 조각, 줄마다 기사 근거</span>
-              : <span className="sent">Daewoo Group: {total} pieces, each with its record</span>}
-          </h1>
-          <p className="dh-meta num">
-            {ko
-              ? `줄마다 당시 기사 출처 · 사건 ${kpi.events} · 열람한 출처 ${kpi.opened}/${kpi.sources} · 기록된 빈칸 ${gapsAll.length + privateUnverified} · 투자 자문이 아닌 기록입니다`
-              : `Every line cites an article · ${kpi.events} events · ${kpi.opened}/${kpi.sources} sources opened · ${gapsAll.length + privateUnverified} gaps recorded · a record, not investment advice`}
-          </p>
+    <div className={`dash ${narrow ? 'narrow' : ''} ${!railOpen && !narrow ? 'rail-closed' : ''}`}>
+      <section className="dash-explorer-head" aria-label={ko ? '그래프와 근거 탐색' : 'Graph and evidence explorer'}>
+        <div className="dx-copy">
+          <span>{ko ? '계보 탐색기' : 'Lineage explorer'}</span>
+          <h1>{insp ? L(insp.name, lang) : (ko ? '회사와 사건을 선택하세요' : 'Choose a company or event')}</h1>
+          <p className="num">{ko ? `사건 ${kpi.events} · 출처 ${kpi.opened}/${kpi.sources} · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events · ${kpi.opened}/${kpi.sources} sources · ${gapsAll.length + privateUnverified} gaps`}</p>
         </div>
-        {onBack && (
-          <button className="dh-back" onClick={onBack}>
-            ← {ko ? '도착 화면으로' : 'Back to the arrival'}
-          </button>
-        )}
-        <button className="dh-play" onClick={() => { setSelected(null); setYear(YEAR0); setPlaying(true); }}>
-          ▶ {ko ? '1998 → 2026 재생' : 'Watch 1998 → 2026'}
-        </button>
-        <div className="dh-bar" role="group" aria-label={ko ? '상태별 계열사' : 'Companies by state'}>
-          {(['live', 'last', 'ended', 'gap'] as const).map((st) => (
-            <button
-              key={st}
-              className={`dh-seg s-${st} ${stateFilter === st ? 'on' : ''}`}
-              style={{ flexGrow: Math.max(sig[st], 1) }}
-              aria-pressed={stateFilter === st}
-              onClick={() => { setChipUsed(true); setStateFilter(stateFilter === st ? null : st); setSelected(null); }}
-            >
-              <b className="num">{sig[st]}</b>
-              <span>{ko ? STATE_LABEL[st].ko : STATE_LABEL[st].en}</span>
-            </button>
-          ))}
+        <div className="dx-actions">
+          {onBack && <button onClick={onBack}>← {ko ? '계보 지도로' : 'Back to the root map'}</button>}
+          {!narrow && <button aria-pressed={railOpen} onClick={() => setRailOpen((open) => !open)}>{railOpen ? (ko ? '회사 목록 닫기' : 'Hide companies') : (ko ? '회사 목록' : 'Companies')}</button>}
+          <button onClick={() => { setSelected(null); setYear(YEAR0); setPlaying(true); }}>▶ {ko ? '시간 재생' : 'Play time'}</button>
         </div>
       </section>
 
-      <nav className="dash-rail" aria-label={ko ? '필터와 회사 목록' : 'Filters and companies'}>
+      {(railOpen || narrow) && <nav className="dash-rail" aria-label={ko ? '필터와 회사 목록' : 'Filters and companies'}>
         <div className="rail-group">
           <span className="rail-k">{ko ? '나라' : 'Country'}</span>
           <div className="seg2" role="group">
@@ -254,22 +205,22 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
             );
           })}
         </ul>
-      </nav>
+      </nav>}
 
       <main className="dash-graph" aria-label={ko ? '계보 지식 그래프' : 'Lineage knowledge graph'}>
         {narrow ? (
           <>
             <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 목록에서 회사를 고르면 아래에 이야기가 나옵니다.' : 'On narrow screens, pick a company from the list and its story reads below.'}</div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={chipUsed ? group : null} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
           </>
         ) : (
           <>
             <div className="dg-flow">
               <ReactFlowProvider>
-                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={stateFilter} />
+                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={null} />
               </ReactFlowProvider>
             </div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={chipUsed ? group : null} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
           </>
         )}
       </main>

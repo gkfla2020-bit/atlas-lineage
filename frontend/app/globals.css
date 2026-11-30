@@ -1570,6 +1570,8 @@ a { color: inherit; }
 
 /* signal view ends in 2023: the lines disperse, names are not revealed (they belong to the 2026 arrival) */
 .sg-branch.veil .base { stroke: #9fb3c8; stroke-width: 1.5; opacity: .85; }
+.sg-branch.selected-context .base { stroke: #3ee8ff; stroke-width: 2.8; opacity: 1; }
+.sg-branch.selected-context .sg-from, .sg-branch.selected-context .sg-q { fill: #eaffff; opacity: 1; }
 .sg-q { fill: #9fb3c8; opacity: .7; }
 .sg-li.veil .sg-li-arrow, .sg-li.veil .sg-li-to { color: #9fb3c8; }
 .sg-stage.sg-next { color: #3ee8ff; }
@@ -1658,3 +1660,16 @@ html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name {
 .paper-full-body small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 11px; color: #7a6142; }
 .a-mode { margin: 6px 0 4px; font-size: 11px; letter-spacing: .02em; color: #64748b; }
 .a-mode[data-mode="llm"] { color: #0e7490; }
+
+/* explorer after Botanical arrival: graph and evidence lead; the repeated arrival headline and state bar are gone */
+.dash-explorer-head { grid-area: kpi; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 2px solid #ece7da; border-bottom: 1px solid var(--d-line); padding: 10px 0 9px; }
+.dx-copy { min-width: 0; }
+.dx-copy > span { color: var(--d-cyan); font: 700 9px/1 var(--d-mono); letter-spacing: .14em; text-transform: uppercase; }
+.dx-copy h1 { margin: 4px 0 2px; color: #ece7da; font: 500 21px/1.15 var(--d-serif); }
+.dx-copy p { margin: 0; color: var(--d-sub); font: 9px/1.4 var(--d-mono); letter-spacing: .06em; }
+.dx-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+.dx-actions button { border: 0; border-bottom: 1px solid #556174; background: transparent; color: #cbd3de; padding: 5px 0; font: 10px/1 var(--sans); cursor: pointer; }
+.dx-actions button:hover, .dx-actions button:focus-visible { color: #fff; border-color: var(--d-cyan); outline: none; }
+.dash.rail-closed { grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: 'kpi kpi' 'graph insp' 'time insp'; }
+@media (max-width: 1280px) { .dash.rail-closed { grid-template-columns: minmax(0, 1fr) 360px; } }
+@media (max-width: 720px) { .dash-explorer-head { align-items: flex-start; padding-inline: 2px; } .dx-actions { gap: 8px; } .dash.rail-closed { display: flex; } }
