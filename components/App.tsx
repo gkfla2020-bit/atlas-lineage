@@ -27,8 +27,8 @@ export default function App() {
   const [signal, setSignal] = useState(false);
   const [prologue, setPrologue] = useState(false);
   const [caseOpen, setCaseOpen] = useState(false);
-  // 터미널에서 마지막으로 조회한 회사. TO 2026·상단 전환 모두 이 회사를 선택한 채로 연다(spec 04).
-  const [focus, setFocus] = useState<string | null>(null);
+  const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
+  const [modernCompanyKey, setModernCompanyKey] = useState<string | null>(null);
   const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
   const pendingSeq = useRef(0);
 
@@ -43,9 +43,10 @@ export default function App() {
     [mode],
   );
 
-  /** TO 2026: 대시보드를 바로 그리고, 그 위에서 1998 글자가 노드로 모이는 막을 띄운다. */
-  const toModern = useCallback(
-    (snap?: GridSnapshot) => {
+  /** Show modern mode with optional terminal company context. A snapshot enables the glyph morph. */
+  const showModern = useCallback(
+    (companyKey: string | null, snap?: GridSnapshot) => {
+      setModernCompanyKey(companyKey);
       if (!snap || mode === 'modern') return switchMode('modern');
       setMode('modern');
       setShown('modern');
@@ -53,6 +54,9 @@ export default function App() {
     },
     [mode, switchMode],
   );
+
+  /** TO 2026 and the top-bar toggle continue the last unambiguous terminal lookup. */
+  const toModern = useCallback((snap?: GridSnapshot) => showModern(lastCompanyKey, snap), [lastCompanyKey, showModern]);
 
   /** 신호 화면에서 시킨 터미널 명령: 터미널이 아니면 먼저 터미널로 돌아온다. */
   const runInTerminal = useCallback(
@@ -65,8 +69,8 @@ export default function App() {
   );
   const openModern = useCallback(() => {
     setSignal(false);
-    if (mode !== 'modern') toModern();
-  }, [mode, toModern]);
+    showModern(null);
+  }, [showModern]);
   const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
 
   // 첫 화면 시안 비교용: ?concept=signal(신호 지도 먼저) / ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
@@ -83,8 +87,8 @@ export default function App() {
     let timer = 0;
     if (c === 'signal') setSignal(true);
     else if (c === 'case') setCaseOpen(true);
-    // v4(2026-11-29): 첫 화면은 두 사례와 'Trace Daewoo'가 바로 보이는 터미널. 서막(?prologue=1)과 질문 카드
-    // (첫 화면 버튼 · ?concept=case)는 열 때만 나온다. 첫 방문에 자동으로 덮지 않는다.
+    // v4(2026-11-29): 첫 화면은 두 사례와 'Trace Daewoo'가 바로 보이는 터미널. 질문 카드는 첫 화면 버튼이나
+    // ?concept=case로만 연다(첫 방문 자동 열기 없음).
     return () => window.clearTimeout(timer);
   }, []);
   const endPrologue = useCallback(() => {
@@ -106,7 +110,7 @@ export default function App() {
         lang={lang}
         crt={crt}
         phosphor={phosphor}
-        onMode={switchMode}
+        onMode={(m) => (m === 'modern' ? toModern() : switchMode(m))}
         onLang={setLang}
         onCrt={setCrt}
         onPhosphor={setPhosphor}
@@ -124,7 +128,7 @@ export default function App() {
             onCrt={setCrt}
             onPhosphor={setPhosphor}
             onModern={toModern}
-            onFocus={setFocus}
+            onCompanyContext={setLastCompanyKey}
             onFilm={openFilm}
             onSignal={() => setSignal(true)}
             onCase={() => setCaseOpen(true)}
@@ -132,7 +136,7 @@ export default function App() {
             onPendingDone={onPendingDone}
           />
         </div>
-        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} focus={focus} />}
+        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} />}
       </main>
       {prologue && <Prologue onDone={endPrologue} />}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}

@@ -8,7 +8,7 @@ problem it caught. Every claim points to a committed file or a log entry in
 
 | Kiro feature | In this repository | Count |
 |---|---|---|
-| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-terminal-to-dashboard-continuity` (requirements only so far) | 4 specs |
+| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-terminal-to-dashboard-continuity` | 4 specs |
 | Steering | `.kiro/steering/*.md` (4 always-on, 4 file-matched) | 8 files |
 | Agent hooks | `.kiro/hooks/*.json` (5 on file save, 2 before a tool runs) | 7 hooks |
 | MCP | `.kiro/settings/mcp.json` → `scripts/mcp/lineage-mcp.ts` | 1 server, 6 tools |
@@ -24,7 +24,10 @@ Each spec has `requirements.md`, `design.md` and `tasks.md`.
 - **03 Grounded AI Archivist.** Answers only from the verified archive; an optional LLM answer
   must pass a citation guard first.
 - **04 Terminal to Dashboard Continuity.** Carries the company a visitor looked up in the terminal
-  into the 2026 dashboard. Requirements are written; design and tasks are not yet.
+  into the 2026 explorer. The spec compared three state-transfer designs, kept resolution in the
+  isomorphic terminal engine, and added a pure graph-focus mapper. Eight focused tests and the
+  full 251-test verification passed; desktop, U.S., no-context and narrow-screen paths were run
+  against the real app. See `docs/worklog/2026-11/2026-11-30-terminal-dashboard-continuity.md`.
 
 What the specs decided before any code existed (examples from `docs/DEVLOG.md`):
 

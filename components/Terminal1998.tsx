@@ -35,9 +35,8 @@ interface Props {
   onCrt: (on: boolean) => void;
   onPhosphor: (p: Theme) => void;
   onModern: (snapshot?: GridSnapshot) => void;
+  onCompanyContext: (companyKey: string) => void;
   onFilm: (eventId: string) => void;
-  /** 방금 조회한 회사(TO 2026에서 그대로 선택) */
-  onFocus?: (companyKey: string) => void;
   /** 신호 화면 열기(앱 수준) */
   onSignal: () => void;
   /** 질문 카드(Who owns the shipyard) 열기 */
@@ -234,13 +233,13 @@ export default function Terminal1998(props: Props) {
       setLive(r.text);
       const p = propsRef.current;
       for (const e of r.effects as Effect[]) {
+        if (e.type === 'company-context') p.onCompanyContext(e.companyKey);
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
         if (e.type === 'signal') p.onSignal();
         if (e.type === 'crt') p.onCrt(e.on);
         if (e.type === 'microfilm') p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
-        if (e.type === 'focus') p.onFocus?.(e.company);
         if (e.type === 'open' && /^https:\/\//.test(e.url)) window.open(e.url, '_blank', 'noopener,noreferrer');
         if (e.type === 'fulltext') {
           const sid = e.sourceId;

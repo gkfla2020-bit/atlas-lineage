@@ -11,6 +11,7 @@ import { PublicRepo, type ArchiveRepo, type Company } from '@/lib/archive/repo';
 import { loadRepo } from '@/lib/archive/client-private';
 import { FATE_LABEL } from '@/lib/archive/summary';
 import { buildGraph, YEAR0, YEAR_END, type Country } from '@/lib/graph/build';
+import { focusNodeForCompany } from '@/lib/graph/focus';
 import { inspect } from '@/lib/graph/inspector';
 import { companySummary } from '@/lib/terminal/commands';
 import { buildBranches, countStates } from '@/lib/story/model';
@@ -24,14 +25,13 @@ const STATE_LABEL = {
 import LineageFlow from './dash/LineageFlow';
 import EventStrip from './dash/EventStrip';
 import InspectorPanel from './dash/InspectorPanel';
-import { focusNodeId } from '@/lib/graph/focus';
 
 interface Props {
   lang: Lang;
-  /** 터미널에서 마지막으로 조회한 회사 key(없으면 기본 선택) */
-  focus?: string | null;
   onFilm: (eventId: string, sourceIndex?: number) => void;
   initialTab?: 'evidence' | 'archivist' | 'gaps';
+  /** Stable archive key carried from the 1998 terminal. */
+  initialCompanyKey?: string | null;
   /** Back to the arrival layer */
   onBack?: () => void;
 }
@@ -53,16 +53,18 @@ function useNarrow() {
   return narrow;
 }
 
-export default function Dashboard2026({ lang, onFilm, initialTab, onBack, focus }: Props) {
+export default function Dashboard2026({ lang, onFilm, initialTab, initialCompanyKey, onBack }: Props) {
   const ko = lang === 'ko';
   const narrow = useNarrow();
+  const initialCompany = initialCompanyKey ? PublicRepo.findCompany(initialCompanyKey).match : null;
   const [repo, setRepo] = useState<ArchiveRepo>(PublicRepo);
   const [year, setYear] = useState(YEAR_END);
   const [playing, setPlaying] = useState(false);
-  const [country, setCountry] = useState<CountryF>('KR');
+  const [country, setCountry] = useState<CountryF>(initialCompany?.country ?? 'KR');
   const [cohort, setCohort] = useState<CohortF>('all');
   const [selected, setSelected] = useState<string | null>(null);
-  const [stateFilter, setStateFilter] = useState<'live' | 'last' | 'ended' | 'gap' | null>('live');
+  const [stateFilter, setStateFilter] = useState<'live' | 'last' | 'ended' | 'gap' | null>(initialCompany ? null : 'live');
+  const initialApplied = useRef<string | null>(null);
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -90,21 +92,21 @@ export default function Dashboard2026({ lang, onFilm, initialTab, onBack, focus 
   }, [playing]);
 
   const graph = useMemo(() => buildGraph(repo, { year, country, cohort: country === 'KR' ? 'all' : cohort }), [repo, year, country, cohort]);
-  // spec 04: 터미널에서 본 회사를 한 번 선택한다(그 회사가 그래프에 없으면 기본 선택 그대로).
-  const focusApplied = useRef<string | null>(null);
+  const nodeById = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph]);
   useEffect(() => {
-    if (!focus || focusApplied.current === focus) return;
-    const id = focusNodeId(graph.nodes, focus);
-    if (!id && (country !== 'ALL' || cohort !== 'all')) {
-      // spec 04 요구 3.2: 지금 필터가 그 회사를 가리면 필터를 풀고 다시 찾는다.
-      setCountry('ALL');
+    if (!initialCompanyKey || initialApplied.current === initialCompanyKey) return;
+    const company = repo.findCompany(initialCompanyKey).match;
+    if (!company) return; // The private archive may still be loading.
+    if (country !== company.country) {
+      setCountry(company.country);
       setCohort('all');
+      setStateFilter(null);
       return;
     }
-    focusApplied.current = focus;
-    if (id) setSelected(id);
-  }, [focus, graph, country, cohort]);
-  const nodeById = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph]);
+    initialApplied.current = initialCompanyKey;
+    setStateFilter(null);
+    setSelected(focusNodeForCompany(graph, initialCompanyKey));
+  }, [cohort, country, graph, initialCompanyKey, repo]);
   const selNode = selected ? nodeById.get(selected) : undefined;
   const companyKey = selNode?.companyKey ?? (selected?.startsWith('c:') ? selected.slice(2) : null);
   const insp = useMemo(() => (companyKey ? inspect(repo, companyKey) : null), [repo, companyKey]);

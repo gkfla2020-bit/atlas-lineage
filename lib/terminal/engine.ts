@@ -237,6 +237,20 @@ function gaps(lang: Lang, cols: number): string[] {
 }
 
 
+function sourceCompanyContext(repo: ArchiveRepo, docId: string): string | null {
+  const source = repo.source(docId);
+  if (!source) return null;
+  const keys = new Set<string>();
+  for (const event of repo.allEvents()) {
+    if (!event.sources.some((ref) => ref.doc_id === source.doc_id)) continue;
+    for (const id of event.company_ids) {
+      const company = repo.findCompany(id).match;
+      if (company) keys.add(company.key);
+    }
+  }
+  return keys.size === 1 ? [...keys][0]! : null;
+}
+
 export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineOutput {
   const effects: Effect[] = [];
   const { lang, cols } = ctx;
@@ -268,7 +282,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
         if (!f.match && f.candidates.length > 1) return out(lines, f.candidates.map((x) => `${c.kind} ${companyRef(x)}`));
         if (!f.match) return out(lines);
-        effects.push({ type: 'focus', company: f.match.key });
+        effects.push({ type: 'company-context', companyKey: f.match.key });
         const other = c.kind === 'WHOIS' ? 'LINEAGE' : 'WHOIS';
         const firstDoc = c.kind === 'WHOIS' ? companySummary(f.match, repo).evidenceDocs[0] : undefined;
         // 계보에서는 가장 최근 사건의 원문 기사를 마이크로필름 판독기로 바로 열 수 있다(READ).
@@ -280,9 +294,8 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         return out(lines, menu);
       }
       case 'SOURCE': {
-        // 출처를 근거로 쓰는 회사가 하나뿐이면 그 회사를 '방금 본 회사'로 둔다.
-        const users = [...repo.companiesIn('KR'), ...repo.companiesIn('US')].filter((co) => companySummary(co, repo).evidenceDocs.includes(c.docId));
-        if (users.length === 1) effects.push({ type: 'focus', company: users[0]!.key });
+        const companyKey = sourceCompanyContext(repo, c.docId);
+        if (companyKey) effects.push({ type: 'company-context', companyKey });
         return out(sourcePanel(c.docId, repo, lang, cols));
       }
       case 'TO': {
@@ -344,7 +357,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         // 서울경제 영문판 공개 사이트맵에서 그 회사 이름이 나온 기사(제목은 사이트맵에 있을 때만).
         const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
         if (!f.match) return out(para(t(lang, 'Usage: NEWS <company>  e.g. NEWS POSCO International · NEWS Hanwha Ocean', '사용법: NEWS <회사>  예) NEWS 포스코인터내셔널 · NEWS 한화오션'), cols, ' '));
-        effects.push({ type: 'focus', company: f.match.key });
+        effects.push({ type: 'company-context', companyKey: f.match.key });
         const list = articlesFor(f.match.key, 8);
         const lines = [...header(t(lang, `NEWS :: ${f.match.name_en ?? f.match.name_ko} :: en.sedaily.com sitemap`, `기사 :: ${f.match.name_ko} :: 서울경제 영문판 사이트맵`), cols)];
         if (!list.length) lines.push(...para(t(lang, 'No headline or address in the sitemap names this company.', '사이트맵 제목·주소에 이 회사 이름이 없습니다.'), cols, '  '));
@@ -368,7 +381,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         const f = c.q.trim() ? repo.findCompany(c.q) : { match: repo.findCompany(TRACE_AFFILIATE).match, candidates: [] };
         const p = f.match?.affiliate ? tracePath(lang, f.match.affiliate.id) : null;
         if (!f.match || !p) return out(para(t(lang, 'Usage: PATH <Daewoo company>  e.g. PATH Daewoo International', '사용법: PATH <대우 계열사>  예) PATH 대우인터내셔널'), cols, ' '));
-        effects.push({ type: 'focus', company: f.match.key });
+        effects.push({ type: 'company-context', companyKey: f.match.key });
         const lines = [...header(t(lang, `PATH :: ${L(p.headline, lang)}`, `경로 :: ${L(p.headline, lang)}`), cols)];
         const menu: string[] = [];
         for (const st of p.steps) {
