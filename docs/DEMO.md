@@ -29,8 +29,8 @@ hidden unless `?term=1|2|3` is in the address.
 | Step | Click | What it proves |
 |---|---|---|
 | 1 | Open the site → `F3 Articles` → `1` | Daewoo in Seoul Economic Daily articles; the number prints the article's full text inside the 80×25 terminal (articles stay in the terminal, decision of 2026-11-30) |
-| 2 | `F5 2026` | `ATH0 → NO CARRIER → ATDT 2026`, then the 3D world (VER 5). The story goes on by itself from chapter 5 (2000, `CONNECT 2026 · continuing from 2000`): the terminal already told 1998 to the 1999-08-26 line drop |
-| 3 | Let it play, or `→` | Chapters 5-11, 2000 → 2026, one recorded event each. Time runs to the chapter's year and the camera rises from the 1998 chamber to today's groups; the card shows date, title and source, the record panel opens beside it. `Open the article` reads it in the microfilm reader; Esc returns to the paused story |
+| 2 | `F5 2026` | `ATH0 → NO CARRIER → ATDT 2026`, then the 3D world (VER 5) plays the story by itself from 1998. A visitor who read `STORY` up to its line drop (1999-08-26, `NO CARRIER`) gets it from chapter 5 instead (`CONNECT 2026 · continuing from 2000`) |
+| 3 | Let it play, or `→` | Eleven chapters, 1998 → 2026, one recorded event each. The camera flies on an arc and holds each shot with a slow orbit and push-in. Time runs to the chapter's year and the camera rises from the 1998 chamber to today's groups; the card shows date, title and source, the record panel opens beside it. `Open the article` reads it in the microfilm reader; Esc returns to the paused story |
 | 4 | After chapter 11 | The answer: the terminal's own question ("In 1999 it was said to be over. Where did its pieces go?") and the four states counted from the 18 paths |
 | 5 | `Hang up (BYE)` | Back in the terminal: `NO CARRIER`, the last line of the story |
 | 6 | Optional: `2026 NOW` → `▶ Watch the story` → `From 1998`, or any piece, `Index`, `VER 1-5` | The whole story from 1998, or free exploring and the earlier designs |
