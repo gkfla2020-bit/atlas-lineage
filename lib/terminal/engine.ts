@@ -3,7 +3,8 @@
  * a numbered menu (number -> command). Isomorphic (no DOM), so web, tests and the later
  * SSH/telnet adapters share it (spec 01, D1).
  */
-import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor } from '@/lib/archive/en-articles';
+import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor, inSitemapIndex } from '@/lib/archive/en-articles';
+import { TRACE_AFFILIATE, tracePath } from '@/lib/archive/trace-path';
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
 import { displayWidth, padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
@@ -165,11 +166,14 @@ function eventLines(year: number, lang: Lang, cols: number): string[] {
   return out;
 }
 
-function read(arg: string, lang: Lang, cols: number, effects: Effect[]): string[] {
+function read(argIn: string, lang: Lang, cols: number, effects: Effect[]): string[] {
+  // 'READ <no> TEXT': 출처 글을 터미널에만 보여 준다(마이크로필름 창을 열지 않는다, PATH의 번호가 쓴다).
+  const textOnly = /\s+TEXT$/i.test(argIn);
+  const arg = argIn.replace(/\s+TEXT$/i, '');
   const n = Number(arg.replace('#', ''));
   const e = Number.isInteger(n) ? events[n - 1] : events.find((x) => x.id === arg);
   if (!e) return para(t(lang, `No event #${arg}. Event numbers run 1-${events.length}.`, `#${arg} 사건이 없습니다. 번호는 1-${events.length}.`), cols, ' ');
-  effects.push({ type: 'microfilm', eventId: e.id });
+  if (!textOnly) effects.push({ type: 'microfilm', eventId: e.id });
   const s = e.sourceArticle;
   const out = [...header(t(lang, `MICROFILM READER :: REEL ${e.date.slice(0, 7)}  FRAME #${eventNo.get(e.id)}`, `마이크로필름 판독기 :: ${e.date.slice(0, 7)} 릴  #${eventNo.get(e.id)}`), cols)];
   out.push(...para(s.title, cols, '  ', A.b));
@@ -180,7 +184,8 @@ function read(arg: string, lang: Lang, cols: number, effects: Effect[]): string[
   if (s.editorNote) out.push(...para(L(s.editorNote, lang), cols, '    ', A.hi));
   out.push('');
   out.push(`  ${A.link(s.url)}`);
-  out.push(...para(t(lang, '(Microfilm viewer opened. Esc closes it.)', '(마이크로필름 뷰어가 열렸습니다. Esc로 닫기)'), cols, '  ', A.d));
+  if (textOnly) out.push(...para(t(lang, `OPEN ${s.id} opens the original page. READ ${eventNo.get(e.id)} opens the microfilm reader.`, `OPEN ${s.id} = 원문 페이지, READ ${eventNo.get(e.id)} = 마이크로필름 판독기`), cols, '  ', A.d));
+  else out.push(...para(t(lang, '(Microfilm viewer opened. Esc closes it.)', '(마이크로필름 뷰어가 열렸습니다. Esc로 닫기)'), cols, '  ', A.d));
   return out;
 }
 
@@ -341,16 +346,50 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         const list = articlesFor(f.match.key, 8);
         const lines = [...header(t(lang, `NEWS :: ${f.match.name_en ?? f.match.name_ko} :: en.sedaily.com sitemap`, `기사 :: ${f.match.name_ko} :: 서울경제 영문판 사이트맵`), cols)];
         if (!list.length) lines.push(...para(t(lang, 'No headline or address in the sitemap names this company.', '사이트맵 제목·주소에 이 회사 이름이 없습니다.'), cols, '  '));
+        const menu: string[] = [];
         for (const a of list) {
+          menu.push(`OPEN ${a.url}`);
+          const no = A.b(`${String(menu.length).padStart(2, ' ')}.`);
           const path = a.url.replace(/^https:\/\/en\.sedaily\.com/, '');
-          const short = path.length > cols - 16 ? path.slice(0, cols - 17) + '…' : path;
+          const short = path.length > cols - 20 ? path.slice(0, cols - 21) + '…' : path;
           if (a.title) {
-            lines.push(...para(`${a.publishedAt ?? ''}  ${a.title}`, cols, '  '));
-            lines.push(`    ${A.link(a.url, A.d(short))}`);
-          } else lines.push(`  ${a.publishedAt ?? '----------'}  ${A.link(a.url, short)}`);
+            lines.push(...para(`${no} ${a.publishedAt ?? ''}  ${a.title}`, cols, '  '));
+            lines.push(`        ${A.link(a.url, A.d(short))}`);
+          } else lines.push(`  ${no} ${a.publishedAt ?? '----------'}  ${A.link(a.url, short)}`);
         }
+        if (menu.length) lines.push(...para(t(lang, 'Type a number to open the article on en.sedaily.com (new tab).', '번호를 누르면 en.sedaily.com 기사가 새 탭으로 열립니다.'), cols, '  ', A.hi));
         lines.push(...para(t(lang, `${countFor(f.match.key)} entries · sitemap checked ${EN_INDEX.checkedAt} · headline only when the sitemap has it · ${EN_PLANNED.en}`, `${countFor(f.match.key)}건 · 사이트맵 확인 ${EN_INDEX.checkedAt} · 제목은 사이트맵에 있을 때만 · ${EN_PLANNED.ko}`), cols, '  ', A.d));
-        return out(lines);
+        return out(lines, menu.length ? menu : undefined);
+      }
+      case 'PATH': {
+        // 한 회사가 1998년 뒤 어디로 갔는지, 단계마다 번호. 번호 = 그 단계의 원문 발췌를 터미널에 글자로(READ).
+        const f = c.q.trim() ? repo.findCompany(c.q) : { match: repo.findCompany(TRACE_AFFILIATE).match, candidates: [] };
+        const p = f.match?.affiliate ? tracePath(lang, f.match.affiliate.id) : null;
+        if (!f.match || !p) return out(para(t(lang, 'Usage: PATH <Daewoo company>  e.g. PATH Daewoo International', '사용법: PATH <대우 계열사>  예) PATH 대우인터내셔널'), cols, ' '));
+        effects.push({ type: 'focus', company: f.match.key });
+        const lines = [...header(t(lang, `PATH :: ${L(p.headline, lang)}`, `경로 :: ${L(p.headline, lang)}`), cols)];
+        const menu: string[] = [];
+        for (const st of p.steps) {
+          menu.push(`READ ${st.eventId} TEXT`);
+          lines.push(...para(`${A.b(`${menu.length}.`)} ${st.date}  ${L(st.title, lang)}`, cols, '  '));
+          lines.push(...para(st.sources.map((x) => `${x.id} · ${x.publisher} ${x.publishedAt}`).join('  |  '), cols, '      ', A.d));
+        }
+        const news = articlesFor(f.match.key, 3);
+        if (news.length) lines.push(...para(t(lang, 'Later, Seoul Economic Daily English (sitemap):', '이후 서울경제 영문판(사이트맵):'), cols, '  '));
+        for (const a of news) {
+          menu.push(`OPEN ${a.url}`);
+          lines.push(...para(`${A.b(`${menu.length}.`)} ${a.publishedAt ?? ''}  ${articleLabel(a)}`, cols, '  '));
+        }
+        lines.push(...para(t(lang, 'Type a number: steps show the source text here; articles open on the site.', '번호: 단계는 출처 글을 여기 글자로, 기사는 사이트로 엽니다.'), cols, '  ', A.hi));
+        return out(lines, menu);
+      }
+      case 'OPEN': {
+        // 확인된 주소만 연다: 아카이브 출처의 주소, 또는 사이트맵 색인의 기사 주소. 출처 번호(doc id)도 받는다.
+        const doc = repo.allSources().find((s) => s.doc_id === c.target || s.doc_id.toLowerCase() === c.target.toLowerCase());
+        const url = doc?.url ?? (inSitemapIndex(c.target) ? c.target : null);
+        if (!url) return out(para(t(lang, `No checked address for "${c.target}". OPEN <source id> or a number from NEWS / PATH.`, `"${c.target}"는 확인된 주소가 아닙니다. OPEN <출처 번호> 또는 NEWS·PATH의 번호.`), cols, ' '));
+        effects.push({ type: 'open', url });
+        return out([...para(t(lang, `Opening ${url}`, `여는 중: ${url}`), cols, ' ', A.d), `  ${A.link(url)}`]);
       }
       case 'LANG':
         effects.push({ type: 'lang', lang: c.lang });

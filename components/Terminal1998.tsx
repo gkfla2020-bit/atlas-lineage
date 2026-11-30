@@ -239,6 +239,7 @@ export default function Terminal1998(props: Props) {
         if (e.type === 'microfilm') p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
         if (e.type === 'focus') p.onFocus?.(e.company);
+        if (e.type === 'open' && /^https:\/\//.test(e.url)) window.open(e.url, '_blank', 'noopener,noreferrer');
         if (e.type === 'mode') p.onModern(snapshot());
         // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
         if (e.type === 'tui') setTui(e.on);
@@ -602,7 +603,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
-      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onFilm={props.onFilm} onTrace={() => runChip(lang === 'ko' ? 'LINEAGE 대우인터내셔널' : 'LINEAGE Daewoo International')} />
+      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onFilm={props.onFilm} onTrace={() => runChip(lang === 'ko' ? 'PATH 대우인터내셔널' : 'PATH Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">

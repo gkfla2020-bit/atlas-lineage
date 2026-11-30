@@ -14,6 +14,8 @@ export type Effect =
   | { type: 'signal' }
   /** 방금 조회한 회사(WHOIS · LINEAGE · SOURCE). TO 2026에서 그 회사를 선택한 채로 연다(spec 04, v4). */
   | { type: 'focus'; company: string }
+  /** 원문 사이트를 새 탭으로 연다(웹 화면만; SSH/telnet은 주소만 보인다). 주소는 엔진이 확인한 것만. */
+  | { type: 'open'; url: string }
   | { type: 'crt'; on: boolean }
   | { type: 'microfilm'; eventId: string }
   | { type: 'bye' }

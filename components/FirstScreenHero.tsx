@@ -3,9 +3,6 @@
 import { useState } from 'react';
 import type { Lang } from '@/lib/types';
 import SourceCompare from './SourceCompare';
-import { TRACE_AFFILIATE, tracePath } from '@/lib/archive/trace-path';
-import { articleLabel, articlesFor } from '@/lib/archive/en-articles';
-import { L } from '@/lib/archive/load';
 
 interface Props {
   lang: Lang;
@@ -28,8 +25,6 @@ interface Props {
 export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, onFilm }: Props) {
   const ko = lang === 'ko';
   const [compare, setCompare] = useState(false);
-  const [traced, setTraced] = useState(false);
-  const path = traced ? tracePath(lang) : null;
   return (
     <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
       <div className="hero1-copy">
@@ -51,7 +46,7 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, 
           <button type="button" className="hero1-link" onClick={() => setCompare(true)}>
             {ko ? '원문 나란히 보기' : 'Compare the sources'}
           </button>
-          <button type="button" className="hero1-btn" disabled={!ready} onClick={() => { setTraced(true); onTrace(); }}>
+          <button type="button" className="hero1-btn" disabled={!ready} onClick={onTrace}>
             {ko ? '대우 추적하기' : 'Trace Daewoo'} <span aria-hidden>▸</span>
           </button>
         </div>
@@ -59,26 +54,6 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, 
           {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'One click. Every line cites its source. The same record as 2026, read the way 1998 would.'}
         </div>
       </div>
-      {path && (
-        <ol className="hero1-path" aria-label={L(path.headline, lang)}>
-          <li className="hero1-path-head" lang={ko ? 'ko' : 'en'}>{L(path.headline, lang)}</li>
-          {path.steps.map((st) => (
-            <li key={st.eventId} className="hero1-step">
-              <span className="hero1-step-date">{st.date}</span> <span>{L(st.title, lang)}</span>{' '}
-              <button type="button" className="hero1-src" onClick={() => onFilm(st.eventId)} title={st.sources.map((x) => `${x.publisher} ${x.publishedAt} · ${x.title}`).join('\n')}>
-                {st.sources.map((x) => x.id).join(', ')} ▸ {ko ? '원문' : 'source'}
-              </button>
-            </li>
-          ))}
-          {articlesFor(TRACE_AFFILIATE, 2).map((a) => (
-            <li key={a.url} className="hero1-step hero1-en">
-              <span className="hero1-step-date">{a.publishedAt}</span> <span>{ko ? '서울경제 영문판' : 'Seoul Economic Daily English'}</span>{' '}
-              <a className="hero1-src" href={a.url} target="_blank" rel="noreferrer">{articleLabel(a).replace(/^\/[a-z-]+\/\d{4}\/\d{2}\/\d{2}\//, '')} ↗</a>
-            </li>
-          ))}
-          <li className="hero1-step hero1-en-note">{ko ? '영문판 기사는 공개 사이트맵에서 확인한 주소만. en.sedaily.com 연동: Planned integration' : 'English articles: addresses confirmed in the public sitemap only. en.sedaily.com: Planned integration'}</li>
-        </ol>
-      )}
       {compare && <SourceCompare lang={lang} onClose={() => setCompare(false)} />}
     </div>
   );
