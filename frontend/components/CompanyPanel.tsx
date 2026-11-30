@@ -2,7 +2,7 @@
 
 import type { Lang } from '@/lib/types';
 import { affiliateById, daewoo, eventById, eventNo, L, publisherLabel } from '@/lib/archive/load';
-import { stateAt, TRANSITION_LABEL } from '@/lib/mock/lineage-state';
+import { stateAt, TRANSITION_LABEL } from '@/lib/lineage/state';
 import { ownerColor } from './LineageGraph';
 
 interface Props {

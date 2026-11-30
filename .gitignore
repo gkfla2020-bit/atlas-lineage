@@ -44,3 +44,6 @@ docs/HANDOFF_*.md
 
 # Seoul Economic Daily full texts (2026-11-30: shown in the app only, never committed). tools/fetch-fulltext.ts writes them.
 /frontend/public/fulltext/
+
+# written by `next dev frontend` into the project folder; the real file is AGENTS.md at the repository root
+/frontend/AGENTS.md

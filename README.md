@@ -158,17 +158,20 @@ backend/             Code that runs on a server
   api/               Ask the archive as a serverless function (validation, limits, Bedrock behind a citation check)
   bbs/               SSH and telnet servers on the same terminal session
 lib/                 Shared by frontend, backend and tests (no DOM, no secrets)
+lib/archivist/       Ask the archive: facts, rule-based compiler, citation guard, cache, browser client
 lib/archive/         Loads the Daewoo and US data, resolves citations, SEC labels, sitemap articles
 lib/graph/           2026 graph model, inspector, terminal-to-dashboard focus
 lib/terminal/        80×25 grid, ANSI, parser, commands, session, VT output for SSH/telnet
 lib/timemachine/, lib/story/   1998 time machine and story screens
+data/cache/          answers.json: pre-computed answers for the representative questions
 data/groups/         daewoo.json: 83 sources, 18 companies, 87 events, 21 gaps
 data/global/         us-corpus.json: 10 US companies from SEC EDGAR
 data/sources/        en-sedaily-index.json: en.sedaily.com sitemap addresses (no article text)
 data/schema/         event-types.json: event type → 9 axes in 6 display groups (draft, not used on screen)
 data/notes/          daewoo-source-ledger.md: every article ID, corrections, open items
 data/verification/   atlas-groups.json (ATLAS group IDs), team-check-2026-11-24.json (one-time URL check)
-scripts/, tools/     Validator, guards, MCP server, SEC and sitemap collectors, demo-blocked
+scripts/             Run by CI, hooks and deploys: validators, guards, build, `deploy/`, MCP server
+tools/               Run by hand: SEC and sitemap collectors, full-text fetch, research import, review, video
 docs/                DEVLOG.md, DEMO.md, kiro/, KIRO_USAGE.md, design/, worklog/
 .kiro/               Kiro specs, steering, hooks, MCP settings. Must stay committed.
 ```

@@ -13,7 +13,7 @@ import { OWNERSHIP_TRANSITIONS } from '@/lib/types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
 import { FATE_LABEL, INBOUND_TYPES, TRANSITION_LAYER, type Fate, type Layer } from '@/lib/archive/summary';
 import type { GlobalEvent } from '@/lib/archive/global';
-import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
+import { TRANSITION_LABEL } from '@/lib/lineage/state';
 import { yearOf } from '@/lib/lineage/dates';
 import { companySummary } from '@/lib/terminal/commands';
 

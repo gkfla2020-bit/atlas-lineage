@@ -13,7 +13,7 @@ import {
 } from '@xyflow/react';
 import type { Lang, Localized } from '@/lib/types';
 import { daewoo, L } from '@/lib/archive/load';
-import { stateAt, groupExists, TRANSITION_LABEL, type AffiliateState, type OwnerKind } from '@/lib/mock/lineage-state';
+import { stateAt, groupExists, TRANSITION_LABEL, type AffiliateState, type OwnerKind } from '@/lib/lineage/state';
 import { yearOf } from '@/lib/lineage/dates';
 
 const ROW = 50;

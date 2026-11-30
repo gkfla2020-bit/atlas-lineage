@@ -7,7 +7,7 @@ import type { Lang, Localized } from '@/lib/types';
 import type { SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
 import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, headcountSummary, researchLayer, revenueSummary, type CompanySummary, type Layer } from '@/lib/archive/summary';
-import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
+import { TRANSITION_LABEL } from '@/lib/lineage/state';
 import { companySummary } from '@/lib/terminal/commands';
 
 export interface InspectorEvent {
