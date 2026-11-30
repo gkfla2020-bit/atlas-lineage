@@ -1,4 +1,4 @@
-import type { Lang, TimelineEvent } from '@/lib/types';
+import type { Lang, Localized, TimelineEvent } from '@/lib/types';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { buildBranches, countStates, type State } from '@/lib/story/model';
 
@@ -31,6 +31,7 @@ export interface BotanicalEvent {
   date: string;
   year: number;
   type: string;
+  title: Localized;
   key: boolean;
   companyKeys: string[];
   sourceIds: string[];
@@ -91,6 +92,7 @@ export function buildBotanicalModel(lang: Lang, repo: ArchiveRepo = PublicRepo):
     date: event.date,
     year: yearOf(event.date),
     type: event.type,
+    title: event.title,
     key: event.key ?? false,
     companyKeys: [...event.affiliateIds],
     sourceIds: sourceIds(event),
