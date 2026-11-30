@@ -105,7 +105,7 @@ export default function CaseStory({ lang, onClose, onSignal, onRun }: Props) {
           <div className="cs-answer-k">{ko ? '지금(기록 기준)' : 'TODAY (AS RECORDED)'}</div>
           <div className="cs-answer-v">{now}</div>
           <div className="cs-answer-s">
-            {ko ? `${summary.now.asOf?.slice(0, 7) ?? ''} 확인 · ${summary.ownerChanges}번 손바뀜 · 출처 ${summary.evidenceDocs.length}건` : `verified ${summary.now.asOf?.slice(0, 7) ?? ''} · ${summary.ownerChanges} owner changes · ${summary.evidenceDocs.length} sources`}
+            {ko ? `${summary.now.asOf?.slice(0, 7) ?? ''} 기준 · ${summary.ownerChanges}번 손바뀜 · 출처 ${summary.evidenceDocs.length}건` : `as of ${summary.now.asOf?.slice(0, 7) ?? ''} · ${summary.ownerChanges} owner changes · ${summary.evidenceDocs.length} sources`}
           </div>
         </div>
 

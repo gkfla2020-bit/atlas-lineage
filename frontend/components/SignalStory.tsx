@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { affiliateById, bylineLabel, L, publisherLabel } from '@/lib/archive/load';
-import { buildBranches, isActive, short, stageEvent, STAGES as ALL_STAGES, type State } from '@/lib/story/model';
+import { buildBranches, isActive, short, stageEvent, STAGES as ALL_STAGES } from '@/lib/story/model';
 import type { SignalTransitionSnapshot } from './botanical/SignalBotanicalTransition';
 
 /** Act 2 ends in 2023, before today: the lines disperse but the names are not revealed. Today's names belong to the 2026 arrival (act 3). */
@@ -53,7 +53,8 @@ interface Props {
 
 export default function SignalStory({ lang, onClose, onRun, onModern, initialCompanyKey }: Props) {
   const ko = lang === 'ko';
-  const branches = useMemo(() => buildBranches(lang), [lang]);
+  // The switchboard has room for longer names than the default 24 characters; the narrow list truncates with CSS.
+  const branches = useMemo(() => buildBranches(lang, undefined, 40), [lang]);
 
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [phase, setPhase] = useState<'ring' | 'draw' | 'live'>(reduced ? 'live' : 'ring');
@@ -130,8 +131,20 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
   const ev = stageEvent(st.year, st.prefer);
   const src = ev?.sourceArticle;
 
-  const rowY = (i: number) => 38 + i * 28;
-  const endX: Record<State, number> = { live: 560, last: 560, ended: 560, gap: 560 };
+  // Switchboard geometry: one row per affiliate, lines run the full width so the names can be large.
+  const ROW = 24;
+  const TOP = 28;
+  const rowY = (i: number) => TOP + i * ROW;
+  const mapW = 760;
+  const mapH = rowY(Math.max(branches.length - 1, 0)) + 14;
+  const midY = Math.round((rowY(0) + rowY(Math.max(branches.length - 1, 0))) / 2);
+  const SRC_W = 120;
+  const FORK_X = 168;
+  const END_X = 720;
+  const goModern = (e: { stopPropagation: () => void }) => {
+    e.stopPropagation();
+    onModern(transitionSnapshot());
+  };
   const transitionSnapshot = (): SignalTransitionSnapshot => {
     const svg = mapRef.current;
     const source = svg?.querySelector<SVGRectElement>('.sg-src')?.getBoundingClientRect();
@@ -167,7 +180,7 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
                   {i === stage ? `[>${s.year}<]` : `[${s.year}]`}
                 </button>
                 {i < STAGES.length - 1 && <span className="sg-dash" aria-hidden>----</span>}
-                {i === STAGES.length - 1 && <><span className="sg-dash" aria-hidden>----&gt;</span><button type="button" className="sg-stage sg-next" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(transitionSnapshot()); }}>{ko ? '[2026 지금 ▸]' : '[2026 NOW ▸]'}</button></>}
+                {i === STAGES.length - 1 && <><span className="sg-dash" aria-hidden>----&gt;</span><span className="sg-stage-end" aria-hidden>2026</span></>}
               </span>
             ))}
           </div>
@@ -183,7 +196,6 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
 
         <div className="sg-main">
           <div className="sg-map">
-            {phase === 'live' && <div className="sg-click-hint" aria-hidden>{ko ? '선을 눌러 보세요 ▸' : 'Click a line ▸'}</div>}
             {phase === 'ring' && (
               <div className="sg-ring" aria-live="polite">
                 <svg viewBox="0 0 160 110" width="200" aria-hidden className="sg-handset">
@@ -201,20 +213,19 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
                 <small>{ko ? '아무 키나 누르면 건너뜁니다' : 'Press any key to skip'}</small>
               </div>
             )}
-            <svg ref={mapRef} viewBox="0 0 1000 556" className={`sg-svg ${phase}`} role="img" aria-label={ko ? '대우 1998에서 갈라지는 신호' : 'Signals branching from Daewoo 1998'}>
-              <rect x="14" y="248" width="136" height="64" className="sg-src" />
-              <text x="82" y="274" textAnchor="middle" className="sg-src-t">DAEWOO</text>
-              <text x="82" y="296" textAnchor="middle" className="sg-src-t sg-src-y">1998</text>
-              <path d="M150,280 H210" className={`sg-line trunk ${phase !== 'ring' ? 'on' : ''}`} pathLength={1} />
+            <svg ref={mapRef} viewBox={`0 0 ${mapW} ${mapH}`} className={`sg-svg ${phase}`} role="img" aria-label={ko ? '대우 1998에서 갈라지는 신호' : 'Signals branching from Daewoo 1998'}>
+              <rect x="0" y={midY - 32} width={SRC_W} height="64" className="sg-src" />
+              <text x={SRC_W / 2} y={midY - 5} textAnchor="middle" className="sg-src-t">DAEWOO</text>
+              <text x={SRC_W / 2} y={midY + 18} textAnchor="middle" className="sg-src-t">1998</text>
+              <path d={`M${SRC_W},${midY} H${FORK_X}`} className={`sg-line trunk ${phase !== 'ring' ? 'on' : ''}`} pathLength={1} />
               {branches.map((b, i) => {
                 const y = rowY(i);
-                const x2 = endX[b.state];
                 const active = isActive(b, st.year);
-                const d = `M210,280 V${y} H${x2}`;
+                const d = `M${FORK_X},${midY} V${y} H${END_X}`;
                 return (
                   <g
                     key={b.key}
-                    className={`sg-branch veil ${initialCompanyKey === b.key ? 'selected-context' : ''} ${active ? '' : 'dim'} ${phase === 'live' ? 'click' : ''}`}
+                    className={`sg-branch ${initialCompanyKey === b.key ? 'selected-context' : ''} ${active ? '' : 'dim'} ${phase === 'live' ? 'click' : ''}`}
                     style={{ ['--i' as string]: i }}
                     role={phase === 'live' ? 'button' : undefined}
                     tabIndex={phase === 'live' ? 0 : undefined}
@@ -231,9 +242,10 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
                       }
                     }}
                   >
+                    <rect x={FORK_X + 2} y={y - ROW + 4} width={END_X - FORK_X + 14} height={ROW} className="sg-hit" />
                     <path d={d} className="sg-line base" pathLength={1} />
-                    <text x="218" y={y - 5} className="sg-from">{b.from}</text>
-                    <circle cx={x2 + 6} cy={y} r="2.2" className="sg-q" />
+                    <text x={FORK_X + 10} y={y - 6} className="sg-from">{b.from}</text>
+                    <circle cx={END_X + 7} cy={y} r="3" className="sg-q" />
                   </g>
                 );
               })}
@@ -241,7 +253,7 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
             {/* 좁은 화면: 지도 대신 계열사별 목록(1998 이름 → 오늘 이름). 누르면 그 계열사의 계보로 이동 */}
             <ul className="sg-list" aria-label={ko ? '계열사별 신호' : 'Signals by affiliate'}>
               {branches.map((b) => (
-                <li key={b.key} className={`sg-li veil ${isActive(b, st.year) ? '' : 'dim'}`}>
+                <li key={b.key} className={`sg-li ${isActive(b, st.year) ? '' : 'dim'}`}>
                   <button type="button" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onRun(`LINEAGE ${b.ref}`); }}>
                     <span className="sg-li-from">{b.from}</span>
                     <span className="sg-li-arrow" aria-hidden>{'--->'}</span>
@@ -270,15 +282,15 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
                 {ev && ev.affiliateIds.length > 0
                   ? ev.affiliateIds
                       .slice(0, 5)
-                      .map((id) => short((ko ? affiliateById.get(id)?.name.ko : affiliateById.get(id)?.name.en) ?? id, 30))
+                      .map((id) => short((ko ? affiliateById.get(id)?.name.ko : affiliateById.get(id)?.name.en) ?? id, 64))
                       .join(' · ') + (ev.affiliateIds.length > 5 ? ` +${ev.affiliateIds.length - 5}` : '')
                   : ko ? '특정 회사가 아닌 그룹 전체에 관한 사건' : 'About the group as a whole, not one company'}
               </div>
             </section>
             <section className="sg-box">
               <h3>[3. {ko ? '다음' : 'NEXT'}]</h3>
-              <div className="sg-list">{ko ? '이 선들은 지금 어디에 있을까. 이름이 있는 곳도, 비어 있는 자리도 있습니다.' : 'Where is each of these lines today? Some have a name. Some are empty seats.'}</div>
-              <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(transitionSnapshot()); }}>
+              <p className="sg-next-copy">{ko ? '이 선들은 지금 어디에 있을까. 이름이 있는 곳도, 비어 있는 자리도 있습니다.' : 'Where is each of these lines today? Some have a name. Some are empty seats.'}</p>
+              <button type="button" className="sg-go" disabled={phase !== 'live'} onClick={goModern}>
                 {ko ? '2026 지금 ▸' : '2026 NOW ▸'}
               </button>
             </section>
@@ -308,9 +320,6 @@ export default function SignalStory({ lang, onClose, onRun, onModern, initialCom
               {ko ? `${st.year} 해체 화면 ▸` : `${st.year} breakup screen ▸`}
             </button>
           )}
-          <button type="button" className="film-close" disabled={phase !== 'live'} onClick={(e) => { e.stopPropagation(); onModern(transitionSnapshot()); }}>
-            {ko ? '2026 지금 ▸' : '2026 NOW ▸'}
-          </button>
         </div>
         <div className="sg-keys">← → {ko ? '연도' : 'Year'} · Esc {ko ? '닫기' : 'Close'}</div>
       </div>
