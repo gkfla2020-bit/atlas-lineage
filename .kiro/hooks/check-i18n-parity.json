@@ -3,9 +3,9 @@
   "hooks": [
     {
       "name": "Check i18n parity on save",
-      "description": "When a message catalogue (lib/i18n/messages/*.json) or a group file is saved, lists every key or localized data field missing in an enabled locale (en, ko now; ja, zh once enabled in lib/i18n/config.ts).",
+      "description": "When a group file (data/groups/*.json) is saved, lists every localized data field missing in an enabled locale (en, ko now; ja, zh once enabled in scripts/check-i18n.ts).",
       "trigger": "PostFileSave",
-      "matcher": "(lib[\\\\/]i18n[\\\\/]messages[\\\\/][^\\\\/]+\\.json|data[\\\\/]groups[\\\\/][^\\\\/]+\\.json)$",
+      "matcher": "data[\\\\/]groups[\\\\/][^\\\\/]+\\.json$",
       "action": {
         "type": "command",
         "command": "npm run --silent check:i18n"

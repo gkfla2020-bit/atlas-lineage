@@ -14,8 +14,7 @@
         "search_archive",
         "trace_affiliate",
         "list_gaps",
-        "check_i18n",
-        "run_terminal_command"
+        "check_i18n"
       ]
     }
   }

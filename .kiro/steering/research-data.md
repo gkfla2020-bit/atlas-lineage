@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["lib/ingest/**/*", "scripts/research/**/*", "lib/types.ts", "data/**/*", ".kiro/specs/04-research-ingest/**/*"]
+fileMatchPattern: ["scripts/research/**/*", "lib/types.ts", "data/**/*", ".kiro/specs/04-research-ingest/**/*"]
 ---
 
 # Research data rules (deep-research ingest)

@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["components/**/*", "app/**/*", "docs/design/**/*", "README.md"]
+fileMatchPattern: ["frontend/components/**/*", "frontend/app/**/*", "docs/design/**/*", "README.md"]
 ---
 
 # Design and copy rules
