@@ -47,7 +47,7 @@ const DESKTOP: BotanicalDimensions = {
   rootY: 180,
   familyY: 260,
   trackY: 330,
-  xMin: 80,
+  xMin: 300,
   xMax: 1365,
   labelRows: [1095, 1125],
 };

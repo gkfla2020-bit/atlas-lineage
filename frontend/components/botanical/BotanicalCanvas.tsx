@@ -82,7 +82,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
     const positions = new Map<string, number>();
     let previous = Number.NEGATIVE_INFINITY;
     for (const event of layout.events.filter((item) => item.points.some((point) => point.companyKey === selected.key)).sort((a, b) => a.y - b.y)) {
-      const y = Math.max(event.y - 11, previous + 34);
+      const y = Math.max(event.y - 11, previous + 48);
       positions.set(event.id, y);
       previous = y;
     }
@@ -99,7 +99,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
   };
 
   return (
-    <div className={`botanical ${narrow ? 'narrow' : ''}`}>
+    <div className={`botanical has-selection ${narrow ? 'narrow' : ''}`}>
       <header className="bt-head">
         <div className="bt-kicker">ATLAS LINEAGE · ROOT MAP · 2026</div>
         <h1>{ko ? '열여덟 갈래의 현재.' : 'Where eighteen paths stand today.'}</h1>
@@ -121,7 +121,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
           <g aria-hidden>
             {[1998, 1999, 2000, 2005, 2010, 2015, 2020, 2023, 2026].map((tick) => {
               const y = yearToY(tick, layout.mode);
-              return <g key={tick}><line x1={narrow ? 20 : 60} y1={y} x2={layout.dimensions.width - (narrow ? 15 : 60)} y2={y} className="bt-strata" /><text x={narrow ? 8 : 65} y={y - 7} className="bt-year">{tick}</text></g>;
+              return <g key={tick}><line x1={narrow ? 20 : 280} y1={y} x2={layout.dimensions.width - (narrow ? 15 : 60)} y2={y} className="bt-strata" /><text x={narrow ? 8 : 284} y={y - 7} className="bt-year">{tick}</text></g>;
             })}
           </g>
 
@@ -159,18 +159,20 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
 
           {year >= 2000 && <path d={`M${layout.dimensions.rootX} ${layout.dimensions.trackY} V${Math.min(visibleY, yearToY(2026, layout.mode))}`} className="bt-context" aria-hidden />}
 
-          {layout.events.filter((event) => event.year <= year).map((event) => <g key={event.id} className="bt-event"><title>{event.date} · {lang === 'ko' ? event.title.ko : event.title.en} · {event.sourceIds.join(', ')}</title>{event.points.map((point, index) => {
+          {layout.events.filter((event) => event.year <= year).map((event) => <g key={event.id} className={`bt-event ${event.companyKeys.length === 0 ? 'is-context' : ''} ${event.points.some((point) => point.companyKey === selected.key) ? 'is-selected-event' : ''}`}><title>{event.date} · {lang === 'ko' ? event.title.ko : event.title.en} · {event.sourceIds.join(', ')}</title>{event.points.map((point, index) => {
             const on = point.companyKey === selected.key;
             const showLabel = !narrow && (on || (!point.companyKey && event.key));
-            const labelLeft = point.x > layout.dimensions.width - 310;
-            const labelX = point.x + (labelLeft ? -10 : 10);
+            const selectedRail = on && !narrow;
+            const labelLeft = !selectedRail && point.x > layout.dimensions.width - 310;
+            const labelX = selectedRail ? 66 : point.x + (labelLeft ? -10 : 10);
             const labelY = on ? (selectedLabelY.get(event.id) ?? point.y - 11) : point.y - 11;
-            const anchor = labelLeft ? 'end' : 'start';
+            const anchor = selectedRail ? 'start' : (labelLeft ? 'end' : 'start');
             const title = lang === 'ko' ? event.title.ko : event.title.en;
             return <g key={`${point.companyKey ?? 'context'}-${index}`} className={showLabel ? 'bt-event-labelled' : undefined} role={showLabel ? 'button' : undefined} tabIndex={showLabel ? 0 : undefined} onClick={showLabel ? () => onFilm(event.id) : undefined} onKeyDown={showLabel ? (keyEvent) => { if (keyEvent.key === 'Enter' || keyEvent.key === ' ') { keyEvent.preventDefault(); onFilm(event.id); } } : undefined}>
               <circle cx={point.x} cy={point.y} r={event.key || on ? 4 : 2.8} className={`${event.key ? 'key' : ''} ${point.companyKey ? '' : 'context'} ${on ? 'is-selected' : ''}`} />
               <line x1={point.x} y1={point.y + 4} x2={point.x} y2={point.y + 8} className={on ? 'is-selected' : ''} />
-              {showLabel && Math.abs(labelY - (point.y - 11)) > 1 && <line x1={point.x + (labelLeft ? -5 : 5)} y1={point.y} x2={labelX} y2={labelY + 2} className="bt-event-leader" />}
+              {selectedRail && <rect x="54" y={labelY - 18} width="222" height="43" rx="2" className="bt-event-annotation-bg" />}
+              {showLabel && (selectedRail || Math.abs(labelY - (point.y - 11)) > 1) && <line x1={point.x + (labelLeft ? -5 : 5)} y1={point.y} x2={selectedRail ? 276 : labelX} y2={labelY + 2} className="bt-event-leader" />}
               {showLabel && <text x={labelX} y={labelY} textAnchor={anchor} className={on ? 'is-selected' : 'context'}>
                 <tspan x={labelX} className="date">{event.date}</tspan>
                 <tspan x={labelX} dy="12" className="title">{shortEventTitle(title)}</tspan>
@@ -184,7 +186,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
             if (!reached) return null;
             const on = selected.key === path.key;
             const label = narrow ? String(path.no ?? path.index + 1).padStart(2, '0') : (path.to || path.from);
-            return <g key={`end-${path.key}`} className="bt-end" data-path={path.key}>
+            return <g key={`end-${path.key}`} className={`bt-end ${on ? 'is-selected' : ''}`} data-path={path.key}>
               {marker(path, on)}
               <line x1={path.x} y1={path.stopY + 6} x2={path.x} y2={path.labelY - 11} className="bt-guide" />
               <text x={path.x} y={path.labelY} textAnchor="middle" className={`${on ? 'is-selected' : ''}`} role="button" tabIndex={0} onClick={() => setSelectedKey(path.key)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedKey(path.key); } }}>{label}</text>
