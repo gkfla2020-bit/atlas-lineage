@@ -127,6 +127,34 @@ dated account is `docs/worklog/2026-11/2026-11-30-arrival-versions-and-terminal-
 | SIGNAL and the TO 2026 morph had outlived their role | The decision came from evidence. `docs/DEMO.md` already skipped SIGNAL, and a capture showed the morph collapsing into one cyan block on the VER 4 world. Both were removed (+243 -1024 lines); the only unique part, the 1998 phone ring, was kept | `frontend/components/DialRing.tsx`, PR #112 |
 | The stacked PR #113 got no CI, because the workflow runs only for PRs into `main` | The same workflow was started by `workflow_dispatch` on the branch, and ran again after the base moved to `main` | `.github/workflows/ci.yml`; runs 46395309929 and 46396176165 |
 
+## Answers to the write-up questions in the Official Rules
+
+The Kiroween 2026 rules ask eight questions about Kiro use. Each answer below either points to a
+section of this page or states the fact once.
+
+| Question | Answer |
+|---|---|
+| Kiro IDE, CLI, Web, Crew: how did they differ? | Most work ran in Kiro Crew sessions. Kiro CLI 3.1.0 was used once, for a hook probe. The difference that mattered: the `.kiro/hooks` file triggers fired in neither the Crew session nor the non-interactive CLI run (DEVLOG, 2026-11-24, "Hook observation"). The same checks therefore also run as `npm run verify` and in CI, so they never depend on one surface. Before 2026-11-29, Claude Code was also used as an assistant for part of the implementation; from 2026-11-29 the work moved to Kiro, and spec 04 was the first Kiro-only task. |
+| Custom agents | None were written for this repository. The Crew sessions used Kiro Crew's built-in agent, with this repository's steering and specs as its context. |
+| Agent hooks | See "Hooks" above: 13 hooks in 10 files, each backed by an npm script and guarded by `tests/tools/kiro-config.test.ts`. |
+| Spec-driven development vs vibe coding | See "Specs" above and the contrast below. |
+| Steering | See "Steering" above. The strategy that made the biggest difference: every always-on rule that can fail is also a validator code or a test (`quote-over-200`, `wire-excerpt`, `no-sources`, `crosscheck-quote` in `scripts/validate-data.ts`), so the rule is enforced as well as read. |
+| MCP | See "MCP" above. |
+| Property-based testing | See "Property-based testing" and "Bugs found by tests" above. |
+| Kiro powers | Not used. No power was installed for this project. |
+
+### Spec-driven work compared with iterating on screens
+Both ways of working ran in this repository, and the record shows what each cost.
+
+- **With a spec** (04 continuity, 05 BBS port):
+  - The designs were compared before any code was written. Spec 04 compared three state-transfer designs and kept resolution in the isomorphic engine.
+  - Each task names the test that proves it. The spec 05 tasks 5.2–5.9 landed with their property tests P2 and P3 (DEVLOG, 2026-11-30).
+  - Nothing built from these specs was later removed.
+- **Without a spec** (the 2026 arrival and terminal screens, 2026-11-29 to 2026-11-30):
+  - The work went through HTML studies (`docs/design/botanical-lineage/v4`–`v9`) and a version switch (`?ver=`, `?term=`), which was the right way to find a visual direction fast.
+  - It also built two things that were removed a day later: the SIGNAL view and the TO 2026 glyph morph (PR #112, +243 / -1024 lines). No written requirement had asked what they were for, and the judge path in `docs/DEMO.md` had already stopped using them.
+- **What changed as a result:** the next terminal change goes through a spec first. Spec 06 (terminal object) states the requirements, the decision record from the v9 study, and one test per task before any code.
+
 ## Reproduce
 
 ```
