@@ -30,6 +30,10 @@ describe('en.sedaily.com sitemap index', () => {
   it('name rules skip look-alikes', () => {
     expect(matchTopics('https://en.sedaily.com/society/2026/01/01/miryang-apple-cracking-recognized')).not.toContain('apple');
     expect(matchTopics('kospi-at-lehman-level-lows')).not.toContain('lehman');
+    // 2026-11-30: 'blockbuster' musicals/drugs are not Blockbuster Inc.; Ssangyong E&C is not Ssangyong Motor
+    expect(matchTopics('blockbuster-musicals-crowd-korean-stages-this-winter')).not.toContain('blockbuster');
+    expect(matchTopics('ssangyong-ec-wins-238-billion-won-busan-rebuilding')).not.toContain('kg-mobility');
+    expect(matchTopics('woori-financial-capital-aims-to-become-ai-leading')).toContain('woori-financial-capital');
     expect(matchTopics('posco-international-completes-us-shale-gas-field')).toContain('posco-international');
   });
   it('parses the sitemap formats', () => {
