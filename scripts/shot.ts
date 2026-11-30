@@ -14,6 +14,7 @@ import { spawn, execFileSync, type ChildProcess } from 'node:child_process';
 import { mkdirSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { assertPublicServer, publicEnv } from './lib/private-guard.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -71,7 +72,7 @@ async function startDev(cwd: string, basePort: number): Promise<string> {
       if (listenerCwd(port) === cwd) return url;
       continue;
     }
-    const p = spawn('npx', ['next', 'dev', 'frontend', '-H', '127.0.0.1', '-p', String(port)], { cwd, stdio: 'ignore', detached: true });
+    const p = spawn('npx', ['next', 'dev', 'frontend', '-H', '127.0.0.1', '-p', String(port)], { cwd, stdio: 'ignore', detached: true, env: publicEnv() });
     children.push(p);
     for (let i = 0; i < 120; i++) {
       if (await up(url)) return url;
@@ -83,6 +84,8 @@ async function startDev(cwd: string, basePort: number): Promise<string> {
 }
 
 async function capture(base: string, outDir: string): Promise<string[]> {
+  // A reused server may have been started with ATLAS_PRIVATE_DIR: never capture private data.
+  await assertPublicServer(base);
   mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
   const files: string[] = [];

@@ -15,6 +15,7 @@
  */
 import { chromium } from 'playwright';
 import { spawn, execFileSync } from 'node:child_process';
+import { assertPublicServer, publicEnv } from '../../scripts/lib/private-guard.mjs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
@@ -31,7 +32,7 @@ const log = (...a) => console.log(...a);
 // ---------- 서버 ----------
 const PORT = 3990;
 const base = process.env.BASE ?? `http://127.0.0.1:${PORT}`;
-const srv = process.env.BASE ? null : spawn('npx', ['next', 'dev', 'frontend', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true });
+const srv = process.env.BASE ? null : spawn('npx', ['next', 'dev', 'frontend', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true, env: publicEnv() });
 const up = async () => { try { return (await fetch(base)).ok; } catch { return false; } };
 for (let i = 0; i < 120 && !(await up()); i++) await new Promise((r) => setTimeout(r, 500));
 
@@ -41,6 +42,7 @@ const findAsset = (dir, id, exts) => { const d = join(root, dir); if (!existsSyn
 
 const browser = await chromium.launch();
 try {
+  await assertPublicServer(base);
   // ---------- 1) 제품 화면 녹화(S1~S8을 한 번에, 장면마다 길이를 맞춘다) ----------
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir: work, size: { width: W, height: H } } });
   const page = await ctx.newPage();
