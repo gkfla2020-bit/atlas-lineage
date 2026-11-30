@@ -23,6 +23,8 @@ export type Effect =
   /** 웹: 원문 대조 모달을 연다(spec 06 요구 5.3). 글자 화면은 엔진이 따로 찍는다. */
   | { type: 'compare' }
   | { type: 'bye' }
+  /** 방문자가 STORY의 회선 끊김(1999-08-26, NO CARRIER) 화면을 봤다. 웹은 2026 Watch를 그다음 장부터 잇는다. */
+  | { type: 'line-drop' }
   | { type: 'speed'; fast: boolean | null }
   /** 1998 타임머신 TUI가 켜지고 꺼진다(CRT 질감·시계 갱신용). */
   | { type: 'tui'; on: boolean }

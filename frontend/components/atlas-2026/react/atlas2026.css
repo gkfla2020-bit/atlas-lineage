@@ -296,6 +296,55 @@
 .al-root[data-mobile="true"][data-panel="open"] .al-footnote { visibility: hidden; }
 .al-root[data-mobile="true"] .al-index { top: 0; left: 0; bottom: 0; right: 0; width: auto; border-radius: 0; border: 0; }
 
+/* ── Watch: the eleven chapters play as a subtitle card above the controls (lib/world3d/watch.ts) ── */
+.al-watch-start { pointer-events: auto; display: inline-flex; align-items: center; gap: 9px; height: 40px; margin-top: 16px; padding: 0 16px 0 12px;
+  border-radius: 999px; border: 1px solid rgba(62, 232, 255, 0.5); background: rgba(62, 232, 255, 0.08); color: var(--al-cyan);
+  font-family: var(--al-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; }
+.al-watch-start:hover { background: rgba(62, 232, 255, 0.16); }
+.al-watch-start:focus-visible, .al-watch button:focus-visible { outline: 2px solid var(--al-cyan); outline-offset: 2px; }
+.al-watch { position: absolute; z-index: 5; left: var(--al-gap); bottom: 128px; width: 560px; max-width: calc(100% - 3 * var(--al-gap) - var(--al-panel-w));
+  padding: 14px 16px 12px; border-radius: 14px; background: rgba(8, 12, 22, 0.95); border: 1px solid var(--al-line-2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); animation: al-up 0.42s var(--al-ease) both; }
+.al-watch-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-family: var(--al-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--al-ink-2); }
+.al-watch-meta span:first-child { color: var(--al-cyan); }
+.al-watch-title { margin: 6px 0 4px; font-family: var(--al-serif); font-weight: 500; font-size: 24px; line-height: 1.25; color: var(--al-ink); }
+.al-watch-src { margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: var(--al-ink-2); }
+.al-watch-src b { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--al-amber); border-radius: 4px; color: var(--al-amber);
+  font-family: var(--al-mono); font-size: 12px; font-weight: 500; }
+.al-watch-ctl { display: flex; flex-wrap: wrap; gap: 6px; }
+.al-watch-ctl .al-chip:disabled { opacity: 0.4; cursor: default; }
+.al-watch-dots { display: flex; gap: 5px; margin: 10px 0 0; padding: 0; list-style: none; }
+.al-watch-dots button { display: block; width: 22px; height: 6px; padding: 0; border: 0; border-radius: 3px; background: var(--al-line-2); cursor: pointer; }
+.al-watch-dots button.on { background: var(--al-cyan); }
+/* the seam: one line on the first chapter after a redial */
+.al-watch-continued { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: -2px 0 10px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--al-line); font-family: var(--al-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--al-amber); }
+.al-linkbtn { padding: 0; border: 0; background: none; color: var(--al-ink-2); font: inherit; letter-spacing: 0.04em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.al-linkbtn:hover { color: var(--al-ink); }
+.al-linkbtn:focus-visible { outline: 2px solid var(--al-cyan); outline-offset: 2px; }
+/* the answer: the opening question and the four states, counted from the paths */
+.al-answer .al-watch-meta span:first-child { color: var(--al-amber); }
+.al-answer-rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 8px; padding: 0; list-style: none; }
+.al-answer-rows li { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
+.al-answer-rows b { font-family: var(--al-serif); font-size: 26px; font-weight: 500; line-height: 1; color: var(--al-ink); }
+.al-answer-rows span { grid-column: 1 / -1; margin-top: 6px; font-size: 13px; color: var(--al-ink-2); }
+.al-watch-ctl .al-chip[data-kind="bye"] { border-color: rgba(255, 176, 0, 0.55); color: var(--al-amber); }
+.al-root[data-mobile="true"] .al-answer-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container al (max-width: 1279px) { .al-watch { bottom: 214px; } }
+/* like a film: while the story plays the title block steps back, so no 3D label lands on it */
+.al-header { transition: opacity 0.3s; }
+.al-root[data-watch="on"] .al-header { opacity: 0; }
+/* phones: the record sheet stays closed while the story plays; the card takes the camera row's place */
+.al-root[data-mobile="true"][data-watch="on"] .al-panel,
+.al-root[data-mobile="true"][data-watch="on"] .al-presets { display: none; }
+.al-root[data-mobile="true"][data-watch="on"] .al-timeline,
+.al-root[data-mobile="true"][data-watch="on"] .al-footnote { visibility: visible; }
+.al-root[data-mobile="true"] .al-watch { left: 16px; right: 16px; width: auto; max-width: none; bottom: 118px; padding: 12px 12px 10px; }
+.al-root[data-mobile="true"] .al-watch-title { font-size: 19px; }
+.al-root[data-mobile="true"] .al-watch-ctl .al-chip { height: 36px; padding: 0 11px; }
+.al-root[data-mobile="true"] .al-watch-dots button { width: 18px; }
+
 @media (prefers-reduced-motion: reduce) {
   .al-root *, .al-root *::before, .al-root *::after { animation: none !important; transition: none !important; }
 }

@@ -22,7 +22,7 @@ import type { Effect } from './effects';
 import type { Hotspot, TmState } from '@/lib/timemachine/screen';
 import { tmApply, tmEnter, type TmRunCtx } from '@/lib/timemachine/tui';
 import type { TmYear } from '@/lib/timemachine/model';
-import { storyPage } from './story';
+import { isLineDrop, storyPage } from './story';
 import { compareLines } from './compare';
 
 export { A };
@@ -518,6 +518,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'STORY': {
         const page = storyPage(c.year, lang, cols, repo);
         if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'pc' });
+        if (page.menu && isLineDrop(c.year)) effects.push({ type: 'line-drop' });
         return out(page.lines, page.menu);
       }
       case 'MODERN':

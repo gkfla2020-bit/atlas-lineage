@@ -58,7 +58,17 @@ export default function App() {
   const toModern = useCallback(() => showModern(lastCompanyKey), [lastCompanyKey, showModern]);
 
   /** F5 · TO 2026: 세션의 첫 이동이면 전화벨을 먼저 울린다. 상단 전환은 바로 간다. */
-  const terminalToModern = useCallback(() => (shouldRing() ? setDial(true) : toModern()), [toModern]);
+  /** How the visitor came to 2026: by redialing from the terminal (F5 · TO 2026 · ATDT 2026), or by the top-bar switch. */
+  const [arrival, setArrival] = useState<'redial' | 'switch'>('switch');
+  /** The visitor saw STORY's line drop in this visit, so 2026 can continue after it instead of retelling 1998–1999. */
+  const [sawDrop, setSawDrop] = useState(false);
+  const onLineDrop = useCallback(() => setSawDrop(true), []);
+  const autoWatch: 'start' | 'after-drop' | null = arrival === 'redial' ? (sawDrop ? 'after-drop' : 'start') : null;
+  const terminalToModern = useCallback(() => {
+    setArrival('redial');
+    if (shouldRing()) setDial(true);
+    else toModern();
+  }, [toModern]);
   const endDial = useCallback(() => {
     setDial(false);
     toModern();
@@ -119,7 +129,7 @@ export default function App() {
         lang={lang}
         crt={crt}
         phosphor={phosphor}
-        onMode={(m) => (m === 'modern' ? toModern() : switchMode(m))}
+        onMode={(m) => { if (m === 'modern') { setArrival('switch'); toModern(); } else switchMode(m); }}
         onLang={setLang}
         onCrt={setCrt}
         onPhosphor={setPhosphor}
@@ -136,6 +146,7 @@ export default function App() {
             onCrt={setCrt}
             onPhosphor={setPhosphor}
             onModern={terminalToModern}
+            onLineDrop={onLineDrop}
             onCompanyContext={setLastCompanyKey}
             onFilm={openFilm}
             onCase={() => setCaseOpen(true)}
@@ -143,7 +154,7 @@ export default function App() {
             onPendingDone={onPendingDone}
           />
         </div>
-        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} />}
+        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} autoWatch={autoWatch} />}
       </main>
       {prologue && (prologueKind === 'connect' ? <ConnectPrologue lang={lang} onDone={endPrologue} /> : <Prologue onDone={endPrologue} />)}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
