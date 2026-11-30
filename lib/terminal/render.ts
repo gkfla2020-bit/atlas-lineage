@@ -5,10 +5,15 @@
 import type { Cell, Color } from './grid';
 import { COLS, ROWS } from './grid';
 
-export type Theme = 'amber' | 'green' | 'ansi';
+export type Theme = 'pc' | 'amber' | 'green' | 'ansi';
 
 /** 8색 팔레트. 형광 단말기라 색상 대신 같은 계열의 밝기 차이로 8색을 나눈다. */
 export const PALETTES: Record<Theme, readonly string[]> = {
+  /**
+   * 1990년대 한국 PC통신(spec 07): DOS 파랑 바탕에 밝은 회색 글자, 노랑·하늘색 강조, 반전은 흰 막대에 파란 글자.
+   * 바탕 #0000AA 위 대비: 글자 10.1, 노랑 12.5, 하늘 10.8, 초록 10.0, 자홍 5.9, 파랑 5.3, 빨강 4.9(모두 4.5:1 이상).
+   */
+  pc: ['#0000aa', '#ff7070', '#55ff55', '#ffff55', '#9999ff', '#ff77ff', '#55ffff', '#e0e0e0'],
   amber: ['#0d0802', '#ff7a4d', '#e0a24a', '#ffe3a1', '#c7862c', '#ff9f73', '#ffc861', '#ffb43a'],
   /** PC통신 ANSI 8색. 이야기 화면(STORY)이 쓴다. */
   ansi: ['#000000', '#ff5f56', '#5af78e', '#f3e55c', '#5c8dff', '#ff6ac1', '#3ee8ff', '#e6e6e6'],

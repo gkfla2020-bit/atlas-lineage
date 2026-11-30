@@ -52,7 +52,7 @@ describe('STORY screen (act 1: the breakup, 1998-2000)', () => {
   it('runs as a command: clears the screen, switches to the ANSI palette, one page, number keys pick a year', () => {
     const r = run('STORY 1999', { repo: PublicRepo, lang: 'en' });
     expect(r.result.effects).toContainEqual({ type: 'clear' });
-    expect(r.result.effects).toContainEqual({ type: 'color', theme: 'ansi' });
+    expect(r.result.effects).toContainEqual({ type: 'color', theme: 'pc' });
     expect(r.result.pages).toBe(1);
     expect(r.screen).toContain('[>1999<]');
     expect(run('STORY', { repo: PublicRepo, lang: 'en' }).screen).toContain('[>1999<]');

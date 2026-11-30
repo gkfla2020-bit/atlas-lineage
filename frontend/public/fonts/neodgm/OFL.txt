@@ -1,8 +1,9 @@
-Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
+Copyright (c) 2021-2026, Eunbin Jeong (Dalgona.) <project-neodgm@dalgona.dev>,
+with Reserved Font Name NeoDunggeunmo.
 
-This font software is licensed under the SIL Open Font License, Version 1.1.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------

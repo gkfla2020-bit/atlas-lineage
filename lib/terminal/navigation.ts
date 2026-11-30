@@ -8,6 +8,7 @@ import type { ArchiveRepo, Company } from '@/lib/archive/repo';
 import { FATE_LABEL, type Fate } from '@/lib/archive/summary';
 import { A, header, padEndToWidth, para, t, truncateToWidth } from './format';
 import { companySummary } from './commands';
+import { displayWidth } from '@/lib/text/width';
 
 export interface NavOut {
   lines: string[];
@@ -21,31 +22,96 @@ interface MenuItem {
   cmd: string;
   en: string;
   ko: string;
+  /** 상자 메뉴에 들어가는 짧은 이름(화면 문구, 새 사실 없음). */
+  short: { en: string; ko: string };
 }
 
 export const MAIN_MENU: MenuItem[] = [
-  { code: 'DAEWOO', cmd: 'TRACE 37', en: 'Daewoo Group 1998: 37 on the KFTC list', ko: '대우그룹 1998: 공정위 지정 37곳' },
-  { code: 'WHOIS', cmd: 'GO WHOIS', en: 'Where is it now? (pick a company)', ko: '지금 어디에? (회사 고르기)' },
-  { code: 'LINEAGE', cmd: 'GO LINEAGE', en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026' },
-  { code: 'SOURCE', cmd: 'GO SOURCE', en: 'Primary sources', ko: '근거 사료' },
-  { code: 'US', cmd: 'GO US', en: 'Korea vs 10 selected U.S. case studies', ko: '한국 vs 미국 사례 10곳' },
-  { code: '2026', cmd: 'TO 2026', en: 'Open the 2026 knowledge graph', ko: '2026 지식 그래프 열기' },
-  { code: 'ARTICLES', cmd: 'ARTICLES DAEWOO', en: 'Daewoo in Seoul Economic Daily articles', ko: '서울경제 기사로 읽는 대우' },
-  { code: 'HELP', cmd: 'HELP', en: 'All commands', ko: '명령어 전체' },
+  { code: 'DAEWOO', cmd: 'TRACE 37', en: 'Daewoo Group 1998: 37 on the KFTC list', ko: '대우그룹 1998: 공정위 지정 37곳', short: { en: 'Daewoo Group 1998 (KFTC 37)', ko: '대우그룹 1998 (공정위 37곳)' } },
+  { code: 'WHOIS', cmd: 'GO WHOIS', en: 'Where is it now? (pick a company)', ko: '지금 어디에? (회사 고르기)', short: { en: 'Where is it now?', ko: '지금 어디에? (회사 고르기)' } },
+  { code: 'LINEAGE', cmd: 'GO LINEAGE', en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026', short: { en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026' } },
+  { code: 'SOURCE', cmd: 'GO SOURCE', en: 'Primary sources', ko: '근거 사료', short: { en: 'Primary sources', ko: '근거 사료' } },
+  { code: 'US', cmd: 'GO US', en: 'Korea vs 10 selected U.S. case studies', ko: '한국 vs 미국 사례 10곳', short: { en: 'Korea vs 10 U.S. cases', ko: '한국 vs 미국 사례 10곳' } },
+  { code: '2026', cmd: 'TO 2026', en: 'Open the 2026 knowledge graph', ko: '2026 지식 그래프 열기', short: { en: 'Open the 2026 graph', ko: '2026 지식 그래프 열기' } },
+  { code: 'ARTICLES', cmd: 'ARTICLES DAEWOO', en: 'Daewoo in Seoul Economic Daily articles', ko: '서울경제 기사로 읽는 대우', short: { en: 'Seoul Economic Daily news', ko: '서울경제 기사로 읽는 대우' } },
+  { code: 'HELP', cmd: 'HELP', en: 'All commands', ko: '명령어 전체', short: { en: 'All commands', ko: '명령어 전체' } },
 ];
+
+/**
+ * 주메뉴의 상자 묶음(1990년대 PC통신식, spec 07). 번호는 MAIN_MENU의 순서 그대로다
+ * (번호 → 명령이 바뀌지 않는다). 상자 이름은 화면 문구다.
+ */
+const MENU_BOXES: { title: { en: string; ko: string }; items: number[] }[][] = [
+  [
+    { title: { en: 'DAEWOO 1998', ko: '대우 1998' }, items: [1, 2, 3] },
+    { title: { en: 'SOURCES', ko: '사료실' }, items: [4, 7] },
+  ],
+  [
+    { title: { en: 'COMPARE · 2026', ko: '비교 · 2026' }, items: [5, 6] },
+    { title: { en: 'HELP', ko: '도움말' }, items: [8] },
+  ],
+];
+
+/** 상자 하나의 폭(괘선 글자는 CP949에서 두 칸이라 짝수). 두 상자 + 간격이 80칸 안에 든다. */
+const BOX_W = 38;
+const H = '─';
+
+/** 상자의 윗줄: ┌─ 이름 ──────┐ (정확히 BOX_W칸). */
+function boxTop(title: string): string {
+  const name = ` ${title} `;
+  let rest = BOX_W - 2 - 2 - 2 - displayWidth(name); // ┌, ┐, 앞의 ─
+  const pad = rest % 2 === 1 ? ' ' : '';
+  if (pad) rest -= 1;
+  return A.cy('┌' + H) + A.hi(A.b(name)) + pad + A.cy(H.repeat(Math.max(0, rest / 2)) + '┐');
+}
+const boxBottom = () => A.cy('└' + H.repeat((BOX_W - 4) / 2) + '┘');
+/** 상자의 한 줄: │ 내용 │. 내용은 BOX_W - 4칸에 맞춘다. */
+const boxRow = (content: string, plainWidth: number) => A.cy('│') + content + ' '.repeat(Math.max(0, BOX_W - 4 - plainWidth)) + A.cy('│');
 
 const footer = (lang: Lang, cols: number) =>
   para(t(lang, 'Start with 1. Type a number, or GO <code>.  GO MAIN = this menu.', '1번부터 시작하세요. 번호를 누르거나 GO <코드>.  GO MAIN = 이 메뉴'), cols, '  ', A.hi);
 
 export function mainMenu(lang: Lang, cols: number): NavOut {
   const lines = [...header(t(lang, 'ATLAS LINEAGE :: MAIN MENU', 'ATLAS LINEAGE :: 주메뉴'), cols)];
-  MAIN_MENU.forEach((m, i) => {
-    // The first item is where to begin: a marker and bold text; the codes stay dim.
-    const mark = i === 0 ? A.hi('>') : ' ';
-    const label = padEndToWidth(truncateToWidth(L2(m, lang), 44), 46);
-    lines.push(` ${mark}${A.b(String(i + 1).padStart(2, ' '))}. ${i === 0 ? A.b(label) : label}${A.d(`GO ${m.code}`)}`);
-  });
-  lines.push(...footer(lang, cols));
+  // 좁은 화면(80칸 미만)은 예전처럼 한 줄 목록.
+  if (cols < 2 * BOX_W + 3) {
+    MAIN_MENU.forEach((m, i) => {
+      const mark = i === 0 ? A.hi('>') : ' ';
+      const label = padEndToWidth(truncateToWidth(L2(m, lang), 44), 46);
+      lines.push(` ${mark}${A.b(String(i + 1).padStart(2, ' '))}. ${i === 0 ? A.b(label) : label}${A.d(`GO ${m.code}`)}`);
+    });
+    lines.push(...footer(lang, cols));
+    return { lines, menu: MAIN_MENU.map((m) => m.cmd) };
+  }
+  for (const row of MENU_BOXES) {
+    const height = Math.max(...row.map((b) => b.items.length));
+    const cells = row.map((b) => {
+      const out = [boxTop(L2(b.title, lang))];
+      for (let k = 0; k < height; k++) {
+        const n = b.items[k];
+        if (n === undefined) {
+          out.push(boxRow('', 0));
+          continue;
+        }
+        const name = truncateToWidth(L2(MAIN_MENU[n - 1]!.short, lang), BOX_W - 4 - 5);
+        const text = ` ${String(n).padStart(2, ' ')}. ${name}`;
+        out.push(boxRow(` ${A.hi(A.b(String(n).padStart(2, ' ')))}. ${n === 1 ? A.b(name) : name}`, displayWidth(text)));
+      }
+      out.push(boxBottom());
+      return out;
+    });
+    for (let k = 0; k < cells[0]!.length; k++) lines.push(` ${cells.map((c) => c[k]).join('  ')}`);
+  }
+  lines.push(
+    A.hi(
+      t(
+        lang,
+        ' Number(1-8)  GO <code>  GO MAIN = this menu  HELP  BYE = hang up',
+        ' 번호(1-8)  이동(GO 코드)  처음(GO MAIN)  도움말(HELP)  끝(BYE)',
+      ),
+    ),
+  );
+  lines.push(A.d(` ${t(lang, 'Codes', '코드')}: ${MAIN_MENU.map((m) => m.code).join(' ')}`));
   return { lines, menu: MAIN_MENU.map((m) => m.cmd) };
 }
 

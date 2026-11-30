@@ -53,8 +53,8 @@ interface Props {
 }
 
 const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas, "Malgun Gothic", monospace';
-/** VER 3(spec 06): 도트 글꼴 Galmuri(SIL OFL 1.1, frontend/public/fonts/galmuri/). 없으면 위 글꼴로. */
-const FONT_DOT = `"GalmuriMono11", ${FONT}`;
+/** VER 3: 1990년대 DOS 한글 8×16 비트맵을 옮긴 Neo둥근모 Code(spec 07, SIL OFL 1.1, frontend/public/fonts/neodgm/). */
+const FONT_DOT = `"NeoDunggeunmo Code", ${FONT}`;
 const LINE = 1.2;
 /** VER 3에서 실제 키보드의 기능키(F2는 따로, 어디서나 속도 전환). */
 const FKEY_CODES: Partial<Record<string, FKey>> = { F1: 'F1', F3: 'F3', F4: 'F4', F5: 'F5', F6: 'F6', F10: 'F10' };
@@ -581,7 +581,7 @@ export default function Terminal1998(props: Props) {
     s.setFrame(ver === '3', todayKst());
     if (s.fast) s.flushAll();
     dirty.current = true;
-    if (ver === '3' && document.fonts?.load) void document.fonts.load('22px GalmuriMono11').then(() => layout());
+    if (ver === '3' && document.fonts?.load) void document.fonts.load('32px "NeoDunggeunmo Code"').then(() => layout());
   }, [ver, booted, layout]);
   const pickVer = (id: TermVersion) => {
     setVer(id);

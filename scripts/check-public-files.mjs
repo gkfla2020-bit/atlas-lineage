@@ -42,8 +42,8 @@ const CONTENT_RULES = [
 ];
 
 // Third-party license texts must be shipped verbatim, and they name their authors with an e-mail
-// address (SIL OFL 1.1 for the Galmuri font, spec 06 task 5.1). They are skipped by exact path only.
-const SKIP_CONTENT = new Set(['package-lock.json', 'frontend/public/fonts/galmuri/OFL.txt']);
+// address (SIL OFL 1.1 for the NeoDunggeunmo font, spec 07). They are skipped by exact path only.
+const SKIP_CONTENT = new Set(['package-lock.json', 'frontend/public/fonts/neodgm/OFL.txt']);
 const MAX_CONTENT_BYTES = 2 * 1024 * 1024;
 
 const git = (args, cwd) =>

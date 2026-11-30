@@ -19,7 +19,8 @@ export default function App() {
   const [switching, setSwitching] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
   const [crt, setCrt] = useState(true);
-  const [phosphor, setPhosphor] = useState<'amber' | 'green' | 'ansi'>('amber');
+  // 1990년대 한국 PC통신의 파란 화면이 기본(spec 07). AMBER·GREEN·ANSI는 상단 버튼과 COLOR 명령으로.
+  const [phosphor, setPhosphor] = useState<'pc' | 'amber' | 'green' | 'ansi'>('pc');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   /** 터미널에서 2026으로 갈 때 한 번 울리는 전화벨. 끝나면 2026을 연다. */
   const [dial, setDial] = useState(false);
