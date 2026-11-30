@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { assertPublicServer } from '../../scripts/lib/private-guard.mjs';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const base = (process.env.BASE ?? 'https://d2bj9wyw7f27vv.cloudfront.net').replace(/\/$/, '');
@@ -17,6 +18,7 @@ rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 const W = 1920, H = 1080;
 
+await assertPublicServer(base);
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, recordVideo: { dir: work, size: { width: W, height: H } } });
 const page = await ctx.newPage();
