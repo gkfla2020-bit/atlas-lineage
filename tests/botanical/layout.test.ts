@@ -10,9 +10,9 @@ describe('Botanical Lineage deterministic layout', () => {
 
   it('lays out every path and event in both viewports', () => {
     expect(desktop.paths).toHaveLength(18);
-    expect(desktop.events).toHaveLength(62);
+    expect(desktop.events).toHaveLength(87);
     expect(mobile.paths).toHaveLength(18);
-    expect(mobile.events).toHaveLength(62);
+    expect(mobile.events).toHaveLength(87);
   });
 
   it('assigns unique, increasing x positions inside the canvas', () => {
@@ -36,9 +36,9 @@ describe('Botanical Lineage deterministic layout', () => {
   it('stops uncertain paths before 2026 while live paths reach the final stratum', () => {
     const byKey = Object.fromEntries(desktop.paths.map((path) => [path.key, path]));
     expect(byKey['daewoo-shipbuilding']!.stopY).toBeGreaterThan(yearToY(2026, 'desktop'));
-    expect(byKey['daewoo-machinery']!.stopY).toBeLessThan(yearToY(2026, 'desktop'));
+    expect(byKey['daewoo-electronics']!.stopY).toBeLessThan(yearToY(2026, 'desktop'));
     expect(byKey['daewoo-corp']!.stopY).toBeLessThan(yearToY(2010, 'desktop'));
-    expect(byKey['daewoo-capital']!.stopY).toBeLessThan(yearToY(2005, 'desktop'));
+    expect(byKey['daewoo-telecom']!.stopY).toBeLessThan(yearToY(2020, 'desktop'));
   });
 
   it('puts pre-1998 evidence on the common root and later evidence on company paths', () => {

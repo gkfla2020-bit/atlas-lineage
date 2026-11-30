@@ -10,13 +10,13 @@ describe('Botanical Lineage model', () => {
     expect(new Set(model.paths.map((path) => path.key))).toHaveLength(18);
   });
 
-  it('uses the same 8 / 3 / 2 / 5 states as Signal and Arrival', () => {
-    expect(model.counts).toEqual({ live: 8, last: 3, ended: 2, gap: 5 });
+  it('uses the same 12 / 2 / 2 / 2 states as Signal and the canonical archive', () => {
+    expect(model.counts).toEqual({ live: 12, last: 2, ended: 2, gap: 2 });
   });
 
-  it('includes all 62 public events and all 56 source records', () => {
-    expect(model.events).toHaveLength(62);
-    expect(model.sourceCount).toBe(56);
+  it('includes all 87 public events and all 83 source records', () => {
+    expect(model.events).toHaveLength(87);
+    expect(model.sourceCount).toBe(83);
   });
 
   it('grounds every event in a source present in the source registry', () => {
@@ -31,15 +31,15 @@ describe('Botanical Lineage model', () => {
     const byKey = Object.fromEntries(model.paths.map((path) => [path.key, path]));
     expect(byKey['daewoo-corp']).toMatchObject({ state: 'ended', recordThrough: 2005, to: '' });
     expect(byKey['daewoo-heavy']).toMatchObject({ state: 'ended', recordThrough: 2005, to: '' });
-    expect(byKey['daewoo-telecom']).toMatchObject({ state: 'gap', recordThrough: 2002, to: '' });
-    expect(byKey['daewoo-capital']).toMatchObject({ state: 'gap', recordThrough: 1999, to: '' });
+    expect(byKey['daewoo-telecom']).toMatchObject({ state: 'gap', recordThrough: 2012, to: '' });
+    expect(byKey['daewoo-motor-sales']).toMatchObject({ state: 'gap', recordThrough: 2011, to: '' });
   });
 
   it('keeps the selected shipbuilding path fully grounded', () => {
     const shipbuilding = model.paths.find((path) => path.key === 'daewoo-shipbuilding');
     expect(shipbuilding).toMatchObject({ state: 'live', to: 'Hanwha Ocean', asOf: '2026-10-05' });
-    expect(shipbuilding!.eventIds).toHaveLength(7);
-    expect(shipbuilding!.sourceIds).toHaveLength(8);
+    expect(shipbuilding!.eventIds).toHaveLength(8);
+    expect(shipbuilding!.sourceIds).toHaveLength(10);
   });
 
   it('localizes path names without changing keys or states', () => {
