@@ -491,7 +491,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     const p = ln.path;
     if (p.state === 'still') {
       ln.label = makeLabel({
-        anchor: ln.labelAnchor, align: 'above', offsetPx: 10,
+        anchor: ln.labelAnchor, align: 'above', offsetPx: 10, id: p.id, prio: 2,
         content: () => (p.group
           ? { title: nameOf(groupById(p.group)), accent: litOf(ln) > 0.5 ? PALETTE.cyan : '#3b4a63', kind: 'tag' }
           : { title: nameOf(p.to), sub: S().noGroup, accent: litOf(ln) > 0.5 ? PALETTE.cyan : '#3b4a63', kind: 'tag' }),
@@ -500,19 +500,19 @@ export function createAtlasWorld(canvas, opts = {}) {
       });
     } else {
       ln.label = makeLabel({
-        anchor: ln.end, align: 'right', offsetPx: 12,
+        anchor: ln.end, align: 'right', offsetPx: 12, id: p.id, prio: 2,
         content: () => ({ title: nameOf(p.to || p.from), sub: `${S().states[p.state]} · ${p.date}`, accent: STATE_COLOR[p.state], kind: 'tag' }),
         rule: (st) => (st.isSel(p.id) ? 1 : st.mobile || st.progress < ln.tEnd ? 0 : st.camY < 10 && st.dist(ln.end) < 96 ? 1 : 0),
       });
     }
   }
   const cityLabel = makeLabel({
-    anchor: new THREE.Vector3(0, 6.2, -BLOCK.d / 2 + 2), align: 'above', offsetPx: 4,
+    anchor: new THREE.Vector3(0, 6.2, -BLOCK.d / 2 + 2), align: 'above', offsetPx: 4, prio: 1,
     content: () => ({ title: S().atlasLine.toUpperCase(), color: '#cfe9ff', kind: 'kicker', size: 12 }),
     rule: ((o) => (st) => (!st.mobile && st.dist(o) >= 98 && st.camY > -4 ? 1 : 0))(new THREE.Vector3(0, 0, 0)),
   });
   const chamberLabel = makeLabel({
-    anchor: new THREE.Vector3(CHAMBER.x + CHAMBER.r + 0.4, CHAMBER.y + 0.6, CHAMBER.z + 1.8), align: 'right', offsetPx: 10,
+    anchor: new THREE.Vector3(CHAMBER.x + CHAMBER.r + 0.4, CHAMBER.y + 0.6, CHAMBER.z + 1.8), align: 'right', offsetPx: 10, prio: 3,
     content: () => ({ title: S().chamber, color: PALETTE.amber, kind: 'kicker', size: 14 }),
     rule: (st) => (st.dist(chamber.position) < 150 ? 1 : 0),
   });
@@ -527,20 +527,22 @@ export function createAtlasWorld(canvas, opts = {}) {
     rule: ((ref) => (st) => (!st.mobile && st.camY < 18 && st.dist(ref) < 85 ? 0.9 : 0))(new THREE.Vector3(-BLOCK.w / 2, yearToY(yr), BLOCK.d / 2)),
   }));
   const usTitle = makeLabel({
-    anchor: new THREE.Vector3(US_CENTER.x, US_CENTER.y + 3.4, US_CENTER.z - PIER.l / 2 + 1), align: 'above', offsetPx: 6,
+    anchor: new THREE.Vector3(US_CENTER.x, US_CENTER.y + 3.4, US_CENTER.z - PIER.l / 2 + 1), align: 'above', offsetPx: 6, prio: 1,
     content: () => ({ title: (mobile ? S().usSection : S().usIsland).toUpperCase(), color: PALETTE.paper, kind: 'kicker', size: 12 }),
     rule: (st) => (st.dist(US_CENTER) > 34 ? 1 : 0),
   });
-  for (const it of usItems) {
+  // Tags alternate sides: the far pillars sit closer together on screen than one tag is tall.
+  usItems.forEach((it, i) => {
+    const left = i % 2 === 1;
     it.label = makeLabel({
-      anchor: it.anchor, align: 'right', offsetPx: 10,
+      anchor: left ? it.anchor.clone().setX(it.anchor.x - 0.6) : it.anchor, align: left ? 'left' : 'right', offsetPx: 10, id: it.u.id, prio: 2,
       content: () => ({ title: `${nameOf(it.u)} · ${nameOf(US_EVENTS[it.u.event])} · ${it.u.date}`, accent: PALETTE.paper, kind: 'tag', size: 12 }),
       rule: (st) => (st.isSel(it.u.id) ? 1 : st.mobile ? 0 : st.dist(US_CENTER) < 44 ? 1 : 0),
     });
-  }
+  });
   let hoverContent = null;
   const hoverLabel = makeLabel({
-    anchor: new THREE.Vector3(), align: 'above', offsetPx: 14,
+    anchor: new THREE.Vector3(), align: 'above', offsetPx: 14, prio: 9,
     content: () => (hoverContent || { title: ' ', kind: 'hover' }),
     rule: () => (hoverContent ? 1 : 0),
   });
@@ -857,9 +859,32 @@ export function createAtlasWorld(canvas, opts = {}) {
     };
     let animating = false;
     const step = dt / (MOTION.labelFadeMs / 1000);
+    // Overlap pass: a tag that would sit on top of a more important one waits until the view frees its spot.
+    // Order: priority, then tags already showing (so they do not flicker while the camera moves), then nearer first.
+    const want = [];
     for (const L of labels) {
       let target = L.rule(st);
       if (L === hoveredLabel) target = 0; // the hover tag replaces it
+      L.target = target;
+      if (target > 0) {
+        tmpV.copy(L.sprite.position).project(camera);
+        if (tmpV.z < -1 || tmpV.z > 1) { L.target = 0; continue; }
+        const px = (tmpV.x + 1) / 2 * size.w, py = (1 - tmpV.y) / 2 * size.h, c = L.sprite.center;
+        const x0 = px - c.x * L.w, y0 = py - (1 - c.y) * L.h;
+        L.rect = [x0, y0, x0 + L.w, y0 + L.h];
+        L.rank = (L.spec.prio || 0) * 10 + (L.spec.id && st.isSel(L.spec.id) ? 100 : 0) + (L.opacity > 0.5 ? 5 : 0) - tmpV.z;
+        want.push(L);
+      }
+    }
+    want.sort((a, b) => b.rank - a.rank);
+    const placed = [], pad = 3;
+    for (const L of want) {
+      const [x0, y0, x1, y1] = L.rect;
+      if (placed.some((r) => x0 < r[2] + pad && x1 > r[0] - pad && y0 < r[3] + pad && y1 > r[1] - pad)) L.target = 0;
+      else placed.push(L.rect);
+    }
+    for (const L of labels) {
+      const target = L.target;
       if (Math.abs(target - L.opacity) > 0.001) {
         L.opacity = reduced ? target : L.opacity + Math.sign(target - L.opacity) * Math.min(Math.abs(target - L.opacity), step);
         animating = true;
