@@ -8,6 +8,7 @@ import Modern2026 from './Modern2026';
 import Microfilm from './Microfilm';
 import MorphOverlay from './MorphOverlay';
 import SignalStory from './SignalStory';
+import SignalBotanicalTransition, { type SignalTransitionSnapshot } from './botanical/SignalBotanicalTransition';
 import CaseStory from './CaseStory';
 import Prologue from './Prologue';
 import type { GridSnapshot } from './Terminal1998';
@@ -25,6 +26,7 @@ export default function App() {
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   const [morph, setMorph] = useState<GridSnapshot | null>(null);
   const [signal, setSignal] = useState(false);
+  const [signalTransition, setSignalTransition] = useState<{ snapshot: SignalTransitionSnapshot; selectedKey: string } | null>(null);
   const [prologue, setPrologue] = useState(false);
   const [caseOpen, setCaseOpen] = useState(false);
   const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
@@ -67,10 +69,14 @@ export default function App() {
     },
     [mode, switchMode],
   );
-  const openModern = useCallback(() => {
+  const openModern = useCallback((snapshot: SignalTransitionSnapshot) => {
+    const selectedKey = lastCompanyKey ?? 'daewoo-shipbuilding';
     setSignal(false);
-    showModern(null);
-  }, [showModern]);
+    setModernCompanyKey(selectedKey);
+    setMode('modern');
+    setShown('modern');
+    setSignalTransition({ snapshot, selectedKey });
+  }, [lastCompanyKey]);
   const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
 
   // 첫 화면 시안 비교용: ?concept=signal(신호 지도 먼저) / ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
@@ -140,7 +146,8 @@ export default function App() {
       </main>
       {prologue && <Prologue onDone={endPrologue} />}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
-      {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} />}
+      {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} initialCompanyKey={lastCompanyKey ?? 'daewoo-shipbuilding'} />}
+      {signalTransition && <SignalBotanicalTransition snapshot={signalTransition.snapshot} selectedKey={signalTransition.selectedKey} onDone={() => setSignalTransition(null)} />}
       {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}
       {film && (
         <Microfilm
