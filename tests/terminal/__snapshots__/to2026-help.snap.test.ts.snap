@@ -21,7 +21,7 @@ exports[`HELP > English 1`] = `
   ARTICLES <company>  Seoul Economic Daily articles · FULL <id> = full text
   PATH|NEWS|TEXT|OPEN path · English articles · read · open page
   TUI 1998            1998 time machine (6 years, 3 layers)
-  LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
+  LANG EN|KO  COLOR AMBER|GREEN  DIAL  CRT ON|OFF  CLS  BYE
 
   Labels: "source opened · not yet reviewed" = the source page was opened;
   content review is still pending. "UNVERIFIED" = no opened source.
@@ -49,7 +49,7 @@ exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
   ARTICLES <company>  서울경제 기사로 읽기 · FULL <번호> = 전문
   PATH|NEWS|TEXT|OPEN 경로 · 영문판 기사 · 본문 · 원문 열기
   TUI 1998            1998 타임머신 (6개 시점 · 3겹 이야기)
-  LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
+  LANG EN|KO  COLOR AMBER|GREEN  DIAL  CRT ON|OFF  CLS  BYE
 
   표시: '열람 확인·검수 전' = 출처 페이지를 열어 확인함, 내용 검수는 아직.
   '미확인' = 열어 확인한 출처 없음.

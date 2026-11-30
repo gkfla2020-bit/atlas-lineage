@@ -498,6 +498,9 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'COLOR':
         effects.push({ type: 'color', theme: c.theme });
         return out([` PHOSPHOR: ${c.theme.toUpperCase()}`]);
+      case 'DIAL':
+        effects.push({ type: 'dial' });
+        return out([' ATZ', ' OK', ' ATDT 1998']);
       case 'CRT':
         effects.push({ type: 'crt', on: c.on });
         return out([` CRT ${c.on ? 'ON' : 'OFF'}`]);

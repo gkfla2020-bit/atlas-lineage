@@ -17,6 +17,8 @@ export type Effect =
   /** 서울경제 기사 전문을 터미널에 이어서 찍는다(웹 화면만, public/fulltext에 있을 때). */
   | { type: 'fulltext'; sourceId: string; withTitle?: boolean }
   | { type: 'crt'; on: boolean }
+  /** 모뎀 접속음(lib/terminal/modem.ts). 웹은 소리를 내고 끝에 CONNECT 줄을 찍는다. SSH/telnet은 CONNECT 줄만 바로 찍는다. */
+  | { type: 'dial' }
   | { type: 'microfilm'; eventId: string }
   /** 웹: 원문 대조 모달을 연다(spec 06 요구 5.3). 글자 화면은 엔진이 따로 찍는다. */
   | { type: 'compare' }
