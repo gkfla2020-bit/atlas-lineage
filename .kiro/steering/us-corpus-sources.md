@@ -30,7 +30,8 @@ nothing filled in by guess.
 - A Chapter 11 date comes from the 8-K that reports the petition, not from news or encyclopedias.
 
 ## How to collect (`tools/collect-sec.ts`)
-- Declared User-Agent `ATLAS-Lineage gkfla2020@gmail.com`; at most one request per second.
+- Declared User-Agent from the environment variable `SEC_USER_AGENT` (`ATLAS-Lineage <contact e-mail>`,
+  kept in `.env.local`, never committed); at most one request per second.
 - Full filings stay in `.cache/sec/` (ignored by git). Never commit filing text.
 - Quotes are verbatim, at most 200 characters, and must be found in the filing text by
   `npx tsx tools/collect-sec.ts seal`, which also fills the quote hash, the page hash and the
