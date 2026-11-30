@@ -64,6 +64,11 @@ const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas,
 const LINE = 1.2;
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
+/**
+ * The reading room beside the screen (#105) stays in the code but does not open by itself: articles are read
+ * as text inside the terminal (decision of 2026-11-30). Set to true to bring the side panel back.
+ */
+const READING_ROOM_AUTO = false;
 /** Terminal designs. VER 1 keeps the earlier frame; VER 2 is the 1998 gate (CRT object + reading room). `?term=1|2`. */
 const TERM_VERSIONS = [
   { id: '1', ko: '이전 화면', en: 'Earlier frame' },
@@ -253,7 +258,8 @@ export default function Terminal1998(props: Props) {
       await whenDrained();
       setLive(r.text);
       const p = propsRef.current;
-      const room = verRef.current === '2' ? readingFor({ ran: r.ran, effects: r.effects as Effect[] }, sessionRef.current?.repo ?? PublicRepo) : null;
+      // 2026-11-30 (정하림 결정): 기사는 터미널 안에 글자로만 보인다. 옆 열람실은 저절로 열지 않는다(READING_ROOM_AUTO).
+      const room = READING_ROOM_AUTO && verRef.current === '2' ? readingFor({ ran: r.ran, effects: r.effects as Effect[] }, sessionRef.current?.repo ?? PublicRepo) : null;
       if (room) setReading(room);
       for (const e of r.effects as Effect[]) {
         if (e.type === 'company-context') p.onCompanyContext(e.companyKey);
@@ -729,7 +735,7 @@ export default function Terminal1998(props: Props) {
     const keys: { k: string; label: string; run: () => void; on?: boolean }[] = [
       { k: 'F1', label: ko ? '도움말' : 'Help', run: () => runChip('HELP') },
       { k: 'F2', label: fast ? 'FAST' : '2400', run: () => setSpeed(!fast), on: fast },
-      { k: 'F3', label: ko ? '열람실' : 'Reading', run: () => (reading ? setReading(null) : runChip('SOURCE sed-10099961')), on: !!reading },
+      { k: 'F3', label: ko ? '기사' : 'Articles', run: () => runChip(ko ? 'ARTICLES 대우' : 'ARTICLES DAEWOO') },
       { k: 'F4', label: ko ? '대우 추적' : 'Trace', run: () => runChip(ko ? 'PATH 대우인터내셔널' : 'PATH Daewoo International') },
       { k: 'F5', label: '2026', run: () => runChip('TO 2026') },
       { k: 'F6', label: ko ? '1998 전화' : 'Dial 1998', run: props.onSignal },
