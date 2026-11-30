@@ -991,7 +991,10 @@ export function createAtlasWorld(canvas, opts = {}) {
       for (const L of labels) L.mat.map && L.mat.map.dispose();
       for (const d of disposables) d.dispose && d.dispose();
       composer.dispose && composer.dispose(); rt.dispose(); bloom.dispose && bloom.dispose();
-      renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss();
+      renderer.dispose();
+      // Free the GPU context only when the canvas really left the page. React development mode
+      // mounts twice on the same <canvas>; losing the context there left the 3D world blank on localhost.
+      setTimeout(() => { if (!canvas.isConnected && renderer.forceContextLoss) renderer.forceContextLoss(); }, 0);
     },
   };
   // calls after dispose are no-ops
