@@ -8,15 +8,12 @@ import './dial-ring.css';
 
 /** 소리 설정(켬/끔). 방문자가 한 번 끄면 다음 방문에도 꺼져 있다. */
 export const SOUND_KEY = 'atlas.sound';
-/** 벨은 세션당 한 번만 울린다. 다시 2026으로 갈 때마다 기다리게 하지 않는다. */
-const SEEN_KEY = 'atlas.dial.seen';
 const RING_MS = 1500;
 
-/** 이번 세션에 벨을 울릴지. 움직임 줄이기를 켠 방문자와 이미 들은 방문자는 건너뛴다. */
+/** 2026으로 갈 때마다 접속음을 낸다(2026-11-30 결정: 첫 방문 제한 없음). 움직임 줄이기를 켠 방문자만 건너뛴다. */
 export function shouldRing(): boolean {
   try {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    return window.sessionStorage.getItem(SEEN_KEY) !== '1';
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   } catch {
     return false;
   }
@@ -54,11 +51,6 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
       stopSound();
       onDone();
     };
-    try {
-      window.sessionStorage.setItem(SEEN_KEY, '1');
-    } catch {
-      /* 저장 불가 환경은 다음에도 울린다 */
-    }
     let playing = false;
     if (sound) {
       try {
