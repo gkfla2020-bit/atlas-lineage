@@ -81,8 +81,8 @@ exclusion scan prints 0 and `npm run check:public` exits 0.
 - [ ] 5. BBS hardening
   - [ ] 5.1 Read the installed `ssh2` 1.17.0 and `@types/ssh2` 1.15.6 for the pre-authentication
     hook point and for a handshake timeout option; write the finding into the DEVLOG line
-  - [ ] 5.2 `backend/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
-    sliding minute and the fixed table (design, "New: `backend/bbs/limits.ts`")
+  - [x] 5.2 `backend/bbs/limits.ts`: `createAdmission()` with the limits, the address key, the
+    sliding minute and the fixed table (design, "New: `backend/bbs/limits.ts`") — `backend/bbs/limits.ts`; `tests/bbs/limits.test.ts` proves IPv4/IPv6 keys, global and per-address caps, sliding-minute expiry, idempotent release, fixed-table eviction, numeric-only stats and the fixed refusal line; typecheck and 6/6 tests pass; defaults are marked as proposed for product-owner confirmation
   - [ ] 5.3 Wire SSH and telnet to `admit()` at accept; refuse with the fixed line
   - [ ] 5.4 Time to reach the shell, the cap on connections before the shell, the total session
     timer

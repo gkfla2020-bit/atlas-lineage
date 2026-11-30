@@ -581,4 +581,9 @@ the user one final time before the public repository is created.
 ## 2026-11-30: spec 05 task 4.3 — public-only BBS archive
 - `backend/bbs/index.ts` no longer imports the private loader, reads `ATLAS_PRIVATE_DIR`, creates a combined repository or returns `privateOn`; a caller may still inject an `ArchiveRepo` for tests, and the default stays `PublicRepo` on `127.0.0.1`.
 - Proof: `tests/bbs/server.test.ts` checks that the private option/imports and result field are absent. `npm run typecheck` passed; the BBS server suite passed 4/4 tests.
-- Commit is blocked: `npm run check:public` reports two pre-existing e-mail-pattern findings in `scripts/deploy/back-setup.sh`. This task does not edit that file, and it is byte-identical to `origin/main`.
+- Commit `ba61bc7` records the adaptation. The product owner instructed work to continue despite two pre-existing `check:public` findings in `scripts/deploy/back-setup.sh`; this task did not edit that file, and it is byte-identical to `origin/main`.
+
+## 2026-11-30: spec 05 task 5.2 — in-memory BBS admission table
+- Added `backend/bbs/limits.ts` with the proposed product-owner defaults, IPv4 and IPv6-/64 address keys, global and per-key concurrency limits, a sliding one-minute admission window, idempotent release, bounded inactive-entry eviction, and numeric-only statistics. The module has no logging or file writes.
+- Proof: `tests/bbs/limits.test.ts` covers address normalization, concurrent caps, the sliding minute, expiry, fixed table size, numeric-only stats and the fixed refusal line. `npm run typecheck` passed; the limits suite passed 6/6 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; no allowed file in task 5.2 can change them.
