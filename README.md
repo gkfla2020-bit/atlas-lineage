@@ -20,11 +20,11 @@ serverless function behind `/api/ask`). The SSH and telnet terminal is separate 
 ([docs/DEPLOY.md](docs/DEPLOY.md)).
 ## Try it in 30 seconds
 1. Open https://al.sedaily.ai/. No login, no modem intro.
-2. Click **Trace Daewoo**: the terminal lists the trading arm's story in Seoul Economic Daily
-   articles, in date order (`ARTICLES Daewoo International`: Daewoo International → POSCO
-   International).
-3. Type a **number**: the article's full text prints in the terminal. A Yonhap story carried on
-   sedaily.com shows our own one-sentence summary instead.
+2. Press **F4 Trace** (in the earlier frame, `?term=1`, click **Trace Daewoo**): the trading arm's
+   path, Daewoo International → POSCO International, one numbered step per recorded event.
+   `ARTICLES Daewoo International` tells the same story in Seoul Economic Daily articles.
+3. Type a **number**: that step's article prints in the terminal, in full for a Seoul Economic Daily
+   article. A Yonhap story carried on sedaily.com shows our own one-sentence summary instead.
 4. Type `GO US`: the 10 selected U.S. case studies, each labelled by its own events
    (for example Kodak: `Chapter 11, 2012 · emerged 2013`).
 5. Type `WHOIS Apple`, then `TO 2026`: the 2026 graph opens with Apple still selected.
