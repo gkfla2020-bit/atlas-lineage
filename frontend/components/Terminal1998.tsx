@@ -25,6 +25,10 @@ import type { Effect } from '@/lib/terminal/engine';
 import { clockFor, type TmState } from '@/lib/timemachine/screen';
 import { playCue } from '@/lib/timemachine/sound';
 import TimemachineView from './TimemachineView';
+import ReadingRoom from './ReadingRoom';
+import { readingFor, type Reading } from '@/lib/terminal/reading';
+import './botanical/version-switch.css';
+import './terminal-gate.css';
 
 interface Props {
   visible: boolean;
@@ -59,6 +63,14 @@ export interface GridSnapshot {
 const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas, "Malgun Gothic", monospace';
 const LINE = 1.2;
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
+
+/** Terminal designs. VER 1 keeps the earlier frame; VER 2 is the 1998 gate (CRT object + reading room). `?term=1|2`. */
+const TERM_VERSIONS = [
+  { id: '1', ko: '이전 화면', en: 'Earlier frame' },
+  { id: '2', ko: '1998 관문', en: '1998 gate' },
+] as const;
+type TermVersion = (typeof TERM_VERSIONS)[number]['id'];
+const isTermVersion = (v: string | null): v is TermVersion => TERM_VERSIONS.some((t) => t.id === v);
 
 const CHIPS = ['GO MAIN', 'ARTICLES DAEWOO', 'STORY 1999', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
 
@@ -98,6 +110,12 @@ export default function Terminal1998(props: Props) {
   const [flashKey, setFlashKey] = useState(0);
   const reducedMotion = useRef(false);
   const soundRef = useRef(false);
+  const [ver, setVer] = useState<TermVersion>('2');
+  const verRef = useRef<TermVersion>('2');
+  verRef.current = ver;
+  /** Reading room (VER 2): the source the last command called up. */
+  const [reading, setReading] = useState<Reading | null>(null);
+  const [menu, setMenu] = useState(false);
 
   const draw = useCallback(() => {
     const s = sessionRef.current;
@@ -233,13 +251,15 @@ export default function Terminal1998(props: Props) {
       await whenDrained();
       setLive(r.text);
       const p = propsRef.current;
+      const room = verRef.current === '2' ? readingFor({ ran: r.ran, effects: r.effects as Effect[] }, sessionRef.current?.repo ?? PublicRepo) : null;
+      if (room) setReading(room);
       for (const e of r.effects as Effect[]) {
         if (e.type === 'company-context') p.onCompanyContext(e.companyKey);
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
         if (e.type === 'signal') p.onSignal();
         if (e.type === 'crt') p.onCrt(e.on);
-        if (e.type === 'microfilm') p.onFilm(e.eventId);
+        if (e.type === 'microfilm' && room?.eventId !== e.eventId) p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
         if (e.type === 'open' && /^https:\/\//.test(e.url)) window.open(e.url, '_blank', 'noopener,noreferrer');
         if (e.type === 'fulltext') {
@@ -506,6 +526,22 @@ export default function Terminal1998(props: Props) {
     };
   }, [layout]);
 
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get('term');
+    if (isTermVersion(fromUrl)) setVer(fromUrl);
+  }, []);
+  useEffect(() => {
+    const id = window.setTimeout(() => layout(), 40);
+    return () => window.clearTimeout(id);
+  }, [reading, ver, layout]);
+  const pickVer = (id: TermVersion) => {
+    setVer(id);
+    if (id === '1') setReading(null);
+    const url = new URL(window.location.href);
+    url.searchParams.set('term', id);
+    window.history.replaceState(null, '', url);
+  };
+
   // F2: 어디서 눌러도 속도 전환(터미널이 보일 때)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -617,6 +653,110 @@ export default function Terminal1998(props: Props) {
   const mm = String(Math.floor((online % 3600) / 60)).padStart(2, '0');
   const ss = String(online % 60).padStart(2, '0');
   const ko = lang === 'ko';
+  const screen = (
+    <div className="screen" onClick={() => inputRef.current?.focus()}>
+      <div
+        ref={boxRef}
+        className="grid-host"
+        aria-hidden={tmState ? true : undefined}
+        onClick={onGridClick}
+        onWheel={(e) => {
+          sessionRef.current?.grid.scrollView(e.deltaY < 0 ? 3 : -3);
+          dirty.current = true;
+        }}
+      >
+        <canvas ref={canvasRef} className="grid-canvas" role="img" aria-label={ko ? '80×25 문자 단말기 화면' : '80×25 character terminal screen'} />
+      </div>
+      {tmState ? (
+        <TimemachineView
+          state={tmState}
+          lang={lang}
+          repo={sessionRef.current?.repo}
+          clock={clockFor(tmState, {
+            lang,
+            repo: sessionRef.current?.repo ?? PublicRepo,
+            today: todayKst(new Date()),
+            now: () => new Date(),
+          })}
+          today={todayKst(new Date())}
+          onCommand={tmUi}
+          onClearInput={clearTmInput}
+        />
+      ) : null}
+      <textarea
+        ref={inputRef}
+        className="grid-input"
+        aria-label={ko ? '명령 입력' : 'Command input'}
+        autoCapitalize="off"
+        autoCorrect="off"
+        spellCheck={false}
+        onKeyDown={onKeyDown}
+        onInput={onInput}
+        onCompositionStart={() => (composing.current = true)}
+        onCompositionEnd={(e) => {
+          composing.current = false;
+          takeText(e.data);
+          e.currentTarget.value = '';
+        }}
+      />
+      <div className="sr-only" aria-live="polite">
+        {live}
+      </div>
+      <pre ref={mirrorRef} className="sr-only" data-testid="screen-text" aria-hidden="true" />
+      {crt && <div className="scanlines" aria-hidden />}
+      {tui && <div className="tui-crt" aria-hidden />}
+      {tui && flashKey > 0 && <div className="tui-afterglow" key={flashKey} aria-hidden />}
+      {crt && <div className="vignette" aria-hidden />}
+    </div>
+  );
+
+  const termSwitch = (
+    <nav className="lv-switch term-switch" aria-label={ko ? '단말기 화면 버전' : 'Terminal version'}>
+      <span>{ko ? '단말기' : 'Terminal'}</span>
+      {TERM_VERSIONS.map((v) => <button key={v.id} type="button" aria-pressed={ver === v.id} className={ver === v.id ? 'on' : ''} onClick={() => pickVer(v.id)}><b>VER {v.id}</b>{ko ? v.ko : v.en}</button>)}
+    </nav>
+  );
+
+  if (ver === '2') {
+    const keys: { k: string; label: string; run: () => void; on?: boolean }[] = [
+      { k: 'F1', label: ko ? '도움말' : 'Help', run: () => runChip('HELP') },
+      { k: 'F2', label: fast ? 'FAST' : '2400', run: () => setSpeed(!fast), on: fast },
+      { k: 'F3', label: ko ? '열람실' : 'Reading', run: () => (reading ? setReading(null) : runChip('SOURCE sed-10099961')), on: !!reading },
+      { k: 'F4', label: ko ? '대우 추적' : 'Trace', run: () => runChip(ko ? 'PATH 대우인터내셔널' : 'PATH Daewoo International') },
+      { k: 'F5', label: '2026', run: () => runChip('TO 2026') },
+      { k: 'F6', label: ko ? '1998 전화' : 'Dial 1998', run: props.onSignal },
+      { k: 'F7', label: ko ? '질문 카드' : 'Question', run: props.onCase },
+      { k: 'F8', label: ko ? '명령 목록' : 'Commands', run: () => setMenu((m) => !m), on: menu },
+      { k: 'F10', label: ko ? '메인' : 'Main', run: () => runChip('GO MAIN') },
+    ];
+    return (
+      <section className={`term-wrap term-gate phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
+        <div className="gate-top">
+          <div className="gate-plaque">
+            <h1>{ko ? <><span>1999년, 끝났다고들 했다.</span> <span>그 조각들은 지금 어디에?</span></> : <><span>In 1999 it was said to be over.</span> <span>Where did its pieces go?</span></>}</h1>
+            <p>{ko ? '서울경제신문(1960년 창간)에서 만들었습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'Built at Seoul Economic Daily, founded in 1960. The same record as 2026, read the way 1998 would.'}</p>
+          </div>
+          {termSwitch}
+        </div>
+        <div className={`gate-row ${reading ? 'with-paper' : ''}`}>
+          <div className="bezel bezel-crt">
+            {screen}
+            {menu && <div className="fk-menu" role="menu" aria-label={ko ? '빠른 명령' : 'Quick commands'}>
+              {CHIPS.map((c) => <button key={c} role="menuitem" type="button" disabled={!booted} onClick={() => { setMenu(false); runChip(c); }}>{c}</button>)}
+            </div>}
+            <div className="fkeys" role="toolbar" aria-label={ko ? '기능 키' : 'Function keys'}>
+              {streaming && !fast && <button type="button" className="fk-skip" onClick={skip}>▸▸ SKIP</button>}
+              {keys.map((key) => <button key={key.k} type="button" className={key.on ? 'on' : ''} aria-pressed={key.on ?? undefined} disabled={!booted && key.k !== 'F2'} onClick={key.run}><b>{key.k}</b>{key.label}</button>)}
+            </div>
+            <div className="bezel-label">
+              <span className="led" /> ATLAS-98 · 80×25 · KS C 5601 · GUEST · {ko ? '접속' : 'ONLINE'} {hh}:{mm}:{ss} · {fast ? 'FAST' : '2400 BPS'} · {privateOn ? (ko ? '비공개 아카이브 연결됨(로컬 전용)' : 'private archive connected (local only)') : (ko ? '공개 데이터만' : 'public data only')}
+            </div>
+          </div>
+          {reading && <ReadingRoom lang={lang} reading={reading} onClose={() => setReading(null)} onFilm={props.onFilm} />}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
@@ -643,60 +783,7 @@ export default function Terminal1998(props: Props) {
             </kbd>
           </div>
         </div>
-        <div className="screen" onClick={() => inputRef.current?.focus()}>
-          <div
-            ref={boxRef}
-            className="grid-host"
-            aria-hidden={tmState ? true : undefined}
-            onClick={onGridClick}
-            onWheel={(e) => {
-              sessionRef.current?.grid.scrollView(e.deltaY < 0 ? 3 : -3);
-              dirty.current = true;
-            }}
-          >
-            <canvas ref={canvasRef} className="grid-canvas" role="img" aria-label={ko ? '80×25 문자 단말기 화면' : '80×25 character terminal screen'} />
-          </div>
-          {tmState ? (
-            <TimemachineView
-              state={tmState}
-              lang={lang}
-              repo={sessionRef.current?.repo}
-              clock={clockFor(tmState, {
-                lang,
-                repo: sessionRef.current?.repo ?? PublicRepo,
-                today: todayKst(new Date()),
-                now: () => new Date(),
-              })}
-              today={todayKst(new Date())}
-              onCommand={tmUi}
-              onClearInput={clearTmInput}
-            />
-          ) : null}
-          <textarea
-            ref={inputRef}
-            className="grid-input"
-            aria-label={ko ? '명령 입력' : 'Command input'}
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            onKeyDown={onKeyDown}
-            onInput={onInput}
-            onCompositionStart={() => (composing.current = true)}
-            onCompositionEnd={(e) => {
-              composing.current = false;
-              takeText(e.data);
-              e.currentTarget.value = '';
-            }}
-          />
-          <div className="sr-only" aria-live="polite">
-            {live}
-          </div>
-          <pre ref={mirrorRef} className="sr-only" data-testid="screen-text" aria-hidden="true" />
-          {crt && <div className="scanlines" aria-hidden />}
-          {tui && <div className="tui-crt" aria-hidden />}
-          {tui && flashKey > 0 && <div className="tui-afterglow" key={flashKey} aria-hidden />}
-          {crt && <div className="vignette" aria-hidden />}
-        </div>
+        {screen}
         <div className="bezel-label">
           <span className="led" /> ATLAS-98 &nbsp;·&nbsp; 80×25 · KS C 5601 &nbsp;·&nbsp;{' '}
           {ko ? '서울경제 아카이브 단말기' : 'SEOUL ECONOMIC DAILY ARCHIVE TERMINAL'}
@@ -728,6 +815,7 @@ export default function Terminal1998(props: Props) {
         </span>
       </div>
 
+      {termSwitch}
       <div className="chips" aria-label={ko ? '빠른 명령' : 'Quick commands'}>
         <span className="chips-label">{ko ? '눌러서 실행 ▸' : 'Click to run ▸'}</span>
         {CHIPS.map((c) => (
