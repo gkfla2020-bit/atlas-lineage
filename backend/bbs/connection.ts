@@ -191,6 +191,7 @@ export class BbsConnection {
         ]);
       }
       if (e.type === 'fulltext') this.printFullText(e.sourceId, e.withTitle === true);
+      if (e.type === 'dial') s.notice([' \x1b[1mCONNECT 2400\x1b[22m']);
       if (e.type === 'bye') this.hangup();
     }
   }

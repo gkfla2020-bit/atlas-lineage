@@ -708,7 +708,7 @@ export function help(lang: Lang, cols: number): string[] {
     ['ARTICLES <company>', 'Seoul Economic Daily articles · FULL <id> = full text', '서울경제 기사로 읽기 · FULL <번호> = 전문'],
     ['PATH|NEWS|TEXT|OPEN', 'path · English articles · read · open page', '경로 · 영문판 기사 · 본문 · 원문 열기'],
     ['TUI 1998', '1998 time machine (6 years, 3 layers)', '1998 타임머신 (6개 시점 · 3겹 이야기)'],
-    ['LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE', '', ''],
+    ['LANG EN|KO  COLOR AMBER|GREEN  DIAL  CRT ON|OFF  CLS  BYE', '', ''],
   ];
   const w = 20;
   const rows = (list: [string, string, string][]) =>

@@ -25,6 +25,9 @@ import SourceCompare from './SourceCompare';
 import type { Effect } from '@/lib/terminal/engine';
 import { clockFor, type TmState } from '@/lib/timemachine/screen';
 import { playCue } from '@/lib/timemachine/sound';
+import { MODEM_CONNECT_DELAY_MS, MODEM_SOUND_END_MS } from '@/lib/terminal/modem';
+import { playModem } from './modem-audio';
+import { SOUND_KEY } from './DialRing';
 import TimemachineView from './TimemachineView';
 import ReadingRoom from './ReadingRoom';
 import { readingFor, type Reading } from '@/lib/terminal/reading';
@@ -256,6 +259,55 @@ export default function Terminal1998(props: Props) {
     dirty.current = true;
   }, []);
 
+  /**
+   * DIAL / ATDT: 모뎀 접속음을 내고, 소리가 끝나면(또는 아무 키나 누르면) CONNECT 줄을 찍는다.
+   * 소리를 끈 방문자는 소리 없이 CONNECT만 바로 본다. 브라우저는 키 입력 없이 소리를 막으므로
+   * 소리는 명령을 친 그 입력 직후에만 난다.
+   */
+  const dialAbort = useRef<(() => void) | null>(null);
+  const startDial = useCallback(() => {
+    dialAbort.current?.();
+    let soundOn = true;
+    try {
+      soundOn = window.localStorage.getItem(SOUND_KEY) !== 'off';
+    } catch {
+      /* 저장소가 없으면 켠 것으로 본다 */
+    }
+    let ctx: AudioContext | null = null;
+    let stop = () => {};
+    if (soundOn) {
+      try {
+        ctx = new AudioContext();
+        void ctx.resume();
+        stop = playModem(ctx);
+      } catch {
+        ctx = null;
+      }
+    }
+    let ended = false;
+    let timer = 0;
+    const onKey = () => end(true);
+    const end = (connect: boolean) => {
+      if (ended) return;
+      ended = true;
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', onKey, true);
+      stop();
+      if (ctx && ctx.state !== 'closed') ctx.close().catch(() => {});
+      dialAbort.current = null;
+      const ss = sessionRef.current;
+      if (connect && ss) {
+        ss.notice([' \x1b[1mCONNECT 2400\x1b[22m']);
+        dirty.current = true;
+      }
+    };
+    timer = window.setTimeout(() => end(true), ctx ? MODEM_SOUND_END_MS + MODEM_CONNECT_DELAY_MS + 50 : 300);
+    // 소리를 내는 동안 키를 누르면 건너뛴다(이미 친 글자는 그대로 입력된다).
+    if (ctx) window.addEventListener('keydown', onKey, true);
+    dialAbort.current = () => end(false);
+  }, []);
+  useEffect(() => () => dialAbort.current?.(), []);
+
   const finish = useCallback(
     async (r: SubmitResult) => {
       await whenDrained();
@@ -287,6 +339,7 @@ export default function Terminal1998(props: Props) {
             dirty.current = true;
           });
         }
+        if (e.type === 'dial') startDial();
         if (e.type === 'mode') p.onModern();
         if (e.type === 'compare') {
           compareOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -333,7 +386,7 @@ export default function Terminal1998(props: Props) {
       if (s2?.tm && reducedMotion.current && s2.tm.flowing) s2.tmKey('FLOW_END');
       dirty.current = true;
     },
-    [setSpeed, whenDrained],
+    [setSpeed, whenDrained, startDial],
   );
 
   /** 타임머신 입력 줄에 남은 글자를 비운다(누르지 않고 모달을 닫을 때). */
