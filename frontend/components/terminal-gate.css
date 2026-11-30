@@ -16,15 +16,20 @@
 .bezel-crt .screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:8;background:linear-gradient(160deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 32%)}
 .bezel-crt .grid-host{inset:22px 26px}
 .term-gate .scanlines{background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.08) 2px 3px);animation:none}
-.fkeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.fkeys button{flex:1 1 0;min-width:68px;display:flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 6px;border:0;border-radius:2px;background:#ffb000;color:#120c00;font:700 11.5px var(--mono);cursor:pointer;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
-.fkeys button b{font-weight:800;opacity:.62}
-.fkeys button.on{background:#120c00;color:#ffb000;box-shadow:inset 0 0 0 1px #ffb000}
-.fkeys button:hover:not(:disabled){filter:brightness(1.08)}
-.fkeys button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Function keys as keycaps: dark plastic, a hard bottom edge for depth, the F-number in the corner.
+   No solid fill, no glow. Contrast on the cap: label 10.0:1, F-number 7.1:1 (amber; green 13.7 and 8.7). #103 asked for 4.5:1. */
+.fkeys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.fkeys button{--cap:#1b1408;--edge:#070500;--rim:#4a3810;--ink:#ffb000;--sub:#c69a4a;flex:0 0 116px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:2px;height:50px;padding:6px 10px 7px;border:1px solid var(--rim);border-radius:5px;background:var(--cap);color:var(--ink);font:700 13px var(--mono);text-align:left;cursor:pointer;box-shadow:0 3px 0 var(--edge);transition:transform .06s,box-shadow .06s,border-color .12s}
+.fkeys button b{font-size:11px;font-weight:700;color:var(--sub)}
+.fkeys button:hover:not(:disabled),.fkeys button.on{border-color:var(--ink)}
+.fkeys button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.fkeys button.on b::after{content:'';display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--ink);vertical-align:1px}
+.fkeys button:focus-visible{outline:2px solid #fff3d6;outline-offset:3px}
 .fkeys button:disabled{opacity:.45;cursor:default}
-.fkeys .fk-skip{flex:0 0 auto;background:#120c00;color:#ffd27a;box-shadow:inset 0 0 0 1px #ffb000}
-.phosphor-green .fkeys button{background:#33ff66;color:#001408}.phosphor-green .fkeys button.on,.phosphor-green .fkeys .fk-skip{background:#001408;color:#33ff66;box-shadow:inset 0 0 0 1px #33ff66}
+.fkeys button.fk-group{margin-left:22px}
+.fkeys .fk-skip{flex:0 0 auto;justify-content:center}
+.phosphor-green .fkeys button{--cap:#08170d;--edge:#020803;--rim:#1d4a2a;--ink:#33ff66;--sub:#5fc77f}
+@media(prefers-reduced-motion:reduce){.fkeys button{transition:none}}
 .term-gate .bezel-label{margin-top:10px;letter-spacing:1px;flex-wrap:wrap}
 /* reading room */
 .reading-room{min-height:0;overflow:auto;border-radius:4px}
@@ -41,6 +46,4 @@
 .rr-actions a,.rr-actions button{border:0;padding:0;background:transparent;color:#1d4f7a;font:12px var(--mono);text-decoration:underline;cursor:pointer}
 .rr-id{margin-top:10px;color:#7a715d;font:10px var(--mono)}
 @media(max-width:1100px){.gate-row.with-paper{grid-template-columns:1fr}.reading-room{max-height:none}}
-@media(max-width:720px){.gate-top{flex-direction:column;align-items:flex-start}.bezel-crt{min-height:0;border-radius:22px;padding:12px 10px 10px}.bezel-crt .screen{border-radius:16px;padding:8px}.bezel-crt .grid-host{inset:8px}.fkeys button{min-width:calc(33% - 6px);flex:1 1 calc(33% - 6px)}}
-/* 2026-11-30 (#103): the F-key number was 4.37:1 at opacity .62 (axe); .75 passes 4.5:1. */
-.fkeys button b{opacity:.75}
+@media(max-width:720px){.gate-top{flex-direction:column;align-items:flex-start}.bezel-crt{min-height:0;border-radius:22px;padding:12px 10px 10px}.bezel-crt .screen{border-radius:16px;padding:8px}.bezel-crt .grid-host{inset:8px}.fkeys button{min-width:calc(33% - 6px);flex:1 1 calc(33% - 6px)}.fkeys button.fk-group{margin-left:0}}

@@ -66,6 +66,9 @@ const TERM_VERSIONS = [
 type TermVersion = (typeof TERM_VERSIONS)[number]['id'];
 const isTermVersion = (v: string | null): v is TermVersion => TERM_VERSIONS.some((t) => t.id === v);
 
+/** 실제 키보드의 F키 묶음(F1-F4, F5-F8, F9-F12). 묶음이 바뀌는 키 앞을 띄운다. */
+const fkGroup = (k: string) => Math.floor((Number(k.slice(1)) - 1) / 4);
+
 const CHIPS = ['GO MAIN', 'ARTICLES DAEWOO', 'STORY 1999', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
 /** Company names in the chips follow the screen language (#103): an English reader should not meet Hangul on a button. */
 const CHIP_EN: Record<string, string> = { 'WHOIS 대우조선해양': 'WHOIS Daewoo Shipbuilding', 'LINEAGE 대우중공업': 'LINEAGE Daewoo Heavy Industries' };
@@ -728,7 +731,7 @@ export default function Terminal1998(props: Props) {
             {screen}
             <div className="fkeys" role="toolbar" aria-label={ko ? '기능 키' : 'Function keys'}>
               {streaming && !fast && <button type="button" className="fk-skip" onClick={skip}>▸▸ SKIP</button>}
-              {keys.map((key) => <button key={key.k} type="button" className={key.on ? 'on' : ''} aria-pressed={key.on ?? undefined} disabled={!booted && key.k !== 'F2'} onClick={key.run}><b>{key.k}</b>{key.label}</button>)}
+              {keys.map((key, i) => <button key={key.k} type="button" className={`${key.on ? 'on' : ''} ${i > 0 && fkGroup(keys[i - 1]!.k) !== fkGroup(key.k) ? 'fk-group' : ''}`} aria-pressed={key.on ?? undefined} disabled={!booted && key.k !== 'F2'} onClick={key.run}><b>{key.k}</b>{key.label}</button>)}
             </div>
             <div className="bezel-label">
               <span className="led" /> ATLAS-98 · 80×25 · KS C 5601 · GUEST · {ko ? '접속' : 'ONLINE'} {hh}:{mm}:{ss} · {fast ? 'FAST' : '2400 BPS'} · {privateOn ? (ko ? '비공개 아카이브 연결됨(로컬 전용)' : 'private archive connected (local only)') : (ko ? '공개 데이터만' : 'public data only')}
