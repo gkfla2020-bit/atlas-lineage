@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS Lineage · Metaverse City Study</title>
+<!-- BRIEF: C안의 전체 계보와 사건 레일을 유지하고, 2026 끝점을 실제 사옥처럼 보이는 고밀도 3D 메타버스 도시로 강화한다. 선택 회사의 업종을 암시하는 절제된 서울경제식 편집 일러스트 레이어를 더하되 실제 사옥·시설 복제로 오해되지 않게 한다. 건축물은 탐색 표식이며 크기에 기업 규모 의미를 넣지 않는다. 1920×1080, graphite/teal/amber, no external images. -->
+<style>
+:root{--bg:#050607;--ink:#e9e2d6;--sub:#899496;--line:#2b373a;--teal:#52ced1;--teal-d:#12383b;--teal-m:#245b5e;--amber:#cdaa61;--green:#76bfa8;--rust:#a85f50;--glass:#102124;--glass2:#172c2f;--stone:#14191a;--side:#090d0e}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}body{font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.page{position:relative;width:1920px;height:1080px;margin:auto;background:#050607;overflow:hidden}.scan{position:absolute;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.009) 4px 5px)}.mast{position:absolute;z-index:10;left:54px;right:54px;top:34px;display:flex;align-items:flex-start}.brand{color:#f0ebe2;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}.crumb{margin-left:16px;color:#596669;font:9px ui-monospace,monospace;letter-spacing:.09em}.search{margin-left:auto;width:392px;height:46px;border:1px solid #405054;background:#080c0d;display:flex;align-items:center;padding:0 15px;color:#dce1dd;font:11px ui-monospace,monospace}.search::before{content:"⌕";color:var(--teal);font-size:21px;margin-right:11px}.search kbd{margin-left:auto;border:1px solid #2b383b;color:#627174;padding:3px 6px;font:8px ui-monospace,monospace}.title{position:absolute;z-index:10;left:54px;top:102px}.kicker{color:var(--amber);font:700 9px ui-monospace,monospace;letter-spacing:.15em}.title h1{margin:9px 0 5px;font:500 36px/1.08 Georgia,"Noto Serif KR",serif}.title p{margin:0;color:#8e999b;font:11px/1.6 ui-monospace,monospace}.stats{position:absolute;z-index:10;left:54px;top:198px;display:flex;gap:19px;color:#657275;font:8px ui-monospace,monospace;letter-spacing:.07em}.stats b{margin-right:5px;font-size:11px}.stats .live{color:var(--green)}.stats .last{color:var(--amber)}.stats .ended{color:var(--rust)}.stage{position:absolute;inset:0;width:100%;height:100%}.drawer{position:absolute;z-index:11;right:52px;top:114px;width:402px;height:836px;background:rgba(7,10,11,.975);border:1px solid #374447;box-shadow:-24px 24px 60px rgba(0,0,0,.5);padding:27px 28px}.drawer::before{content:"";position:absolute;left:-8px;top:116px;width:8px;height:140px;background:var(--teal)}.drawer-kicker{color:var(--teal);font:700 8px ui-monospace,monospace;letter-spacing:.14em}.drawer h2{margin:11px 0 4px;font:500 30px Georgia,"Noto Serif KR",serif}.drawer .sub{color:#7c898b;font:9px ui-monospace,monospace}.building-card{display:grid;grid-template-columns:72px 1fr;gap:15px;margin:22px 0 18px;padding:15px 0;border-top:1px solid #2d393c;border-bottom:1px solid #2d393c}.mini{position:relative;width:70px;height:58px}.mini .roof{position:absolute;left:17px;top:1px;width:37px;height:22px;background:#183f42;transform:skewY(-29deg) rotate(30deg);border:1px solid #52ced1}.mini .front{position:absolute;left:8px;top:21px;width:34px;height:33px;background:#102b2d;border:1px solid #52ced1;transform:skewY(29deg)}.mini .side{position:absolute;left:42px;top:21px;width:22px;height:33px;background:#1c4447;border:1px solid #52ced1;transform:skewY(-29deg)}.building-card b{display:block;color:#dfe3df;font:700 10px/1.45 Inter,Pretendard,sans-serif}.building-card span{display:block;margin-top:4px;color:#738082;font:8px/1.5 ui-monospace,monospace}.timeline{position:relative;margin-top:4px;padding-left:13px}.timeline::before{content:"";position:absolute;left:4px;top:7px;bottom:10px;border-left:1px solid #31575a}.event{position:relative;padding:0 0 15px 23px}.event::before{content:"";position:absolute;left:-13px;top:4px;width:7px;height:7px;border:1px solid var(--amber);background:#070a0b;transform:rotate(45deg)}.event:last-child::before{background:var(--teal);border-color:var(--teal)}.event time{display:block;color:var(--amber);font:700 8px ui-monospace,monospace}.event b{display:block;margin-top:4px;color:#d2d7d3;font:600 9px/1.35 Inter,Pretendard,sans-serif}.event small{display:block;margin-top:3px;color:#5f6c6e;font:7px ui-monospace,monospace}.open{position:absolute;left:28px;right:28px;bottom:25px;height:40px;border:1px solid #356063;background:#0a1516;color:var(--teal);font:700 8px ui-monospace,monospace;letter-spacing:.09em}.foot{position:absolute;z-index:10;left:54px;right:480px;bottom:30px;padding-top:15px;border-top:1px solid #303b3e;display:flex;justify-content:space-between;color:#6d797b;font:8px ui-monospace,monospace;letter-spacing:.06em}.foot b{color:#aeb7b5}.selected-label{position:absolute;z-index:12;left:1050px;top:558px;width:250px;padding:12px 14px;background:#081011;border-left:2px solid var(--teal);box-shadow:0 16px 35px rgba(0,0,0,.6)}.selected-label b{display:block;color:#f1ede5;font:700 12px Inter,Pretendard,sans-serif}.selected-label span{display:block;margin-top:4px;color:#718083;font:8px ui-monospace,monospace}.selected-label::after{content:"";position:absolute;left:-72px;top:28px;width:72px;border-top:1px dashed #52ced1}.scene-note{position:absolute;z-index:10;left:59px;bottom:70px;color:#637174;font:8px ui-monospace,monospace}.scene-note strong{display:inline-block;margin-right:8px;border:1px solid #344245;padding:4px 7px;color:#9ba7a8;font-weight:600}.tower-label{fill:#b5bfbc;font:700 7px ui-monospace,monospace}.tower-label.sel{fill:#f3eee6;font-size:10px}.tower-meta{fill:#657275;font:7px ui-monospace,monospace}.year{fill:#647174;font:8px ui-monospace,monospace;letter-spacing:.08em}.route{fill:none;stroke:#4e5b5e;stroke-width:1;opacity:.45}.route.sel{stroke:#52ced1;stroke-width:4;opacity:1;filter:url(#routeGlow)}.route-halo{fill:none;stroke:#12383b;stroke-width:12}.grid{fill:none;stroke:#263235;stroke-width:1}.surface{fill:#0a0e0f;stroke:#3a484b}.edge{fill:#060809;stroke:#263235}.window{fill:#31575a;opacity:.72}.window-lit{fill:#cdaa61}.status-live{fill:#76bfa8}.status-last{fill:#050607;stroke:#cdaa61}.status-gap{fill:#050607;stroke:#8a9698;stroke-dasharray:2 2}.status-end{stroke:#a85f50;stroke-width:3}.click-ring{fill:none;stroke:#52ced1;stroke-width:1.3;stroke-dasharray:3 4}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="scan"></div>
+<header class="mast"><span class="brand">ATLAS LINEAGE</span><span class="crumb">DAEWOO / 2026 CITY</span><div class="search">회사명·옛 이름 검색 <kbd>⌘ K</kbd></div></header>
+<section class="title"><div class="kicker">INTERACTIVE ARCHIVE CITY · 2026</div><h1>현재의 도시 아래, 사라진 그룹의 시간이 흐른다.</h1><p>건물을 선택하면 연결된 사건과 출처 기록이 지층에서 올라옴</p></section>
+<div class="stats"><span><b>18</b>경로</span><span><b>87</b>공개 사건</span><span><b>83</b>출처 기록</span><span class="live"><b>12</b>아직 여기에</span><span class="last"><b>2</b>마지막 확인</span><span class="ended"><b>2</b>끝남</span><span><b>2</b>빈자리</span></div>
+<svg class="stage" viewBox="0 0 1920 1080" role="img" aria-label="실제 사옥처럼 보이는 3D 구조물이 놓인 대우 계보 아카이브 도시">
+<defs>
+ <filter id="shadow"><feDropShadow dx="10" dy="16" stdDeviation="5" flood-color="#000" flood-opacity=".9"/></filter>
+ <filter id="routeGlow"><feDropShadow dx="5" dy="7" stdDeviation="2" flood-color="#0c3335"/></filter>
+ <clipPath id="cityClip"><path d="M82 485 L794 183 L1430 512 L718 846 Z"/></clipPath>
+</defs>
+<!-- underground archive cutaway -->
+<g id="archive-cutaway">
+ <path d="M82 485 L718 814 L718 916 L82 586 Z" class="edge"/><path d="M718 814 L1430 512 L1430 614 L718 916 Z" fill="#090d0e" stroke="#263235"/>
+ <path d="M82 485 L794 183 L1430 512 L718 846 Z" class="surface" filter="url(#shadow)"/>
+ <path d="M149 577 L718 871 L1359 599" fill="none" stroke="#273336"/><path d="M247 661 L718 904 L1250 678" fill="none" stroke="#222d30"/>
+ <text x="112" y="605" class="year">2015</text><text x="250" y="688" class="year">2000 · BREAKUP</text><text x="649" y="901" class="year">1998 · ONE GROUP</text>
+</g>
+<!-- editorial illustration: selection-aware, decorative rather than data -->
+<g id="editorial-illustration" opacity=".34" fill="none" stroke="#7f9294" stroke-width="1">
+ <text x="86" y="276" fill="#788688" stroke="none" font-family="ui-monospace,Menlo,monospace" font-size="8" letter-spacing="1.2">EDITORIAL ILLUSTRATION · SELECTED COMPANY</text>
+ <path d="M86 398 C167 412 276 412 389 401 L516 385 L565 385 L541 410 C412 446 253 451 123 424 Z"/>
+ <path d="M126 424 C247 438 404 432 541 402" stroke="#52ced1"/>
+ <path d="M187 404 V337 H305 V401 M205 337 V314 H285 V337 M235 314 V287 M264 314 V287"/>
+ <path d="M366 398 V300 H374 V398 M370 300 L459 343 M370 318 L441 350 M452 343 V390"/>
+ <path d="M104 363 H173 M104 375 H173 M104 387 H173" stroke-dasharray="3 5"/>
+ <circle cx="235" cy="287" r="3" fill="#cdaa61" stroke="none"/><circle cx="264" cy="287" r="3" fill="#cdaa61" stroke="none"/>
+ <text x="88" y="459" fill="#667476" stroke="none" font-family="ui-monospace,Menlo,monospace" font-size="7">선택 회사에 따라 바뀌는 편집 일러스트 · 실제 시설 묘사 아님</text>
+</g>
+<!-- city grid -->
+<g id="city-grid" clip-path="url(#cityClip)" opacity=".78">
+ <path d="M105 502 L820 200 M184 545 L899 243 M263 586 L978 286 M342 629 L1057 329 M421 670 L1136 372 M500 713 L1215 415 M579 754 L1294 458 M658 797 L1373 501" class="grid"/>
+ <path d="M167 449 L804 779 M278 402 L915 732 M389 355 L1026 685 M500 308 L1137 638 M611 261 L1248 591 M722 214 L1359 544" class="grid"/>
+</g>
+<!-- lineage routes -->
+<g id="lineage-routes">
+ <circle cx="718" cy="873" r="15" fill="#050607" stroke="#52ced1" stroke-width="2"/><circle cx="718" cy="873" r="3" fill="#52ced1"/>
+ <text x="742" y="875" class="tower-label sel">DAEWOO GROUP · 1998</text>
+ <path d="M718 858 C610 806 472 739 345 664 C310 642 310 606 315 567" class="route"/><path d="M718 858 C650 793 558 709 498 618 C474 580 486 541 505 507" class="route"/><path d="M718 858 C680 784 641 690 631 592 C625 542 650 505 677 468" class="route"/><path d="M718 858 C706 774 712 682 745 583 C761 535 799 493 837 459" class="route"/><path d="M718 858 C752 785 812 694 913 599 C956 558 1004 526 1041 493" class="route-halo"/><path d="M718 858 C752 785 812 694 913 599 C956 558 1004 526 1041 493" class="route sel"/><path d="M718 858 C804 815 926 745 1089 651 C1144 619 1190 581 1231 548" class="route"/><path d="M718 858 C826 834 985 785 1269 673" class="route"/>
+ <circle cx="913" cy="599" r="5" fill="#050607" stroke="#cdaa61" stroke-width="1.5"/><circle cx="980" cy="538" r="5" fill="#050607" stroke="#cdaa61" stroke-width="1.5"/><circle cx="1041" cy="493" r="5" fill="#52ced1"/>
+</g>
+<!-- architectural city -->
+<g id="company-city" filter="url(#shadow)">
+ <!-- west low-rise campus: POSCO International -->
+ <g id="building-posco" transform="translate(270 472)"><path d="M-52 0 L0 -29 L52 0 L0 29 Z" fill="#111718" stroke="#435053"/><path d="M-38 -4 L0 -25 L38 -4 L0 17 Z" fill="#1a2527" stroke="#4b5a5d"/><path d="M-38 -4 L0 17 V68 L-38 47 Z" fill="#0b1112" stroke="#3a484b"/><path d="M0 17 L38 -4 V47 L0 68 Z" fill="#142022" stroke="#3a484b"/><path d="M-24 11 L-8 20 V30 L-24 21Z M-24 28 L-8 37 V47 L-24 38Z M10 19 L26 10 V20 L10 29Z M10 36 L26 27 V37 L10 46Z" class="window"/><circle cx="0" cy="-37" r="4" class="status-live"/></g>
+ <!-- Daewoo E&C stepped tower -->
+ <g id="building-daewoo-enc" transform="translate(410 408)"><path d="M-46 0 L0 -26 L46 0 L0 26Z" fill="#101617" stroke="#435053"/><path d="M-30 -50 L3 -69 L35 -50 L2 -31Z" fill="#182426" stroke="#4b5a5d"/><path d="M-30 -50 L2 -31 V48 L-30 29Z" fill="#0a1011" stroke="#3a484b"/><path d="M2 -31 L35 -50 V29 L2 48Z" fill="#142124" stroke="#3a484b"/><path d="M-20 -38 L-5 -29 V-21 L-20 -30Z M-20 -19 L-5 -10 V-2 L-20 -11Z M-20 0 L-5 9 V17 L-20 8Z M9 -27 L25 -36 V-28 L9 -19Z M9 -8 L25 -17 V-9 L9 0Z M9 11 L25 2 V10 L9 19Z" class="window"/><path d="M-44 2 L-30 -6 L-30 29 L-44 37Z" fill="#10191a" stroke="#3a484b"/><circle cx="3" cy="-80" r="4" class="status-live"/></g>
+ <!-- ended marker --> <line x1="518" y1="375" x2="538" y2="375" class="status-end"/>
+ <!-- HD Construction Equipment twin building -->
+ <g id="building-hd" transform="translate(600 337)"><path d="M-55 0 L0 -31 L55 0 L0 31Z" fill="#111718" stroke="#435053"/><path d="M-43 -35 L-14 -52 L14 -35 L-15 -18Z" fill="#1a2729" stroke="#4b5a5d"/><path d="M-43 -35 L-15 -18 V42 L-43 25Z" fill="#0b1112" stroke="#3a484b"/><path d="M-15 -18 L14 -35 V25 L-15 42Z" fill="#142225" stroke="#3a484b"/><path d="M4 -17 L30 -32 L56 -17 L30 -2Z" fill="#1a2729" stroke="#4b5a5d"/><path d="M4 -17 L30 -2 V43 L4 28Z" fill="#0b1112" stroke="#3a484b"/><path d="M30 -2 L56 -17 V28 L30 43Z" fill="#142225" stroke="#3a484b"/><path d="M-33 -21 L-23 -15V-7L-33 -13Z M-33 -4L-23 2V10L-33 4Z M13 -9L23 -3V5L13 -1Z M37 -7L48 -13V-5L37 1Z" class="window"/><circle cx="0" cy="-63" r="4" class="status-live"/></g>
+ <!-- KAI tower -->
+ <g id="building-kai" transform="translate(780 295)"><path d="M-42 0 L0 -24 L42 0 L0 24Z" fill="#111718" stroke="#435053"/><path d="M-28 -51 L0 -67 L28 -51 L0 -35Z" fill="#172426" stroke="#4b5a5d"/><path d="M-28 -51 L0 -35 V45 L-28 29Z" fill="#0a1011" stroke="#3a484b"/><path d="M0 -35 L28 -51 V29 L0 45Z" fill="#142225" stroke="#3a484b"/><path d="M-18 -39L-6 -32V-24L-18 -31Z M-18 -19L-6 -12V-4L-18 -11Z M-18 1L-6 8V16L-18 9Z M7 -31L19 -38V-30L7 -23Z M7 -11L19 -18V-10L7 -3Z M7 9L19 2V10L7 17Z" class="window"/><path d="M0 -67 V-87" stroke="#566366"/><path d="M-9 -82 L9 -92" stroke="#566366"/><circle cx="0" cy="-96" r="4" class="status-live"/></g>
+ <!-- Mirae Asset podium -->
+ <g id="building-mirae" transform="translate(943 354)"><path d="M-58 0 L0 -33 L58 0 L0 33Z" fill="#111718" stroke="#435053"/><path d="M-47 -3 L0 -30 L47 -3 L0 24Z" fill="#192527" stroke="#4b5a5d"/><path d="M-47 -3 L0 24 V62 L-47 35Z" fill="#0b1112" stroke="#3a484b"/><path d="M0 24 L47 -3 V35 L0 62Z" fill="#142124" stroke="#3a484b"/><path d="M-32 5L-12 16V25L-32 14Z M-32 24L-12 35V44L-32 33Z M12 15L32 4V13L12 24Z M12 34L32 23V32L12 43Z" class="window"/><circle cx="0" cy="-42" r="4" class="status-live"/></g>
+ <!-- selected Hanwha Ocean: detailed glass corporate campus -->
+ <g id="building-hanwha-ocean" transform="translate(1041 493)">
+   <ellipse cx="0" cy="65" rx="86" ry="37" class="click-ring"/>
+   <path d="M-82 20 L0 -27 L82 20 L0 67Z" fill="#0d1516" stroke="#52ced1" stroke-width="1.3"/>
+   <path d="M-62 9 L0 -27 L62 9 L0 45Z" fill="#1d4548" stroke="#52ced1"/>
+   <path d="M-62 9 L0 45 V-64 L-62 -100Z" fill="#0e292b" stroke="#52ced1"/>
+   <path d="M0 45 L62 9 V-100 L0 -64Z" fill="#183f42" stroke="#52ced1"/>
+   <path d="M-62 -100 L0 -136 L62 -100 L0 -64Z" fill="#24585b" stroke="#52ced1"/>
+   <path d="M-48 -87L-8 -64V-51L-48 -74Z M-48 -60L-8 -37V-24L-48 -47Z M-48 -33L-8 -10V3L-48 -20Z M-48 -6L-8 17V30L-48 7Z" fill="#2f676a"/>
+   <path d="M8 -64L48 -87V-74L8 -51Z M8 -37L48 -60V-47L8 -24Z M8 -10L48 -33V-20L8 3Z M8 17L48 -6V7L8 30Z" fill="#3a7477"/>
+   <path d="M-74 6 L-46 -10 V18 L-74 34Z" fill="#122e31" stroke="#52ced1"/><path d="M46 -10 L74 6 V34 L46 18Z" fill="#1b4447" stroke="#52ced1"/>
+   <path d="M-18 -136 L0 -146 L18 -136 L0 -126Z" fill="#cdaa61"/>
+   <circle cx="0" cy="-158" r="5" fill="#52ced1"/><circle cx="0" cy="-158" r="12" class="click-ring"/>
+ </g>
+ <!-- east campus set -->
+ <g id="building-gm" transform="translate(1168 425)"><path d="M-47 0L0 -27L47 0L0 27Z" fill="#111718" stroke="#435053"/><path d="M-35 -20L0 -40L35 -20L0 0Z" fill="#192527" stroke="#4b5a5d"/><path d="M-35 -20L0 0V50L-35 30Z" fill="#0b1112" stroke="#3a484b"/><path d="M0 0L35 -20V30L0 50Z" fill="#142124" stroke="#3a484b"/><path d="M-23 -7L-8 2V12L-23 3Z M9 1L24 -8V2L9 11Z" class="window"/><circle cx="0" cy="-51" r="4" class="status-live"/></g>
+ <g id="building-kg" transform="translate(1280 484)"><path d="M-44 0L0 -25L44 0L0 25Z" fill="#111718" stroke="#435053"/><path d="M-31 -39L0 -57L31 -39L0 -21Z" fill="#182426" stroke="#4b5a5d"/><path d="M-31 -39L0 -21V45L-31 27Z" fill="#0b1112" stroke="#3a484b"/><path d="M0 -21L31 -39V27L0 45Z" fill="#142124" stroke="#3a484b"/><path d="M-20 -27L-7 -19V-11L-20 -19Z M-20 -7L-7 1V9L-20 1Z M8 -18L21 -26V-18L8 -10Z M8 2L21 -6V2L8 10Z" class="window"/><circle cx="0" cy="-68" r="4" class="status-live"/></g>
+ <g id="building-last" transform="translate(1365 538)"><path d="M-38 0L0 -22L38 0L0 22Z" fill="#111718" stroke="#435053"/><path d="M-26 -22L0 -37L26 -22L0 -7Z" fill="#182426" stroke="#4b5a5d"/><path d="M-26 -22L0 -7V38L-26 23Z" fill="#0b1112" stroke="#3a484b"/><path d="M0 -7L26 -22V23L0 38Z" fill="#142124" stroke="#3a484b"/><circle cx="0" cy="-49" r="5" class="status-last"/></g>
+</g>
+<!-- labels -->
+<g id="company-labels">
+ <text x="270" y="558" text-anchor="middle" class="tower-label">포스코인터내셔널</text><text x="410" y="486" text-anchor="middle" class="tower-label">대우건설</text><text x="600" y="416" text-anchor="middle" class="tower-label">HD건설기계</text><text x="780" y="373" text-anchor="middle" class="tower-label">KAI</text><text x="943" y="439" text-anchor="middle" class="tower-label">미래에셋증권</text><text x="1041" y="597" text-anchor="middle" class="tower-label sel">한화오션</text><text x="1168" y="493" text-anchor="middle" class="tower-label">한국지엠</text><text x="1280" y="552" text-anchor="middle" class="tower-label">KG 모빌리티</text><text x="1365" y="600" text-anchor="middle" class="tower-label">위니아전자</text>
+ <text x="1041" y="612" text-anchor="middle" class="tower-meta">아직 여기에 · 2026-10-05</text>
+</g>
+</svg>
+<div class="selected-label"><b>한화오션 건물 선택됨</b><span>대우조선해양에서 이어진 경로 · 06 / 18</span></div>
+<aside class="drawer"><div class="drawer-kicker">SELECTED PATH · 06 / 18</div><h2>한화오션</h2><div class="sub">대우조선해양 · 아직 여기에 · 2026-10-05</div><div class="building-card"><div class="mini"><i class="roof"></i><i class="front"></i><i class="side"></i></div><div><b>2026 표식에서 1998의 뿌리까지</b><span>8개 사건 · 출처 기록 10개<br>건물 형태는 탐색을 위한 시각 표식</span></div></div><div class="timeline">
+ <div class="event"><time>1978</time><b>대우, 옥포조선소 인수</b><small>서울경제 · 2019-12-10</small></div>
+ <div class="event"><time>1999</time><b>산업은행, 지원 과정에서 조선 부문 지분 확보</b><small>서울경제 영문판 · 2026-10-05</small></div>
+ <div class="event"><time>2000-06-27</time><b>대우중공업 분할 확정</b><small>서울경제 · 2000-06-27</small></div>
+ <div class="event"><time>2001</time><b>대우 계열사 첫 워크아웃 졸업</b><small>서울경제 · 2022-09-26</small></div>
+ <div class="event"><time>2015</time><b>분식회계 사태…산업은행 지원</b><small>서울경제 영문판 · 2026-10-05</small></div>
+ <div class="event"><time>2023-04-27</time><b>한화의 대우조선 인수 조건부 승인</b><small>서울경제 · 2023-04-27</small></div>
+ <div class="event"><time>2023-05-23</time><b>인수 완료…한화오션 출범</b><small>서울경제 · 2023-05-24</small></div>
+ </div><button class="open">사건 8개 · 출처 기록 10개 모두 보기 →</button></aside>
+<div class="scene-note"><strong>CLICK / SEARCH / ARROW KEYS</strong>건물 선택 → 도시 아래 계보 부상 → 사건·출처 레일 갱신</div>
+<footer class="foot"><span><b>건축 표현 원칙</b> 실제 사옥 복제 아님 · 외부 이미지 0 · 건물 크기에 기업 규모 의미 없음</span><span>DEPTH = SELECTION FOCUS</span></footer>
+</main>
+</body>
+</html>

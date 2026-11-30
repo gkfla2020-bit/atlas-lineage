@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS Lineage · Interactive 2026 Options</title>
+<style>
+:root{--bg:#050607;--panel:#090c0d;--panel2:#0d1112;--ink:#e9e2d6;--sub:#8a9495;--faint:#4b5659;--line:#2b3437;--teal:#52ced1;--teal2:#173d3f;--amber:#cdaa61;--rust:#a85f50;--green:#76bfa8;--white:#f4efe7}
+*{box-sizing:border-box}html,body{margin:0;background:#020303;color:var(--ink)}body{font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.contact{width:1920px;margin:0 auto;background:var(--bg)}.cover{height:190px;padding:42px 58px 30px;border-bottom:1px solid #364044;display:flex;align-items:flex-end;justify-content:space-between}.eyebrow{color:var(--amber);font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em}.cover h1{margin:12px 0 0;font:500 42px/1.05 Georgia,"Noto Serif KR",serif}.cover p{margin:0;color:#8b9698;text-align:right;font:11px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em}.option{position:relative;height:1020px;padding:32px 58px 44px;border-bottom:1px solid #2d373a;overflow:hidden}.option::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.008) 5px 6px)}.option-head{height:94px;display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:3}.option-id{color:var(--amber);font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em}.option h2{margin:8px 0 4px;font:500 32px/1 Georgia,"Noto Serif KR",serif}.option-deck{color:#8d989a;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}.recommend{border:1px solid #355a5d;color:var(--teal);padding:8px 12px;font:700 9px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}.frame{position:relative;height:804px;border-top:1px solid #445053;border-bottom:1px solid #2c3538;background:linear-gradient(180deg,#080a0b,#050607);overflow:hidden}.topbar{position:absolute;z-index:5;left:24px;right:24px;top:18px;display:flex;align-items:center;gap:12px}.brand{color:var(--white);font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em}.search{margin-left:auto;width:340px;height:42px;border:1px solid #3c484b;background:#080b0c;display:flex;align-items:center;padding:0 14px;color:#d7dbd7;font:11px ui-monospace,SFMono-Regular,Menlo,monospace}.search::before{content:"⌕";color:var(--teal);font-size:20px;margin-right:10px}.search kbd{margin-left:auto;color:#657174;border:1px solid #283235;padding:3px 5px;font:8px ui-monospace,monospace}.lang{color:#747f80;font:9px ui-monospace,monospace}.meta-strip{position:absolute;z-index:5;left:24px;top:74px;display:flex;gap:18px;color:#667274;font:8px ui-monospace,monospace;letter-spacing:.08em}.meta-strip b{font-size:11px;margin-right:4px}.live{color:var(--green)}.last{color:var(--amber)}.ended{color:var(--rust)}.gap{color:#9aa4a6}.note{position:absolute;left:24px;bottom:16px;z-index:5;color:#606b6d;font:8px ui-monospace,monospace;letter-spacing:.05em}.note strong{color:#a0aaab;font-weight:600}.tag{display:inline-block;margin-right:8px;padding:3px 6px;border:1px solid #2c383b;color:#829092}.svg-stage{position:absolute;inset:0;width:100%;height:100%}.timeline{position:absolute;z-index:4;right:0;top:0;width:430px;height:100%;background:rgba(8,11,12,.975);border-left:1px solid #354043;padding:91px 32px 28px;box-shadow:-28px 0 60px rgba(0,0,0,.35)}.timeline-kicker{color:var(--teal);font:700 9px ui-monospace,monospace;letter-spacing:.14em}.timeline h3{margin:10px 0 3px;color:var(--white);font:600 27px/1.1 Georgia,"Noto Serif KR",serif}.timeline .status{color:var(--sub);font:9px ui-monospace,monospace}.timeline .route{margin-top:22px;border-top:1px solid #2a3538}.event{position:relative;padding:15px 0 14px 62px;border-bottom:1px solid #20292b;min-height:62px}.event::before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:1px solid #34585b}.event::after{content:"";position:absolute;left:14px;top:23px;width:8px;height:8px;border:1px solid var(--teal);background:#081112;transform:rotate(45deg)}.event .date{position:absolute;left:0;top:18px;color:var(--amber);font:700 8px ui-monospace,monospace}.event b{display:block;color:#d5d7d2;font:600 10px/1.35 Inter,Pretendard,sans-serif}.event small{display:block;margin-top:4px;color:#626f71;font:8px ui-monospace,monospace}.source-button{margin-top:18px;border:1px solid #355a5d;background:#0a1415;color:var(--teal);padding:10px 13px;font:700 8px ui-monospace,monospace;letter-spacing:.08em}.legend{position:absolute;z-index:5;left:28px;bottom:45px;display:flex;gap:18px;color:#7f8a8c;font:8px ui-monospace,monospace}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--green)}.legend .l-last i{background:transparent;border:1px solid var(--amber)}.legend .l-end i{border-radius:0;height:2px;background:var(--rust)}.legend .l-gap i{background:transparent;border:1px dashed #9aa4a6}.callout{position:absolute;z-index:6;padding:10px 12px;background:#0a0e0f;border-left:2px solid var(--teal);box-shadow:0 12px 40px #000;color:#cfd5d2;font:9px ui-monospace,monospace}.callout b{display:block;color:var(--white);font-size:11px;margin-bottom:3px}.callout span{color:#738082}.captionbar{height:54px;display:flex;align-items:end;justify-content:space-between;color:#707b7d;font:9px ui-monospace,monospace;letter-spacing:.05em}.captionbar b{color:#afb7b5}.captionbar .trade{color:#8f7e5f}.building-label{fill:#adb6b4;font:700 8px ui-monospace,monospace}.building-label.selected{fill:#f4efe7;font-size:10px}.minor-label{fill:#697476;font:7px ui-monospace,monospace}.year-label{fill:#687476;font:8px ui-monospace,monospace;letter-spacing:.08em}.route-line{fill:none;stroke:#5e696b;stroke-width:1.2;opacity:.34}.route-line.selected{stroke:var(--teal);stroke-width:3.5;opacity:1;filter:url(#cyan-shadow)}.route-halo{fill:none;stroke:#153b3d;stroke-width:10;opacity:.9}.event-dot{fill:#080a0b;stroke:var(--amber);stroke-width:1.5}.surface-line{stroke:#455154;stroke-width:1}.district-grid{stroke:#273134;stroke-width:1;fill:none}.lot{fill:#0c1011;stroke:#344044;stroke-width:1}.lot-selected{fill:#0e1d1e;stroke:#52ced1;stroke-width:1.4}.shaft{fill:#071213;stroke:#3d777b;stroke-width:1.4}.panel-label{fill:#cfd4d0;font:700 9px ui-monospace,monospace}.panel-copy{fill:#748083;font:8px ui-monospace,monospace}.rail-label{fill:#aeb7b6;font:700 8px ui-monospace,monospace}.rail-meta{fill:#667275;font:7px ui-monospace,monospace}.footer{height:92px;padding:25px 58px;display:flex;align-items:flex-start;justify-content:space-between;color:#788386;font:9px/1.6 ui-monospace,monospace;letter-spacing:.06em}.footer strong{color:var(--teal)}
+</style>
+</head>
+<body>
+<main class="contact">
+<header class="cover"><div><div class="eyebrow">ATLAS LINEAGE · INTERACTIVE 2026 STUDY · V4</div><h1>2026의 회사를 누르면, 땅 아래의 시간이 열린다.</h1></div><p>동일 데이터 · 동일 선택 경로: 한화오션<br>건물 크기는 데이터가 아니라 동일한 탐색 표식</p></header>
+
+<section class="option" id="option-a">
+  <header class="option-head"><div><div class="option-id">A · SKYLINE HORIZON</div><h2>수평선 위의 현재, 아래의 계보</h2><div class="option-deck">2026 회사들을 한 줄의 도시로 훑고, 선택한 건물 아래로 사건이 펼쳐지는 방식</div></div><span class="recommend">CINEMATIC OPENING</span></header>
+  <div class="frame">
+    <div class="topbar"><span class="brand">ATLAS / LINEAGE / DAEWOO</span><div class="search">한화오션 <kbd>↵</kbd></div><span class="lang">KO</span></div>
+    <div class="meta-strip"><span><b>18</b> 경로</span><span><b>87</b> 공개 사건</span><span class="live"><b>12</b> 아직 여기에</span><span class="last"><b>2</b> 마지막 확인</span><span class="ended"><b>2</b> 끝남</span><span class="gap"><b>2</b> 빈자리</span></div>
+    <svg class="svg-stage" viewBox="0 0 1804 804" aria-label="수평선 도시와 지하 계보">
+      <defs><filter id="cyan-shadow"><feDropShadow dx="5" dy="7" stdDeviation="1" flood-color="#0c2d2f"/></filter><linearGradient id="groundA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1213"/><stop offset="1" stop-color="#050607"/></linearGradient></defs>
+      <rect x="0" y="342" width="1374" height="462" fill="url(#groundA)"/><line x1="0" y1="342" x2="1374" y2="342" class="surface-line"/>
+      <text x="42" y="328" class="year-label">2026 · NOW</text><text x="42" y="458" class="year-label">2015</text><text x="42" y="558" class="year-label">2000 · BREAKUP</text><text x="42" y="693" class="year-label">1998 · ONE GROUP</text>
+      <g id="a-routes"></g>
+      <path d="M706 691 C706 635 645 620 650 558 C655 510 705 490 711 441 C717 399 718 375 724 342" class="route-halo"/>
+      <path d="M706 691 C706 635 645 620 650 558 C655 510 705 490 711 441 C717 399 718 375 724 342" class="route-line selected"/>
+      <circle cx="706" cy="691" r="14" fill="#050607" stroke="#52ced1" stroke-width="2"/><circle cx="706" cy="691" r="3" fill="#52ced1"/><text x="730" y="690" class="panel-label">DAEWOO GROUP</text><text x="730" y="705" class="panel-copy">ONE ROOT · 1998</text>
+      <circle cx="650" cy="558" r="5" class="event-dot"/><circle cx="711" cy="441" r="5" class="event-dot"/><circle cx="724" cy="342" r="5" fill="#52ced1"/>
+      <g id="a-buildings"></g>
+      <text x="724" y="206" text-anchor="middle" class="building-label selected">한화오션</text><text x="724" y="220" text-anchor="middle" class="minor-label">아직 여기에 · 2026-10-05</text>
+      <path d="M724 231 L724 315" stroke="#52ced1" stroke-width="1" stroke-dasharray="2 4"/>
+      <text x="1300" y="328" text-anchor="end" class="minor-label">현재 회사 · 동일 크기 표식</text>
+    </svg>
+    <div class="timeline"><div class="timeline-kicker">SELECTED PATH · 06 / 18</div><h3>한화오션</h3><div class="status">대우조선해양 · 아직 여기에 · 2026-10-05</div><div class="route">
+      <div class="event"><span class="date">1978</span><b>대우, 옥포조선소 인수</b><small>서울경제 · 2019-12-10</small></div>
+      <div class="event"><span class="date">2000</span><b>대우중공업 분할 확정</b><small>서울경제 · 2000-06-27</small></div>
+      <div class="event"><span class="date">2001</span><b>대우 계열사 첫 워크아웃 졸업</b><small>서울경제 · 2022-09-26</small></div>
+      <div class="event"><span class="date">2015</span><b>분식회계 사태…산업은행 지원</b><small>서울경제 영문판 · 2026-10-05</small></div>
+      <div class="event"><span class="date">2023</span><b>한화, 인수 완료…한화오션 출범</b><small>서울경제 · 2023-05-24</small></div>
+    </div><button class="source-button">8개 사건 · 출처 기록 열기 →</button></div>
+    <div class="legend"><span><i></i>아직 여기에</span><span class="l-last"><i></i>마지막 확인</span><span class="l-end"><i></i>끝남</span><span class="l-gap"><i></i>빈자리</span></div>
+    <div class="note"><span class="tag">CLICK</span>건물 선택 → 지하 경로 상승 → 오른쪽 사건·출처 열림</div>
+  </div>
+  <div class="captionbar"><span><b>읽기 방식</b> 현재 회사를 먼저 고른 뒤 과거로 내려간다.</span><span class="trade">장점: 강한 첫 장면 · 한눈에 선택 / 유의: 18개 라벨 밀도</span></div>
+</section>
+
+<section class="option" id="option-b">
+  <header class="option-head"><div><div class="option-id">B · ISOMETRIC ARCHIVE DISTRICT</div><h2>회사들이 놓인 기록의 구역</h2><div class="option-deck">동일 크기의 블록을 탐색하고, 선택한 구획 아래의 기록층을 단면으로 여는 방식</div></div><span class="recommend">EXPLORATION MODEL</span></header>
+  <div class="frame">
+    <div class="topbar"><span class="brand">ATLAS / ARCHIVE DISTRICT</span><div class="search">회사명·옛 이름 검색 <kbd>⌘ K</kbd></div><span class="lang">KO</span></div>
+    <div class="meta-strip"><span><b>18</b> 구획</span><span><b>87</b> 공개 사건</span><span><b>83</b> 출처 기록</span></div>
+    <svg class="svg-stage" viewBox="0 0 1804 804" aria-label="등각 투영 기록 구역">
+      <defs><filter id="shadowB"><feDropShadow dx="8" dy="12" stdDeviation="3" flood-color="#000" flood-opacity=".85"/></filter><filter id="cyanB"><feDropShadow dx="8" dy="10" stdDeviation="2" flood-color="#123739"/></filter></defs>
+      <path d="M90 486 L721 126 L1325 470 L696 830 Z" fill="#080b0c" stroke="#344043" stroke-width="1"/>
+      <g opacity=".55" class="district-grid"><path d="M202 426 L806 770"/><path d="M314 362 L918 706"/><path d="M426 298 L1030 642"/><path d="M538 234 L1142 578"/><path d="M650 170 L1254 514"/><path d="M214 558 L844 198"/><path d="M342 630 L972 270"/><path d="M470 702 L1100 342"/><path d="M598 774 L1228 414"/></g>
+      <g id="b-lots"></g>
+      <path d="M690 745 C615 690 610 620 690 566 C770 512 786 454 748 404" class="route-halo"/>
+      <path d="M690 745 C615 690 610 620 690 566 C770 512 786 454 748 404" class="route-line selected"/>
+      <g filter="url(#cyanB)"><path d="M692 346 L748 314 L804 346 L748 378 Z" class="lot-selected"/><path d="M692 346 L748 378 L748 418 L692 386 Z" fill="#0a2426" stroke="#52ced1"/><path d="M748 378 L804 346 L804 386 L748 418 Z" fill="#12383a" stroke="#52ced1"/></g>
+      <text x="821" y="360" class="panel-label">한화오션</text><text x="821" y="376" class="panel-copy">SELECTED · 06 / 18</text>
+      <g filter="url(#shadowB)"><path d="M536 670 L690 581 L844 670 L690 758 Z" fill="#080b0c" stroke="#485457"/><path d="M536 670 L690 758 L690 782 L536 694 Z" fill="#050607" stroke="#313b3e"/><path d="M690 758 L844 670 L844 694 L690 782 Z" fill="#090c0d" stroke="#313b3e"/></g>
+      <circle cx="690" cy="681" r="15" fill="#050607" stroke="#52ced1" stroke-width="2"/><circle cx="690" cy="681" r="3" fill="#52ced1"/><text x="690" y="714" text-anchor="middle" class="panel-label">DAEWOO GROUP · 1998</text>
+      <g><path d="M1160 192 L1620 192 L1620 650 L1160 650 Z" fill="#080b0c" stroke="#344043"/><path d="M1160 192 L1190 174 L1650 174 L1620 192 Z" fill="#101516" stroke="#344043"/><text x="1192" y="225" class="year-label">ARCHIVE CUTAWAY · 한화오션</text>
+        <line x1="1223" y1="254" x2="1223" y2="607" stroke="#31595c"/>
+        <g id="b-events"></g>
+        <path d="M1518 572 l18 10 -18 10 -18 -10z" fill="#52ced1"/><text x="1192" y="630" class="panel-copy">선택한 구획의 기록층만 펼침 · 나머지는 맥락으로 유지</text>
+      </g>
+      <text x="134" y="744" class="year-label">2026 DISTRICT</text><text x="134" y="762" class="panel-copy">크기·높이·위치는 기업 가치나 순위를 뜻하지 않음</text>
+    </svg>
+    <div class="callout" style="left:1080px;top:118px"><b>한화오션 경로 열림</b><span>8개 사건 · 출처 기록 10개</span></div>
+    <div class="note"><span class="tag">CLICK / KEYBOARD</span>구획 선택 → 카메라 고정 → 기록층 단면 확장</div>
+  </div>
+  <div class="captionbar"><span><b>읽기 방식</b> 도시를 둘러보듯 회사 구획을 고르고 기록층을 연다.</span><span class="trade">장점: 탐색 재미 · 공간 기억 / 유의: 작은 화면에서 조작 부담</span></div>
+</section>
+
+<section class="option" id="option-c">
+  <header class="option-head"><div><div class="option-id">C · RELIEF + BUILDING PINS</div><h2>기존 지층 위에 세운 2026 표식</h2><div class="option-deck">현재의 2.5D 계보 문법은 유지하고, 끝점을 클릭 가능한 구조물과 사건 레일로 강화하는 방식</div></div><span class="recommend">RECOMMENDED · PRODUCT</span></header>
+  <div class="frame">
+    <div class="topbar"><span class="brand">ATLAS / LINEAGE MAP</span><div class="search">한화오션 <kbd>↵</kbd></div><span class="lang">KO</span></div>
+    <div class="meta-strip"><span><b>18</b> 경로</span><span><b>87</b> 공개 사건</span><span><b>83</b> 출처 기록</span><span class="live"><b>12</b> 아직 여기에</span><span class="last"><b>2</b> 마지막 확인</span><span class="ended"><b>2</b> 끝남</span><span class="gap"><b>2</b> 빈자리</span></div>
+    <svg class="svg-stage" viewBox="0 0 1804 804" aria-label="2.5D 지층과 건물형 현재 표식">
+      <defs><filter id="shadowC"><feDropShadow dx="5" dy="7" stdDeviation="2" flood-color="#000"/></filter><filter id="cyanC"><feDropShadow dx="6" dy="8" stdDeviation="2" flood-color="#0d3032"/></filter></defs>
+      <g transform="translate(60 4)">
+        <path d="M120 185 L1110 185 L1240 115 L250 115 Z" fill="#0c1011" stroke="#354043"/>
+        <path d="M120 320 L1110 320 L1240 250 L250 250 Z" fill="#0b0f10" stroke="#354043"/>
+        <path d="M120 465 L1110 465 L1240 395 L250 395 Z" fill="#0a0e0f" stroke="#354043"/>
+        <path d="M120 615 L1110 615 L1240 545 L250 545 Z" fill="#090c0d" stroke="#354043"/>
+        <line x1="120" y1="185" x2="120" y2="615" stroke="#445053"/><line x1="1110" y1="185" x2="1110" y2="615" stroke="#445053"/>
+        <text x="260" y="102" class="year-label">1998 · ONE GROUP</text><text x="260" y="237" class="year-label">2000 · BREAKUP</text><text x="260" y="382" class="year-label">2015</text><text x="260" y="532" class="year-label">2026 · NOW</text>
+        <g id="c-routes"></g>
+        <path d="M660 152 C636 225 565 240 550 286 C535 340 570 372 580 430 C590 495 610 540 620 590" class="route-halo"/>
+        <path d="M660 152 C636 225 565 240 550 286 C535 340 570 372 580 430 C590 495 610 540 620 590" class="route-line selected"/>
+        <circle cx="660" cy="152" r="15" fill="#050607" stroke="#52ced1" stroke-width="2"/><circle cx="660" cy="152" r="3" fill="#52ced1"/><text x="686" y="151" class="panel-label">DAEWOO GROUP</text>
+        <g id="c-events"></g><g id="c-pins"></g>
+        <text x="620" y="660" text-anchor="middle" class="building-label selected">한화오션</text><text x="620" y="675" text-anchor="middle" class="minor-label">아직 여기에 · 2026-10-05</text>
+      </g>
+      <g transform="translate(1375 128)"><rect width="390" height="568" fill="#080b0c" stroke="#344043"/><text x="24" y="36" class="year-label">SELECTED PATH · 06 / 18</text><text x="24" y="75" fill="#f4efe7" font-family="Georgia,Noto Serif KR,serif" font-size="27">한화오션</text><text x="24" y="96" class="panel-copy">대우조선해양에서 이어진 경로</text><line x1="24" y1="120" x2="366" y2="120" stroke="#303a3d"/>
+        <g id="c-rail"></g>
+        <rect x="24" y="508" width="342" height="36" fill="#0b1516" stroke="#31575a"/><text x="42" y="530" class="rail-label" fill="#52ced1">사건·출처 8개 모두 보기 →</text>
+      </g>
+    </svg>
+    <div class="note"><span class="tag">SEARCH / CLICK / ARROW KEYS</span>끝점 선택 → 경로 부상 → 사건 레일 갱신</div>
+  </div>
+  <div class="captionbar"><span><b>읽기 방식</b> 전체 계보를 놓치지 않으면서 선택 경로의 사건을 즉시 읽는다.</span><span class="trade">장점: 현재 제품과 연속성 · 정보 밀도 / 권고: 이 방향으로 프로토타입</span></div>
+</section>
+<footer class="footer"><span>공통 원칙: 외부 이미지 0 · 자유 회전 0 · 동일 크기 표식 · 깊이는 선택 초점만 표현<br>방문자에게 보이는 사건명·날짜·회사명·개수는 공개 아카이브 기록에서 사용</span><strong>권고: C 제품 · A 오프닝 장면 · B 탐색 실험</strong></footer>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs={},text='')=>{const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text)e.textContent=text;return e};
+const endpoints=[
+['포스코인터내셔널','live'],['대우건설','live'],['㈜대우','ended'],['HD건설기계','live'],['대우중공업','ended'],['한화오션','live'],['KAI','live'],['한국지엠','live'],['위니아전자','last'],['미래에셋증권','live'],['아진전자부품','live'],['KG 모빌리티','live'],['현대카드','live'],['오리온전기','last'],['우리금융캐피탈','live'],['경남기업','live'],['대우통신','gap'],['대우자동차판매','gap']
+];
+const stateColor={live:'#76bfa8',last:'#cdaa61',ended:'#a85f50',gap:'#8a9698'};
+function prism(g,x,y,selected=false,state='live',scale=1){const w=34*scale,h=43*scale,d=14*scale,stroke=selected?'#52ced1':'#465154';const top=mk('path',{d:`M${x-w} ${y-h} L${x} ${y-h-d} L${x+w} ${y-h} L${x} ${y-h+d} Z`,fill:selected?'#1a4b4e':'#171d1e',stroke});const left=mk('path',{d:`M${x-w} ${y-h} L${x} ${y-h+d} L${x} ${y+d} L${x-w} ${y} Z`,fill:selected?'#0b292b':'#0c1112',stroke});const right=mk('path',{d:`M${x} ${y-h+d} L${x+w} ${y-h} L${x+w} ${y} L${x} ${y+d} Z`,fill:selected?'#123c3f':'#111718',stroke});g.append(top,left,right);const mark=mk('circle',{cx:x,cy:y-h-d-6,r:3,fill:state==='last'?'none':stateColor[state],stroke:stateColor[state],'stroke-width':1.4});g.append(mark)}
+// A skyline and underground context
+const ag=document.querySelector('#a-buildings'),ar=document.querySelector('#a-routes');
+endpoints.forEach((p,i)=>{const x=95+i*69.4;const selected=i===5;prism(ag,x,342,selected,p[1],selected?1.15:.82);if(!selected){const t=mk('text',{x,y:300-(i%2)*17,'text-anchor':'middle',class:'building-label'},p[0]);ag.append(t)}const bx=260+i*50;ar.append(mk('path',{d:`M706 691 C706 628 ${bx} 614 ${bx} 558 C${bx} 470 ${x} 430 ${x} 342`,class:'route-line'}))});
+// B isometric lots
+const bg=document.querySelector('#b-lots');
+const positions=[];for(let row=0;row<4;row++)for(let col=0;col<5;col++){if(positions.length<18)positions.push([330+col*122+row*64,295+row*74-col*69]);}
+endpoints.forEach((p,i)=>{if(i===5)return;const [x,y]=positions[i];const lot=mk('path',{d:`M${x-43} ${y} L${x} ${y-25} L${x+43} ${y} L${x} ${y+25} Z`,class:'lot'});bg.append(lot);prism(bg,x,y-3,false,p[1],.58);bg.append(mk('text',{x:x+5,y:y+38,'text-anchor':'middle',class:'minor-label'},p[0]))});
+const be=document.querySelector('#b-events');[
+['1978','옥포조선소 인수'],['1999','산업은행 지원'],['2000','대우중공업 분할'],['2001','워크아웃 졸업'],['2015','분식회계 사태·지원'],['2019','대우 이름 기록'],['2023-04','인수 조건부 승인'],['2023-05','한화오션 출범']
+].forEach((e,i)=>{const y=266+i*42;be.append(mk('circle',{cx:1223,cy:y,r:4,fill:i===7?'#52ced1':'#080a0b',stroke:i===7?'#52ced1':'#cdaa61'}));be.append(mk('text',{x:1244,y:y+3,class:'rail-label'},e[0]));be.append(mk('text',{x:1312,y:y+3,class:'rail-meta'},e[1]))});
+// C relief paths, events, pins
+const cr=document.querySelector('#c-routes'),cp=document.querySelector('#c-pins'),ce=document.querySelector('#c-events');
+endpoints.forEach((p,i)=>{const x=235+i*53.5;if(i!==5)cr.append(mk('path',{d:`M660 152 C660 235 ${320+i*34} 260 ${320+i*34} 310 C${320+i*34} 430 ${x} 500 ${x} 590`,class:'route-line'}));if(i===5){prism(cp,620,590,true,p[1],1.05)}else if(p[1]==='ended'){cp.append(mk('line',{x1:x-7,y1:590,x2:x+7,y2:590,stroke:stateColor.ended,'stroke-width':3}))}else if(p[1]==='gap'){cp.append(mk('circle',{cx:x,cy:590,r:5,fill:'#050607',stroke:stateColor.gap,'stroke-dasharray':'2 2'}))}else{prism(cp,x,590,false,p[1],.46)}if(i!==5)cp.append(mk('text',{x,y:625+(i%2)*15,'text-anchor':'middle',class:'minor-label'},p[0]))});
+[[550,286,'2000'],[580,430,'2015'],[611,551,'2023']].forEach(e=>{ce.append(mk('circle',{cx:e[0],cy:e[1],r:5,class:'event-dot'}));ce.append(mk('text',{x:e[0]+12,y:e[1]-8,class:'year-label'},e[2]))});
+const rail=document.querySelector('#c-rail');[
+['1978','대우, 옥포조선소 인수','서울경제 · 2019-12-10'],['1999','산업은행, 지원 과정에서 지분 확보','서울경제 영문판 · 2026-10-05'],['2000-06-27','대우중공업 분할 확정','서울경제 · 2000-06-27'],['2001','대우 계열사 첫 워크아웃 졸업','서울경제 · 2022-09-26'],['2015','분식회계 사태…산업은행 지원','서울경제 영문판 · 2026-10-05'],['2023-04-27','한화의 인수 조건부 승인','서울경제 · 2023-04-27'],['2023-05-23','인수 완료…한화오션 출범','서울경제 · 2023-05-24']
+].forEach((e,i)=>{const y=150+i*50;rail.append(mk('line',{x1:34,y1:y,x2:34,y2:y+50,stroke:'#31585b'}));rail.append(mk('circle',{cx:34,cy:y,r:4,fill:i===6?'#52ced1':'#080a0b',stroke:i===6?'#52ced1':'#cdaa61'}));rail.append(mk('text',{x:52,y:y-5,class:'rail-label'},e[0]+' · '+e[1]));rail.append(mk('text',{x:52,y:y+12,class:'rail-meta'},e[2]))});
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@ import { layoutBotanical, yearToY, type BotanicalPathLayout } from '@/lib/botani
 import { buildBotanicalModel, type BotanicalEvent, type BotanicalPathState } from '@/lib/botanical/model';
 import './botanical.css';
 
-const STATE_LABEL: Record<BotanicalPathState, { en: string; ko: string }> = {
+export const STATE_LABEL: Record<BotanicalPathState, { en: string; ko: string }> = {
   live: { en: 'Still here', ko: '아직 여기에' },
   last: { en: 'Last known', ko: '마지막 확인' },
   ended: { en: 'Ended', ko: '종료' },
@@ -21,6 +21,8 @@ interface Props {
   onAsk: () => void;
   onTerminal?: (cmd: string) => void;
   initialCompanyKey?: string | null;
+  /** Reports the selected path so the other version opens on the same company. */
+  onSelect?: (companyKey: string) => void;
 }
 
 function useNarrow() {
@@ -47,7 +49,7 @@ function shortEventTitle(title: string, max = 34) {
   return title.length > max ? `${title.slice(0, max - 1)}…` : title;
 }
 
-const EVENT_KIND_LABEL = {
+export const EVENT_KIND_LABEL = {
   split: { en: 'SPLIT', ko: '분할' },
   acquisition: { en: 'NEW OWNER', ko: '인수' },
   rename: { en: 'RENAME', ko: '사명 변경' },
@@ -58,7 +60,7 @@ const EVENT_KIND_LABEL = {
 
 type EventKind = keyof typeof EVENT_KIND_LABEL;
 
-function eventKind(type: string): EventKind {
+export function eventKind(type: string): EventKind {
   if (['split', 'big-deal', 'separation'].includes(type)) return 'split';
   if (['acquisition', 'acquired', 'acquisition-decision', 'merger', 'merged', 'sale'].includes(type)) return 'acquisition';
   if (['rename', 'renamed', 'launch'].includes(type)) return 'rename';
@@ -78,7 +80,7 @@ function eventMarker(event: BotanicalEvent, x: number, y: number, selected: bool
   return <circle cx={x} cy={y} r={event.key || selected ? 4 : 2.8} className={cls} />;
 }
 
-export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerminal, initialCompanyKey }: Props) {
+export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerminal, initialCompanyKey, onSelect }: Props) {
   const ko = lang === 'ko';
   const stateLabel = (state: BotanicalPathState) => STATE_LABEL[state][ko ? 'ko' : 'en'];
   const narrow = useNarrow();
@@ -92,6 +94,7 @@ export default function BotanicalCanvas({ lang, onFilm, onExplore, onAsk, onTerm
   useEffect(() => {
     if (initialCompanyKey && model.paths.some((path) => path.key === initialCompanyKey)) setSelectedKey(initialCompanyKey);
   }, [initialCompanyKey, model.paths]);
+  useEffect(() => { onSelect?.(selectedKey); }, [selectedKey, onSelect]);
   useEffect(() => {
     if (!playing) return;
     const timer = window.setInterval(() => {
