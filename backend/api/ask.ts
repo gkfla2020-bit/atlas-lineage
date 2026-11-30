@@ -4,6 +4,9 @@
  */
 import { ASK_RATE_PER_MIN } from '@/lib/archivist/contract';
 import { BedrockLLM } from './bedrock';
+import cacheFile from '../../data/cache/answers.json';
+import { makeCacheLookup, type CacheFile } from '@/lib/archivist/cache';
+import { currentArchiveHash } from './archive-hash';
 import { handleAsk } from './handle';
 import { makeAnswerWithModel } from './model-path';
 import { DailyTokenBudget, SlidingWindowLimiter } from './limits';
@@ -21,7 +24,11 @@ const llm = process.env.ARCHIVIST_LLM === 'bedrock' && modelId
   ? new BedrockLLM(modelId, process.env.BEDROCK_REGION ?? process.env.AWS_REGION ?? 'ap-northeast-2')
   : null;
 
+// Pre-computed answers; ignored when the archive changed after they were built (Requirement 5.2).
+const lookup = makeCacheLookup(cacheFile as unknown as CacheFile, currentArchiveHash());
+
 const deps = {
+  cache: (req: { question: string; lang: 'en' | 'ko' | 'ja' | 'zh' }) => lookup(req.lang, req.question),
   limiter: new SlidingWindowLimiter(ASK_RATE_PER_MIN),
   budget: new DailyTokenBudget(Number(process.env.ARCHIVIST_DAILY_TOKENS ?? 200_000)),
   answerWithModel: llm ? makeAnswerWithModel(llm) : undefined,

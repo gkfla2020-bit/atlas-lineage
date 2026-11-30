@@ -91,7 +91,9 @@ export default function ArchivistPanel({ lang, onFilm }: Props) {
               ? (ko ? '언어 모델이 다듬은 답 · 모든 문장이 출처 검사를 통과함' : 'Worded by a language model · every sentence passed the source check')
               : mode === 'offline'
                 ? (ko ? '오프라인 아카이브 답' : 'Offline archivist')
-                : (ko ? '아카이브 문장' : "The archive's own sentences")}
+                : mode === 'cache'
+                  ? (ko ? '미리 준비한 답 · 모든 문장에 출처' : 'Prepared answer · every sentence cited')
+                  : (ko ? '아카이브 문장' : "The archive's own sentences")}
           </div>
           {!ans.matched ? (
             shown > 0 ? (
