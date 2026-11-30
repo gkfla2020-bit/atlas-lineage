@@ -1,5 +1,5 @@
 {
-  "note": "Headlines and URLs read from the public sitemaps of en.sedaily.com (sitemap-index.xml and the child sitemaps it lists). No article page was opened; no article text is stored. Only entries whose headline or URL names a company or topic of this archive are kept. Headlines (news:title) exist only in news-sitemap.xml (the latest articles); the monthly sitemaps give the address and lastmod only, so older entries have no headline here. Direct integration with en.sedaily.com: Planned integration.",
+  "note": "Headlines and URLs read from the public sitemaps of en.sedaily.com (sitemap-index.xml and the child sitemaps it lists). No article page was opened; no article text is stored. Only entries whose headline or URL names a company or topic of this archive are kept. Headlines come from news:title (latest articles) or, for the articles the terminal lists, from the article page fetched for the full text; other entries have no headline here. Direct integration with en.sedaily.com: Planned integration.",
   "sources": [
     "https://en.sedaily.com/sitemap-index.xml",
     "https://en.sedaily.com/news-sitemap.xml"
@@ -35,7 +35,7 @@
   "items": [
     {
       "url": "https://en.sedaily.com/realestate/2026/11/28/daewoo-ec-to-launch-busan-apartment-presale-in-december",
-      "title": null,
+      "title": "Daewoo E&C to Launch Busan Apartment Presale in December",
       "publishedAt": "2026-11-28",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-28",
@@ -46,7 +46,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/27/kai-wins-seven-quality-management-awards-at-national-contest",
-      "title": null,
+      "title": "KAI Wins Seven Quality Management Awards at National Contest",
       "publishedAt": "2026-11-27",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-27",
@@ -56,7 +56,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/27/apple-faces-record-43-million-fine-in-korea-over-ai-ad",
-      "title": null,
+      "title": "Apple Faces Record $43 Million Fine in Korea Over AI Ad Claims",
       "publishedAt": "2026-11-27",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-27",
@@ -66,7 +66,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/11/26/apple-faces-up-to-36-million-fine-over-iphone-16-ai-ads-in",
-      "title": null,
+      "title": "Apple Faces 53.6 Billion Won Fine Over iPhone 16 AI Claims",
       "publishedAt": "2026-11-26",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-26",
@@ -76,7 +76,7 @@
     },
     {
       "url": "https://en.sedaily.com/society/2026/11/26/hanwha-ocean-pledges-one-team-push-with-naval-ship-suppliers",
-      "title": null,
+      "title": "Hanwha Ocean Pledges \"One Team\" Push With Naval Ship Suppliers",
       "publishedAt": "2026-11-26",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-26",
@@ -86,7 +86,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/26/walmart-opens-store-to-metas-muse-while-amazon-shuts-it-out",
-      "title": null,
+      "title": "Walmart Opens Store to Meta's Muse While Amazon Shuts It Out",
       "publishedAt": "2026-11-26",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-26",
@@ -97,7 +97,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/25/kai-to-build-structural-frame-for-koreas-lunar-lander",
-      "title": null,
+      "title": "KAI to Build Structural Frame for Korea's Lunar Lander",
       "publishedAt": "2026-11-25",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-25",
@@ -107,7 +107,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/25/hanwha-ocean-pulls-out-of-800-megawatt-offshore-wind-project",
-      "title": null,
+      "title": "Hanwha Ocean Pulls Out of 800-Megawatt Offshore Wind Project",
       "publishedAt": "2026-11-25",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-25",
@@ -117,7 +117,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/25/hackers-breach-cia-systems-as-microsoft-declares-code-red",
-      "title": null,
+      "title": "Hackers Breach Unclassified CIA, ODNI Analysis System as Microsoft Declares 'Code Red'",
       "publishedAt": "2026-11-25",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-25",
@@ -127,7 +127,7 @@
     },
     {
       "url": "https://en.sedaily.com/society/2026/11/25/seongnam-wins-top-prize-at-uk-green-apple-awards",
-      "title": null,
+      "title": "Seongnam Wins Top Honor at Green Apple Awards in London",
       "publishedAt": "2026-11-25",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-25",
@@ -137,7 +137,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/24/kai-wins-presidential-citation-at-defense-quality-2",
-      "title": null,
+      "title": "KAI Wins Presidential Citation at Defense Quality Management Awards",
       "publishedAt": "2026-11-24",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-24",
@@ -147,7 +147,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/24/gm-korea-chief-visits-boryeong-plant-pledges-stronger",
-      "title": null,
+      "title": "GM Korea Chief Visits Boryeong Plant, Pledges Stronger Safety Base",
       "publishedAt": "2026-11-24",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-24",
@@ -157,7 +157,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/24/kai-wins-presidential-citation-at-defense-quality-20261124",
-      "title": null,
+      "title": "KAI Wins Presidential Citation at Defense Quality Management Awards",
       "publishedAt": "2026-11-24",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-24",
@@ -167,7 +167,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/24/posco-international-completes-us-shale-gas-field-acquisition",
-      "title": null,
+      "title": "POSCO Buys U.S. Shale Gas Field for $550 Million",
       "publishedAt": "2026-11-24",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-24",
@@ -177,7 +177,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/20/from-iphone-app-to-walking-robot-apple-academy-turns",
-      "title": null,
+      "title": "From iPhone App to Walking Robot: Apple Academy Turns Projects Into Businesses",
       "publishedAt": "2026-11-24",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-20",
@@ -187,7 +187,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/23/kai-partners-with-dgist-unist-to-train-aerospace-talent",
-      "title": null,
+      "title": "KAI Partners With DGIST, UNIST to Train Aerospace Talent",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -197,7 +197,7 @@
     },
     {
       "url": "https://en.sedaily.com/society/2026/11/23/kai-to-invest-15-trillion-won-in-gyeongnam-aerospace-defense",
-      "title": null,
+      "title": "KAI to Invest 1.5 Trillion Won in Gyeongnam Aerospace, Defense",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -207,7 +207,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/23/mirae-asset-securities-holds-financial-education-at-army",
-      "title": null,
+      "title": "Mirae Asset Securities Holds Financial Education at Army Division",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -217,7 +217,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/23/kg-mobility-unveils-rexton-phev-launch-set-for-january",
-      "title": null,
+      "title": "KGM Revives Rexton as Plug-in Hybrid Flagship SUV",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -227,7 +227,7 @@
     },
     {
       "url": "https://en.sedaily.com/realestate/2026/11/23/daewoo-ec-offers-six-year-payment-deferral-in-mokdong-8",
-      "title": null,
+      "title": "Daewoo E&C Offers Six-Year Payment Deferral in Mokdong 8 Rebuilding Bid",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -238,7 +238,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/23/amazon-nears-75-billion-deal-for-israeli-ai-startup-decart",
-      "title": null,
+      "title": "Amazon Nears $7.5 Billion Deal for Israeli AI Startup Decart",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -248,7 +248,7 @@
     },
     {
       "url": "https://en.sedaily.com/politics/2026/11/23/kai-wins-presidential-citation-at-defense-quality",
-      "title": null,
+      "title": "KAI Wins Presidential Citation at Defense Quality Management Awards",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -258,7 +258,7 @@
     },
     {
       "url": "https://en.sedaily.com/society/2026/11/23/kai-signs-research-ties-with-dgist-unist-to-train-aerospace",
-      "title": null,
+      "title": "KAI Signs Research Ties With DGIST, UNIST to Train Aerospace Talent",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-23",
@@ -268,7 +268,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/11/20/khnp-ends-construction-partnership-with-daewoo-ec-on-czech",
-      "title": null,
+      "title": "KHNP Ends Construction Partnership With Daewoo E&C on Czech Nuclear Project",
       "publishedAt": "2026-11-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-20",
@@ -279,7 +279,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/22/amazon-fights-new-york-bill-requiring-direct-hiring-of",
-      "title": null,
+      "title": "Amazon Fights New York Bill Requiring Direct Hiring of Delivery Drivers",
       "publishedAt": "2026-11-22",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-22",
@@ -289,7 +289,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/21/europe-smartphone-shipments-hit-13-year-low-samsung-apple",
-      "title": null,
+      "title": "Europe Smartphone Shipments Hit 13-Year Low; Samsung, Apple Gain Share",
       "publishedAt": "2026-11-21",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-21",
@@ -299,7 +299,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/21/ai-cant-taste-the-apple-says-macross-creator-shoji-kawamori",
-      "title": null,
+      "title": "AI Can't Taste the Apple, Says 'Macross' Creator Shoji Kawamori",
       "publishedAt": "2026-11-21",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-21",
@@ -309,7 +309,7 @@
     },
     {
       "url": "https://en.sedaily.com/society/2026/11/20/seongnam-wins-international-green-apple-award-for-ecosystem",
-      "title": null,
+      "title": "Seongnam Wins International Green Apple Award for Ecosystem Project",
       "publishedAt": "2026-11-20",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-20",
@@ -319,7 +319,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/19/walmart-beats-estimates-in-q3-raises-annual-outlook",
-      "title": null,
+      "title": "Walmart Beats Estimates in Q3, Raises Annual Outlook",
       "publishedAt": "2026-11-19",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-19",
@@ -329,7 +329,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/19/hanwha-ocean-wins-3642-billion-won-order-for-two-vlccs",
-      "title": null,
+      "title": "Hanwha Ocean Wins 364.2 Billion Won Order for Two VLCCs",
       "publishedAt": "2026-11-19",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-19",
@@ -349,7 +349,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/11/19/microsoft-bets-on-in-house-cpus-as-ai-agents-strain-global",
-      "title": null,
+      "title": "Microsoft Warns AI Agents Could Strain Global Chip Supply",
       "publishedAt": "2026-11-19",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-19",
@@ -359,7 +359,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/18/microsoft-says-ai-agents-can-use-3000-times-more-computing",
-      "title": null,
+      "title": "Microsoft Bets on Custom CPUs as AI Agents Devour Computing Power",
       "publishedAt": "2026-11-19",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-18",
@@ -369,7 +369,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/18/microsoft-says-ai-agents-can-use-3000-times-more-computing-20261118",
-      "title": null,
+      "title": "Microsoft Says AI Agents Can Use 3,000 Times More Computing Than Chatbots",
       "publishedAt": "2026-11-18",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-18",
@@ -389,7 +389,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/18/mirae-asset-securities-joins-kimchi-making-drive-for-low",
-      "title": null,
+      "title": "Mirae Asset Securities Joins Kimchi-Making Drive for Low-Income Neighbors",
       "publishedAt": "2026-11-18",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-18",
@@ -399,7 +399,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/11/18/hyundai-card-jpmorgan-test-ai-agents-for-cross-border",
-      "title": null,
+      "title": "Hyundai Card, JPMorgan Test AI Agents for Corporate FX and Transfers",
       "publishedAt": "2026-11-18",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-18",
@@ -409,7 +409,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/18/doctors-warn-against-taking-apple-cider-vinegar-olive-oil",
-      "title": null,
+      "title": "Doctors Warn Against Taking Apple Cider Vinegar, Olive Oil on Empty Stomach",
       "publishedAt": "2026-11-18",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-18",
@@ -419,7 +419,7 @@
     },
     {
       "url": "https://en.sedaily.com/realestate/2026/11/18/daewoo-ec-completes-middle-easts-first-immersed-tunnel-in",
-      "title": null,
+      "title": "Daewoo E&C Completes Middle East's First Immersed Tunnel in Iraq",
       "publishedAt": "2026-11-18",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-18",
@@ -430,7 +430,7 @@
     },
     {
       "url": "https://en.sedaily.com/realestate/2026/11/17/daewoo-ec-wins-yeouido-hwarang-apartment-rebuilding-project",
-      "title": null,
+      "title": "Daewoo E&C Wins Yeouido Hwarang Apartment Rebuilding Project",
       "publishedAt": "2026-11-17",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-17",
@@ -441,7 +441,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/17/gm-korea-hosts-3rd-korea-diversity-forum-with-industry",
-      "title": null,
+      "title": "GM Korea Hosts 3rd Korea Diversity Forum With Industry, Academia",
       "publishedAt": "2026-11-17",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-17",
@@ -461,7 +461,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/17/posco-international-ceo-vows-to-press-on-with-alaska-lng",
-      "title": null,
+      "title": "POSCO International CEO Vows to Stay in Alaska LNG Project",
       "publishedAt": "2026-11-17",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-17",
@@ -481,7 +481,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/10/11/amazon-netflix-cut-hundreds-of-jobs-in-fresh-layoff-round",
-      "title": null,
+      "title": "Amazon, Netflix Cut Nearly 1,800 Jobs in Fresh Layoff Round",
       "publishedAt": "2026-11-16",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-11",
@@ -511,7 +511,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/16/vulcan-rocket-carrying-40-amazon-satellites-crashes-10",
-      "title": null,
+      "title": "Vulcan Rocket Carrying 40 Amazon Satellites Crashes 10 Minutes After Launch",
       "publishedAt": "2026-11-16",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-16",
@@ -521,7 +521,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/14/microsoft-services-restored-after-36-hour-global-outage",
-      "title": null,
+      "title": "Microsoft Services Restored After 36-Hour Global Outage",
       "publishedAt": "2026-11-14",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-14",
@@ -531,7 +531,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/14/korea-sets-up-emergency-team-over-microsoft-service-outage",
-      "title": null,
+      "title": "Korea Sets Up Emergency Team Over Microsoft Service Outage",
       "publishedAt": "2026-11-14",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-14",
@@ -541,7 +541,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/14/microsoft-365-outage-passes-24-hours-draws-ms364-jokes",
-      "title": null,
+      "title": "Microsoft 365 Outage Passes 24 Hours, Draws 'MS364' Jokes Online",
       "publishedAt": "2026-11-14",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-14",
@@ -571,7 +571,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/11/13/microsoft-outage-hits-outlook-teams-disrupting-corporate",
-      "title": null,
+      "title": "Microsoft Outage Hits Outlook, Teams, Disrupting Corporate Communication",
       "publishedAt": "2026-11-13",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-13",
@@ -591,7 +591,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/12/mirae-asset-securities-posts-q3-net-loss-plans-14-trillion",
-      "title": null,
+      "title": "Mirae Asset Securities Posts Q3 Net Loss, Plans to Retire 1.4 Trillion Won in Treasury Shares",
       "publishedAt": "2026-11-12",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-12",
@@ -621,7 +621,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/11/amazon-runs-hands-on-ai-and-coding-program-for-incheon",
-      "title": null,
+      "title": "Amazon Runs Hands-On AI and Coding Program for Incheon Students",
       "publishedAt": "2026-11-11",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-11",
@@ -641,7 +641,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/11/mirae-asset-securities-opens-november-subscription-for",
-      "title": null,
+      "title": "Mirae Asset Securities Opens November Subscription for Retail Treasury Bonds",
       "publishedAt": "2026-11-11",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-11",
@@ -651,7 +651,7 @@
     },
     {
       "url": "https://en.sedaily.com/politics/2026/11/11/hanwha-ocean-nears-deal-for-us-submarine-module-builder",
-      "title": null,
+      "title": "Hanwha in Final Talks to Buy U.S. Shipbuilder Austal USA",
       "publishedAt": "2026-11-11",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-11",
@@ -661,7 +661,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/10/cheil-worldwide-amazon-ads-host-seongsu-event-to-help-k",
-      "title": null,
+      "title": "Cheil Worldwide, Amazon Ads Host Seongsu Event to Help K-Brands Go Global",
       "publishedAt": "2026-11-10",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-10",
@@ -671,7 +671,7 @@
     },
     {
       "url": "https://en.sedaily.com/realestate/2026/11/10/jungheung-sk-ecoplant-open-unit-sales-for-1575-home-gwangju",
-      "title": null,
+      "title": "Jungheung, SK Ecoplant Open Unit Sales for 1,575-Home Gwangju Complex",
       "publishedAt": "2026-11-10",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-10",
@@ -681,7 +681,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/10/amazon-expands-community-fund-to-ulsan-with-150000",
-      "title": null,
+      "title": "Amazon Expands Community Fund to Ulsan With $150,000",
       "publishedAt": "2026-11-10",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-10",
@@ -691,7 +691,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/11/09/hyundai-card-vice-chairman-named-honorary-moma-trustee",
-      "title": null,
+      "title": "Hyundai Card Vice Chairman Named MoMA Honorary Trustee",
       "publishedAt": "2026-11-09",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-09",
@@ -701,7 +701,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/09/fss-launches-on-site-inspection-of-mirae-asset-securities",
-      "title": null,
+      "title": "FSS Launches On-Site Inspection of Mirae Asset Securities Over Hacking",
       "publishedAt": "2026-11-09",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-09",
@@ -721,7 +721,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/11/09/metal-workers-union-blocks-two-year-wage-deal-at-gm-korea",
-      "title": null,
+      "title": "Metal Workers' Union Blocks Two-Year Wage Deal at GM Korea R&D Unit",
       "publishedAt": "2026-11-09",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-09",
@@ -741,7 +741,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/08/mirae-asset-securities-reports-data-breach-affecting-39000",
-      "title": null,
+      "title": "Mirae Asset Securities Reports Data Breach Affecting 39,000 Records",
       "publishedAt": "2026-11-08",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-08",
@@ -761,7 +761,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/07/mirae-asset-securities-hit-by-hacking-leaking-client-and",
-      "title": null,
+      "title": "Mirae Asset Securities Hit by Hacking, Leaking Client and Staff Data",
       "publishedAt": "2026-11-07",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-07",
@@ -771,7 +771,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/07/mirae-asset-securities-hit-by-hacking-some-client-and-staff",
-      "title": null,
+      "title": "Mirae Asset Securities Hit by Hacking, Some Client and Staff Data Leaked",
       "publishedAt": "2026-11-07",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-07",
@@ -781,7 +781,7 @@
     },
     {
       "url": "https://en.sedaily.com/society/2026/11/06/hanwha-ocean-supervisors-demand-end-to-subcontractor-union",
-      "title": null,
+      "title": "Hanwha Ocean Supervisors Demand End to Subcontractor Union Sit-In",
       "publishedAt": "2026-11-06",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-06",
@@ -791,7 +791,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/05/hanwha-ocean-abb-sign-mou-on-floating-data-center-technology",
-      "title": null,
+      "title": "Hanwha Ocean, ABB Sign MOU on Floating Data Center Technology",
       "publishedAt": "2026-11-05",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-05",
@@ -801,7 +801,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/05/kg-mobility-platform-swings-to-profit-in-third-quarter",
-      "title": null,
+      "title": "KG Mobility Platform Swings to Profit in Third Quarter",
       "publishedAt": "2026-11-05",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-05",
@@ -881,7 +881,7 @@
     },
     {
       "url": "https://en.sedaily.com/realestate/2026/11/03/daewoo-ec-tops-5-trillion-won-in-urban-redevelopment-orders",
-      "title": null,
+      "title": "Daewoo E&C Tops 5 Trillion Won in Urban Redevelopment Orders",
       "publishedAt": "2026-11-03",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-03",
@@ -902,7 +902,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/11/03/posco-international-beats-estimates-on-energy-palm-oil-gains",
-      "title": null,
+      "title": "POSCO International Beats Estimates on Energy, Palm Oil Gains",
       "publishedAt": "2026-11-03",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-03",
@@ -962,7 +962,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/11/02/daewoo-ec-asks-government-to-mediate-czech-nuclear-contract",
-      "title": null,
+      "title": "Daewoo E&C Asks Seoul to Mediate Collapsed Czech Nuclear Talks",
       "publishedAt": "2026-11-02",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-02",
@@ -1014,7 +1014,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/11/01/hanwha-ocean-localizes-submarine-horizontal-launch-system",
-      "title": null,
+      "title": "Hanwha Ocean Localizes Submarine Horizontal Launch System",
       "publishedAt": "2026-11-01",
       "dateBasis": "lastmod",
       "urlDate": "2026-11-01",
@@ -1044,7 +1044,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/10/30/hanwha-ocean-wins-order-for-two-very-large-crude-carriers",
-      "title": null,
+      "title": "Hanwha Ocean Wins Order for Two Very Large Crude Carriers",
       "publishedAt": "2026-10-30",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-30",
@@ -1114,7 +1114,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/10/29/hyundai-card-profit-rises-for-fourth-straight-year-on-own",
-      "title": null,
+      "title": "Hyundai Card Profit Rises for Fourth Straight Year on Own-Brand Push",
       "publishedAt": "2026-10-29",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-29",
@@ -1124,7 +1124,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/10/29/hyundai-cards-nine-month-net-profit-rises-82-percent-on",
-      "title": null,
+      "title": "Hyundai Card's Nine-Month Net Profit Rises 8.2% on Stronger Card Lineup",
       "publishedAt": "2026-10-29",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-29",
@@ -1144,7 +1144,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/10/29/gm-korea-accelerates-hybrid-push-with-buick-electra-e7-phev",
-      "title": null,
+      "title": "GM Korea Accelerates Hybrid Push With Buick Electra E7 PHEV",
       "publishedAt": "2026-10-29",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-29",
@@ -1228,7 +1228,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/10/28/kg-mobility-faces-liquidity-strain-despite-fourth-straight",
-      "title": null,
+      "title": "KG Mobility Faces Liquidity Strain Despite Fourth Straight Profitable Year",
       "publishedAt": "2026-10-28",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-28",
@@ -1248,7 +1248,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/10/27/kg-mobilitys-short-term-debt-doubles-in-six-months-despite",
-      "title": null,
+      "title": "KG Mobility's Short-Term Debt Doubles in Six Months Despite Profit",
       "publishedAt": "2026-10-27",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-27",
@@ -1380,7 +1380,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/10/21/hyundai-cards-alphabet-cards-top-150000-issued",
-      "title": null,
+      "title": "Hyundai Card's Alphabet Cards Top 150,000 Issued",
       "publishedAt": "2026-10-21",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-21",
@@ -1420,7 +1420,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/10/21/posco-international-wins-top-aaa-customs-compliance-rating",
-      "title": null,
+      "title": "POSCO International Wins Top AAA Customs Compliance Rating",
       "publishedAt": "2026-10-21",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-21",
@@ -1843,7 +1843,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/10/05/beyond-walmart-k-beauty-pushes-into-global-pharmacy-chains",
-      "title": null,
+      "title": "Beyond Walmart, K-Beauty Pushes Into Global Pharmacy Chains",
       "publishedAt": "2026-10-05",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-05",
@@ -1864,7 +1864,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/10/05/hyundai-card-pushes-design-limits-with-studio-behind-rms",
-      "title": null,
+      "title": "Hyundai Card Pushes Design Limits With Studio Behind RM's Music Video",
       "publishedAt": "2026-10-05",
       "dateBasis": "lastmod",
       "urlDate": "2026-10-05",
@@ -2056,7 +2056,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/09/28/kai-signs-aerospace-pact-with-posco-international-mexicos",
-      "title": null,
+      "title": "KAI Signs Aerospace Pact With POSCO International, Mexico's FEMIA",
       "publishedAt": "2026-09-28",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-28",
@@ -2197,7 +2197,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/09/18/buffett-steps-down-as-berkshire-chairman-after-56-years",
-      "title": null,
+      "title": "Buffett Steps Down as Berkshire Chairman After 56 Years",
       "publishedAt": "2026-09-18",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-18",
@@ -2369,7 +2369,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/09/14/posco-international-to-raise-5329-billion-won-for-us-shale",
-      "title": null,
+      "title": "POSCO International to Raise 532.9 Billion Won for U.S. Shale Gas Assets",
       "publishedAt": "2026-09-14",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-14",
@@ -2420,7 +2420,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/09/13/walmart-moves-into-food-delivery-with-papa-johns-tie-up",
-      "title": null,
+      "title": "Walmart Moves Into Food Delivery With Papa John's Tie-Up",
       "publishedAt": "2026-09-13",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-13",
@@ -2450,7 +2450,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/09/11/hyundai-card-rolls-out-exhibitions-and-concerts-at-seouls",
-      "title": null,
+      "title": "Hyundai Card Rolls Out Exhibitions and Concerts at Seoul's DDP",
       "publishedAt": "2026-09-11",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-11",
@@ -2560,7 +2560,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/09/07/walmart-teams-with-dunkin-to-deliver-coffee-and-doughnuts",
-      "title": null,
+      "title": "Walmart Teams With Dunkin' to Deliver Coffee and Doughnuts",
       "publishedAt": "2026-09-07",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-07",
@@ -2631,7 +2631,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/09/02/kg-mobility-adds-torres-evx-robotaxis-to-seoul-self-driving",
-      "title": null,
+      "title": "KGM Adds Robotaxis to Expand Self-Driving Service in Gangnam",
       "publishedAt": "2026-09-02",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-02",
@@ -2652,7 +2652,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/09/01/gm-korea-august-sales-rise-94-percent-on-exports",
-      "title": null,
+      "title": "GM Korea August Sales Rise 9.4% on Exports",
       "publishedAt": "2026-09-01",
       "dateBasis": "lastmod",
       "urlDate": "2026-09-01",
@@ -2774,7 +2774,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/08/27/woori-financial-capital-holds-in-house-billiards-tournament",
-      "title": null,
+      "title": "Woori Financial Capital Holds In-House Billiards Tournament",
       "publishedAt": "2026-08-27",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-27",
@@ -2855,7 +2855,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/08/26/posco-international-launches-e-bl-consortium-to-digitize",
-      "title": null,
+      "title": "POSCO International Launches e-B/L Consortium to Digitize Trade",
       "publishedAt": "2026-08-26",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-26",
@@ -2895,7 +2895,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/08/25/walmart-bets-on-new-fashion-brand-scenario-to-court-younger",
-      "title": null,
+      "title": "Walmart Bets on New Fashion Brand Scenario to Court Younger Shoppers",
       "publishedAt": "2026-08-25",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-25",
@@ -2966,7 +2966,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/08/21/walmart-us-sales-growth-hits-6-year-low-shares-sink-9",
-      "title": null,
+      "title": "Walmart Shares Sink 9% as U.S. Store Sales Slow to 6-Year Low",
       "publishedAt": "2026-08-21",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-21",
@@ -3036,7 +3036,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/08/15/berkshire-boosts-alphabet-stake-83-percent-now-its-no-3",
-      "title": null,
+      "title": "Berkshire Boosts Alphabet Stake 83%, Now Its No. 3 Holding",
       "publishedAt": "2026-08-15",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-15",
@@ -3188,7 +3188,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/08/10/buffett-free-berkshire-shifts-to-buying-mode-adds-alphabet",
-      "title": null,
+      "title": "Buffett-Free Berkshire Shifts to Buying Mode, Adds Alphabet to Top Holdings",
       "publishedAt": "2026-08-10",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-10",
@@ -3218,7 +3218,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/08/09/chinese-parents-pay-millions-to-raise-little-warren-buffetts",
-      "title": null,
+      "title": "Chinese Parents Pay Millions to Raise 'Little Warren Buffetts'",
       "publishedAt": "2026-08-09",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-09",
@@ -3248,7 +3248,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/08/06/walmart-leads-global-retail-through-online-innovation-as",
-      "title": null,
+      "title": "Walmart Leads via Online Innovation While Korean Hypermarkets Face Regulatory Squeeze",
       "publishedAt": "2026-08-06",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-06",
@@ -3269,7 +3269,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/08/06/hd-hyundai-construction-equipment-expands-renewable-energy",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment to Raise Renewable Energy Share to 44%",
       "publishedAt": "2026-08-06",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-06",
@@ -3391,7 +3391,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/08/03/gm-korea-july-sales-jump-306-percent-to-42119-units",
-      "title": null,
+      "title": "GM Korea July Sales Jump 30.6% to 42,119 Units",
       "publishedAt": "2026-08-03",
       "dateBasis": "lastmod",
       "urlDate": "2026-08-03",
@@ -3522,7 +3522,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/07/31/kg-mobility-wraps-up-wage-deal-marking-17th-straight-year",
-      "title": null,
+      "title": "KG Mobility Wraps Up Wage Deal, Marking 17th Straight Year Without Dispute",
       "publishedAt": "2026-07-31",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-31",
@@ -3542,7 +3542,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/07/31/microsoft-surges-155-percent-on-blockbuster-earnings-chip",
-      "title": null,
+      "title": "Microsoft Surges 15.5% on Blockbuster Earnings; Chip Index Jumps 8.2%",
       "publishedAt": "2026-07-31",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-31",
@@ -3633,7 +3633,7 @@
     },
     {
       "url": "https://en.sedaily.com/opinion/2026/07/30/gm-korea-adopts-post-retirement-rehiring-no-reason-to-force",
-      "title": null,
+      "title": "GM Korea Adopts Post-Retirement Rehiring; No Reason to Force Extended Retirement Age",
       "publishedAt": "2026-07-30",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-30",
@@ -3653,7 +3653,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/07/29/no-brand-burger-launches-berkshire-k-black-pork-menu-items",
-      "title": null,
+      "title": "No Brand Burger Launches Berkshire K Black Pork Menu Items",
       "publishedAt": "2026-07-29",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-29",
@@ -3663,7 +3663,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/07/29/gm-korea-to-adopt-post-retirement-rehiring-system",
-      "title": null,
+      "title": "GM Korea Adopts Post-Retirement Rehiring, Completing Rollout Across All Five Automakers",
       "publishedAt": "2026-07-29",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-29",
@@ -3673,7 +3673,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/07/29/hd-hyundai-construction-equipment-q2-operating-profit-jumps",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment Q2 Operating Profit Jumps 92% to 248.9 Billion Won",
       "publishedAt": "2026-07-29",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-29",
@@ -3744,7 +3744,7 @@
     },
     {
       "url": "https://en.sedaily.com/economy/2026/07/28/kg-mobility-posts-305-billion-won-h1-operating-profit",
-      "title": null,
+      "title": "KG Mobility Posts 30.5 Billion Won H1 Operating Profit, Fourth Straight Year in Black",
       "publishedAt": "2026-07-28",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-28",
@@ -3804,7 +3804,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/07/27/posco-international-lg-cns-complete-blockchain-ai-trade",
-      "title": null,
+      "title": "POSCO International, LG CNS Complete Blockchain, AI Trade Finance PoC",
       "publishedAt": "2026-07-27",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-27",
@@ -4427,7 +4427,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/07/05/hd-hyundai-construction-equipment-signs-mou-with-army-on",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment Signs MOU with Army on Unmanned Technology",
       "publishedAt": "2026-07-05",
       "dateBasis": "lastmod",
       "urlDate": "2026-07-05",
@@ -4811,7 +4811,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/06/24/hd-hyundai-construction-equipment-launches-emerging-market",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment Launches Emerging-Market Excavator in India",
       "publishedAt": "2026-06-24",
       "dateBasis": "lastmod",
       "urlDate": "2026-06-24",
@@ -4913,7 +4913,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/06/21/mirae-asset-life-pursues-korean-berkshire-model-with-higher",
-      "title": null,
+      "title": "Mirae Asset Life Pursues 'Korean Berkshire' Model With Higher Insurance Margins, Expanded PI",
       "publishedAt": "2026-06-21",
       "dateBasis": "lastmod",
       "urlDate": "2026-06-21",
@@ -5163,7 +5163,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/06/12/hd-hyundai-construction-equipment-delivers-first-two-40-ton",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment Delivers First Two 40-Ton Pile Drivers",
       "publishedAt": "2026-06-12",
       "dateBasis": "lastmod",
       "urlDate": "2026-06-12",
@@ -5244,7 +5244,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/06/04/hd-hyundai-construction-equipment-wins-27-billion-won",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment Wins Polish Army Deal for 50 Bulldozers",
       "publishedAt": "2026-06-04",
       "dateBasis": "lastmod",
       "urlDate": "2026-06-04",
@@ -5294,7 +5294,7 @@
     },
     {
       "url": "https://en.sedaily.com/world/2026/06/03/alphabet-to-raise-80-billion-for-ai-investment-berkshire",
-      "title": null,
+      "title": "Alphabet to Raise $80 Billion for AI Investment, Berkshire Joins",
       "publishedAt": "2026-06-03",
       "dateBasis": "lastmod",
       "urlDate": "2026-06-03",
@@ -5657,7 +5657,7 @@
     },
     {
       "url": "https://en.sedaily.com/market/2026/05/12/hd-hyundai-construction-equipment-wins-italian-innovation",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment Wins Italian Innovation Award for Smart Safety Tech",
       "publishedAt": "2026-05-12",
       "dateBasis": "lastmod",
       "urlDate": "2026-05-12",
@@ -6037,7 +6037,7 @@
     },
     {
       "url": "https://en.sedaily.com/business/2026/04/30/hd-hyundai-construction-equipment-backs-suppliers-with-85",
-      "title": null,
+      "title": "HD Hyundai Construction Equipment Backs Suppliers With 85 Billion Won Loan Guarantee",
       "publishedAt": "2026-04-30",
       "dateBasis": "lastmod",
       "urlDate": "2026-04-30",
@@ -6548,7 +6548,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/04/09/woori-financial-capital-aims-to-become-ai-leading-capital",
-      "title": null,
+      "title": "Woori Financial Capital Aims to Become 'AI-Leading Capital Company'",
       "publishedAt": "2026-04-09",
       "dateBasis": "lastmod",
       "urlDate": "2026-04-09",
@@ -7718,7 +7718,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/02/23/mirae-asset-life-aims-to-build-korean-berkshire-hathaway",
-      "title": null,
+      "title": "Mirae Asset Life Aims to Build 'Korean Berkshire Hathaway' Model",
       "publishedAt": "2026-02-23",
       "dateBasis": "lastmod",
       "urlDate": "2026-02-23",
@@ -7982,7 +7982,7 @@
     },
     {
       "url": "https://en.sedaily.com/finance/2026/02/10/woori-financial-capital-strengthens-accountability-one-team",
-      "title": null,
+      "title": "Woori Financial Capital Strengthens Accountability, One-Team Culture",
       "publishedAt": "2026-02-10",
       "dateBasis": "lastmod",
       "urlDate": "2026-02-10",

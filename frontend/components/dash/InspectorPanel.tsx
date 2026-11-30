@@ -3,6 +3,9 @@
  * 오른쪽 인스펙터: 요약(손바뀜·햇수·결과·근거 사료) → [법인]/[사업] 사건 → 1차 사료 카드.
  * 숫자는 터미널 WHOIS와 같은 함수(lib/graph/inspector.ts → companySummary)에서 온다.
  */
+import { chronicleFor } from '@/lib/archive/chronicle';
+import { eventById } from '@/lib/archive/load';
+import { PublicRepo } from '@/lib/archive/repo';
 import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor } from '@/lib/archive/en-articles';
 import { secLabel } from '@/lib/archive/sec-label';
 import { useEffect, useRef, useState } from 'react';
@@ -19,7 +22,7 @@ interface Props {
   data: Inspection | null;
   gapsAll: { id: string; text: string; country: 'KR' | 'US' }[];
   privateUnverified: number;
-  onFilm: (eventId: string) => void;
+  onFilm: (eventId: string, sourceIndex?: number) => void;
 }
 
 const L = (x: { en: string; ko: string }, lang: Lang) => (lang === 'ko' ? x.ko : x.en);
@@ -197,6 +200,34 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                 <SourceCard key={s.doc_id} s={s} lang={lang} focus={focusDoc === s.doc_id} />
               ))}
             </div>
+            {(() => {
+              // 서울경제 기사로 읽기(2026-11-30): 사건 순서대로, 누르면 판독기가 기사 전문을 펼친 채로 열린다.
+              const ch = chronicleFor(PublicRepo.findCompany(data.key).match?.affiliate?.id ?? '__none__', lang);
+              if (!ch || !ch.entries.length) return null;
+              const film = (eid: string | null, sid: string) => {
+                const ev = eid ? eventById.get(eid) : null;
+                if (!ev) return;
+                const i = [ev.sourceArticle, ...ev.additionalSources].findIndex((x) => x.id === sid);
+                onFilm(ev.id, Math.max(0, i));
+              };
+              return (
+                <>
+                  <h5>
+                    {ko ? '서울경제 기사로 읽기' : 'Read it in Seoul Economic Daily articles'} <span className="num">{ch.entries.length}</span>
+                  </h5>
+                  <ol className="insp-chron">
+                    {ch.entries.map((en) => (
+                      <li key={en.sourceId}>
+                        <button type="button" disabled={!en.eventId} onClick={() => film(en.eventId, en.sourceId)}>
+                          <span className="num">{en.eventDate}</span> <b>{en.title}</b>
+                          <small>{[en.publisher, en.byline, en.publishedAt].filter(Boolean).join(' · ')}{en.wire ? (ko ? ' · 연합, 요약만' : ' · Yonhap, summary only') : ''}</small>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              );
+            })()}
             {(() => {
               const list = articlesFor(data.key, 5);
               if (!list.length) return null;

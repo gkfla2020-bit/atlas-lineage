@@ -18,6 +18,7 @@ exports[`HELP > English 1`] = `
   READ <no>           open an article on microfilm
   ASK <question>      ask the archive (records only, cited)
   GAPS                what is not verified yet
+  ARTICLES <company>  Seoul Economic Daily articles, full text
   PATH|NEWS|OPEN      path · English articles · open page
   TUI 1998            1998 time machine TUI (6 snapshots, water flow, 3 layers)
   LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
@@ -45,6 +46,7 @@ exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
   READ <no>           기사를 마이크로필름으로
   ASK <question>      아카이브에 묻기 (기록만, 출처 표시)
   GAPS                아직 확인하지 못한 항목
+  ARTICLES <company>  서울경제 기사로 읽기(전문)
   PATH|NEWS|OPEN      경로 · 영문판 기사 · 원문 열기
   TUI 1998            1998 타임머신 TUI (6개 시점 · 물줄기 · 3겹 이야기)
   LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE

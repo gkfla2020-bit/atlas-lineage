@@ -12,6 +12,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { EN_TOPICS, matchTopics } from '../lib/archive/en-topics';
+import { parseArticlePage } from '../lib/sources/article-page';
 
 export const INDEX_URL = 'https://en.sedaily.com/sitemap-index.xml';
 export const NEWS_URL = 'https://en.sedaily.com/news-sitemap.xml';
@@ -91,6 +92,15 @@ export function readCache(dir = CACHE): SitemapEntry[] {
 /** 주소의 /yyyy/mm/dd/ (발행일이 사이트맵에 없을 때 쓰는 날짜, 출처 표시에 'from URL'로 적는다). */
 export const urlDate = (url: string) => /\/(\d{4})\/(\d{2})\/(\d{2})\//.exec(url)?.slice(1, 4).join('-') ?? null;
 
+/** .cache/pages/<key>.html이 있으면 그 페이지의 기사 제목. */
+export function pageTitle(url: string): string | null {
+  const key = 'en-' + url.replace(/^https:\/\/en\.sedaily\.com\//, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const f = resolve(process.cwd(), '.cache/pages', `${key}.html`);
+  if (!existsSync(f)) return null;
+  const t = parseArticlePage(url, readFileSync(f, 'utf8')).title;
+  return t && t.length <= 200 ? t : null;
+}
+
 export function buildIndex(entries: SitemapEntry[], checkedAt: string) {
   const items = entries
     .map((e) => ({ e, topics: matchTopics(`${e.title ?? ''} ${e.url}`) }))
@@ -98,7 +108,8 @@ export function buildIndex(entries: SitemapEntry[], checkedAt: string) {
     .filter((x) => x.topics.length > 0 && urlDate(x.e.url) !== null)
     .map(({ e, topics }) => ({
       url: e.url,
-      title: e.title,
+      // 제목: 사이트맵(news:title), 없으면 받아 둔 기사 페이지의 제목(tools/fetch-fulltext.ts, .cache/pages/).
+      title: e.title ?? pageTitle(e.url),
       // 날짜: news:publication_date가 있으면 그것, 없으면 사이트맵의 lastmod(월별 사이트맵).
       publishedAt: (e.publishedAt ?? e.lastmod)?.slice(0, 10) ?? null,
       dateBasis: e.publishedAt ? 'news:publication_date' : e.lastmod ? 'lastmod' : null,
@@ -107,7 +118,7 @@ export function buildIndex(entries: SitemapEntry[], checkedAt: string) {
     }))
     .sort((a, b) => (b.publishedAt ?? b.urlDate ?? '').localeCompare(a.publishedAt ?? a.urlDate ?? ''));
   return {
-    note: 'Headlines and URLs read from the public sitemaps of en.sedaily.com (sitemap-index.xml and the child sitemaps it lists). No article page was opened; no article text is stored. Only entries whose headline or URL names a company or topic of this archive are kept. Headlines (news:title) exist only in news-sitemap.xml (the latest articles); the monthly sitemaps give the address and lastmod only, so older entries have no headline here. Direct integration with en.sedaily.com: Planned integration.',
+    note: 'Headlines and URLs read from the public sitemaps of en.sedaily.com (sitemap-index.xml and the child sitemaps it lists). No article page was opened; no article text is stored. Only entries whose headline or URL names a company or topic of this archive are kept. Headlines come from news:title (latest articles) or, for the articles the terminal lists, from the article page fetched for the full text; other entries have no headline here. Direct integration with en.sedaily.com: Planned integration.',
     sources: [INDEX_URL, NEWS_URL],
     checkedAt,
     totalEntries: entries.length,

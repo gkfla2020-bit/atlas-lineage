@@ -129,3 +129,19 @@ claim. A cross-check note is our own sentence in English, never a quote of the r
 - The verbatim match result comes from `npm run verify:sources` (`data/verification/`), and
   human content review from `npm run review` (private folder). Neither is inferred from
   `verified`.
+
+## Full text in the deployed app (decision of 2026-11-30)
+
+Seoul Economic Daily approved showing the full text of its own articles in this app. The
+200-character / 30-word excerpt limit and the no-full-text rule now apply to the
+**repository** only:
+
+- The deployed app (al.sedaily.ai, the static site) may show the full text of every Seoul
+  Economic Daily source and of the en.sedaily.com articles it lists, in the terminal and in the
+  microfilm reader. `npm run fetch:fulltext` writes them to the git-ignored
+  `frontend/public/fulltext/` before a build.
+- The repository never contains full texts: excerpts stay at most 200 characters (Korean) or
+  30 words (English) and `validate:data` keeps failing on longer strings. The full-text folder
+  must stay git-ignored; `npm run check:public` and `check:private` stay as they are.
+- Other outlets' stories (Yonhap carried on sedaily.com) are not covered by the approval: no
+  excerpt and no full text, our own sentence only.
