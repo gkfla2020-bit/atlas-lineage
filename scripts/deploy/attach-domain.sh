@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Points a name under a Route 53 zone you manage (default al.sedaily.ai) at the ATLAS Lineage CloudFront distribution made by scripts/deploy-aws.sh.
+# Points a name under a Route 53 zone you manage (default al.sedaily.ai) at the ATLAS Lineage CloudFront distribution made by scripts/deploy/first-setup.sh.
 # It changes only: this one distribution (adds the name and an already issued wildcard certificate) and two new alias records (A and AAAA).
 # It refuses to run if the name already has a record that does not point at this distribution.
-#   YES=1 bash scripts/attach-domain.sh            attach
-#   YES=1 bash scripts/attach-domain.sh --detach   remove the two records and the name from the distribution (the certificate is left alone)
+#   YES=1 bash scripts/deploy/attach-domain.sh            attach
+#   YES=1 bash scripts/deploy/attach-domain.sh --detach   remove the two records and the name from the distribution (the certificate is left alone)
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 DOMAIN="${DOMAIN:-al.sedaily.ai}"
 ZONE_NAME="${ZONE:-${DOMAIN#*.}}"
 STATE=".deploy-aws.json"
 CF_ALIAS_ZONE="Z2FDTNDATAQYW2"   # the fixed hosted zone id of every CloudFront alias target
-[ -f "$STATE" ] || { echo "No $STATE: run scripts/deploy-aws.sh first."; exit 1; }
+[ -f "$STATE" ] || { echo "No $STATE: run scripts/deploy/first-setup.sh first."; exit 1; }
 ID="$(python3 -c "import json;print(json.load(open('$STATE'))['id'])")"
 CF_DOMAIN="$(python3 -c "import json;print(json.load(open('$STATE'))['domain'])")"
 ZONE_ID="$(aws route53 list-hosted-zones-by-name --dns-name "$ZONE_NAME." --query "HostedZones[?Name=='$ZONE_NAME.'].Id | [0]" --output text | sed 's#/hostedzone/##')"
@@ -33,7 +33,7 @@ JSON
 
 setdist() { # $1 = attach or detach
   local etag cert
-  cert="$(aws acm list-certificates --region us-east-1 --certificate-statuses ISSUED --query "CertificateSummaryList[?DomainName=='*.$ZONE_NAME'].CertificateArn | [0]" --output text)"
+  cert="$(aws acm list-certificates --region us-east-1 --certificate-statuses ISSUED --query "CertificateSummaryList[?DomainName=='*.$ZONE_NAME'].CertificateArn" --output text | head -n1)"  # no "| [0]": the query runs once per page, so it would print "None" for every page without a match
   aws cloudfront get-distribution-config --id "$ID" --output json > /tmp/atlas-cfg.json
   etag="$(python3 -c "import json;print(json.load(open('/tmp/atlas-cfg.json'))['ETag'])")"
   MODE="$1" CERT="$cert" DOMAIN="$DOMAIN" python3 - <<'PY'

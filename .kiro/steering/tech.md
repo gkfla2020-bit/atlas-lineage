@@ -32,5 +32,5 @@ inclusion: always
 - `npm run bbs` — SSH on 127.0.0.1:1998 (`ssh -p 1998 guest@127.0.0.1`), telnet on 127.0.0.1:2323
 - `npm test` — unit + property-based tests (offline)
 - `npm run validate:data` · `npm run check:i18n` · `npm run check:gitignore` — hook targets
-- `npm run verify:sources` — network check of every cited URL (writes `data/verification/sources.json`)
+- `verify:sources` — planned network check of every cited URL (writes `data/verification/sources.json`); the script is not written yet, so there is no npm command
 - `npm run build` — production build
