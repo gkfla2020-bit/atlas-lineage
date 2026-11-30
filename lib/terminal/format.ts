@@ -9,6 +9,8 @@ export const A = {
   r: (s: string) => `${ESC}7m${s}${ESC}27m`,
   u: (s: string) => `${ESC}4m${s}${ESC}24m`,
   hi: (s: string) => `${ESC}93m${s}${ESC}39m`,
+  /** 하늘색(괘선·상자 테두리). PC통신 메뉴의 상자 선 색. */
+  cy: (s: string) => `${ESC}96m${s}${ESC}39m`,
   link: (url: string, text = url) => `\x1b]8;;${url}\x07${ESC}4m${text}${ESC}24m\x1b]8;;\x07`,
 };
 
@@ -30,7 +32,8 @@ export function header(title: string, cols: number): string[] {
   const w = Math.min(cols - 1, 78);
   const inner = ` ${truncateToWidth(title, w - 2)} `;
   const pad = Math.max(0, w - displayWidth(inner));
-  return [A.r(A.b(inner + ' '.repeat(pad)))];
+  // 화면 제목 막대: 하늘색 막대에 바탕색 글자(1990년대 PC통신 화면의 제목줄, spec 07).
+  return [A.r(A.cy(inner + ' '.repeat(pad)))];
 }
 
 /** `라벨    값` 한 항목. 값이 길면 라벨 폭만큼 들여 쓴다. */

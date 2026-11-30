@@ -8,11 +8,11 @@ interface Props {
   mode: Mode;
   lang: Lang;
   crt: boolean;
-  phosphor: 'amber' | 'green' | 'ansi';
+  phosphor: 'pc' | 'amber' | 'green' | 'ansi';
   onMode: (m: Mode) => void;
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
-  onPhosphor: (p: 'amber' | 'green' | 'ansi') => void;
+  onPhosphor: (p: 'pc' | 'amber' | 'green' | 'ansi') => void;
 }
 
 export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCrt, onPhosphor }: Props) {
@@ -59,11 +59,11 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
             </button>
             <button
               className="tool"
-              onClick={() => onPhosphor(phosphor === 'amber' ? 'green' : phosphor === 'green' ? 'ansi' : 'amber')}
+              onClick={() => onPhosphor(phosphor === 'pc' ? 'amber' : phosphor === 'amber' ? 'green' : phosphor === 'green' ? 'ansi' : 'pc')}
               title={ko ? '화면 색' : 'Phosphor colour'}
               aria-label={`${ko ? '화면 색' : 'Phosphor colour'}: ${phosphor.toUpperCase()}`}
             >
-              <span className={`swatch ${phosphor}`} /> {phosphor === 'amber' ? 'AMBER' : phosphor === 'green' ? 'GREEN' : 'ANSI'}
+              <span className={`swatch ${phosphor}`} /> {phosphor === 'pc' ? (ko ? 'PC통신' : 'PC BLUE') : phosphor === 'amber' ? 'AMBER' : phosphor === 'green' ? 'GREEN' : 'ANSI'}
             </button>
           </>
         )}

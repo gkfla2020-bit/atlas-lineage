@@ -623,3 +623,12 @@ the user one final time before the public repository is created.
 - **The glass was 60% full.** The older rule `.term-wrap .screen { height: … }` beat the 4:3 aspect ratio, so the grid used 640 of 869 px. A Playwright measurement found it; with the fix the grid fills 92% of the glass (requirement 6.2 asks for 90%).
 - **`check:public` flagged the font license.** `OFL.txt` names its author with an e-mail address and must ship verbatim. The guard now skips that one exact path.
 - Checks: `npm test` 69 files and 594 tests; `check:private` OK; `check:i18n` 0 issues; captures in `docs/design/terminal-object/v1/`.
+
+## 2026-11-30: spec 07 PC tongsin screen
+- **Why.** The terminal looked like a generic amber CRT. 1990s Korean PC tongsin services used light grey on DOS blue, boxed menus drawn with KS X 1001 line characters, and numbered board lists. Spec 07 (`.kiro/specs/07-pc-tongsin-screen/`) moves the engine to that idiom, so the web canvas and SSH/telnet clients get the same screen.
+- **Steering changed first.** `retro-ux-accessibility.md` allowed only ASCII boxes and listed amber and green only. The amendment adds the `pc` palette as the default and allows `┌─┐│└┘` around menus; trees stay ASCII.
+- **Contrast is a test.** `tests/terminal/pc-tongsin.test.ts` measures every colour of the blue palette against `#0000AA` (lowest: red 4.9:1).
+- **Width is a test.** The boxed menu and the board-style `ARTICLES` are checked line by line with `displayWidth()` in both languages; below 79 columns the menu falls back to the plain list.
+- **Font.** Neo둥근모 Code (OFL, 8×16 DOS Hangul) replaces Galmuri in VER 3. `check:public` keeps its license exemption on the new `fonts/neodgm/OFL.txt` path.
+- Known limit: on a 390 px phone the 80-column grid pans sideways (spec 06), so the right-hand menu boxes start off screen.
+- Checks: `npm test` 70 files and 602 tests; `check:private` OK; `check:i18n` 0 issues; captures in `docs/design/pc-tongsin/v1/`.

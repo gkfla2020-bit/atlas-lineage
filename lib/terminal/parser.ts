@@ -35,7 +35,7 @@ export type Command =
   | { kind: 'TEXT'; url: string }
   | { kind: 'ARTICLES'; q: string }
   | { kind: 'LANG'; lang: 'en' | 'ko' }
-  | { kind: 'COLOR'; theme: 'amber' | 'green' | 'ansi' }
+  | { kind: 'COLOR'; theme: 'pc' | 'amber' | 'green' | 'ansi' }
   | { kind: 'STORY'; year: number | null }
   | { kind: 'CRT'; on: boolean }
   | { kind: 'CLS' }
@@ -162,7 +162,7 @@ export function parse(line: string): Command {
     case 'LANG':
       return { kind: 'LANG', lang: /^k/i.test(arg) || arg.startsWith('한') ? 'ko' : 'en' };
     case 'COLOR':
-      return { kind: 'COLOR', theme: /^g/i.test(arg) ? 'green' : /^(an|pc)/i.test(arg) ? 'ansi' : 'amber' };
+      return { kind: 'COLOR', theme: /^g/i.test(arg) ? 'green' : /^an/i.test(arg) ? 'ansi' : /^(pc|bl|파)/i.test(arg) ? 'pc' : 'amber' };
     case 'STORY': {
       const n = Number(arg.trim());
       if (!arg.trim()) return { kind: 'STORY', year: null };
