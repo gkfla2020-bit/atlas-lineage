@@ -63,6 +63,8 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
   const [country, setCountry] = useState<CountryF>(initialCompany?.country ?? 'KR');
   const [cohort, setCohort] = useState<CohortF>('all');
   const [selected, setSelected] = useState<string | null>(null);
+  // The old-name-to-new-name list repeats the arrival screen, so it opens only after a state chip is pressed.
+  const [chipUsed, setChipUsed] = useState(false);
   const [stateFilter, setStateFilter] = useState<'live' | 'last' | 'ended' | 'gap' | null>(initialCompany ? null : 'live');
   const initialApplied = useRef<string | null>(null);
   const timer = useRef<number | null>(null);
@@ -176,8 +178,8 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
         <div className="dh-copy">
           <h1>
             {ko
-              ? <><span className="sent">1999년, 끝났다고들 했다.</span> <span className="sent">{total}개 조각 가운데 {sig.live}개가 아직 여기에 있다.</span></>
-              : <><span className="sent">In 1999 it was said to be over.</span> <span className="sent">Of its {total} pieces, {sig.live} are still here.</span></>}
+              ? <span className="sent">대우그룹 {total}개 조각, 줄마다 기사 근거</span>
+              : <span className="sent">Daewoo Group: {total} pieces, each with its record</span>}
           </h1>
           <p className="dh-meta num">
             {ko
@@ -200,7 +202,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
               className={`dh-seg s-${st} ${stateFilter === st ? 'on' : ''}`}
               style={{ flexGrow: Math.max(sig[st], 1) }}
               aria-pressed={stateFilter === st}
-              onClick={() => { setStateFilter(stateFilter === st ? null : st); setSelected(null); }}
+              onClick={() => { setChipUsed(true); setStateFilter(stateFilter === st ? null : st); setSelected(null); }}
             >
               <b className="num">{sig[st]}</b>
               <span>{ko ? STATE_LABEL[st].ko : STATE_LABEL[st].en}</span>
@@ -258,7 +260,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
         {narrow ? (
           <>
             <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 목록에서 회사를 고르면 아래에 이야기가 나옵니다.' : 'On narrow screens, pick a company from the list and its story reads below.'}</div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={chipUsed ? group : null} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
           </>
         ) : (
           <>
@@ -267,7 +269,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
                 <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={stateFilter} />
               </ReactFlowProvider>
             </div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={chipUsed ? group : null} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
           </>
         )}
       </main>
