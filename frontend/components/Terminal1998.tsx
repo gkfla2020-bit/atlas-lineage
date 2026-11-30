@@ -248,7 +248,7 @@ export default function Terminal1998(props: Props) {
             if (!ss) return;
             const ko = propsRef.current.lang === 'ko';
             const lines = ft
-              ? ['', ...ft.paragraphs.flatMap((pp) => [...wrapToWidth(pp, 76).map((l) => `  ${l}`), '']), ...wrapToWidth(`${(ko ? ft.rights.ko : ft.rights.en).replace(/©/g, '(c)')} ${ft.url}`, 76).map((l) => `  \x1b[2m${l}\x1b[22m`)]
+              ? ['', ...(e.withTitle ? [...wrapToWidth(ft.title, 76).map((l) => `  \x1b[1m${l}\x1b[22m`), ''] : []), ...ft.paragraphs.flatMap((pp) => [...wrapToWidth(pp, 76).map((l) => `  ${l}`), '']), ...wrapToWidth(`${(ko ? ft.rights.ko : ft.rights.en).replace(/©/g, '(c)')} ${ft.url}`, 76).map((l) => `  \x1b[2m${l}\x1b[22m`)]
               : [ko ? '  전문 파일이 없습니다(배포판에서만 보입니다). OPEN으로 원문 페이지를 여세요.' : '  No full-text file here (it ships with the deployed app only). Use OPEN for the original page.'];
             ss.print([...lines, '']);
             ss.prompt();

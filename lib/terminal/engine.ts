@@ -3,7 +3,7 @@
  * a numbered menu (number -> command). Isomorphic (no DOM), so web, tests and the later
  * SSH/telnet adapters share it (spec 01, D1).
  */
-import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor, inSitemapIndex } from '@/lib/archive/en-articles';
+import { EN_INDEX, EN_PLANNED, articleLabel, articlesFor, countFor, enArticleKey, inSitemapIndex } from '@/lib/archive/en-articles';
 import { TRACE_AFFILIATE, tracePath } from '@/lib/archive/trace-path';
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
@@ -363,7 +363,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         if (!list.length) lines.push(...para(t(lang, 'No headline or address in the sitemap names this company.', '사이트맵 제목·주소에 이 회사 이름이 없습니다.'), cols, '  '));
         const menu: string[] = [];
         for (const a of list) {
-          menu.push(`OPEN ${a.url}`);
+          menu.push(`TEXT ${a.url}`);
           const no = A.b(`${String(menu.length).padStart(2, ' ')}.`);
           const path = a.url.replace(/^https:\/\/en\.sedaily\.com/, '');
           const short = path.length > cols - 20 ? path.slice(0, cols - 21) + '…' : path;
@@ -372,7 +372,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
             lines.push(`        ${A.link(a.url, A.d(short))}`);
           } else lines.push(`  ${no} ${a.publishedAt ?? '----------'}  ${A.link(a.url, short)}`);
         }
-        if (menu.length) lines.push(...para(t(lang, 'Type a number to open the article on en.sedaily.com (new tab).', '번호를 누르면 en.sedaily.com 기사가 새 탭으로 열립니다.'), cols, '  ', A.hi));
+        if (menu.length) lines.push(...para(t(lang, 'Type a number to read the article here. OPEN <address> opens it on en.sedaily.com.', '번호를 누르면 기사를 여기서 읽습니다. 사이트로 열려면 OPEN <주소>.'), cols, '  ', A.hi));
         lines.push(...para(t(lang, `${countFor(f.match.key)} entries · sitemap checked ${EN_INDEX.checkedAt} · headline only when the sitemap has it · ${EN_PLANNED.en}`, `${countFor(f.match.key)}건 · 사이트맵 확인 ${EN_INDEX.checkedAt} · 제목은 사이트맵에 있을 때만 · ${EN_PLANNED.ko}`), cols, '  ', A.d));
         return out(lines, menu.length ? menu : undefined);
       }
@@ -392,11 +392,18 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         const news = articlesFor(f.match.key, 3);
         if (news.length) lines.push(...para(t(lang, 'Later, Seoul Economic Daily English (sitemap):', '이후 서울경제 영문판(사이트맵):'), cols, '  '));
         for (const a of news) {
-          menu.push(`OPEN ${a.url}`);
+          menu.push(`TEXT ${a.url}`);
           lines.push(...para(`${A.b(`${menu.length}.`)} ${a.publishedAt ?? ''}  ${articleLabel(a)}`, cols, '  '));
         }
-        lines.push(...para(t(lang, 'Type a number: steps show the source text here; articles open on the site.', '번호: 단계는 출처 글을 여기 글자로, 기사는 사이트로 엽니다.'), cols, '  ', A.hi));
+        lines.push(...para(t(lang, 'Type a number to read the source or the article here.', '번호를 누르면 출처 글이나 기사를 여기서 읽습니다.'), cols, '  ', A.hi));
         return out(lines, menu);
+      }
+      case 'TEXT': {
+        // 영문판 기사를 터미널에 글자로(결재: 앱에서만). 사이트맵 색인에 있는 주소만. 글은 웹 터미널이 파일에서 읽어 찍는다.
+        if (!inSitemapIndex(c.url)) return out(para(t(lang, 'TEXT <address>: an en.sedaily.com article from NEWS or PATH.', 'TEXT <주소>: NEWS·PATH에 나온 en.sedaily.com 기사.'), cols, ' '));
+        const a = EN_INDEX.items.find((x) => x.url === c.url)!;
+        effects.push({ type: 'fulltext', sourceId: enArticleKey(c.url), withTitle: true });
+        return out([...header(t(lang, `ARTICLE :: Seoul Economic Daily English · ${a.publishedAt ?? ''}`, `기사 :: 서울경제 영문판 · ${a.publishedAt ?? ''}`), cols), ...para(a.url, cols, '  ', A.d)]);
       }
       case 'FULL': {
         // 기사 전문(결재: 앱에서만). 서울경제가 쓴 출처만, 통신사 전재는 빼고. 글자는 웹 터미널이 파일에서 읽어 찍는다.

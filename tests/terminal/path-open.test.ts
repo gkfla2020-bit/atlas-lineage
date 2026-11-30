@@ -25,12 +25,18 @@ describe('PATH, NEWS and OPEN in the terminal', () => {
     expect((s.run('OPEN sed-10827577') as any).effects).toContainEqual({ type: 'open', url: 'https://www.sedaily.com/article/10827577' });
     expect((s.run('OPEN https://example.com/fake') as any).effects.some((e: { type: string }) => e.type === 'open')).toBe(false);
   });
-  it('NEWS numbers open en.sedaily.com articles from the sitemap index', () => {
+  it('NEWS numbers print the en.sedaily.com article in the terminal (no web link)', () => {
     const s = session('ko');
     s.run('NEWS 포스코인터내셔널');
     const r: any = s.run('1');
-    const open = r.effects.find((e: { type: string }) => e.type === 'open');
-    expect(open?.url).toMatch(/^https:\/\/en\.sedaily\.com\/[a-z-]+\/\d{4}\/\d{2}\/\d{2}\//);
+    expect(r.effects.some((e: { type: string }) => e.type === 'open')).toBe(false);
+    const ft = r.effects.find((e: { type: string }) => e.type === 'fulltext');
+    expect(ft?.sourceId).toMatch(/^en-[a-z]+-\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/);
+    expect(ft?.withTitle).toBe(true);
+  });
+  it('TEXT accepts only addresses in the sitemap index', () => {
+    const s = session();
+    expect((s.run('TEXT https://example.com/fake') as any).effects).toEqual([]);
   });
   it('a Seoul Economic Daily step asks for its full text; a wire step and FULL on a wire story do not', () => {
     const s = session();
