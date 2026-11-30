@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS Lineage · Floor interior and tone study</title>
+<!-- BRIEF: (1) 건물의 층 안으로 들어가는 장면: 한화오션 건물의 2000-06-27 층. 엘리베이터로 층을 오가고, 책상 위 신문, 서류함의 다른 출처, 같은 기록의 회사로 가는 문. 모든 글자는 data/groups/daewoo.json 기록 그대로. (2) "AI 티" 점검: 지금 CSS에서 센 숫자와 바꿀 규칙. 새 톤: 신문 잉크와 종이, Pretendard + 명조, 강조색은 ATLAS 규칙 #2F56C7 / 어두운 면 #7D97F0 하나, 1998 쪽만 앰버 형광. 그라데이션·글로우·카드 테두리 없음. 내용 글자 12px 이상. -->
+<style>
+:root{--ink:#121416;--ink2:#1b1e21;--rule:#3a3f44;--paper:#ece4d2;--paper2:#e2d8c2;--type:#efebe4;--sub:#a9a59d;--accent:#7d97f0;--accent-l:#2f56c7;--amber:#ffb000;--rust:#b0553f}
+*{box-sizing:border-box}html,body{margin:0;background:#0b0c0d;color:var(--type)}body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.sheet{width:1920px;margin:0 auto}
+.frame{position:relative;height:1080px;overflow:hidden;background:var(--ink)}
+.frame+.frame{border-top:8px solid #0b0c0d}
+.crumb{position:absolute;left:64px;top:40px;color:var(--sub);font-size:14px}.crumb b{color:var(--type);font-weight:600}.crumb i{font-style:normal;margin:0 10px;color:#6c6f73}
+.room-title{position:absolute;left:64px;top:74px}.room-title h1{margin:0;font:600 40px/1.15 "Noto Serif KR",Georgia,serif;letter-spacing:-.01em}.room-title p{margin:8px 0 0;color:var(--sub);font-size:15px}
+svg text{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.read{position:absolute;right:64px;top:150px;width:560px}
+.read .mast{font:700 30px "Noto Serif KR",Georgia,serif;letter-spacing:.06em;padding-bottom:10px;border-bottom:3px double var(--type)}
+.read .dl{display:flex;justify-content:space-between;margin:10px 0 22px;color:var(--sub);font-size:13px}
+.read h2{margin:0 0 20px;font:700 30px/1.35 "Noto Serif KR",Georgia,serif}
+.read blockquote{margin:0 0 6px;font:400 19px/1.8 "Noto Serif KR",Georgia,serif;color:var(--type)}
+.read blockquote mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 rgba(125,151,240,.28)}
+.read .count{margin:0 0 22px;color:var(--sub);font-size:13px}
+.read .more{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule)}
+.read .more h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--sub)}
+.read .more li{list-style:none;margin:0 0 10px;font-size:16px}.read .more ul{margin:0;padding:0}.read .more small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.read .go{display:flex;gap:24px;margin-top:26px}.read .go a{color:var(--accent);font-size:16px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.note{position:absolute;left:64px;bottom:36px;right:64px;display:flex;justify-content:space-between;color:var(--sub);font-size:14px}.note b{color:var(--type);font-weight:600}
+/* audit frame */
+.audit{padding:56px 64px}
+.audit h1{margin:0;font:600 40px/1.15 "Noto Serif KR",Georgia,serif}.audit .lede{margin:10px 0 34px;color:var(--sub);font-size:16px}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:72px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--sub);font-weight:500;font-size:13px;padding:0 0 10px;border-bottom:1px solid var(--rule)}td{padding:14px 12px 14px 0;border-bottom:1px solid #262a2e;vertical-align:top}td.n{font:600 22px "Noto Serif KR",Georgia,serif;color:var(--type);white-space:nowrap}td small{display:block;color:var(--sub);font-size:13px;margin-top:3px}
+.tone h2{margin:0 0 14px;font-size:13px;color:var(--sub);font-weight:500}
+.sw{display:flex;gap:0;margin-bottom:30px}.sw div{flex:1;height:96px;padding:10px 12px;font-size:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.type-sample .a{font:600 34px/1.25 "Noto Serif KR",Georgia,serif;margin:0 0 8px}.type-sample .b{font-size:17px;line-height:1.7;margin:0 0 8px;color:var(--type)}.type-sample .c{font-size:13px;color:var(--sub);margin:0}
+.rules{margin-top:30px;padding:0;list-style:none}.rules li{font-size:15px;line-height:1.6;padding:10px 0;border-bottom:1px solid #262a2e}.rules b{color:var(--accent);font-weight:600;margin-right:8px}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<section class="frame" id="floor">
+ <div class="crumb">세계 <i>›</i> 오늘의 그룹 <i>›</i> 한화그룹 <i>›</i> 한화오션 <i>›</i> <b>3층 · 2000-06-27</b></div>
+ <div class="room-title"><h1>대우중공업 분할 확정</h1><p>한화오션 건물 3층 · 이 층의 기록 3건 · 같은 기록에 나온 회사 2곳</p></div>
+ <svg id="room" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0"></svg>
+ <article class="read">
+  <div class="mast">서울경제</div>
+  <div class="dl"><span>2000-06-27</span><span>임석훈 기자</span></div>
+  <h2>대우重 분할확정 8월 새법인 출범</h2>
+  <blockquote id="q1"></blockquote><p class="count" id="c1"></p>
+  <blockquote id="q2"></blockquote><p class="count" id="c2"></p>
+  <div class="more"><h3>서류함 · 이 층의 다른 기록</h3><ul><li>대우重, 재주총 확정 관심<small>서울경제 · 2000-05-16</small></li></ul></div>
+  <div class="go"><a href="#">원문 페이지 ↗</a><a href="#">마이크로필름으로 보기</a></div>
+ </article>
+ <div class="note"><span><b>조작</b> 엘리베이터 숫자 = 층 이동 · 책상의 신문 = 읽기 · 서류함 = 같은 층의 다른 출처 · 문 = 같은 기록의 다른 회사 건물로 · Esc = 건물 밖으로</span><span>층은 기록된 사건 하나 · 방의 물건은 그 사건의 출처뿐</span></div>
+</section>
+
+<section class="frame audit" id="audit">
+ <h1>“AI 티”는 어디서 나는가</h1>
+ <p class="lede">지금 화면 CSS(globals, botanical, VER 2~4, 터미널 VER 2)에서 센 숫자와 바꿀 규칙. 주제는 1998 신문 아카이브: 잉크·종이·마이크로필름·형광 단말기.</p>
+ <div class="cols">
+  <table>
+   <thead><tr><th>지금 보이는 것</th><th>수</th><th>바꿀 것</th></tr></thead>
+   <tbody>
+    <tr><td>1px 테두리 상자(카드·칩·버튼·패널)<small>모든 정보가 상자에 갇혀 대시보드처럼 보임</small></td><td class="n">163</td><td>신문 단 구분선(위·아래 줄)과 여백으로 나눔. 상자는 누를 수 있는 것만</td></tr>
+    <tr><td>그라데이션<small>상단 바 로고·2026 탭의 청록→파랑, 배경 방사형</small></td><td class="n">58</td><td>평면 색. 1998 CRT 유리 표현에만 남김</td></tr>
+    <tr><td>청록 강조색 #52CED1<small>ATLAS 규칙(#2F56C7 / 어두운 면 #7D97F0)과 다름</small></td><td class="n">68</td><td>강조색 하나: 어두운 면 #7D97F0, 밝은 면 #2F56C7</td></tr>
+    <tr><td>그림자·글로우<small>네온처럼 빛나는 건물, 글자 번짐</small></td><td class="n">80</td><td>평평한 그림자 한 방향만. 빛은 1998 형광 글자에만</td></tr>
+    <tr><td>7~9px 글자<small>읽히지 않는 장식 글자</small></td><td class="n">32</td><td>내용 글자 12px 이상, 보조 13px</td></tr>
+    <tr><td>자간 넓힌 대문자 꼬리표<small>“ATLAS LINEAGE · WORLD · …”</small></td><td class="n">14</td><td>꼬리표 대신 경로(세계 › 그룹 › 건물)와 한국어 제목</td></tr>
+   </tbody>
+  </table>
+  <div class="tone">
+   <h2>새 톤 · 잉크와 종이</h2>
+   <div class="sw">
+    <div style="background:#121416;color:#efebe4">잉크 #121416</div>
+    <div style="background:#ece4d2;color:#121416">신문지 #ECE4D2</div>
+    <div style="background:#7d97f0;color:#121416">ATLAS 강조 #7D97F0</div>
+    <div style="background:#ffb000;color:#120c00">1998 형광 #FFB000</div>
+    <div style="background:#b0553f;color:#fff">끝남 #B0553F</div>
+   </div>
+   <div class="type-sample">
+    <p class="a">대우중공업 분할 확정</p>
+    <p class="b">본문은 Pretendard 17px, 기사 인용은 명조 19px. 숫자와 날짜는 같은 글꼴의 고정폭 숫자.</p>
+    <p class="c">보조 13px · 회색은 보조 정보에만</p>
+   </div>
+   <ul class="rules">
+    <li><b>1</b>1998 = 형광·유리·주사선, 2026 = 잉크·종이·인쇄. 두 시대만 다른 재질</li>
+    <li><b>2</b>정보는 상자가 아니라 신문 지면처럼: 제목, 단, 구분선</li>
+    <li><b>3</b>장식 기호(✦ ▸)는 버튼 기능을 나타낼 때만</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('room');
+const add=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!=null)e.textContent=x;svg.append(e);return e};
+// isometric room, flat colours only
+const O={x:760,y:560},W=430,D=300,H=330,r=.5;
+const P=(u,v,z)=>[O.x+(u-v),O.y+(u+v)*r-z];
+const poly=(pts,fill,stroke='none')=>add('path',{d:'M'+pts.map(p=>p.join(' ')).join('L')+'Z',fill,stroke,'stroke-width':1});
+poly([P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0)],'#24282c');                     // floor
+poly([P(0,0,0),P(0,0,H),P(W,0,H),P(W,0,0)],'#1b1e21');                      // back wall (u)
+poly([P(0,0,0),P(0,0,H),P(0,D,H),P(0,D,0)],'#16191b');                      // left wall (v)
+for(let k=1;k<6;k++)add('path',{d:`M${P(k*W/6,0,0)}L${P(k*W/6,D,0)}`.replace(/,/g,' '),stroke:'#2c3135','stroke-width':1});
+// window on the back wall: the date, large
+poly([P(40,0,120),P(40,0,280),P(230,0,280),P(230,0,120)],'#0e1012','#3a3f44');
+const wc=P(135,0,200);add('text',{x:wc[0],y:wc[1]-4,'text-anchor':'middle',fill:'#efebe4','font-size':30,'font-weight':600,transform:`skewY(26.565) translate(0 ${-wc[0]*Math.tan(26.565*Math.PI/180)})`},'2000-06-27');
+// desk + newspaper
+const desk=[[150,120],[330,120],[330,210],[150,210]];
+poly(desk.map(([u,v])=>P(u,v,70)),'#3a332a');
+poly([P(150,210,0),P(150,210,70),P(330,210,70),P(330,210,0)],'#2a251f');
+poly([P(330,120,0),P(330,120,70),P(330,210,70),P(330,210,0)],'#221e19');
+poly([[175,135],[300,140],[300,195],[175,190]].map(([u,v])=>P(u,v,71)),'#ece4d2');
+for(let k=0;k<4;k++)add('path',{d:`M${P(185,148+k*10,71.5)}L${P(290,150+k*10,71.5)}`.replace(/,/g,' '),stroke:'#8a8172','stroke-width':1.2});
+add('path',{d:`M${P(185,146,71.5)}L${P(260,148,71.5)}`.replace(/,/g,' '),stroke:'#121416','stroke-width':3});
+// filing cabinet on the left wall with two drawers (the other sources)
+poly([P(0,40,0),P(0,40,150),P(0,140,150),P(0,140,0)],'#2b3034');
+poly([P(0,40,150),P(40,40,150),P(40,140,150),P(0,140,150)],'#353b40');
+poly([P(40,40,0),P(40,40,150),P(40,140,150),P(40,140,0)],'#30363b');
+[[100,'서울경제 2000-06-27'],[40,'서울경제 2000-05-16']].forEach(([z,l])=>{poly([P(40,52,z+8),P(40,52,z+42),P(40,128,z+42),P(40,128,z+8)],'#3d444a');const c=P(40,90,z+25);add('text',{x:c[0]+6,y:c[1]+4,fill:'#efebe4','font-size':12},l)});
+// doors on the right (shared record companies)
+[[320,'대우중공업 →'],[410,'대우종합기계 →']].forEach(([u,l])=>{poly([P(u-50,0,0),P(u-50,0,190),P(u,0,190),P(u,0,0)],'#2f3438','#4a5056');const c=P(u-25,0,205);add('text',{x:c[0],y:c[1],'text-anchor':'middle',fill:'#7d97f0','font-size':15,'font-weight':600},l)});
+// elevator column (left)
+const ev=['1978','1999','2000-06-27','2001','2015','2019-12-10','2023-04-27','2023-05-23'];
+add('text',{x:64,y:230,fill:'#a9a59d','font-size':13},'엘리베이터 · 층 = 사건');
+ev.slice().reverse().forEach((y,i)=>{const on=y==='2000-06-27';const yy=262+i*56;add('text',{x:64,y:yy,fill:on?'#efebe4':'#6c6f73','font-size':on?26:18,'font-weight':on?700:500},`${ev.length-i}`);add('text',{x:104,y:yy,fill:on?'#7d97f0':'#8d8a84','font-size':on?17:15,'font-weight':on?600:400},y);if(on)add('path',{d:`M52 ${yy-24}V${yy+8}`,stroke:'#7d97f0','stroke-width':3})});
+add('text',{x:64,y:262+8*56+6,fill:'#a9a59d','font-size':13},'▲ ▼ 또는 숫자를 눌러 층 이동');
+// labels in the room
+const lab=(u,v,z,t)=>{const c=P(u,v,z);add('text',{x:c[0],y:c[1],'text-anchor':'middle',fill:'#efebe4','font-size':14,'font-weight':600},t)};
+lab(240,165,150,'책상 · 그날 신문');lab(20,90,190,'서류함');
+</script>
+<script>
+const q1='대우중공업은 27일 임시 주주총회를 열고 조선해양부문과 종합기계부문으로 회사를 분할하는 안을 승인했다.';
+const q2='이에 따라 8월1일부터 조선해양부문은 대우조선공업㈜, 종합기계부문은 대우종합기계㈜로 분할된다.';
+document.getElementById('q1').innerHTML='<mark>'+q1+'</mark>';document.getElementById('c1').textContent=`발췌 ${[...q1].length}자 · 원문 그대로`;
+document.getElementById('q2').textContent=q2;document.getElementById('c2').textContent=`발췌 ${[...q2].length}자 · 원문 그대로 · 같은 기사`;
+</script>
+</body>
+</html>
