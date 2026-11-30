@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS Lineage · World and 1998 Gate Study</title>
+<!-- BRIEF: "거대한 세계관". 하나의 세계 지도 안에 (1) 지상: 오늘의 기업집단 도시(ATLAS 102개, 대우 조각이 있는 10곳만 이름·불빛), (2) 지하: 사라진 그룹의 지층(대우 발굴, 나머지는 이름 없는 봉인 지층), (3) 바다 건너: 미국 비교 대륙(SEC 10개사, 결말은 사건·연도로), (4) 1998 관문: 터미널이 세계로 들어가는 입구. 두 번째 판은 1998 터미널 디자인 세 가지와 접속 의식. 이름·날짜·결말·인용은 data/groups/daewoo.json, data/global/us-corpus.json에서. 외부 이미지 없음. 1920px. -->
+<style>
+:root{--bg:#050607;--ink:#e9e2d6;--sub:#8a9495;--teal:#52ced1;--amber:#cdaa61;--rust:#a85f50;--green:#76bfa8;--crt:#ffb000;--crt2:#e09a00;--crtbg:#120c00}
+*{box-sizing:border-box}html,body{margin:0;background:#020303;color:var(--ink)}body{font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.sheet{width:1920px;margin:0 auto;background:var(--bg)}
+.frame{position:relative;height:1080px;overflow:hidden;border-bottom:1px solid #2d373a}
+.fhead{position:absolute;z-index:5;left:58px;top:34px;right:58px;display:flex;justify-content:space-between}.fid{color:var(--amber);font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.16em}.frame h2{margin:8px 0 5px;font:500 34px/1.05 Georgia,"Noto Serif KR",serif}.deck{color:#8d989a;font:12px/1.6 ui-monospace,Menlo,monospace}.badge{align-self:flex-start;border:1px solid #355a5d;color:var(--teal);padding:8px 12px;font:700 9px ui-monospace,Menlo,monospace;letter-spacing:.12em}
+svg text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.foot{position:absolute;left:58px;right:58px;bottom:18px;display:flex;justify-content:space-between;color:#6f7a7c;font:10px ui-monospace,Menlo,monospace}.foot b{color:#b1b9b7}
+/* terminal frame */
+.tgrid{position:absolute;left:58px;right:58px;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tcard h3{margin:0 0 4px;font:500 19px Georgia,"Noto Serif KR",serif}.tcard .tag{color:var(--amber);font:700 9px ui-monospace,monospace;letter-spacing:.14em}.tcard p{margin:26px 0 0;color:#8d989a;font:11px/1.55 ui-monospace,monospace}
+.scr{position:relative;height:560px;margin-top:12px;font:13px/1.32 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--crt)}
+.crt{background:radial-gradient(ellipse at 50% 45%,#1d1300 0%,#120c00 58%,#070400 100%);border-radius:28px/22px;box-shadow:inset 0 0 70px rgba(0,0,0,.85),inset 0 0 2px #ffb00055,0 0 0 14px #15130f,0 0 0 15px #2b2720,0 30px 60px #000;padding:34px 38px;overflow:hidden}
+.crt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.08) 2px 3px);pointer-events:none}
+.glow{text-shadow:0 0 6px rgba(255,176,0,.35)}
+.fkeys{position:absolute;left:38px;right:38px;bottom:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:11px}.fkeys span{background:#ffb000;color:#120c00;padding:2px 4px;font-weight:700;text-align:center}
+.inv{background:var(--crt);color:var(--crtbg)}
+.yag{background:#120c00;border:1px solid #5a3e00;padding:0}.yag .bar{background:#ffb000;color:#120c00;padding:4px 10px;font-weight:700;display:flex;justify-content:space-between}.yag .body{padding:14px 16px;height:494px}.yag .bar.b{position:absolute;bottom:0;left:0;right:0;font-weight:400}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:#0b0b09;border:1px solid #3a3426}.split .term{background:#120c00;padding:16px;border-right:1px solid #3a3426}.paper{background:#e9e1cf;color:#1b1813;padding:18px 18px;font-family:Georgia,"Noto Serif KR",serif;position:relative}.paper .mast{border-bottom:3px double #1b1813;padding-bottom:6px;font:700 22px Georgia,"Noto Serif KR",serif;letter-spacing:.06em;text-align:center}.paper .dl{display:flex;justify-content:space-between;font:10px ui-monospace,monospace;margin:4px 0 12px;color:#4a4436}.paper h4{margin:0 0 8px;font:700 21px/1.25 Georgia,"Noto Serif KR",serif}.paper .q{font-size:13.5px;line-height:1.7;background:linear-gradient(transparent 62%,#f2c94c99 62%)}.paper .meta{position:absolute;left:18px;right:18px;bottom:14px;font:10px ui-monospace,monospace;color:#4a4436;border-top:1px solid #b9ae95;padding-top:6px}
+.ritual{position:absolute;left:58px;right:58px;top:862px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.ritual div{background:#0b0d0e;border:1px solid #26302f;padding:12px 14px;height:150px}.ritual b{display:block;color:var(--amber);font:700 9px ui-monospace,monospace;letter-spacing:.12em}.ritual pre{margin:8px 0 0;color:var(--crt);font:11.5px/1.4 ui-monospace,monospace;white-space:pre-wrap}.ritual .w pre{color:#cfe9ea}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<section class="frame" id="world">
+ <div class="fhead"><div><div class="fid">W · LINEAGE WORLD · ONE MAP, FOUR REALMS</div><h2>지상에는 오늘의 그룹이, 지하에는 사라진 그룹이 있다</h2><div class="deck">1998 관문으로 들어가 지층을 따라 오르면 오늘의 도시가 나오고, 바다 건너에는 같은 시기 미국 회사들의 결말이 있다 · 줌: 세계 → 대륙 → 구역 → 건물 → 층 → 원문</div></div><span class="badge">WORLD-BUILDING</span></div>
+ <svg id="w" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+ <div class="foot"><span><b>세계의 규칙</b> 이름은 기록이 있는 곳에만 · 불빛 = 대우의 조각이 있는 그룹 · 크기·높이는 규모가 아님 · 결말은 사건과 연도로</span><span>ATLAS 102개 기업집단(제품 설명) 중 대우 조각이 확인된 10곳만 이름 표시</span></div>
+</section>
+
+<section class="frame" id="gate">
+ <div class="fhead"><div><div class="fid">G · THE 1998 GATE · TERMINAL DESIGN</div><h2>1998 터미널은 이 세계로 들어가는 관문이다</h2><div class="deck">지금 화면의 버튼과 장식을 걷어내고, 터미널 자체를 시대의 물건으로 만든다 · 세 가지 처리 + 접속 의식</div></div><span class="badge">GATE = TERMINAL</span></div>
+ <div class="tgrid">
+  <article class="tcard"><div class="tag">G1 · CRT OBJECT</div><h3>유리관 속 화면 하나</h3>
+   <div class="scr crt glow"><pre style="margin:0">   _  _____ _      _    ____
+  / \|_   _| |    / \  / ___|
+ / _ \ | | | |   / _ \ \___ \
+/_/ \_\|_| |_|__/_/ \_\|____/  LINEAGE
+================================================
+ 서울경제 아카이브 BBS  ·  손님  ·  2026-11-30
+ 회사 기록 18곳 · 사건 87건 · 사료 83건
+================================================
+<span class="inv"> ATLAS LINEAGE :: 주메뉴                         </span>
+ > 1. 대우그룹 1998            GO DAEWOO
+   2. 지금 어디에? (회사 고르기) GO WHOIS
+   3. 계보 나무 1998 -> 2026   GO LINEAGE
+   4. 근거 사료                 GO SOURCE
+   5. 한국 vs 미국 사례 10곳     GO US
+   6. 2026 도시로 나가기         GO 2026
+ATLAS> █</pre>
+    <div class="fkeys"><span>F1 도움말</span><span>F2 속도</span><span>F3 원문</span><span>F5 2026</span><span>F10 끊기</span></div></div>
+   <p>화면 밖 버튼을 모두 없애고 기능은 화면 아래 F키 줄로 옮김. 둥근 유리, 약한 주사선(0.08 이하), 형광 번짐. 화면이 곧 제품.</p></article>
+
+  <article class="tcard"><div class="tag">G2 · PC-COMM PROGRAM</div><h3>그 시절 통신 프로그램의 틀</h3>
+   <div class="scr yag"><div class="bar"><span>ATLAS-BBS  서울경제 아카이브</span><span>2400 BPS · 접속 00:00:06</span></div><div class="body"><pre style="margin:0">+--------------------------------------------+
+|  [대우 계보]  1967 ------------------ 2026
++--------------------------------------------+
+|  1999-08-26  워크아웃 대상 12개사 선정
+|  2000-04     그룹 해체
+|  2000-06-27  대우중공업 분할 확정
+|  2023-05-23  대우조선해양 -> 한화오션
++--------------------------------------------+
+|  번호  회사                   지금
+|  #6    대우조선해양           한화오션
+|  #2    대우인터내셔널         포스코인터내셔널
+|  #8    대우자동차             한국지엠(한국GM)
++--------------------------------------------+
+ [N]다음  [P]이전  [Q]그만  [GO 2026] 도시로
+
+ATLAS> LINEAGE #6</pre></div><div class="bar b"><span>F1 도움말  F2 속도  F3 원문  F10 끊기</span><span>KS C 5601 · 80x25</span></div></div>
+   <p>위아래 상태줄과 ASCII 표(+--, |)로 PC통신 프로그램의 화면 문법을 따름. 표와 정렬은 displayWidth로 맞춤(한글 2칸).</p></article>
+
+  <article class="tcard"><div class="tag">G3 · READING ROOM</div><h3>터미널 옆에 그날의 신문</h3>
+   <div class="scr split"><div class="term"><pre style="margin:0;color:#ffb000;font-size:12px">ATLAS> SOURCE sed-10099961
+
+[1999-08-27] 서울경제
+[대우 워크아웃]
+채권행사 3개월 유예
+김영기 기자
+
+-> 오른쪽 지면에 띄움
+   발췌 원문 그대로
+
+ATLAS> GO 2026 █</pre></div>
+    <div class="paper"><div class="mast">서울경제</div><div class="dl"><span>1999-08-27</span><span>마이크로필름 · 원문 대조</span></div><h4>[대우 워크아웃] 채권행사 3개월 유예</h4><div class="q" id="quote"></div><div class="meta" id="qmeta"></div></div></div>
+   <p>명령이 사료를 부르면 옆 지면에 그 기사가 펼쳐짐. 서울경제 기사만 발췌를 보이고 글자 수를 표시. 다른 매체 기사는 제목·날짜·링크만.</p></article>
+ </div>
+ <div class="ritual">
+  <div><b>1 · 다이얼</b><pre>ATDT ATLAS
+다이얼 중 . . .
+(F2: 2400 → FAST)</pre></div>
+  <div><b>2 · 접속</b><pre>CONNECT 2400
+ATLAS-BBS 에 오신 것을
+환영합니다</pre></div>
+  <div><b>3 · 손님 입장</b><pre>이용자ID: guest
+비밀번호 없이
+손님으로 입장</pre></div>
+  <div><b>4 · 주메뉴</b><pre>&gt; 1. 대우그룹 1998
+  ...
+  6. 2026 도시로 나가기</pre></div>
+  <div class="w"><b>5 · GO 2026</b><pre>화면이 빛으로 접히고
+카메라가 유리관 밖으로 빠져나와
+지하 지층 → 오늘의 도시(VER 3)</pre></div>
+ </div>
+ <div class="foot"><span><b>지키는 것</b> 같은 명령 엔진이 웹·SSH·텔넷에 같은 바이트를 보냄(디자인은 웹 틀만) · 깜빡이는 글자 없음 · 앰버/그린 팔레트 · 움직임 줄이기 존중</span><span>권고: G1 기본 + G3 원문 열람 · G2는 SSH·텔넷 화면 문법으로</span></div>
+</section>
+</main>
+
+<script>
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('w');
+const mk=(t,a={},x)=>{const e=document.createElementNS(NS,t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!=null)e.textContent=x;return e};
+const add=(p,t,a,x)=>{const e=mk(t,a,x);p.append(e);return e};
+const C={teal:'#52ced1',amber:'#cdaa61',rust:'#a85f50',green:'#76bfa8',crt:'#ffb000'};
+function prism(g,x,y,bw,h,r,s={}){const bh=bw*r,t=y-h,f=s.fill||['#0b1112','#142022','#1a2527'],st=s.stroke||'#34413f';
+ add(g,'path',{d:`M${x-bw} ${y}L${x} ${y+bh}L${x} ${t+bh}L${x-bw} ${t}Z`,fill:f[0],stroke:st});
+ add(g,'path',{d:`M${x} ${y+bh}L${x+bw} ${y}L${x+bw} ${t}L${x} ${t+bh}Z`,fill:f[1],stroke:st});
+ add(g,'path',{d:`M${x} ${t-bh}L${x+bw} ${t}L${x} ${t+bh}L${x-bw} ${t}Z`,fill:f[2],stroke:st});
+ if(s.win)for(let k=0;k<Math.floor((h-6)/8);k++){const z=5+k*8;add(g,'path',{d:`M${x-bw*.85} ${y+bh*.15-z}L${x-bw*.15} ${y+bh*.85-z}L${x-bw*.15} ${y+bh*.85-z-3}L${x-bw*.85} ${y+bh*.15-z-3}Z`,fill:s.win,opacity:.85})}
+ return t-bh;}
+const rh=(x,y,hw,hh)=>`M${x} ${y-hh}L${x+hw} ${y}L${x} ${y+hh}L${x-hw} ${y}Z`;
+function slab(x,y,hw,hh,d,top,st,side=['#060809','#080b0c']){add(svg,'path',{d:`M${x-hw} ${y}L${x} ${y+hh}V${y+hh+d}L${x-hw} ${y+d}Z`,fill:side[0],stroke:'#1f2a2c'});add(svg,'path',{d:`M${x} ${y+hh}L${x+hw} ${y}V${y+d}L${x} ${y+hh+d}Z`,fill:side[1],stroke:'#1f2a2c'});add(svg,'path',{d:rh(x,y,hw,hh),fill:top,stroke:st});}
+
+/* ---- Korea 2026 continent: 102 ATLAS lots ---- */
+const KX=760,KY=210,hw=27,hh=15.5,cols=12,rows=9,r=hh/hw;
+const iso=(c,rr)=>[KX+(c-rr)*hw,KY+(c+rr)*hh];
+const [t0,t1,t2,t3]=[iso(0,0),iso(cols,0),iso(cols,rows),iso(0,rows)];
+// underground slab under the continent
+const depth=300;
+add(svg,'path',{d:`M${t3[0]} ${t3[1]}L${t2[0]} ${t2[1]}V${t2[1]+depth}L${t3[0]} ${t3[1]+depth}Z`,fill:'#07090a',stroke:'#263235'});
+add(svg,'path',{d:`M${t2[0]} ${t2[1]}L${t1[0]} ${t1[1]}V${t1[1]+depth}L${t2[0]} ${t2[1]+depth}Z`,fill:'#090c0d',stroke:'#263235'});
+add(svg,'path',{d:`M${t0[0]} ${t0[1]}L${t1[0]} ${t1[1]}L${t2[0]} ${t2[1]}L${t3[0]} ${t3[1]}Z`,fill:'#0b0f10',stroke:'#3b494c'});
+// strata lines + labels on the left face
+[[34,'2026 · 오늘의 기업집단'],[110,'2000 · 해체'],[170,'1999 · 워크아웃'],[240,'1998 · 하나의 그룹']].forEach(([d,l])=>{add(svg,'path',{d:`M${t3[0]} ${t3[1]+d}L${t2[0]} ${t2[1]+d}L${t1[0]} ${t1[1]+d}`,fill:'none',stroke:'#1b2527'});add(svg,'text',{x:t3[0]-10,y:t3[1]+d+3,'text-anchor':'end',fill:'#6b7779','font-size':9},l)});
+// chambers on the left face: Daewoo excavated + sealed
+const chamber=(u,dz,w,label,sealed)=>{const x=t3[0]+(t2[0]-t3[0])*u,y=t3[1]+(t2[1]-t3[1])*u+dz;add(svg,'path',{d:`M${x} ${y}l${w} ${w*r}l0 60l${-w} ${-w*r}Z`,fill:sealed?'#0a0c0c':'#0c2224',stroke:sealed?'#2b3433':C.teal,'stroke-dasharray':sealed?'3 4':''});add(svg,'text',{x:x+8,y:y+w*r*.5+34,fill:sealed?'#56615f':'#bfe9ea','font-size':sealed?8.5:10,'font-weight':sealed?400:700},label);return[x+w/2,y+w*r/2];};
+const dw=chamber(.33,120,120,'대우그룹 · 발굴됨',false);
+chamber(.06,150,70,'봉인',true);chamber(.66,130,70,'봉인',true);chamber(.84,170,60,'봉인',true);
+add(svg,'text',{x:t3[0]+20,y:t3[1]+depth+26,fill:'#56615f','font-size':9},'봉인 = 아직 기록하지 않은 지층 · 이름을 붙이지 않음');
+// districts
+const lit=[['포스코그룹',2,1],['중흥그룹',5,1],['한국항공우주산업',8,2],['한화그룹',4,4],['HD현대',7,4],['제너럴모터스(GM)',10,5],['미래에셋그룹',2,6],['KG그룹',6,7],['현대자동차그룹',9,7],['SM그룹',4,8],['대우건설·중흥',0,0]].slice(0,10);
+const litKey=new Set(lit.map(([,c,rr])=>c+':'+rr));
+let n=0;const lots=[];for(let rr=0;rr<rows;rr++)for(let c=0;c<cols;c++){if(n>=102)break;lots.push([c,rr]);n++;}
+const lab=[];
+lots.sort((a,b)=>a[0]+a[1]-(b[0]+b[1])).forEach(([c,rr])=>{const[x,y]=iso(c+.5,rr+.5);const on=litKey.has(c+':'+rr);add(svg,'path',{d:rh(x,y,hw*.84,hh*.84),fill:'#0d1213',stroke:'#1f2a2c'});
+ if(on){const top=prism(svg,x,y,11,46,r,{fill:['#0e292b','#183f42','#24585b'],stroke:C.teal,win:'#4a9a9d'});add(svg,'circle',{cx:x,cy:top-8,r:3,fill:C.teal});const name=lit.find(([,cc,r2])=>cc===c&&r2===rr)[0];lab.push([x,y,name]);
+  // root from Daewoo chamber up to the district
+  add(svg,'path',{d:`M${dw[0]} ${dw[1]}C${dw[0]} ${dw[1]-120} ${x} ${y+140} ${x} ${y+6}`,fill:'none',stroke:C.teal,'stroke-width':1.2,opacity:.55});}
+ else prism(svg,x,y,9,14+((c*7+rr*3)%3)*0,r,{fill:['#0a0e0f','#0f1516','#131a1b'],stroke:'#232d2f'});});
+lab.forEach(([x,y,t])=>add(svg,'text',{x,y:y+20,'text-anchor':'middle',fill:'#e9e2d6','font-size':9.5,'font-weight':700,'paint-order':'stroke',stroke:'#050607','stroke-width':3},t));
+add(svg,'text',{x:t0[0],y:t0[1]-16,'text-anchor':'middle',fill:C.teal,'font-size':11,'font-weight':700,'letter-spacing':'.12em'},'KOREA · 2026 · ATLAS 102 기업집단');
+add(svg,'text',{x:t0[0],y:t0[1]-2,'text-anchor':'middle',fill:'#6b7779','font-size':9},'불빛 = 대우의 조각이 있는 그룹 · 나머지는 ATLAS에서 불러올 구역');
+
+/* ---- sea ---- */
+for(let k=0;k<9;k++)add(svg,'path',{d:`M1180 ${470+k*26}q40 -8 80 0t80 0t80 0`,fill:'none',stroke:'#13262a',opacity:.8});
+add(svg,'text',{x:1300,y:462,'text-anchor':'middle',fill:'#40585c','font-size':9,'letter-spacing':'.2em'},'PACIFIC');
+
+/* ---- US comparison island ---- */
+const UX=1600,UY=520,uhw=30,uhh=17,ur=uhh/uhw;
+const uiso=(c,rr)=>[UX+(c-rr)*uhw,UY+(c+rr)*uhh];
+const [u0,u1,u2,u3]=[uiso(0,0),uiso(5,0),uiso(5,2),uiso(0,2)];
+add(svg,'path',{d:`M${u3[0]} ${u3[1]}L${u2[0]} ${u2[1]}V${u2[1]+40}L${u3[0]} ${u3[1]+40}Z`,fill:'#07090a',stroke:'#263235'});
+add(svg,'path',{d:`M${u2[0]} ${u2[1]}L${u1[0]} ${u1[1]}V${u1[1]+40}L${u2[0]} ${u2[1]+40}Z`,fill:'#090c0d',stroke:'#263235'});
+add(svg,'path',{d:`M${u0[0]} ${u0[1]}L${u1[0]} ${u1[1]}L${u2[0]} ${u2[1]}L${u3[0]} ${u3[1]}Z`,fill:'#0b0f10',stroke:'#3b494c'});
+const us=[['Apple','2026 현재',1],['Microsoft','2026 현재',1],['Amazon','최근 기준',1],['Berkshire','최근 기준',1],['Walmart','2026 현재',1],['Enron','Chapter 11, 2001',0],['WorldCom','Verizon 흡수합병, 2006',0],['Lehman','Chapter 11, 2008',0],['Blockbuster','Chapter 11, 2010',0],['Kodak','Chapter 11 졸업, 2013',2]];
+const ulab=[];us.forEach(([nm,out,alive],i)=>{const c=i%5,rr=Math.floor(i/5);const[x,y]=uiso(c+.5,rr+.5);add(svg,'path',{d:rh(x,y,uhw*.84,uhh*.84),fill:'#0d1213',stroke:'#1f2a2c'});
+ if(alive===1){const t=prism(svg,x,y,11,40,ur,{win:'#31575a'});add(svg,'circle',{cx:x,cy:t-7,r:2.6,fill:C.green});}
+ else if(alive===2){const t=prism(svg,x,y,11,22,ur,{stroke:'#6b5d3f',win:'#3a3a2c'});add(svg,'circle',{cx:x,cy:t-7,r:2.6,fill:'none',stroke:C.amber});}
+ else add(svg,'path',{d:`M${x-7} ${y-4}L${x+7} ${y+4}M${x+7} ${y-4}L${x-7} ${y+4}`,stroke:C.rust,'stroke-width':2});
+ ulab.push([x,y,nm,out,alive]);});
+ulab.forEach(([x,y,nm,out,alive],i)=>{add(svg,'text',{x:x+14,y:y+4,fill:'#9aa5a3','font-size':8,'font-weight':700,'paint-order':'stroke',stroke:'#050607','stroke-width':3},String(i+1));
+ const col=i<5?0:1,row=i%5,lx=1450+col*230,ly=730+row*26;add(svg,'text',{x:lx,y:ly,fill:'#9aa5a3','font-size':9,'font-weight':700},`${i+1}`);add(svg,'text',{x:lx+16,y:ly,fill:'#d6dad6','font-size':10,'font-weight':700},nm);add(svg,'text',{x:lx+16,y:ly+11,fill:alive===1?'#6c8f86':alive===2?C.amber:'#c79288','font-size':8.5},out);});
+add(svg,'text',{x:1450,y:712,fill:'#6b7779','font-size':9,'letter-spacing':'.1em'},'1998에 공시가 있던 회사 · 오른쪽은 결말 사건');
+add(svg,'text',{x:u0[0],y:u0[1]-84,'text-anchor':'middle',fill:C.amber,'font-size':11,'font-weight':700,'letter-spacing':'.12em'},'USA · SEC EDGAR 비교 대륙 · 10개사');
+add(svg,'text',{x:u0[0],y:u0[1]-70,'text-anchor':'middle',fill:'#6b7779','font-size':9},'같은 1998에서 출발 · 결말은 공시의 사건과 연도로');
+
+/* ---- 1998 gate: CRT monolith ---- */
+const gx=250,gy=820;
+slab(gx,gy+40,110,60,14,'#0b0f10','#3b494c');
+add(svg,'path',{d:`M${gx-70} ${gy-150}L${gx+10} ${gy-110}L${gx+10} ${gy+6}L${gx-70} ${gy-34}Z`,fill:'#15130f',stroke:'#3a3426'});
+add(svg,'path',{d:`M${gx+10} ${gy-110}L${gx+70} ${gy-140}L${gx+70} ${gy-24}L${gx+10} ${gy+6}Z`,fill:'#0d0c09',stroke:'#3a3426'});
+add(svg,'path',{d:`M${gx-60} ${gy-136}L${gx+2} ${gy-105}L${gx+2} ${gy-22}L${gx-60} ${gy-52}Z`,fill:'#1a1100',stroke:'#7a5600'});
+['ATLAS-BBS','1998','GO 2026_'].forEach((t,i)=>add(svg,'text',{x:gx-52,y:gy-106+i*18,fill:C.crt,'font-size':11,'font-weight':700,transform:`skewY(26) translate(0 ${-((gx-52)*Math.tan(26*Math.PI/180))+0})`},t));
+add(svg,'text',{x:gx,y:gy+128,'text-anchor':'middle',fill:C.crt,'font-size':11,'font-weight':700,'letter-spacing':'.12em'},'1998 관문 · 터미널');
+add(svg,'text',{x:gx,y:gy+144,'text-anchor':'middle',fill:'#6b7779','font-size':9},'웹 · SSH · 텔넷이 같은 입구');
+// time tunnel from the gate into the Daewoo chamber
+add(svg,'path',{d:`M${gx+40} ${gy-40}C${gx+260} ${gy-60} ${dw[0]-200} ${dw[1]+60} ${dw[0]} ${dw[1]}`,fill:'none',stroke:C.crt,'stroke-width':2,'stroke-dasharray':'6 6',opacity:.85});
+add(svg,'text',{x:gx+250,y:gy-62,fill:'#b37b00','font-size':9},'GO DAEWOO → 지층으로');
+
+/* ---- zoom ladder ---- */
+const zl=[['세계','한국 · 미국 · 1998 관문'],['대륙','ATLAS 102 기업집단'],['구역','한화그룹'],['건물','한화오션 (옛 대우조선해양)'],['층','2023-05-23 · 인수'],['원문','서울경제 2023-05-24']];
+zl.forEach(([a,b],i)=>{const x=1420,y=150+i*34;add(svg,'rect',{x,y,width:440,height:28,fill:i===5?'#0b1a1b':'#0a0d0e',stroke:i===5?C.teal:'#26302f'});add(svg,'text',{x:x+12,y:y+18,fill:C.amber,'font-size':10,'font-weight':700},`${i+1} · ${a}`);add(svg,'text',{x:x+90,y:y+18,fill:'#cfd5d1','font-size':10},b);});
+add(svg,'text',{x:1420,y:140,fill:'#6b7779','font-size':9,'letter-spacing':'.12em'},'SEMANTIC ZOOM · 스크롤/핀치로 한 단계씩');
+
+/* quote in G3 */
+const q='대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.';
+document.getElementById('quote').textContent='“'+q+'”';
+document.getElementById('qmeta').textContent=`김영기 기자 · 발췌 ${[...q].length}자 / 200자 · 원문 그대로`;
+</script>
+</body>
+</html>
