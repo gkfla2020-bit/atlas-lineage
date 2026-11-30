@@ -27,8 +27,8 @@
   - [ ] 5.2 Drift test (cache == recompiled answers)
   - _Requirements: 5.1–5.3_
 - [ ] 6. UI
-  - [ ] 6.1 Archivist panel with suggested questions and citation chips (date · title · link)
-  - [ ] 6.2 Offline fallback in the browser with an "offline archivist" label
+  - [~] 6.1 Archivist panel: calls `/api/ask` first and shows a mode label (model-worded / archive's own sentences / offline); the existing chips and citations are kept. Not checked in a browser against a live endpoint
+  - [x] 6.2 Offline fallback in the browser with an "offline archivist" label (`lib/archivist/client.ts`, `tests/archivist/client.test.ts`)
   - [ ] 6.3 Terminal `ASK` uses the same compiler, footnote citations with URLs
   - _Requirements: 1.2, 6.1, 6.2_
 - [ ] 7. Enable Bedrock. Approved 2026-11-30 by the owner: model set by `BEDROCK_MODEL_ID`, public records only. Still required before the first call from the deployed function: a cost estimate and the budget alert (Requirement 7.4)
