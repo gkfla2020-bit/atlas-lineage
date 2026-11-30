@@ -79,13 +79,18 @@ export default function App() {
     const qp = new URLSearchParams(window.location.search);
     if (qp.get('lang') === 'ko') setLang('ko'); // 검토용: ?lang=ko
     const c = qp.get('concept');
-    // 서막: 세션당 한 번, 기본 진입(?concept 없음)에서만. ?prologue=1 로 다시 보기, ?prologue=0 으로 끔. 움직임 줄이기면 생략.
+    // 서막: 세션당 한 번, 기본 진입(?concept 없음)에서만. 움직임 줄이기면 생략. 종류는 아래 두 가지.
     let seenP = false;
     try { seenP = window.sessionStorage.getItem('atlas.prologue.seen') === '1'; } catch { /* ignore */ }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = !reduce && qp.get('prologue') === '1' && !seenP; // v4: 서막은 ?prologue=1 일 때만
     if (play) setPrologue(true);
-    if (!reduce && qp.get('prologue') === 'connect') {
+    // 접속 서막(2026-11-30 승인, docs/design/prologue-connect/v1/plan.html A안): 기본 진입에서 세션당 한 번.
+    // ?prologue=connect 는 언제나 보이고, ?prologue=0 은 끄고, ?prologue=1 은 예전 검은 서막이다.
+    // 자동화 브라우저(Playwright 등, navigator.webdriver)는 기본으로 건너뛴다: 캡처·영상·점검 도구가 키를 기다리며 멈추지 않게.
+    const forced = qp.get('prologue');
+    const automated = navigator.webdriver === true;
+    if (!reduce && (forced === 'connect' || (forced === null && !c && !seenP && !automated))) {
       setPrologueKind('connect');
       setPrologue(true);
     }

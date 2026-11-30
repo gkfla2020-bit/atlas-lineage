@@ -663,3 +663,9 @@ the user one final time before the public repository is created.
 - **Now.** The overlay is the DOS-blue screen with modem words: `ATH0`, `NO CARRIER`, `ATDT 2026`, then `CONNECT 2400` when the sound ends. The dialled tones are 2-0-2-6 (`modemSegments('2026', { hangup: true })` adds a hang-up click and shifts the dial by 450 ms). The number is the destination year. The lines are the modem's standard replies, not a claim about any real network (`design-copy-rules.md` 5).
 - **Checked.** `tests/terminal/modem.test.ts` (digits 2-0-2-6, hang-up lead, non-digits ignored). A Playwright run rendered the player offline and measured 697+1336 Hz (2), 941+1336 Hz (0), 770+1477 Hz (6), no 852 Hz (9); the overlay closed at 8.4 s. Not checked: how it sounds through real speakers.
 - Plan: `docs/design/narrative/pc-tongsin-storyline.md` (PR #123), act 3.
+
+## 2026-11-30: the connect prologue is the default first screen
+- **Approved** (option A of `docs/design/prologue-connect/v1/plan.html`). A new tab now starts with the black modem screen; one key or click plays the connect sound, `CONNECT 2400` turns the screen blue and the terminal follows.
+- **Rules.** Once per tab session (`atlas.prologue.seen`). Not with `?concept=...`. `?prologue=0` skips it, `?prologue=connect` always shows it, `?prologue=1` is the old black prologue. Reduced motion skips it. Automated browsers (`navigator.webdriver`) skip it by default so `npm run shot`, the video tools and checks do not wait for a key.
+- **Checked** in a browser that does not report automation: the default shows it; a key plus a second key reaches the terminal; a reload in the same tab skips it; `?prologue=0` and `?concept=case` skip it; an automated browser skips it.
+- **Rollback.** Revert this commit, or redeploy `5c605da` (the state before this change).
