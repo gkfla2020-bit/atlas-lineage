@@ -12,8 +12,13 @@ import { CPS, HANDSHAKE, TerminalSession } from '@/lib/terminal/session';
 import { charsDue } from '@/lib/terminal/stream';
 import { KeyDecoder, type Key } from '@/lib/terminal/keys';
 import { VtRenderer } from '@/lib/terminal/vt';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fullTextLines, type FullTextLike } from '@/lib/archive/fulltext-lines';
 import { DEFAULT_LIMITS } from './limits';
 
+/** tools/fetch-fulltext.ts가 쓰는 곳(git 무시). 웹 배포판과 같은 파일을 읽는다. */
+const FULLTEXT_DIR = resolve(process.cwd(), 'frontend/public/fulltext');
 export const IDLE_MS = DEFAULT_LIMITS.idleMs;
 export const INPUT_BYTES_PER_SEC = 4096;
 const TICK_MS = 40;
@@ -166,6 +171,7 @@ export class BbsConnection {
               url ? ` Open ${url} and type TO 2026 there.` : ' Open the web app and type TO 2026 there.',
             ]);
           }
+          if (e.type === 'fulltext') this.printFullText(e.sourceId, e.withTitle === true);
           if (e.type === 'bye') this.hangup();
         }
         break;
@@ -173,6 +179,22 @@ export class BbsConnection {
       default:
         break;
     }
+  }
+
+  /** 기사 전문(결재: 앱에서만)을 서버에 있는 파일에서 읽어 찍는다. 웹 터미널과 같은 줄. */
+  private printFullText(id: string, withTitle: boolean): void {
+    const s = this.session;
+    let ft: FullTextLike | null = null;
+    if (/^[a-z0-9-]+$/i.test(id)) {
+      const f = join(FULLTEXT_DIR, `${id}.json`);
+      try {
+        if (existsSync(f)) ft = JSON.parse(readFileSync(f, 'utf8')) as FullTextLike;
+      } catch {
+        ft = null;
+      }
+    }
+    s.print(fullTextLines(ft, s.lang, withTitle));
+    s.prompt();
   }
 
   private tick(): void {

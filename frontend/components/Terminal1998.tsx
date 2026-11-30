@@ -7,6 +7,7 @@
  *   오른쪽 위 [FAST] 또는 F2로 즉시 끄고, 출력 중 아무 키나 누르면 남은 글자가 바로 다 나온다.
  *   고른 속도는 localStorage에 기억한다. 스피너는 없다.
  */
+import { fullTextLines } from '@/lib/archive/fulltext-lines';
 import { loadFullText } from '@/lib/archive/fulltext';
 import { wrapToWidth } from '@/lib/text/width';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -59,7 +60,7 @@ const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas,
 const LINE = 1.2;
 const PAGER_CODES = new Set(['KeyN', 'KeyP', 'KeyQ', 'Space', 'Enter', 'NumpadEnter', 'PageUp', 'PageDown', 'Escape']);
 
-const CHIPS = ['GO MAIN', 'STORY 1999', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
+const CHIPS = ['GO MAIN', 'ARTICLES DAEWOO', 'STORY 1999', 'TUI 1998', 'TRACE 37', 'WHOIS 대우조선해양', 'LINEAGE 대우중공업', 'SOURCE sed-10099961', 'GO US', 'TRACE 9999', 'TO 2026'];
 
 
 export default function Terminal1998(props: Props) {
@@ -246,11 +247,7 @@ export default function Terminal1998(props: Props) {
           void loadFullText(sid).then((ft) => {
             const ss = sessionRef.current;
             if (!ss) return;
-            const ko = propsRef.current.lang === 'ko';
-            const lines = ft
-              ? ['', ...(e.withTitle ? [...wrapToWidth(ft.title, 76).map((l) => `  \x1b[1m${l}\x1b[22m`), ''] : []), ...ft.paragraphs.flatMap((pp) => [...wrapToWidth(pp, 76).map((l) => `  ${l}`), '']), ...wrapToWidth(`${(ko ? ft.rights.ko : ft.rights.en).replace(/©/g, '(c)')} ${ft.url}`, 76).map((l) => `  \x1b[2m${l}\x1b[22m`)]
-              : [ko ? '  전문 파일이 없습니다(배포판에서만 보입니다). OPEN으로 원문 페이지를 여세요.' : '  No full-text file here (it ships with the deployed app only). Use OPEN for the original page.'];
-            ss.print([...lines, '']);
+            ss.print(fullTextLines(ft, propsRef.current.lang, e.withTitle));
             ss.prompt();
             dirty.current = true;
           });
@@ -618,7 +615,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
-      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onFilm={props.onFilm} onTrace={() => runChip(lang === 'ko' ? 'PATH 대우인터내셔널' : 'PATH Daewoo International')} />
+      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onFilm={props.onFilm} onTrace={() => runChip(lang === 'ko' ? 'ARTICLES 대우인터내셔널' : 'ARTICLES Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">
