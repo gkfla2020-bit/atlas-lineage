@@ -38,7 +38,7 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
           onClick={() => onMode('terminal')}
         >
           <span className="seg-dot" />
-          1998 TERMINAL
+          {ko ? '1998 그때' : '1998 THEN'}
         </button>
         <button
           role="tab"
@@ -47,7 +47,7 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
           onClick={() => onMode('modern')}
         >
           <span className="seg-dot" />
-          2026 ATLAS
+          {ko ? '2026 지금' : '2026 NOW'}
         </button>
         <span className={`seg-thumb ${mode}`} aria-hidden />
       </div>

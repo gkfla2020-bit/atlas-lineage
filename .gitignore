@@ -35,3 +35,9 @@ docs/HANDOFF_*.md
 # internal documents and private research never enter this repo (see docs/DEVLOG.md)
 *.docx
 /private/
+/assets/
+
+# static export (npm run build:static)
+/site/
+/.api-aside/
+/.deploy-aws.json

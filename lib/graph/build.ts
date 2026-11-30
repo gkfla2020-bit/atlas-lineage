@@ -19,7 +19,7 @@ import { companySummary } from '@/lib/terminal/commands';
 
 export const YEAR0 = 1998;
 export const YEAR_END = 2026;
-export const PX_YEAR = 46;
+export const PX_YEAR = 36;
 export const LANE_H = 46;
 export const X0 = 220;
 
@@ -127,7 +127,7 @@ function buildKorea(repo: ArchiveRepo, b: Builder, laneStart: number): { company
     country: 'KR',
     companyKey: null,
     lane: laneStart,
-    x: 0,
+    x: -110,
     y: 0,
     year: YEAR0,
   });

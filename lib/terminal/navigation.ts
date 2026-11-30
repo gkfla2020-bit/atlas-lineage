@@ -24,7 +24,7 @@ interface MenuItem {
 }
 
 export const MAIN_MENU: MenuItem[] = [
-  { code: 'DAEWOO', cmd: 'TRACE 37', en: 'Daewoo Group 1998: the 37 affiliates', ko: '대우그룹 1998: 계열사 37곳' },
+  { code: 'DAEWOO', cmd: 'TRACE 37', en: 'Daewoo Group 1998: 37 on the KFTC list', ko: '대우그룹 1998: 공정위 지정 37곳' },
   { code: 'WHOIS', cmd: 'GO WHOIS', en: 'Where is it now? (pick a company)', ko: '지금 어디에? (회사 고르기)' },
   { code: 'LINEAGE', cmd: 'GO LINEAGE', en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026' },
   { code: 'SOURCE', cmd: 'GO SOURCE', en: 'Primary sources', ko: '근거 사료' },
@@ -34,12 +34,15 @@ export const MAIN_MENU: MenuItem[] = [
 ];
 
 const footer = (lang: Lang, cols: number) =>
-  para(t(lang, 'Type a number, or GO <code>.  GO MAIN = this menu.', '번호를 누르거나 GO <코드>.  GO MAIN = 이 메뉴'), cols, '  ', A.hi);
+  para(t(lang, 'Start with 1. Type a number, or GO <code>.  GO MAIN = this menu.', '1번부터 시작하세요. 번호를 누르거나 GO <코드>.  GO MAIN = 이 메뉴'), cols, '  ', A.hi);
 
 export function mainMenu(lang: Lang, cols: number): NavOut {
   const lines = [...header(t(lang, 'ATLAS LINEAGE :: MAIN MENU', 'ATLAS LINEAGE :: 주메뉴'), cols)];
   MAIN_MENU.forEach((m, i) => {
-    lines.push(`  ${A.b(String(i + 1).padStart(2, ' '))}. ${padEndToWidth(truncateToWidth(L2(m, lang), 44), 46)}${A.d(`GO ${m.code}`)}`);
+    // The first item is where to begin: a marker and bold text; the codes stay dim.
+    const mark = i === 0 ? A.hi('>') : ' ';
+    const label = padEndToWidth(truncateToWidth(L2(m, lang), 44), 46);
+    lines.push(` ${mark}${A.b(String(i + 1).padStart(2, ' '))}. ${i === 0 ? A.b(label) : label}${A.d(`GO ${m.code}`)}`);
   });
   lines.push(...footer(lang, cols));
   return { lines, menu: MAIN_MENU.map((m) => m.cmd) };

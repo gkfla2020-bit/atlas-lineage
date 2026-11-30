@@ -16,7 +16,7 @@ exports[`HELP > English 1`] = `
   TRACE daewoo        group tree
   EVENT <year>        turning points in a year
   READ <no>           open an article on microfilm
-  ASK <question>      archivist demo (prepared answers)
+  ASK <question>      ask the archive (records only, cited)
   GAPS                what is not verified yet
   NEWS <company>      en.sedaily.com articles (sitemap)
   TUI 1998            1998 time machine TUI (6 snapshots, water flow, 3 layers)
@@ -43,7 +43,7 @@ exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
   TRACE daewoo        그룹 전체 계보 나무
   EVENT <year>        그 해의 분기점
   READ <no>           기사를 마이크로필름으로
-  ASK <question>      아키비스트 시연 (준비된 답)
+  ASK <question>      아카이브에 묻기 (기록만, 출처 표시)
   GAPS                아직 확인하지 못한 항목
   NEWS <company>      영문판 기사(사이트맵)
   TUI 1998            1998 타임머신 TUI (6개 시점 · 물줄기 · 3겹 이야기)
@@ -56,7 +56,7 @@ ATLAS>"
 
 exports[`TO 2026 > emits the mode effect once with year and request time 1`] = `
 "ATLAS> TO 2026
- 2026 계보 화면으로 전환합니다 (그래프 재구성은 Step 3)
+ 2026을 엽니다. 같은 기록을 지금의 눈으로 읽습니다.
 ATLAS>
 
 

@@ -37,7 +37,8 @@ export interface Inspection {
   now: Localized;
   events: InspectorEvent[];
   sources: SourceDoc[];
-  gaps: string[];
+  /** Plain text (U.S. corpus) or a localized subject (Korean records). */
+  gaps: (string | Localized)[];
   /** 회사 정보 한 줄씩(직원 수 등). 터미널 WHOIS와 같은 글 */
   facts: { label: Localized; value: Localized; docs: string[] }[];
   links: { label: string; url: string }[];
@@ -62,7 +63,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
   if (!c) return null;
   const summary = companySummary(c, repo);
   const events: InspectorEvent[] = [];
-  const gaps: string[] = [];
+  const gaps: (string | Localized)[] = [];
   const facts: Inspection['facts'] = [];
   const links: Inspection['links'] = [];
   let tag: Localized = { en: 'Korea · Daewoo Group 1998', ko: '한국 · 대우그룹 1998' };
@@ -118,7 +119,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
         review: ev?.review?.verdict ?? null,
       });
     }
-    for (const g of repo.gapsFor(a.id)) gaps.push(`${g.id}: ${g.subject.ko}`);
+    for (const g of repo.gapsFor(a.id)) gaps.push(g.subject);
     if (a.successor?.atlasUrl) links.push({ label: 'Sedaily ATLAS', url: a.successor.atlasUrl });
   }
   if (!c.global) {

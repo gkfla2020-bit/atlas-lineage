@@ -18,7 +18,7 @@ describe('STORY screen (act 1: the breakup, 1998-2000)', () => {
 
   it('1999 lists exactly the 12 affiliates of the recorded workout, each marked [W]', () => {
     const text = storyPage(1999, 'en', 80, PublicRepo).lines.map(plain).join('\n');
-    expect(text).toContain('12 AFFILIATES IN THIS EVENT');
+    expect(text).toContain('12 NAMED IN THIS EVENT');
     expect(text).toContain('Creditors place 12');
     expect(text).toContain('under workout');
     expect(text.match(/\[W\]/g)).toHaveLength(9); // 12 rows, the first 9 shown, the rest as "+3 more"

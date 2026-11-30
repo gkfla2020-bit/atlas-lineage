@@ -79,7 +79,7 @@ function leftRows(ev: Ev | null, year: string, lang: Lang): { title: string; row
       rows.push(` ${String(i + 1).padStart(2, '0')} ${cell(name, LW - 9)} ${paint(t0.color, t0.tag)}`);
     });
     if (inYear.length > shown.length) rows.push(` ${paint(WHITE, `+${inYear.length - shown.length} ${t(lang, 'more', '더 있음')}`)}`);
-    return { title: `${year} - ${inYear.length} ${t(lang, 'AFFILIATES IN THIS EVENT', '계열사가 같은 사건에')}`, rows };
+    return { title: `${year} - ${inYear.length} ${t(lang, 'NAMED IN THIS EVENT', '이 사건에 오른 이름')}`, rows };
   }
   const list = events.filter((e) => e.date.startsWith(year)).sort((x, y) => x.date.localeCompare(y.date));
   const shown = list.slice(0, CONTENT_ROWS - 1);
@@ -144,7 +144,7 @@ export function storyPage(year: number | null, lang: Lang, cols: number, _repo: 
   const right = rightRows(ev, lang);
   lines.push(timeline(idx));
   lines.push(bar + dash(LW) + bar + dash(RW) + bar);
-  lines.push(v + paint(YELLOW, cell(` ${left.title}`, LW)) + v + paint(YELLOW, cell(` ${t(lang, '3-LAYER STORY', '3층 이야기')}`, RW)) + v);
+  lines.push(v + paint(YELLOW, cell(` ${left.title}`, LW)) + v + paint(YELLOW, cell(` ${t(lang, 'THE RECORD', '기록')}`, RW)) + v);
   lines.push(bar + dash(LW) + bar + dash(RW) + bar);
   for (let i = 0; i < CONTENT_ROWS; i++) {
     lines.push(v + padVisible(left.rows[i] ?? '', LW) + v + padVisible(right[i] ?? '', RW) + v);

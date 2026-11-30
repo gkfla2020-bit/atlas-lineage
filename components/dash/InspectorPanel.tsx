@@ -14,6 +14,7 @@ import ArchivistPanel from '../ArchivistPanel';
 type Tab = 'evidence' | 'archivist' | 'gaps';
 
 interface Props {
+  initialTab?: Tab;
   lang: Lang;
   data: Inspection | null;
   gapsAll: { id: string; text: string; country: 'KR' | 'US' }[];
@@ -71,9 +72,16 @@ function SourceCard({ s, lang, focus }: { s: SourceDoc; lang: Lang; focus: boole
   );
 }
 
-export default function InspectorPanel({ lang, data, gapsAll, privateUnverified, onFilm }: Props) {
+/** Chip text for a source: publisher and date. The internal doc id stays in the tooltip. */
+function docLabel(s: SourceDoc | undefined, fallback: string, ko: boolean): string {
+  if (!s) return fallback;
+  const pub = ko ? s.publisher : s.publisher.replace(/^(Seoul Economic Daily|서울경제\S*)/, 'Sedaily');
+  return `${pub} ${s.published_at}`.trim();
+}
+
+export default function InspectorPanel({ initialTab, lang, data, gapsAll, privateUnverified, onFilm }: Props) {
   const ko = lang === 'ko';
-  const [tab, setTab] = useState<Tab>('evidence');
+  const [tab, setTab] = useState<Tab>(initialTab ?? 'evidence');
   const [focusDoc, setFocusDoc] = useState<string | null>(null);
   useEffect(() => setFocusDoc(null), [data?.key]);
 
@@ -81,8 +89,8 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
     <aside className="insp" aria-label={ko ? '근거 인스펙터' : 'Evidence inspector'}>
       <div className="insp-tabs" role="tablist">
         {(['evidence', 'archivist', 'gaps'] as Tab[]).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
-            {t === 'evidence' ? (ko ? '근거' : 'Evidence') : t === 'archivist' ? (ko ? '아키비스트' : 'Archivist') : `${ko ? '미확인' : 'Gaps'} ${gapsAll.length + privateUnverified}`}
+          <button key={t} role="tab" aria-selected={tab === t} className={`${tab === t ? 'on' : ''} ${t === 'archivist' ? 'ask' : ''}`} onClick={() => setTab(t)}>
+            {t === 'evidence' ? (ko ? '근거' : 'Evidence') : t === 'archivist' ? (ko ? '아카이브에 묻기' : 'Ask') : `${ko ? '미확인' : 'Gaps'} ${gapsAll.length + privateUnverified}`}
           </button>
         ))}
       </div>
@@ -140,7 +148,7 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
               </p>
             )}
 
-            <h5>{ko ? '사건' : 'Events'}</h5>
+            <h5>{ko ? '사건별 근거' : 'Sources by event'}</h5>
             <ol className="insp-events">
               {data.events.map((e) => (
                 <li key={e.id} className={`${e.layer} ${e.verified ? '' : 'unv'}`}>
@@ -156,8 +164,8 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
                   <span className="ev-title">{L(e.title, lang)}</span>
                   <span className="ev-docs">
                     {e.docs.map((d) => (
-                      <button key={d} className="doc-chip" onClick={() => setFocusDoc(d)}>
-                        {d}
+                      <button key={d} className="doc-chip" title={d} onClick={() => setFocusDoc(d)}>
+                        {docLabel(data.sources.find((s) => s.doc_id === d), d, ko)}
                       </button>
                     ))}
                     {!e.verified && <em>{ko ? '미확인' : 'unverified'}</em>}
@@ -175,8 +183,8 @@ export default function InspectorPanel({ lang, data, gapsAll, privateUnverified,
               <>
                 <h5>{ko ? '빈칸(근거 부재)' : 'Gaps (no evidence)'}</h5>
                 <ul className="insp-gaps">
-                  {data.gaps.map((g) => (
-                    <li key={g}>{g}</li>
+                  {data.gaps.map((g, i) => (
+                    <li key={i}>{typeof g === 'string' ? g : L(g, lang)}</li>
                   ))}
                 </ul>
               </>

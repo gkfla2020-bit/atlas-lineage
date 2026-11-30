@@ -14,6 +14,12 @@ en.sedaily.com: Planned integration.
 (`Enron · Chapter 11, 2001` and `Daewoo affiliates · creditor workout, 1999`) and a
 `Trace Daewoo` button; the steps below take about 30 seconds.
 
+## Working URL
+
+https://d2bj9wyw7f27vv.cloudfront.net/ (static site on S3 + CloudFront, set up by the team from
+`main`; the SSH and telnet terminal is separate and local). The name is temporary: a company
+domain can be pointed at the same distribution later ([docs/DEPLOY.md](docs/DEPLOY.md)).
+
 ## Try it in 30 seconds
 
 1. Open the app (see "Clone and run"). No login, no modem intro.
@@ -47,7 +53,15 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   sitemaps of en.sedaily.com and keeps the article addresses whose headline or address names a
   company of the archive (`data/sources/en-sedaily-index.json`). They appear in `NEWS`, the
   inspector and under `Trace Daewoo`.
-- **Story, signal and 1998 time machine screens** (`STORY`, `SIGNAL`, `TUI 1998`).
+- **Story, signal and 2026 arrival.** `STORY 1998/1999/2000`, the signal view (one Daewoo line
+  that splits into 18 and disperses by 2023) and the 2026 arrival: all 18 pieces on one screen
+  with today's name, owner changes, splits and the empty seats where the archive has no record.
+  The explorer below it holds the graph, the sources and Ask the archive.
+- **Ask the archive.** Answers about any of the 18 companies, a year or a date with no language
+  model and no outside knowledge: it strings together the archive's own sentences, each with its
+  source. If the records do not cover a question (a gap, a price, a prediction) it says so and why.
+- **1998 time machine** (`TUI 1998`): six years, each with the year's split structure and the
+  sources behind each line.
 - **Real dial-in.** The same session over SSH and telnet: `npm run bbs`, then
   `ssh -p 1998 guest@127.0.0.1` (no password) or `telnet 127.0.0.1 2323`. Loopback only; shells,
   exec, SFTP and forwarding are refused.
@@ -118,12 +132,16 @@ npm start            # http://127.0.0.1:3998
 ```
 
 No `.env` file is needed. Without `ATLAS_PRIVATE_DIR` the app runs on the public data.
+`npm run build:static` builds a plain static site (`site/`) for S3 + CloudFront
+([docs/DEPLOY.md](docs/DEPLOY.md)).
 
 Checks: `npm run verify` (typecheck, tests, data validation, i18n, .gitignore, privacy guard,
 build), `npm run check:public` (no internal material tracked or unignored),
 `npx tsx scripts/demo-blocked.ts` (the source rules block a pasted wire excerpt and an
 unsourced event). Branch names and the PR flow: [docs/BRANCHING.md](docs/BRANCHING.md).
-Demo path and video notes: [docs/DEMO.md](docs/DEMO.md).
+Demo path and video notes: [docs/DEMO.md](docs/DEMO.md). How Kiro specs, steering, hooks and MCP
+shaped the project, and where Claude Code was used instead: [docs/kiro/README.md](docs/kiro/README.md).
+Design decisions with before/after images: [docs/design](docs/design).
 
 ## Folder structure
 
@@ -162,6 +180,12 @@ and `data/notes/daewoo-source-ledger.md`.
   are shown without an excerpt, with our own sentence.
 - Nothing unverified is shown as fact. Missing items are gaps, shown as "Being verified / 확인 중".
 - Outcomes are named by event and year, not by a survived/dead binary.
+
+## History
+
+The repository started as a mockup on 2026-11-20 (terminal, lineage graph, a demo archivist with
+five prepared answers): [docs/mockup/README.md](docs/mockup/README.md). Development log:
+[docs/DEVLOG.md](docs/DEVLOG.md).
 
 ## License
 

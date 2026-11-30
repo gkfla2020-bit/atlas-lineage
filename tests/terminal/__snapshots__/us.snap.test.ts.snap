@@ -32,7 +32,7 @@ exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence wit
 "ATLAS> LINEAGE Kodak
  LINEAGE :: Eastman Kodak Company  1998 -> 2026
    SUMMARY  owner changes 1 | 27y (1998-2025) | fate exists | sources 10
-            2026 entity exists: Eastman Kodak Company | events: entity 4 ·
+            2026 still here: Eastman Kodak Company | events: entity 4 ·
             business 1
   Eastman Kodak Company
   (10 selected U.S. case studies · Chapter 11, 2012 · emerged 2013 · asset
@@ -88,7 +88,7 @@ exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary
 "ATLAS> WHOIS Apple
  WHOIS :: Apple Inc. (AAPL)
    요약  손바뀜 0회 | 28년 (1998-2026) | 결과 존속 | 근거 사료 8건
-         2026 법인 존속: Apple Inc. | 사건: 법인 3 · 사업 1
+         2026 아직 여기에: Apple Inc. | 사건: 법인 3 · 사업 1
   1998        Apple Computer, Inc. · 미국 사례 10곳(선정) · 사명 변경 2007 ·
               인수 2014
               1998 기준: iMac(1998년 8월 출시)으로 교육·소비자 시장 공략

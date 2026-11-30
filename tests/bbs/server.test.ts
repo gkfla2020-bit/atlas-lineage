@@ -102,8 +102,8 @@ describe('BBS STORY screen over SSH', () => {
     ch.write('STORY 1999\r');
     await until(() => screen.text(), /\[>1999<\]/);
     const text = screen.text();
-    expect(text).toContain('12 AFFILIATES IN THIS EVENT');
-    expect(text).toContain('3-LAYER STORY');
+    expect(text).toContain('12 NAMED IN THIS EVENT');
+    expect(text).toContain('THE RECORD');
     expect(text).toMatch(/SOURCE sed-\d+/);
     expect(text).toContain('[W]');
     const closed = new Promise<void>((r) => ch.on('close', () => r()));

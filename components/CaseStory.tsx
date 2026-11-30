@@ -80,6 +80,8 @@ export default function CaseStory({ lang, onClose, onSignal, onRun }: Props) {
           {steps.map((s, i) => {
             const ev = eventById.get(s.tr.eventId);
             const src = ev?.sourceArticle;
+            // The same article can back several steps; show its excerpt once, and say when a source is a later report.
+            const repeated = !!src && steps.slice(0, i).some((p) => eventById.get(p.tr.eventId)?.sourceArticle.id === src.id);
             return (
               <li key={s.tr.id} className={`cs-step ${shown >= i + 2 ? 'on' : ''} ${s.ownerChange ? 'owner' : ''}`}>
                 <div className="cs-date">{s.tr.date}</div>
@@ -88,9 +90,11 @@ export default function CaseStory({ lang, onClose, onSignal, onRun }: Props) {
                   {src && (
                     <span className="cs-src">
                       [{publisherLabel(src, lang)} {src.publishedAt}] {bylineLabel(src, lang)}
+                      {src.kind === 'retrospective' && <em> · {ko ? '사후 보도' : 'later report'}</em>}
                     </span>
                   )}
-                  {src?.excerpt && <i>“{SHORT(src.excerpt, 110)}”</i>}
+                  {src?.excerpt && !repeated && <i>“{SHORT(src.excerpt, 110)}”</i>}
+                  {repeated && <i>{ko ? '위와 같은 기사' : 'same article as above'}</i>}
                 </div>
               </li>
             );

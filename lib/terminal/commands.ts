@@ -248,7 +248,7 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
   const nowName = s.now.name ? L(s.now.name, lang) : null;
   const now =
     s.now.state === 'exists'
-      ? t(lang, `entity exists${nowName ? `: ${nowName}` : ''}`, `법인 존속${nowName ? `: ${nowName}` : ''}`)
+      ? t(lang, `still here${nowName ? `: ${nowName}` : ''}`, `아직 여기에${nowName ? `: ${nowName}` : ''}`)
       : s.now.state === 'gone'
         ? t(lang, `no entity${nowName ? ` · now: ${nowName}` : ''}`, `법인 없음${nowName ? ` · 지금: ${nowName}` : ''}`)
         : t(lang, `entity ${un}`, `법인 ${un}`);
@@ -318,7 +318,7 @@ const flowStyle = (e: Pick<ArchiveEvent, 'verified' | 'review'> | null) => (e &&
 /** 갈래 회사의 지금 상태. 현재로 확인되지 않은 이름은 확인한 날짜와 함께만 쓴다. */
 function nowText(s: CompanySummary, lang: Lang): string {
   const name = s.now.name ? L(s.now.name, lang) : null;
-  if (s.now.state === 'exists') return `2026 ${name ?? t(lang, 'entity exists', '법인 존속')}`;
+  if (s.now.state === 'exists') return `2026 ${name ?? t(lang, 'still here', '아직 여기에')}`;
   if (s.now.state === 'gone') return `2026 ${t(lang, 'no entity', '법인 없음')}`;
   if (name && s.now.asOf) return t(lang, `${s.now.asOf} ${name} (later unverified)`, `${s.now.asOf} ${name} (이후 미확인)`);
   return `2026 ${lb('unverified', lang)}`;
@@ -679,7 +679,7 @@ export function sourcePanel(docId: string, repo: ArchiveRepo, lang: Lang, cols: 
 
 export function toYear(year: number | null, raw: string, lang: Lang, cols: number): { lines: string[]; go: boolean } {
   if (year === 2026) {
-    return { lines: para(t(lang, 'Switching to the 2026 lineage view (graph rebuild arrives in Step 3).', '2026 계보 화면으로 전환합니다 (그래프 재구성은 Step 3)'), cols, ' '), go: true };
+    return { lines: para(t(lang, 'Opening 2026: the same record, read today.', '2026을 엽니다. 같은 기록을 지금의 눈으로 읽습니다.'), cols, ' '), go: true };
   }
   const shown = truncateToWidth(raw || '', 20);
   return {
@@ -703,7 +703,7 @@ export function help(lang: Lang, cols: number): string[] {
     ['TRACE daewoo', 'group tree', '그룹 전체 계보 나무'],
     ['EVENT <year>', 'turning points in a year', '그 해의 분기점'],
     ['READ <no>', 'open an article on microfilm', '기사를 마이크로필름으로'],
-    ['ASK <question>', 'archivist demo (prepared answers)', '아키비스트 시연 (준비된 답)'],
+    ['ASK <question>', 'ask the archive (records only, cited)', '아카이브에 묻기 (기록만, 출처 표시)'],
     ['GAPS', 'what is not verified yet', '아직 확인하지 못한 항목'],
     ['NEWS <company>', 'en.sedaily.com articles (sitemap)', '영문판 기사(사이트맵)'],
     ['TUI 1998', '1998 time machine TUI (6 snapshots, water flow, 3 layers)', '1998 타임머신 TUI (6개 시점 · 물줄기 · 3겹 이야기)'],
