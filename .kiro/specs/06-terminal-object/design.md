@@ -1,5 +1,8 @@
 # Design: 06 Terminal Object
 
+## Numbering
+The DEVLOG entry of 2026-11-24 reserved "spec 06" for deployment and "spec 07" for the dashboard port. Neither spec was written: deployment is documented in `docs/DEPLOY.md`, and the dashboard work went through spec 04 and the design studies. This spec therefore takes number 06.
+
 ## Decision record
 Three directions were compared in `docs/design/botanical-lineage/v9/terminal-object-study.html`:
 
