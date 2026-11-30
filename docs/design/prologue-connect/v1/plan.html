@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  시안 기획서 틀. 복사해서 docs/design/<주제>/<버전>/plan.html 로 저장한다.
+  이미지는 같은 폴더의 before/, after/ (npm run shot 이 생성)를 상대 경로로 참조한다.
+  해당 없는 섹션은 지운다. 빈 섹션 금지. 문체는 docs/worklog/README.md 를 따른다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 기획서 · 서막 접속 화면 v1</title>
+<style>
+  :root { --bg:#f5f5f7; --ink:#2b2b2b; --sub:#888; --line:#d9d9de; --blue:#3a5bd9; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: Inter, "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height:1.6; }
+  .bar { height:10px; background:var(--blue); }
+  main { max-width:1080px; margin:0 auto; padding:72px 32px 96px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:14px; letter-spacing:.02em; }
+  h1 { font-size:56px; line-height:1.1; margin:8px 0 12px; color:var(--blue); font-weight:800; letter-spacing:-.02em; }
+  .lead { font-size:20px; margin:0 0 6px; }
+  .meta { color:var(--sub); font-size:14px; margin:0 0 56px; }
+  section { display:grid; grid-template-columns:200px 1fr; gap:32px; padding:36px 0; border-top:1px solid var(--line); }
+  section > h2 { margin:0; font-size:30px; line-height:1.1; font-weight:800; }
+  section > h2 small { display:block; color:var(--blue); font-weight:300; font-size:34px; margin-top:6px; }
+  .row { display:grid; grid-template-columns:96px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .pill { display:inline-block; height:26px; padding:0 14px; border-radius:13px; background:var(--blue); color:#fff;
+    font-size:12px; font-weight:700; line-height:26px; text-align:center; align-self:start; }
+  .row b { display:block; font-size:17px; }
+  .row div > span { color:#555; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .three { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .three figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .three figcaption { padding:8px 12px; font-size:12px; font-weight:700; color:var(--blue); border-bottom:1px solid var(--line); }
+  .three img { display:block; width:100%; height:auto; }
+  .mobile3 { display:grid; grid-template-columns:repeat(3, 180px); gap:16px; margin-top:16px; }
+  .ba figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .ba figcaption { padding:8px 12px; font-size:12px; font-weight:700; color:var(--blue); border-bottom:1px solid var(--line); }
+  .ba img { display:block; width:100%; height:auto; }
+  .mobile { display:grid; grid-template-columns:repeat(2, 180px); gap:16px; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  a { color:var(--blue); }
+  @media (max-width:760px){ section{grid-template-columns:1fr} .ba,.three{grid-template-columns:1fr} .mobile3{grid-template-columns:repeat(2,180px)} h1{font-size:40px} }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+
+  <div class="eyebrow">DESIGN PLAN · v1 · 승인 요청</div>
+  <h1>서막: 아무 키나 눌러 접속</h1>
+  <p class="lead">첫 화면 앞에 검은 모뎀 화면을 두고, 방문자가 키를 누르면 접속음과 함께 `CONNECT 2400`이 뜨며 파란 터미널로 넘어가는 시안임. 켜 보려면 주소 끝에 <code>?prologue=connect</code>를 붙임.</p>
+  <p class="meta">브랜치 docs/prologue-connect-mockup · 작성일 2026-11-30 · 기본 동작은 그대로임(승인 전에는 이 주소 옵션으로만 보임) · 근거 문서 <a href="../../narrative/pc-tongsin-storyline.md">pc-tongsin-storyline.md</a> 막 0</p>
+
+  <section>
+    <h2>Problem<small>01</small></h2>
+    <div>
+      <div class="row"><span class="pill">문제</span><div><b>첫 화면에는 접속의 순간이 없음</b><span>지금은 열자마자 터미널 메인 메뉴가 보임. PC통신의 시작인 「번호를 걸고 접속되는」 장면과 소리가 없음.</span></div></div>
+      <div class="row"><span class="pill">제약</span><div><b>브라우저는 키나 클릭 없이는 소리를 막음</b><span>페이지가 열릴 때 접속음을 자동 재생할 수 없음. 방문자의 입력이 소리를 시작할 수 있는 유일한 자리임.</span></div></div>
+      <div class="row"><span class="pill">목표</span><div><b>입력 한 번으로 소리와 몰입을 얻음</b><span>심사위원은 한 번 더 누르고 7.5초 안팎을 기다림. 한 번 더 누르면 건너뜀.</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Frames<small>02</small></h2>
+    <div>
+      <div class="three">
+        <figure><figcaption>1 · 대기 (EN)</figcaption><img src="after/prologue-connect-lang-en-desktop.png" alt="wait, English"></figure>
+        <figure><figcaption>2 · 접속 중 (EN, 소리 재생 중)</figcaption><img src="after/prologue-connect-lang-en-f-dial-desktop.png" alt="dialling"></figure>
+        <figure><figcaption>3 · CONNECT (파란 화면으로 전환)</figcaption><img src="after/prologue-connect-lang-en-f-connected-desktop.png" alt="connected"></figure>
+      </div>
+      <div class="ba" style="margin-top:12px">
+        <figure><figcaption>1 · 대기 (KO)</figcaption><img src="after/prologue-connect-lang-ko-desktop.png" alt="wait, Korean"></figure>
+        <figure><figcaption>2 · 접속 중 (KO)</figcaption><img src="after/prologue-connect-lang-ko-f-dial-desktop.png" alt="dialling, Korean"></figure>
+      </div>
+      <div class="mobile3">
+        <figure style="margin:0"><img src="after/prologue-connect-lang-en-mobile.png" alt="mobile wait" width="180"></figure>
+        <figure style="margin:0"><img src="after/prologue-connect-lang-ko-f-dial-mobile.png" alt="mobile dialling" width="180"></figure>
+        <figure style="margin:0"><img src="after/prologue-connect-lang-en-f-connected-mobile.png" alt="mobile connected" width="180"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Changes<small>03</small></h2>
+    <div>
+      <table>
+        <tr><th>항목</th><th>Before</th><th>After (이 시안)</th></tr>
+        <tr><td>첫 화면 앞</td><td>없음. 열자마자 터미널</td><td>검은 화면에 ATZ / OK / ATDT 1998과 「아무 키나 누르면 접속합니다」</td></tr>
+        <tr><td>소리</td><td>첫 접속에는 없음(ATDT 명령과 F5에서만)</td><td>첫 입력에 접속음(번호 1998). 소리를 끈 방문자는 소리 없이 0.5초 뒤 CONNECT</td></tr>
+        <tr><td>전환</td><td>-</td><td>CONNECT 2400(노랑) → 화면이 DOS 파랑으로 바뀜 → 0.7초 머문 뒤 사라지며 터미널</td></tr>
+        <tr><td>건너뛰기</td><td>-</td><td>접속음 중 아무 키나 클릭. 소리 끄기 버튼은 건너뛰지 않음</td></tr>
+        <tr><td>움직임 줄이기</td><td>-</td><td>설정을 켠 방문자는 서막 전체를 건너뜀</td></tr>
+        <tr><td>기본값</td><td>-</td><td>바뀌지 않음. 승인되면 기본으로 켬</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Options<small>04</small></h2>
+    <div>
+      <table>
+        <tr><th>안</th><th>방문자 입력</th><th>소리</th><th>평가</th></tr>
+        <tr><td><b>A · 아무 키나 눌러 접속 (이 시안)</b></td><td>1회 + 접속음 중 건너뛰기</td><td>첫 화면부터 남</td><td>이야기의 시작이 분명하고 소리 문제를 풀어 줌. 한 번 더 누르는 비용이 있음</td></tr>
+        <tr><td>B · 자동으로 열고 소리는 나중에</td><td>0회</td><td>첫 입력 전에는 없음</td><td>마찰이 없으나 접속음은 첫 입력 뒤에야 나와 서막의 의미가 약함</td></tr>
+        <tr><td>C · 지금 그대로</td><td>0회</td><td>ATDT, F5에서만</td><td>가장 안전하지만 첫인상에 접속의 순간이 없음</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reference<small>05</small></h2>
+    <div>
+      <div class="row"><span class="pill">근거</span><div><b>스토리라인 막 0</b><span>검은 화면, 깜박이는 커서, ATDT 1998 입력 대기. <a href="../../narrative/pc-tongsin-storyline.md">pc-tongsin-storyline.md</a></span></div></div>
+      <div class="row"><span class="pill">규칙</span><div><b>화면 문구는 사실 주장이 아님</b><span>ATZ, OK, ATDT, CONNECT는 모뎀의 표준 응답어를 쓴 연출임. 서울경제 서버에 접속하는 것처럼 읽히는 문구는 쓰지 않음(design-copy-rules 5번).</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decision<small>06</small></h2>
+    <div>
+      <div class="row"><span class="pill">요청</span><div><b>A안 승인 여부(하림 팀장님)</b><span>승인 시 기본 동작으로 켬. 반려 시 이 시안은 주소 옵션으로만 남기거나 삭제함.</span></div></div>
+      <div class="row"><span class="pill">가설</span><div><b>입력 한 번이 접속음과 몰입을 얻는 값어치가 있음</b><span>기각 조건: 시연에서 심사 경로가 막힌다는 의견이 나오거나, 첫 화면까지 걸리는 시간이 문제가 된다는 의견이 나오는 경우.</span></div></div>
+      <div class="row"><span class="pill">검증</span><div><b>화면과 동작은 확인함, 소리는 미검증</b><span>세 화면을 개발 서버에서 캡처함. 접속음은 ATDT와 같은 악보이며 주파수는 이미 측정함. 실제 스피커로 들은 평가는 미검증.</span></div></div>
+      <div class="row"><span class="pill">다음</span><div><b>승인되면</b><span>기본으로 켜기, 심사 경로 문서(<a href="../../../DEMO.md">DEMO.md</a>)에 키 한 번을 반영함.</span></div></div>
+    </div>
+  </section>
+
+</main>
+<div class="bar"></div>
+</body>
+</html>
