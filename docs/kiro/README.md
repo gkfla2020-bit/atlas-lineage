@@ -75,8 +75,9 @@ event dates for SEC documents, no claims about the organization beyond the READM
 **What is confirmed and what is not.** The commands each hook runs are executed by `npm run verify` and by CI
 on every pull request, and `tests/tools/kiro-config.test.ts` fails if a hook's target or matcher stops matching a
 real file. That the Kiro IDE itself fires these hooks was **not observed** in two probes (Kiro Crew and Kiro CLI
-3.1.0, see `docs/DEVLOG.md`); the open item is listed in spec 05 task 8.3 and a capture is to be added under
-`docs/kiro/evidence/`.
+3.1.0, see `docs/DEVLOG.md`); the open item is listed in spec 05 task 8.3. The checklist for capturing it is
+[`docs/kiro/evidence/README.md`](evidence/README.md), and the prepared Kiro run of a real spec task list is
+[`docs/kiro/runs/01-bbs-hardening.md`](runs/01-bbs-hardening.md) (prepared, not yet run).
 
 ## MCP: the archive as a tool for the agent
 
