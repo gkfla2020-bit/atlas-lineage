@@ -18,6 +18,7 @@ exports[`HELP > English 1`] = `
   READ <no>           open an article on microfilm
   ASK <question>      archivist demo (prepared answers)
   GAPS                what is not verified yet
+  NEWS <company>      en.sedaily.com articles (sitemap)
   TUI 1998            1998 time machine TUI (6 snapshots, water flow, 3 layers)
   LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
 
@@ -44,6 +45,7 @@ exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
   READ <no>           기사를 마이크로필름으로
   ASK <question>      아키비스트 시연 (준비된 답)
   GAPS                아직 확인하지 못한 항목
+  NEWS <company>      영문판 기사(사이트맵)
   TUI 1998            1998 타임머신 TUI (6개 시점 · 물줄기 · 3겹 이야기)
   LANG EN|KO  COLOR AMBER|GREEN  CRT ON|OFF  CLS  BYE
 
