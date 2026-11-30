@@ -21,6 +21,7 @@ import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
 import { charsDue, readSpeed, SPEED_KEY, writeSpeed } from '@/lib/terminal/stream';
 import FirstScreenHero from './FirstScreenHero';
+import SourceCompare from './SourceCompare';
 import type { Effect } from '@/lib/terminal/engine';
 import { clockFor, type TmState } from '@/lib/timemachine/screen';
 import { playCue } from '@/lib/timemachine/sound';
@@ -112,6 +113,9 @@ export default function Terminal1998(props: Props) {
   const [ver, setVer] = useState<TermVersion>('2');
   /** The terminal switch is for the team too: `?term=` shows it. */
   const [showTermSwitch, setShowTermSwitch] = useState(false);
+  /** F6 원문 대조(VER 2). 닫으면 연 키로 초점을 돌려준다. */
+  const [compare, setCompare] = useState(false);
+  const compareOpener = useRef<HTMLElement | null>(null);
   const verRef = useRef<TermVersion>('2');
   verRef.current = ver;
   /** Reading room (VER 2): the source the last command called up. */
@@ -715,6 +719,14 @@ export default function Terminal1998(props: Props) {
       { k: 'F3', label: ko ? '기사' : 'Articles', run: () => runChip(ko ? 'ARTICLES 대우' : 'ARTICLES DAEWOO') },
       { k: 'F4', label: ko ? '대우 추적' : 'Trace', run: () => runChip(ko ? 'PATH 대우인터내셔널' : 'PATH Daewoo International') },
       { k: 'F5', label: '2026', run: () => runChip('TO 2026') },
+      {
+        k: 'F6',
+        label: ko ? '원문 대조' : 'Compare',
+        run: () => {
+          compareOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setCompare(true);
+        },
+      },
       { k: 'F10', label: ko ? '메인' : 'Main', run: () => runChip('GO MAIN') },
     ];
     return (
@@ -739,6 +751,15 @@ export default function Terminal1998(props: Props) {
           </div>
           {reading && <ReadingRoom lang={lang} reading={reading} onClose={() => setReading(null)} onFilm={props.onFilm} />}
         </div>
+        {compare && (
+          <SourceCompare
+            lang={lang}
+            onClose={() => {
+              setCompare(false);
+              compareOpener.current?.focus();
+            }}
+          />
+        )}
       </section>
     );
   }
