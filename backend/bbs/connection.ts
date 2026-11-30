@@ -12,10 +12,21 @@ import { CPS, HANDSHAKE, TerminalSession } from '@/lib/terminal/session';
 import { charsDue } from '@/lib/terminal/stream';
 import { KeyDecoder, type Key } from '@/lib/terminal/keys';
 import { VtRenderer } from '@/lib/terminal/vt';
+import { DEFAULT_LIMITS } from './limits';
 
-export const IDLE_MS = 10 * 60 * 1000;
+export const IDLE_MS = DEFAULT_LIMITS.idleMs;
 export const INPUT_BYTES_PER_SEC = 4096;
 const TICK_MS = 40;
+
+export interface TimerScheduler {
+  setTimeout(handler: () => void, ms: number): unknown;
+  clearTimeout(handle: unknown): void;
+}
+
+const SYSTEM_TIMERS: TimerScheduler = {
+  setTimeout: (handler, ms) => setTimeout(handler, ms),
+  clearTimeout: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),
+};
 
 export interface ConnectionOptions {
   repo?: ArchiveRepo;
@@ -25,6 +36,10 @@ export interface ConnectionOptions {
   webUrl?: string;
   transport: 'ssh' | 'telnet' | 'test';
   now?: () => number;
+  beforeShellMs?: number;
+  sessionMs?: number;
+  idleMs?: number;
+  timers?: TimerScheduler;
 }
 
 export class BbsConnection {
@@ -32,7 +47,9 @@ export class BbsConnection {
   private vt = new VtRenderer();
   private keys = new KeyDecoder();
   private timer: ReturnType<typeof setInterval> | null = null;
-  private idle: ReturnType<typeof setTimeout> | null = null;
+  private idle: unknown | null = null;
+  private total: unknown | null = null;
+  private ended = false;
   private last = Date.now();
   private carry = 0;
   private closing = false;
@@ -54,6 +71,8 @@ export class BbsConnection {
     s.boot(todayKst());
     this.flushScreen();
     this.timer = setInterval(() => this.tick(), TICK_MS);
+    const timers = this.opts.timers ?? SYSTEM_TIMERS;
+    this.total = timers.setTimeout(() => this.close(), this.opts.sessionMs ?? DEFAULT_LIMITS.sessionMs);
     this.bumpIdle();
   }
 
@@ -176,13 +195,14 @@ export class BbsConnection {
   }
 
   private bumpIdle(): void {
-    if (this.idle) clearTimeout(this.idle);
-    this.idle = setTimeout(() => {
+    const timers = this.opts.timers ?? SYSTEM_TIMERS;
+    if (this.idle) timers.clearTimeout(this.idle);
+    this.idle = timers.setTimeout(() => {
       this.session.notice([' Idle for 10 minutes. NO CARRIER']);
       this.session.flushAll();
       this.flushScreen();
       this.close();
-    }, IDLE_MS);
+    }, this.opts.idleMs ?? DEFAULT_LIMITS.idleMs);
   }
 
   /** BYE·Ctrl-D: 남은 출력을 다 보낸 뒤 끊는다. */
@@ -196,10 +216,15 @@ export class BbsConnection {
   }
 
   close(): void {
+    if (this.ended) return;
+    this.ended = true;
     if (this.timer) clearInterval(this.timer);
-    if (this.idle) clearTimeout(this.idle);
+    const timers = this.opts.timers ?? SYSTEM_TIMERS;
+    if (this.idle) timers.clearTimeout(this.idle);
+    if (this.total) timers.clearTimeout(this.total);
     this.timer = null;
     this.idle = null;
+    this.total = null;
     if (!this.closing) this.closing = true;
     this.end();
   }

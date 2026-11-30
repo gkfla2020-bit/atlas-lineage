@@ -10,6 +10,7 @@ import { StringDecoder } from 'node:string_decoder';
 import ssh2 from 'ssh2';
 import { BbsConnection, type ConnectionOptions } from './connection';
 import type { AdmissionController } from './limits';
+import { DEFAULT_LIMITS } from './limits';
 
 const { Server, utils } = ssh2;
 
@@ -44,7 +45,20 @@ export function startSsh(port: number, host: string, keyDir: string, base: Omit<
       client.end();
       return;
     }
-    const release = () => ticket.release();
+    const timers = base.timers ?? {
+      setTimeout: (handler: () => void, ms: number) => setTimeout(handler, ms),
+      clearTimeout: (handle: unknown) => clearTimeout(handle as ReturnType<typeof setTimeout>),
+    };
+    let beforeShell: unknown | null = timers.setTimeout(() => client.end(), base.beforeShellMs ?? DEFAULT_LIMITS.beforeShellMs);
+    const clearBeforeShell = () => {
+      if (beforeShell === null) return;
+      timers.clearTimeout(beforeShell);
+      beforeShell = null;
+    };
+    const release = () => {
+      clearBeforeShell();
+      ticket.release();
+    };
     client.on('end', release);
     client.on('close', release);
     client.on('error', release);
@@ -73,6 +87,7 @@ export function startSsh(port: number, host: string, keyDir: string, base: Omit<
         session.on('auth-agent', (_a, reject) => reject?.());
         session.on('x11', (_a, reject) => reject?.());
         session.on('shell', (ok) => {
+          clearBeforeShell();
           const ch = ok();
           const dec = new StringDecoder('utf8');
           conn = new BbsConnection(

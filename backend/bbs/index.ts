@@ -14,6 +14,7 @@ import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { startSsh } from './ssh';
 import { startTelnet } from './telnet';
 import { createAdmission, DEFAULT_LIMITS, type Limits } from './limits';
+import type { TimerScheduler } from './connection';
 
 export const ROOT_REFUSAL = 'BBS refuses to run as root.';
 
@@ -32,6 +33,7 @@ export interface BbsOptions {
   repo?: ArchiveRepo;
   limits?: Limits;
   admissionNow?: () => number;
+  timers?: TimerScheduler;
   userId?: () => number | undefined;
 }
 
@@ -39,8 +41,18 @@ export async function startBbs(o: BbsOptions = {}) {
   assertNotRoot(o.userId);
   const host = o.host ?? '127.0.0.1';
   const repo = o.repo ?? PublicRepo;
-  const base = { repo, fast: o.fast ?? false, webUrl: o.webUrl, lang: 'en' as const };
-  const admission = createAdmission(o.limits ?? DEFAULT_LIMITS, o.admissionNow);
+  const limits = o.limits ?? DEFAULT_LIMITS;
+  const base = {
+    repo,
+    fast: o.fast ?? false,
+    webUrl: o.webUrl,
+    lang: 'en' as const,
+    beforeShellMs: limits.beforeShellMs,
+    sessionMs: limits.sessionMs,
+    idleMs: limits.idleMs,
+    timers: o.timers,
+  };
+  const admission = createAdmission(limits, o.admissionNow);
   const ssh = await startSsh(o.sshPort ?? 1998, host, o.keyDir ?? resolve(process.cwd(), '.bbs'), base, admission);
   const telnet = await startTelnet(o.telnetPort ?? 2323, host, base, admission);
   const addr = (s: { address(): unknown }) => (s.address() as { port: number }).port;

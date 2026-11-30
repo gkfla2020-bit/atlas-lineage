@@ -597,3 +597,8 @@ the user one final time before the public repository is created.
 - `backend/bbs/index.ts` calls the injectable `assertNotRoot()` before repository, host-key or listener work. User id 0 throws the fixed one-line reason consumed by the existing CLI error path; a missing `process.getuid` is explicitly documented and skipped for Windows.
 - Proof: `tests/bbs/server.test.ts` checks user id 0, user id 1, unavailable user ids and `startBbs()` rejection. `npm run typecheck` passed; the server suite passed 5/5 tests.
 - `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.5 changes no deploy file.
+
+## 2026-11-30: spec 05 task 5.8 — injected security-timer tests
+- `backend/bbs/ssh.ts` starts a pre-shell timer at accepted SSH connection and clears it only at shell or connection end. `backend/bbs/connection.ts` uses an injected timer scheduler for idle and total-session deadlines, and closes idempotently. `backend/bbs/index.ts` passes the proposed limits and scheduler without exposing address data.
+- Proof: `tests/bbs/timeouts.test.ts` uses a deterministic injected scheduler to close an authenticated client that never requests a shell and a connected BBS session exactly at their configured deadlines; the proposed defaults remain 30 seconds and 30 minutes. Together with `tests/bbs/server.test.ts`, `limits.test.ts` and `admission.test.ts`, task 5.8 covers injected user id, global and per-address caps, pre-shell timeout and total session time. `npm run typecheck` passed; the focused suites passed 14/14 tests.
+- `npm run check:public` still reports only the same two pre-existing findings in `scripts/deploy/back-setup.sh`; task 5.8 changes no deploy file.
