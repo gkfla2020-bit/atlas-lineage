@@ -29,13 +29,11 @@ hidden unless `?term=1|2|3` is in the address.
 | Step | Click | What it proves |
 |---|---|---|
 | 1 | Open the site → `F3 Articles` → `1` | Daewoo in Seoul Economic Daily articles; the number prints the article's full text inside the 80×25 terminal (articles stay in the terminal, decision of 2026-11-30) |
-| 2 | `F5 2026` | The lineage world: today's groups above ground (10 named because they hold a Daewoo piece), the vanished group below, the U.S. comparison across the sea, the 1998 gate |
-| 3 | `3 Vanished groups` | The Daewoo stratum, two verbatim excerpts (founded 1967; 41 affiliates, rank 2 in 1998) |
-| 4 | The lit `Hanwha Group` district → `Open in the time machine city` | The city with Hanwha Ocean selected |
-| 5 | `▶` | 1998 → 2026: each year's recorded transitions happen to the buildings; at 2026 every building moves to the group it belongs to now |
-| 6 | `Walk into floor 8` | Inside the building: the elevator lists the company's 8 events; the desk holds the 2023-05-23 article; the cabinet holds the other sources |
-| 7 | Elevator `3` → a door (`Daewoo Heavy Industries →`) | The same 2000-06-27 record seen from the company it split from |
-| 8 | `Open on the microfilm viewer` → Esc → breadcrumb `World` | The original source, then back out to the world |
+| 2 | `F5 2026` | `ATH0 → NO CARRIER → ATDT 2026`, then the 3D world (VER 5): today's groups above ground, the 1998 Daewoo Group below, strata by year, the U.S. comparison across the sea |
+| 3 | `▶ Watch the story` | Eleven chapters, 1998 → 2026, one recorded event each. Time runs to the chapter's year and the camera rises from the 1998 chamber underground to today's groups; the card shows date, title and source, and the record panel opens beside it |
+| 4 | `→` to chapter 4 (1999-08-26) → `Open the article` | The workout article in the microfilm reader (full text); Esc returns to the paused story |
+| 5 | `→` to chapter 10 (2023-05-23) | Daewoo Shipbuilding becomes Hanwha Ocean; its record log lists every event with its sources |
+| 6 | `Exit (Esc)` → any piece or `Index` | Explore freely; `VER 1-5` above the screen opens the earlier designs |
 
 ## Video 0:45–1:15: spec and Crew → a real block → the screen result once
 
