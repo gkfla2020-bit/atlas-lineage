@@ -1,8 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import BotanicalCanvas from './botanical/BotanicalCanvas';
+import ArchiveCity from './botanical/ArchiveCity';
 import Dashboard2026 from './Dashboard2026';
+import './botanical/version-switch.css';
 
 interface Props {
   lang: Lang;
@@ -11,15 +13,56 @@ interface Props {
   initialCompanyKey?: string | null;
 }
 
-/** 2026 has two layers: the arrival (a correction notice: who is alive) and, one step down, the explorer (graph, sources, Ask). `?v=old` opens the explorer directly. */
+/** Design versions of the arrival screen. Each stays selectable, so a new version never replaces an old one. */
+const VERSIONS = [
+  { id: '1', ko: '뿌리 지도', en: 'Root map' },
+  { id: '2', ko: '아카이브 도시', en: 'Archive city' },
+] as const;
+type VersionId = (typeof VERSIONS)[number]['id'];
+const LATEST: VersionId = '2';
+const isVersion = (value: string | null): value is VersionId => VERSIONS.some((version) => version.id === value);
+
+/** 2026 has two layers: the arrival (a correction notice: who is alive) and, one step down, the explorer (graph, sources, Ask). `?v=old` opens the explorer directly; `?ver=1|2` picks the arrival design. */
 export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey }: Props) {
+  const ko = lang === 'ko';
   const [layer, setLayer] = useState<'arrival' | 'explore'>('arrival');
   const [tab, setTab] = useState<'evidence' | 'archivist'>('evidence');
+  const [ver, setVer] = useState<VersionId>(LATEST);
+  const [companyKey, setCompanyKey] = useState<string | null>(initialCompanyKey ?? null);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('v') === 'old') setLayer('explore');
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('v') === 'old') setLayer('explore');
+    const fromUrl = params.get('ver');
+    if (isVersion(fromUrl)) setVer(fromUrl);
   }, []);
+  useEffect(() => { if (initialCompanyKey) setCompanyKey(initialCompanyKey); }, [initialCompanyKey]);
+  const onSelect = useCallback((key: string) => setCompanyKey(key), []);
+  const pick = (id: VersionId) => {
+    setVer(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set('ver', id);
+    window.history.replaceState(null, '', url);
+  };
+
   if (layer === 'arrival') {
-    return <BotanicalCanvas lang={lang} onFilm={onFilm} onExplore={() => { setTab('evidence'); setLayer('explore'); }} onAsk={() => { setTab('archivist'); setLayer('explore'); }} onTerminal={onTerminal} initialCompanyKey={initialCompanyKey} />;
+    const shared = {
+      lang,
+      onFilm,
+      onTerminal,
+      initialCompanyKey: companyKey,
+      onSelect,
+      onExplore: () => { setTab('evidence'); setLayer('explore'); },
+      onAsk: () => { setTab('archivist'); setLayer('explore'); },
+    };
+    return <>
+      <nav className="lv-switch" aria-label={ko ? '화면 버전' : 'Screen version'}>
+        <span>{ko ? '화면 버전' : 'Version'}</span>
+        {VERSIONS.map((version) => <button key={version.id} aria-pressed={ver === version.id} className={ver === version.id ? 'on' : ''} onClick={() => pick(version.id)}>
+          <b>VER {version.id}</b>{ko ? version.ko : version.en}
+        </button>)}
+      </nav>
+      {ver === '1' ? <BotanicalCanvas {...shared} /> : <ArchiveCity {...shared} />}
+    </>;
   }
-  return <Dashboard2026 lang={lang} onFilm={onFilm} initialTab={tab} initialCompanyKey={initialCompanyKey} onBack={() => setLayer('arrival')} />;
+  return <Dashboard2026 lang={lang} onFilm={onFilm} initialTab={tab} initialCompanyKey={companyKey} onBack={() => setLayer('arrival')} />;
 }
