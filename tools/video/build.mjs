@@ -31,7 +31,7 @@ const log = (...a) => console.log(...a);
 // ---------- 서버 ----------
 const PORT = 3990;
 const base = process.env.BASE ?? `http://127.0.0.1:${PORT}`;
-const srv = process.env.BASE ? null : spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true });
+const srv = process.env.BASE ? null : spawn('npx', ['next', 'dev', 'frontend', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true });
 const up = async () => { try { return (await fetch(base)).ok; } catch { return false; } };
 for (let i = 0; i < 120 && !(await up()); i++) await new Promise((r) => setTimeout(r, 500));
 

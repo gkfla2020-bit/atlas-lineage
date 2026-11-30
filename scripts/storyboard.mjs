@@ -15,7 +15,7 @@ mkdirSync(out, { recursive: true });
 // (같은 폴더에서는 개발 서버를 둘 띄울 수 없다.) 없으면 스스로 3995 포트에 띄웠다가 내린다.
 const PORT = 3995;
 const base = process.env.BASE ?? `http://127.0.0.1:${PORT}`;
-const srv = process.env.BASE ? null : spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true });
+const srv = process.env.BASE ? null : spawn('npx', ['next', 'dev', 'frontend', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, stdio: 'ignore', detached: true });
 const up = async () => { try { return (await fetch(base)).ok; } catch { return false; } };
 for (let i = 0; i < 120 && !(await up()); i++) await new Promise((r) => setTimeout(r, 500));
 
