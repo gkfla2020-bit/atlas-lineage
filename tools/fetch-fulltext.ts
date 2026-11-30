@@ -113,7 +113,7 @@ async function main() {
     );
     report.written++;
   }
-  console.log(`targets ${targets.length} (wire stories left out: ${group.sources.filter((s) => s.wire).length}) · fetched now ${fetched} · full texts written ${report.written} -> public/fulltext/`);
+  console.log(`targets ${targets.length} (wire stories left out: ${group.sources.filter((s) => s.wire).length}) · fetched now ${fetched} · full texts written ${report.written} -> frontend/public/fulltext/`);
   if (report.empty.length) console.log(`no body found: ${report.empty.join(', ')}`);
   if (report.failed.length) console.log(`failed: ${report.failed.join('; ')}`);
 }
