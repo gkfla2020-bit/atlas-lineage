@@ -6,7 +6,8 @@ import { publisherIn } from '@/lib/archive/load';
 import { PublicRepo } from '@/lib/archive/repo';
 import { buildBotanicalModel, type BotanicalPathState } from '@/lib/botanical/model';
 import { CITY, lotOutline, routePath, routePoint, searchCity, shortLabel } from '@/lib/botanical/city';
-import { FIRST_YEAR, LAST_YEAR, cityTransitions, eventsPerYear, layoutTimeCity, pathAt } from '@/lib/botanical/timecity';
+import { FIRST_YEAR, LAST_YEAR, cityTransitions, eventsPerYear, layoutTimeCity, motionVerb, pathAt } from '@/lib/botanical/timecity';
+import { watchCards } from '@/lib/botanical/watch';
 import { EVENT_KIND_LABEL, STATE_LABEL, eventKind } from './BotanicalCanvas';
 import { Building } from './ArchiveCity';
 import FloorRoom from './FloorRoom';
@@ -48,6 +49,12 @@ const TRANSITION_LABEL: Record<string, { ko: string; en: string }> = {
 };
 
 const FLOOR = { hw: 54, hh: 28, gap: 38, depth: 8 } as const;
+/** Watch pacing: how long each year takes while time runs forward, and how long a chapter card stays. */
+const WATCH_STEP_MS = 200;
+const WATCH_HOLD_MS = 6000;
+const WATCH_HOLD_REDUCED_MS = 8000;
+
+interface WatchState { index: number; paused: boolean; done: boolean }
 const rhomb = (x: number, y: number, hw: number, hh: number) => `M${x} ${y - hh}L${x + hw} ${y}L${x} ${y + hh}L${x - hw} ${y}Z`;
 
 function useReducedMotion() {
@@ -78,6 +85,8 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
   /** The floor (event id) the visitor walked into, or null outside the building. */
   const [inside, setInside] = useState<string | null>(null);
   const reduce = useReducedMotion();
+  const cards = useMemo(() => watchCards(lang, PublicRepo), [lang]);
+  const [watch, setWatch] = useState<WatchState | null>(null);
 
   useEffect(() => { if (known(initialCompanyKey)) setSelectedKey(initialCompanyKey!); }, [initialCompanyKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { onSelect?.(selectedKey); }, [selectedKey, onSelect]);
@@ -89,6 +98,55 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
     }), reduce ? 900 : 520);
     return () => window.clearInterval(timer);
   }, [playing, reduce]);
+
+  /** Watch: run time forward to the chapter's year, hold the card, then go on to the next chapter. */
+  useEffect(() => {
+    if (!watch || watch.paused) return;
+    const card = cards[watch.index];
+    if (!card) return;
+    if (year !== card.year) {
+      if (reduce) { setYear(card.year); return; }
+      const timer = window.setTimeout(() => setYear((current) => current + Math.sign(card.year - current)), WATCH_STEP_MS);
+      return () => window.clearTimeout(timer);
+    }
+    const timer = window.setTimeout(() => setWatch((w) => {
+      if (!w) return w;
+      return w.index >= cards.length - 1 ? { ...w, paused: true, done: true } : { ...w, index: w.index + 1 };
+    }), reduce ? WATCH_HOLD_REDUCED_MS : WATCH_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [watch, year, reduce, cards]);
+
+  /** The chapter's building comes into the side panel, at the floor that is this event. */
+  const watchIndex = watch?.index ?? -1;
+  useEffect(() => {
+    const card = cards[watchIndex];
+    if (!card) return;
+    const key = card.companyIds.find((id) => model.paths.some((path) => path.key === id && path.eventIds.includes(card.eventId)));
+    if (key) { setSelectedKey(key); setFloorId(card.eventId); }
+  }, [watchIndex, cards, model]);
+
+  const startWatch = () => { setPlaying(false); setInside(null); setQuery(''); setYear(cards[0]?.year ?? FIRST_YEAR); setWatch({ index: 0, paused: false, done: false }); };
+  const gotoChapter = (index: number) => {
+    const i = Math.max(0, Math.min(cards.length - 1, index));
+    setYear(cards[i]!.year);
+    setWatch({ index: i, paused: false, done: false });
+  };
+  const stopWatch = () => setWatch(null);
+  const watching = watch !== null;
+  useEffect(() => {
+    if (!watching) return;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const typing = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA';
+      if (typing) return;
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setWatch(null); }
+      else if (event.key === 'ArrowRight') { event.preventDefault(); event.stopPropagation(); setWatch((w) => { if (!w) return w; const i = Math.min(cards.length - 1, w.index + 1); setYear(cards[i]!.year); return { index: i, paused: false, done: false }; }); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); event.stopPropagation(); setWatch((w) => { if (!w) return w; const i = Math.max(0, w.index - 1); setYear(cards[i]!.year); return { index: i, paused: false, done: false }; }); }
+      else if (event.key === ' ' && target?.tagName !== 'BUTTON') { event.preventDefault(); event.stopPropagation(); setWatch((w) => (w ? { ...w, paused: !w.paused } : w)); }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [watching, cards]);
 
   const now = year === LAST_YEAR;
   const { city } = layout;
@@ -117,6 +175,7 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
     if (event.key === ']') setYear((y) => Math.min(LAST_YEAR, y + 1));
   };
   const play = () => {
+    setWatch(null);
     if (playing) return setPlaying(false);
     if (year >= LAST_YEAR) setYear(FIRST_YEAR);
     setPlaying(true);
@@ -183,14 +242,39 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
             <div className="tc-year"><span>{ko ? '연도' : 'Year'}</span><b className="num">{year}</b><small>{ko ? `그해 기록된 전환 ${log.length}건 · 사건 ${perYear.get(year) ?? 0}건` : `${log.length} transitions · ${perYear.get(year) ?? 0} events this year`}</small></div>
             <div className="tc-track">
               <div className="tc-bars">
-                {[...perYear.entries()].map(([y, n]) => <button key={y} className={y === year ? 'on' : ''} style={{ height: `${Math.max(3, (n / maxPerYear) * 100)}%` }} onClick={() => { setPlaying(false); setYear(y); }} aria-label={ko ? `${y}년 · 사건 ${n}건` : `${y} · ${n} events`} title={`${y} · ${n}`} />)}
+                {[...perYear.entries()].map(([y, n]) => <button key={y} className={y === year ? 'on' : ''} style={{ height: `${Math.max(3, (n / maxPerYear) * 100)}%` }} onClick={() => { setWatch(null); setPlaying(false); setYear(y); }} aria-label={ko ? `${y}년 · 사건 ${n}건` : `${y} · ${n} events`} title={`${y} · ${n}`} />)}
               </div>
-              <input type="range" min={FIRST_YEAR} max={LAST_YEAR} value={year} onChange={(event) => { setPlaying(false); setYear(Number(event.target.value)); }} aria-label={ko ? '연도' : 'Year'} />
+              <input type="range" min={FIRST_YEAR} max={LAST_YEAR} value={year} onChange={(event) => { setWatch(null); setPlaying(false); setYear(Number(event.target.value)); }} aria-label={ko ? '연도' : 'Year'} />
               <div className="tc-ticks"><span>{FIRST_YEAR}</span><span>2005</span><span>2015</span><span>{LAST_YEAR} · {ko ? '지금의 구역' : 'today'}</span></div>
             </div>
           </section>
 
-          <div className="tc-banner">{now ? (ko ? '2026 · 건물이 지금 속한 그룹의 구역으로 옮겨 왔습니다' : '2026 · each building now stands with the group it belongs to') : `DAEWOO GROUP · ${year}`}</div>
+          <div className="tc-bannerrow">
+            <div className="tc-banner">{now ? (ko ? '2026 · 건물이 지금 속한 그룹의 구역으로 옮겨 왔습니다' : '2026 · each building now stands with the group it belongs to') : `DAEWOO GROUP · ${year}`}</div>
+            {!watching && <button type="button" className="tc-watch" onClick={startWatch}>▶ {ko ? '이야기 보기' : 'Watch the story'}</button>}
+          </div>
+          {watch && (() => {
+            const card = cards[watch.index]!;
+            const kind = EVENT_KIND_LABEL[eventKind(card.type)][ko ? 'ko' : 'en'];
+            return <section className="tc-watchcard" aria-live="polite" aria-label={ko ? '이야기 보기' : 'Watching the story'}>
+              <div className="tc-wc-text">
+              <div className="tc-wc-top"><span>{watch.index + 1} / {cards.length}</span><span>{card.date}</span><span>{kind}</span></div>
+              <h2 className="tc-wc-title">{card.title}</h2>
+              {card.source && <p className="tc-wc-src">{card.retrospective && <b>{ko ? '회고 기사' : 'Later article'}</b>}{card.source.publisher} · {card.source.publishedAt} · {card.source.title}</p>}
+              </div>
+              <div className="tc-wc-side">
+              <div className="tc-wc-ctl">
+                <button type="button" onClick={() => setWatch({ ...watch, paused: !watch.paused })}>{watch.paused ? (ko ? '▶ 이어서' : '▶ Resume') : (ko ? '❚❚ 멈춤' : '❚❚ Pause')}</button>
+                <button type="button" disabled={watch.index === 0} onClick={() => gotoChapter(watch.index - 1)}>← {ko ? '이전' : 'Previous'}</button>
+                <button type="button" disabled={watch.index === cards.length - 1} onClick={() => gotoChapter(watch.index + 1)}>{ko ? '다음' : 'Next'} →</button>
+                <button type="button" onClick={() => onFilm(card.eventId, 0)}>{ko ? '원문 열기' : 'Open the article'} ▸</button>
+                <button type="button" onClick={stopWatch}>{ko ? '나가기 (Esc)' : 'Exit (Esc)'}</button>
+              </div>
+              <ol className="tc-wc-dots">{cards.map((c, i) => <li key={c.eventId}><button type="button" className={i === watch.index ? 'on' : ''} aria-label={`${i + 1}. ${c.date} ${c.title}`} aria-current={i === watch.index ? 'step' : undefined} onClick={() => gotoChapter(i)} /></li>)}</ol>
+              </div>
+              {watch.done && <p className="tc-wc-end">{ko ? '여기까지입니다. 다시 보거나 건물을 눌러 둘러보세요.' : 'That is the end. Watch again, or click a building to explore.'} <button type="button" onClick={startWatch}>{ko ? '다시 보기' : 'Watch again'}</button></p>}
+            </section>;
+          })()}
           <div className="ac-stage" tabIndex={0} onKeyDown={onStageKey} aria-label={ko ? `아카이브 도시 ${year}년. 화살표 키로 건물, [ ] 키로 연도를 바꿉니다.` : `Archive city, ${year}. Arrow keys change the building, [ and ] change the year.`}>
             <svg viewBox={`0 0 ${CITY.width} ${CITY.height}`} role="img" aria-label={now ? (ko ? '2026년, 지금 속한 그룹별로 놓인 건물들' : '2026: buildings standing by the group they belong to now') : (ko ? `${year}년의 대우 캠퍼스` : `The Daewoo campus in ${year}`)}>
               <g className="ac-earth" aria-hidden>
@@ -226,6 +310,7 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
                   const campus = campusLot.get(path.key)!;
                   const target = posOf(path.key);
                   const at = pathAt(path, transitions, year);
+                  const verb = at.changed ? motionVerb(at.types) : null;
                   const on = path.key === selected.key;
                   const shared = sharedKeys.includes(path.key);
                   const name = now ? (path.to || path.from) : path.from;
@@ -235,7 +320,12 @@ export default function TimeCity({ lang, onFilm, onExplore, onAsk, onTerminal, i
                       <path d={lotOutline(campus.x, campus.y)} className="tc-hit" />
                       {on && <path d={lotOutline(campus.x, campus.y, 1.02)} className="lot-ring" />}
                       {shared && <path d={lotOutline(campus.x, campus.y, .96)} className="tc-shared-ring" />}
-                      {at.changed && !now && <ellipse cx={campus.x} cy={campus.y + 4} rx={CITY.hw * .7} ry={CITY.hh * .7} className="tc-pulse" />}
+                      {at.managed && !now && <path d={lotOutline(campus.x, campus.y, .94)} className="tc-managed" />}
+                      {at.changed && !now && !verb && <ellipse cx={campus.x} cy={campus.y + 4} rx={CITY.hw * .7} ry={CITY.hh * .7} className="tc-pulse" />}
+                      {verb && !now && !reduce && <g key={`${verb}-${year}`} className={`mv mv-${verb}`} aria-hidden>
+                        {verb === 'acquired' && <ellipse cx={campus.x} cy={campus.y + 4} rx={CITY.hw * .8} ry={CITY.hh * .8} className="mv-ring" />}
+                        {(verb === 'split' || verb === 'ended') && <g className="mv-ghost"><Building lot={campus} state="live" selected={false} /></g>}
+                      </g>}
                       {(at.phase === 'standing' || at.phase === 'owned' || at.phase === 'last') && <Building lot={campus} state={at.phase === 'last' ? 'last' : 'live'} selected={on} />}
                       {at.phase === 'owned' && !now && <rect x={campus.x - 20} y={campus.y - CITY.buildingHeight - 40} width="40" height="5" className="tc-owner-band" />}
                       {at.phase === 'ended' && <path d={`M${campus.x - 9} ${campus.y - 6}L${campus.x + 9} ${campus.y + 6}M${campus.x + 9} ${campus.y - 6}L${campus.x - 9} ${campus.y + 6}`} className="mark-ended" />}
