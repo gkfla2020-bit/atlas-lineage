@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
+import { MODEM_CONNECT_DELAY_MS, MODEM_SOUND_END_MS } from '@/lib/terminal/modem';
+import { playModem } from './modem-audio';
 import './dial-ring.css';
 
 /** 소리 설정(켬/끔). 방문자가 한 번 끄면 다음 방문에도 꺼져 있다. */
@@ -20,34 +22,17 @@ export function shouldRing(): boolean {
   }
 }
 
-/** 합성음 벨소리(440 Hz + 480 Hz 두 번). 외부 음원을 쓰지 않는다. */
-function playRing(ctx: AudioContext) {
-  const t0 = ctx.currentTime + 0.05;
-  for (let burst = 0; burst < 2; burst++) {
-    for (const f of [440, 480]) {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.frequency.value = f;
-      const start = t0 + burst * 0.7;
-      g.gain.setValueAtTime(0, start);
-      g.gain.linearRampToValueAtTime(0.05, start + 0.03);
-      g.gain.setValueAtTime(0.05, start + 0.4);
-      g.gain.linearRampToValueAtTime(0, start + 0.45);
-      osc.connect(g).connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + 0.5);
-    }
-  }
-}
-
 /**
- * 1998에서 2026으로 건너가기 전 한 번 울리는 전화벨(F5 · TO 2026).
- * 1.5초 뒤, 또는 아무 키나 클릭으로 끝나고 onDone을 부른다.
+ * 1998에서 2026으로 건너가기 전 한 번 나는 모뎀 접속음(F5 · TO 2026). 소리는 DIAL 명령과 같다(modem-audio.ts).
+ * 소리를 켠 방문자는 접속음이 끝날 때까지(7초대), 끈 방문자는 1.5초 뒤에 넘어간다.
+ * 아무 키나 클릭으로 건너뛰면 onDone을 부른다.
  */
 export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => void }) {
   const ko = lang === 'ko';
   const audio = useRef<AudioContext | null>(null);
   const done = useRef(false);
+  const timer = useRef(0);
+  const finishRef = useRef<(() => void) | null>(null);
   /** 소리를 멈춘다. 이미 닫힌 컨텍스트는 다시 닫지 않는다. */
   const stopSound = () => {
     const a = audio.current;
@@ -74,15 +59,18 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
     } catch {
       /* 저장 불가 환경은 다음에도 울린다 */
     }
+    let playing = false;
     if (sound) {
       try {
         audio.current = new AudioContext();
-        playRing(audio.current);
+        playModem(audio.current);
+        playing = true;
       } catch {
         /* 소리를 낼 수 없는 환경은 화면만 보여준다 */
       }
     }
-    const t = window.setTimeout(finish, RING_MS);
+    finishRef.current = finish;
+    timer.current = window.setTimeout(finish, playing ? MODEM_SOUND_END_MS + MODEM_CONNECT_DELAY_MS : RING_MS);
     const key = (ev: KeyboardEvent) => {
       ev.preventDefault();
       ev.stopPropagation();
@@ -96,7 +84,7 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
     };
     window.addEventListener('pointerdown', skip, true);
     return () => {
-      window.clearTimeout(t);
+      window.clearTimeout(timer.current);
       window.removeEventListener('keydown', key, true);
       window.removeEventListener('pointerdown', skip, true);
       stopSound();
@@ -107,6 +95,9 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
   const mute = () => {
     setSound(false);
     stopSound();
+    // 소리를 끄면 접속음이 끝나길 기다리지 않고 소리를 끈 방문자와 같은 시간 뒤에 넘어간다.
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => finishRef.current?.(), RING_MS);
     try {
       window.localStorage.setItem(SOUND_KEY, 'off');
     } catch {
@@ -127,7 +118,7 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
         <path d="M-4 14 q-10 20 0 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="dial-wave w2" />
         <path d="M164 14 q10 20 0 40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="dial-wave w2" />
       </svg>
-      <div className="dial-text">{ko ? '따르르르릉… 2026으로 겁니다' : 'RING … RING … calling 2026'}</div>
+      <div className="dial-text">{ko ? '삐-지지직… 2026으로 접속합니다' : 'DIALING … connecting to 2026'}</div>
       <small>{ko ? '아무 키나 누르면 건너뜁니다' : 'Press any key to skip'}</small>
       {sound && (
         <button type="button" className="dial-mute" onClick={mute}>
