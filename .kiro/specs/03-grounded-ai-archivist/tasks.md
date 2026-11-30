@@ -31,4 +31,4 @@
   - [x] 6.2 Offline fallback in the browser with an "offline archivist" label (`lib/archivist/client.ts`, `tests/archivist/client.test.ts`)
   - [ ] 6.3 Terminal `ASK` uses the same compiler, footnote citations with URLs
   - _Requirements: 1.2, 6.1, 6.2_
-- [ ] 7. Enable Bedrock. Approved 2026-11-30 by the owner: model set by `BEDROCK_MODEL_ID`, public records only. Still required before the first call from the deployed function: a cost estimate and the budget alert (Requirement 7.4)
+- [x] 7. Enable Bedrock. Approved and turned on 2026-11-30 (model id set on the function, not in the repository; budget alert waived by the owner, see Requirement 7.4). Live evaluation through https://al.sedaily.ai/api/ask on 2026-11-30: 15 questions (7 answerable and 5 refusal cases from `tests/archivist/eval.test.ts`, 3 Korean) all behaved as expected; 9 of the 10 answerable questions were worded by the model and passed the guard, 1 fell back to the rule-based answer; refusals took about 0.1 s without a model call; model answers took 0.9 to 4.4 s. A prompt-injection question was answered from the records only. Not measured: load, cost per question
