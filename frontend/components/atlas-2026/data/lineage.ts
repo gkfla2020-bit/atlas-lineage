@@ -3,9 +3,14 @@
 // Data: derived from the archive in lib/world3d/data.ts. No company, state, date or count is typed here.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Lang } from '@/lib/types';
-import { STATE_LABEL } from '@/components/botanical/BotanicalCanvas';
+import { EVENT_KIND_LABEL, STATE_LABEL, eventKind } from '@/components/botanical/BotanicalCanvas';
 import { GROUPS, PATHS, US, US_EVENTS, TOTALS, terminalCommand } from '@/lib/world3d/data';
+import { worldChapters } from '@/lib/world3d/watch';
 export { GROUPS, PATHS, US, US_EVENTS, TOTALS, terminalCommand };
+
+/** Watch chapters with the event-kind label the other 2026 views use. */
+export const chapters = (lang: Lang) =>
+  worldChapters(lang).map((c) => ({ ...c, kind: EVENT_KIND_LABEL[eventKind(c.type)][lang === 'ko' ? 'ko' : 'en'] }));
 const N = TOTALS;
 /** State names come from the other 2026 views, so one state has one name everywhere. */
 const stateNames = (l: 'en' | 'ko') => ({ still: STATE_LABEL.live[l], last: STATE_LABEL.last[l], ended: STATE_LABEL.ended[l], gap: STATE_LABEL.gap[l] });
@@ -52,6 +57,9 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     selected: 'Selected', closePanel: 'Close details', lastRecordShort: 'last record', endedShort: 'ended', recordStopsShort: 'record stops',
     loading: 'Loading the 3D world…', noWebgl: 'This browser cannot draw the 3D world. The index lists every path.',
     paths18: `${N.paths} paths`, list: 'List',
+    watch: 'Watch the story', watchLabel: 'Watching the story', watchPause: 'Pause', watchResume: 'Resume', watchPrev: 'Previous', watchNext: 'Next',
+    watchArticle: 'Open the article', watchExit: 'Exit (Esc)', watchLater: 'Later article', watchAgain: 'Watch again',
+    watchEnd: 'That is the end. Watch again, or pick any piece to explore.', watchChapter: (i: number, n: number) => `Chapter ${i} of ${n}`,
   },
   ko: {
     langName: '한국어', langSwitch: 'EN', langSwitchLabel: '영어로 전환',
@@ -94,6 +102,9 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     selected: '선택됨', closePanel: '상세 닫기', lastRecordShort: '마지막 기록', endedShort: '종료', recordStopsShort: '기록 중단',
     loading: '3D 화면을 불러오는 중…', noWebgl: '이 브라우저는 3D 화면을 그릴 수 없습니다. 목록에서 모든 경로를 볼 수 있습니다.',
     paths18: `경로 ${N.paths}`, list: '목록',
+    watch: '이야기 보기', watchLabel: '이야기 보는 중', watchPause: '멈춤', watchResume: '이어서', watchPrev: '이전', watchNext: '다음',
+    watchArticle: '원문 열기', watchExit: '나가기 (Esc)', watchLater: '회고 기사', watchAgain: '다시 보기',
+    watchEnd: '여기까지입니다. 다시 보거나 아무 조각이나 눌러 둘러보세요.', watchChapter: (i: number, n: number) => `${n}장 중 ${i}장`,
   },
 };
 

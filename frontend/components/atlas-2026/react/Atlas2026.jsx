@@ -4,12 +4,17 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createAtlasWorld } from '../engine/AtlasWorld.js';
-import { t, search as searchArchive, indexSections, detail as getDetail, hoverText } from '../data/lineage';
+import { t, search as searchArchive, indexSections, detail as getDetail, hoverText, chapters as getChapters } from '../data/lineage';
 import './atlas2026.css';
 
 const VIEWS = ['world', 'groups', 'underground', 'us'];
 const TICKS = [1998, 2005, 2010, 2015, 2020, 2026];
 const MOBILE_MAX = 720;
+/** Watch pacing: one year every WATCH_STEP_MS while time runs forward, then the chapter card holds. */
+const WATCH_STEP_MS = 180;
+const WATCH_HOLD_MS = 6000;
+const WATCH_HOLD_REDUCED_MS = 8000;
+const prefersReduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const Icon = {
   search: <svg className="al-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>,
@@ -50,8 +55,11 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
   const [mobile, setMobile] = useState(false);
   const [status, setStatus] = useState('loading'); // loading | ready | error
   const [announce, setAnnounce] = useState('');
+  /** Watch: { index, year, paused, done } while the story plays, null otherwise. `year` is Watch's own clock. */
+  const [watch, setWatch] = useState(null);
 
   const s = t(lang);
+  const chapters = useMemo(() => getChapters(lang), [lang]);
 
   // ── mount the world once ──
   useEffect(() => {
@@ -61,7 +69,8 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
     const world = createAtlasWorld(canvasRef.current, {
       lang, mobile: isMobile, still, view: initialView, year: initialYear, selected: initialSelect,
       monoFont: getComputedStyle(root).getPropertyValue('--al-mono').trim() || undefined,
-      onSelect: (id) => setSelected(id),
+      // The engine reports only the visitor's own picks: a pick in the world leaves Watch.
+      onSelect: (id) => { setWatch(null); setSelected(id); },
       onYear: (y) => setYearState(y),
       onPlay: (p) => setPlaying(p),
       onView: (v) => setView(v),
@@ -84,13 +93,18 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
   useEffect(() => { worldRef.current?.setLang(lang); }, [lang]);
   useEffect(() => { if (status === 'error') onNoWebgl?.(); }, [status, onNoWebgl]);
 
-  // keep the selected object clear of the panel / sheet
+  // keep the selected object clear of the panel / sheet, and while Watch plays, of the chapter card
+  const watchCardRef = useRef(null);
+  const watchOn = watch !== null;
   useEffect(() => {
     const w = worldRef.current; if (!w) return;
-    if (!selected) w.setInsets({ right: 0, bottom: 0 });
-    else if (mobile) w.setInsets({ right: 0, bottom: Math.round((rootRef.current?.clientHeight || 800) * 0.6) });
-    else w.setInsets({ right: 404, bottom: 0 });
-  }, [selected, mobile]);
+    const card = watchOn ? watchCardRef.current?.getBoundingClientRect() : null;
+    const root = rootRef.current?.getBoundingClientRect();
+    const cardBottom = card && root ? Math.round(root.bottom - card.top + 16) : 0;
+    if (!selected) w.setInsets({ right: 0, bottom: cardBottom });
+    else if (mobile) w.setInsets({ right: 0, bottom: watchOn ? cardBottom : Math.round((rootRef.current?.clientHeight || 800) * 0.6) });
+    else w.setInsets({ right: 404, bottom: cardBottom });
+  }, [selected, mobile, watchOn]);
 
   useEffect(() => {
     if (!selected) { setAnnounce(''); return; }
@@ -100,16 +114,81 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
 
   // ── actions (UI → world) ──
   const select = useCallback((id, focus = true) => {
+    setWatch(null);
     setSelected(id); setQuery(''); setSearchOpen(false);
     worldRef.current?.select(id, { focus });
   }, []);
   const goTo = useCallback((v) => {
+    setWatch(null);
     if (v === 'reset') { setQuery(''); setIndexOpen(false); }
     worldRef.current?.goTo(v);
     if (v === 'reset') { setSelected(null); setYearState(2026); setView('world'); } else setView(v);
   }, []);
-  const onYearInput = (e) => { const y = Number(e.target.value); setYearState(y); worldRef.current?.setYear(y); };
-  const togglePlay = () => worldRef.current?.togglePlay();
+  const onYearInput = (e) => { setWatch(null); const y = Number(e.target.value); setYearState(y); worldRef.current?.setYear(y); };
+  const togglePlay = () => { setWatch(null); worldRef.current?.togglePlay(); };
+
+  // ── Watch: the eleven chapters (lib/world3d/watch.ts). Time runs forward to each chapter's year,
+  // the camera flies to the chapter's object (the engine's own focus), the card holds, then the next one. ──
+  const startWatch = () => {
+    const w = worldRef.current; if (!w || !chapters.length) return;
+    w.pause(); setIndexOpen(false); setQuery(''); setSearchOpen(false);
+    w.setYear(chapters[0].year, { instant: true }); setYearState(chapters[0].year);
+    setWatch({ index: 0, year: chapters[0].year, paused: false, done: false });
+  };
+  const gotoChapter = useCallback((i) => {
+    const n = Math.max(0, Math.min(chapters.length - 1, i));
+    worldRef.current?.setYear(chapters[n].year); setYearState(chapters[n].year);
+    setWatch({ index: n, year: chapters[n].year, paused: false, done: false });
+  }, [chapters]);
+  const watchRef = useRef(null);
+  useEffect(() => { watchRef.current = watch; }, [watch]);
+  const watchIndex = watch ? watch.index : -1;
+  const watching = watch !== null;
+  // a new chapter: fly to its object and open its record
+  useEffect(() => {
+    const c = chapters[watchIndex]; const w = worldRef.current;
+    if (!c || !w) return;
+    setSelected(c.focus);
+    w.select(c.focus, { focus: true });
+  }, [watchIndex, chapters]);
+  // the clock: step the year toward the chapter, then hold the card
+  useEffect(() => {
+    if (!watch || watch.paused) return undefined;
+    const c = chapters[watch.index]; const w = worldRef.current;
+    if (!c || !w) return undefined;
+    if (watch.year !== c.year) {
+      const reduce = prefersReduced();
+      const id = setTimeout(() => {
+        const y = reduce ? c.year : watch.year + Math.sign(c.year - watch.year);
+        w.setYear(y); setYearState(y);
+        setWatch((cur) => (cur ? { ...cur, year: y } : cur));
+      }, reduce ? 0 : WATCH_STEP_MS);
+      return () => clearTimeout(id);
+    }
+    const id = setTimeout(() => setWatch((cur) => {
+      if (!cur) return cur;
+      return cur.index >= chapters.length - 1 ? { ...cur, paused: true, done: true } : { ...cur, index: cur.index + 1 };
+    }), prefersReduced() ? WATCH_HOLD_REDUCED_MS : WATCH_HOLD_MS);
+    return () => clearTimeout(id);
+  }, [watch, chapters]);
+  // keys while watching: Space pause, ← → chapters, Esc leaves
+  useEffect(() => {
+    if (!watching) return undefined;
+    const onKey = (e) => {
+      const tag = e.target instanceof HTMLElement ? e.target.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      // the microfilm reader (or any dialog) owns the keys while it is open: its Esc closes it, not the story
+      if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setWatch(null); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); e.stopPropagation();
+        const cur = watchRef.current;
+        if (cur) gotoChapter(cur.index + (e.key === 'ArrowRight' ? 1 : -1));
+      } else if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); e.stopPropagation(); setWatch((cur) => (cur ? { ...cur, paused: !cur.paused } : cur)); }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [watching, gotoChapter]);
   const navigate = (href, ctx) => (onNavigate ? onNavigate(href, ctx) : undefined);
 
   const results = useMemo(() => searchArchive(query, lang), [query, lang]);
@@ -126,7 +205,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
   const stateVar = d && d.kind === 'path' ? { '--al-state': `var(--al-${d.state === 'still' ? 'cyan' : d.state === 'last' ? 'lavender' : d.state === 'ended' ? 'red' : 'grey'})` } : undefined;
 
   return (
-    <div ref={rootRef} className="al-root" lang={lang} data-mobile={mobile ? 'true' : 'false'} data-panel={d ? 'open' : 'closed'}>
+    <div ref={rootRef} className="al-root" lang={lang} data-mobile={mobile ? 'true' : 'false'} data-panel={d ? 'open' : 'closed'} data-watch={watching ? 'on' : 'off'}>
       <button type="button" className="al-skip" onClick={() => setIndexOpen(true)}>{s.indexLabel}</button>
 
       <div className="al-stage">
@@ -140,7 +219,34 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
         <h1 className="al-title">{s.title}</h1>
         <p className="al-dek">{s.dek}</p>
         <p className="al-totals"><span>{s.totals}</span><span>{s.atlasLine}</span></p>
+        {!watching && status === 'ready' && <button type="button" className="al-watch-start" onClick={startWatch}>{Icon.play}<span>{s.watch}</span></button>}
       </header>
+
+      {watch && chapters[watch.index] && (() => {
+        const c = chapters[watch.index];
+        return (
+          <section ref={watchCardRef} className="al-watch" aria-label={s.watchLabel}>
+            <div aria-live="polite">
+              <p className="al-watch-meta"><span>{watch.index + 1} / {chapters.length}</span><span>{c.date}</span><span>{c.kind}</span></p>
+              <h2 className="al-watch-title">{c.title}</h2>
+              {c.source && <p className="al-watch-src">{c.retrospective && <b>{s.watchLater}</b>}{c.source.publisher} · {c.source.publishedAt} · {c.source.title}</p>}
+            </div>
+            <div className="al-watch-ctl">
+              <button type="button" className="al-chip" onClick={() => setWatch({ ...watch, paused: !watch.paused })}>{watch.paused ? s.watchResume : s.watchPause}</button>
+              <button type="button" className="al-chip" disabled={watch.index === 0} onClick={() => gotoChapter(watch.index - 1)}>← {s.watchPrev}</button>
+              <button type="button" className="al-chip" disabled={watch.index === chapters.length - 1} onClick={() => gotoChapter(watch.index + 1)}>{s.watchNext} →</button>
+              <button type="button" className="al-chip" onClick={() => { setWatch((cur) => (cur ? { ...cur, paused: true } : cur)); navigate('#article', { id: c.focus, eventId: c.eventId }); }}>{s.watchArticle} ▸</button>
+              <button type="button" className="al-chip" data-kind="reset" onClick={() => setWatch(null)}>{s.watchExit}</button>
+            </div>
+            <ol className="al-watch-dots">
+              {chapters.map((x, i) => (
+                <li key={x.eventId}><button type="button" className={i === watch.index ? 'on' : ''} aria-label={`${s.watchChapter(i + 1, chapters.length)}: ${x.date} ${x.title}`} aria-current={i === watch.index ? 'step' : undefined} onClick={() => gotoChapter(i)} /></li>
+              ))}
+            </ol>
+            {watch.done && <p className="al-watch-end">{s.watchEnd} <button type="button" className="al-chip" onClick={startWatch}>{s.watchAgain}</button></p>}
+          </section>
+        );
+      })()}
 
       <div className="al-topbar">
         {showSearch && (
