@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botanical Lineage v2 · Step 3 · 2001–2005</title>
+<style>
+:root {
+  --bg:#020407;
+  --ink:#ece8df;
+  --sub:#7b8797;
+  --quiet:#465363;
+  --strata:#172230;
+  --root:#536174;
+  --cyan:#55dce5;
+  --amber:#d4aa58;
+  --rust:#b86c5e;
+  --green:#6fc3a0;
+}
+* { box-sizing:border-box }
+html,body { margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink) }
+body { font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+button { font:inherit }
+.scene { position:relative;width:100vw;height:100vh;min-height:720px;background:var(--bg);isolation:isolate }
+.mast,.edition,.scale-note,.next,.replay,.legend,.archive-rail { position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,monospace }
+.mast { left:38px;top:30px;color:#687687;font-size:10px;font-weight:700;letter-spacing:.2em }
+.edition { right:38px;top:30px;color:#4e5a69;font-size:9px;letter-spacing:.14em }
+.copy { position:absolute;z-index:2;left:50%;top:3.5%;width:min(960px,86vw);transform:translateX(-50%);text-align:center }
+.year { color:var(--amber);font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.25em;opacity:0;animation:appear .5s .12s forwards }
+.copy h1 { margin:10px 0 0;color:var(--ink);font:400 clamp(23px,2.35vw,38px)/1.2 Georgia,"Noto Serif KR",serif;opacity:0;transform:translateY(7px);animation:rise .8s .35s forwards }
+.copy p { margin:8px 0 0;color:#8a939f;font:400 clamp(12px,.95vw,15px)/1.5 Georgia,"Noto Serif KR",serif;opacity:0;animation:appear .7s .7s forwards }
+.context { position:absolute;z-index:2;left:38px;top:75px;width:280px;color:#687586;font:7px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;opacity:0;animation:appear .55s 5.7s forwards }
+.context b { color:#9da7b4;font-weight:700 }.context span { color:#4f5c6b }
+.map { position:absolute;inset:0;width:100%;height:100% }
+.strata { stroke:var(--strata);stroke-width:1 }
+.strata.primary { stroke:#263448 }
+.strata-label { fill:#536172;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em }
+.origin-ring { fill:#050a10;stroke:var(--cyan);stroke-width:1.3 }
+.origin-core { fill:var(--cyan) }
+.origin-label { fill:var(--ink);font:700 8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em }
+.origin-sub { fill:var(--sub);font:7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em }
+.trunk,.history-root,.family-fork,.track,.post-event,.graft,.side-split { fill:none;stroke-linecap:round;stroke-linejoin:round }
+.trunk { stroke:var(--cyan);stroke-width:2 }
+.history-root { stroke:#465466;stroke-width:1;stroke-dasharray:1100;stroke-dashoffset:1100;opacity:.7;animation:grow 1.25s var(--delay) cubic-bezier(.22,1,.36,1) forwards }
+.history-root.selected { stroke:var(--cyan);stroke-width:2.15;opacity:1 }
+.family-fork { stroke:#716446;stroke-width:1.45;stroke-dasharray:260;stroke-dashoffset:260;animation:grow .75s var(--delay) ease-out forwards }
+.family-fork.selected { stroke:var(--cyan);stroke-width:2.3 }
+.track { stroke:#445263;stroke-width:1.05;stroke-dasharray:700;stroke-dashoffset:700;animation:grow 1.15s var(--delay) ease-out forwards }
+.track.selected { stroke:var(--cyan);stroke-width:2.25 }
+.track.ending { stroke:#596475 }
+.post-event { stroke:var(--amber);stroke-width:1.55;stroke-dasharray:310;stroke-dashoffset:310;animation:grow .65s var(--post-delay) ease-out forwards }
+.graft { stroke:var(--amber);stroke-width:1.2;stroke-dasharray:4 3;stroke-dashoffset:220;animation:grow .55s var(--graft-delay) ease-out forwards }
+.side-split { stroke:#647181;stroke-width:1;stroke-dasharray:3 3;stroke-dashoffset:180;animation:grow .55s var(--split-delay) ease-out forwards }
+.group-cap { fill:var(--bg);stroke:var(--rust);stroke-width:1.7 }
+.group-cut,.liquidation-cut { stroke:var(--rust);stroke-width:2 }
+.event { opacity:0;animation:appear .38s var(--event-delay) forwards }
+.exit-ring { fill:var(--bg);stroke:var(--green);stroke-width:1.6 }
+.event-ring { fill:var(--bg);stroke:var(--amber);stroke-width:1.5 }
+.event-core { fill:var(--amber) }
+.event-diamond { fill:var(--bg);stroke:var(--amber);stroke-width:1.5 }
+.event-date { fill:var(--amber);font:700 7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em }
+.event-title { fill:#a1abb7;font:7.5px ui-monospace,SFMono-Regular,Menlo,monospace }
+.event-source { fill:#596777;font:6.5px ui-monospace,SFMono-Regular,Menlo,monospace }
+.exit-copy { fill:var(--green);font:700 7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em }
+.owner { fill:var(--amber);font:700 7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;opacity:0;animation:appear .35s var(--owner-delay) forwards }
+.owner-sub { fill:#697687;font:6.5px ui-monospace,SFMono-Regular,Menlo,monospace;opacity:0;animation:appear .35s var(--owner-delay) forwards }
+.tip,.leader,.company,.company-note { opacity:0;animation:appear .38s var(--label-delay) forwards }
+.tip { fill:var(--root) }
+.tip.selected { fill:var(--cyan) }
+.tip.changed { fill:var(--amber) }
+.tip.ended { fill:var(--bg);stroke:var(--rust);stroke-width:1.3 }
+.leader { stroke:#303c49;stroke-width:1 }
+.company { fill:#a4aeba;font:7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.015em }
+.company.selected { fill:var(--ink);font-weight:700 }
+.company.changed { fill:#d5c092 }
+.company.ended { fill:#9d746c }
+.company-note { fill:#596676;font:6.3px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em }
+.archive-rail { left:50%;bottom:59px;transform:translateX(-50%);color:#566374;font-size:7px;letter-spacing:.08em;white-space:nowrap;opacity:0;animation:appear .5s 6.3s forwards }
+.archive-rail b { color:#8793a2 }
+.scale-note { right:38px;top:50px;color:#3f4b59;font-size:7px;letter-spacing:.1em;opacity:0;animation:appear .5s 6.35s forwards }
+.legend { left:50%;bottom:27px;display:flex;gap:22px;transform:translateX(-50%);white-space:nowrap;color:#697686;font-size:8px;letter-spacing:.08em;opacity:0;animation:appear .6s 6.35s forwards }
+.legend i { display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:middle }
+.legend .exit { border:1px solid var(--green);border-radius:50% }
+.legend .acquired { border:1px solid var(--amber);transform:rotate(45deg) }
+.legend .liquidated { width:16px;height:0;border-top:2px solid var(--rust) }
+.legend .context-key { width:16px;height:0;border-top:1px dashed #647181 }
+.next { right:38px;bottom:27px;color:#455262;font-size:8px;letter-spacing:.14em;opacity:0;animation:appear .6s 6.55s forwards }
+.replay { left:38px;bottom:24px;border:0;border-bottom:1px solid #344252;background:transparent;color:#6f7d8e;padding:5px 0;font:9px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;cursor:pointer;opacity:0;animation:appear .6s 6.55s forwards }
+.progress { position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--amber);animation:progress 7.4s linear forwards }
+.skip * { animation:none!important }
+.skip .year,.skip .copy h1,.skip .copy p,.skip .context,.skip .event,.skip .owner,.skip .owner-sub,.skip .tip,.skip .leader,.skip .company,.skip .company-note,.skip .archive-rail,.skip .scale-note,.skip .legend,.skip .next,.skip .replay { opacity:1 }
+.skip .history-root,.skip .family-fork,.skip .track,.skip .post-event,.skip .graft,.skip .side-split { stroke-dashoffset:0 }
+.skip .progress { width:100% }
+@keyframes appear { to { opacity:1 } }
+@keyframes rise { to { opacity:1;transform:translateY(0) } }
+@keyframes grow { to { stroke-dashoffset:0 } }
+@keyframes progress { to { width:100% } }
+@media (prefers-reduced-motion:reduce) {
+  * { animation:none!important }
+  .year,.copy h1,.copy p,.context,.event,.owner,.owner-sub,.tip,.leader,.company,.company-note,.archive-rail,.scale-note,.legend,.next,.replay { opacity:1 }
+  .history-root,.family-fork,.track,.post-event,.graft,.side-split { stroke-dashoffset:0 }
+  .progress { width:100% }
+}
+</style>
+</head>
+<body>
+<main class="scene" id="scene" aria-label="2001년부터 2005년까지 대우 계열사의 워크아웃 졸업과 새 주인 계보 지도">
+  <div class="mast">ATLAS LINEAGE · ROOT MAP</div>
+  <div class="edition">ACT II · 03 / 06</div>
+  <header class="copy">
+    <div class="year">2001—2005</div>
+    <h1>흩어진 줄기는 새 주인을 찾았다.</h1>
+    <p>어떤 회사는 워크아웃을 졸업했고, 어떤 회사는 팔렸으며, 잔존법인은 청산으로 갔다.</p>
+  </header>
+  <aside class="context"><b>NON-LINEAGE CONTEXT · 2005</b><br>04 · 전 대우 임원 추징금 23조358억원<br><span>en-2026-09-06-daewoo-forfeiture</span><br>06.14 · 김우중 귀국·검찰 자수<br><span>sed-10445219</span></aside>
+
+  <svg class="map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="map-title map-desc">
+    <title id="map-title">2001년부터 2005년까지 대우 계열사 계보</title>
+    <desc id="map-desc">대우 계열사의 워크아웃 졸업, GM·두산·상하이차·현대차·매틀린 패터슨 인수, 대우중공업과 주식회사 대우 잔존법인 청산을 한 계보에 표시한다.</desc>
+
+    <g aria-hidden="true">
+      <line class="strata" x1="76" y1="370" x2="1364" y2="370"/><text class="strata-label" x="82" y="361">2000 · THE BREAKUP</text>
+      <line class="strata primary" x1="76" y1="445" x2="1364" y2="445"/><text class="strata-label" x="82" y="436">2001 · FIRST WORKOUT EXITS</text>
+      <line class="strata" x1="76" y1="520" x2="1364" y2="520"/><text class="strata-label" x="82" y="511">2002 · SALES, SPLITS, NEW COMPANY</text>
+      <line class="strata" x1="76" y1="585" x2="1364" y2="585"/><text class="strata-label" x="82" y="576">2003 · CLEAN COMPANIES EXIT WORKOUT</text>
+      <line class="strata" x1="76" y1="645" x2="1364" y2="645"/><text class="strata-label" x="82" y="636">2004 · SSANGYONG CHANGES HANDS</text>
+      <line class="strata" x1="76" y1="710" x2="1364" y2="710"/><text class="strata-label" x="82" y="701">2005 · ACQUISITIONS, RENAMES, LIQUIDATION</text>
+    </g>
+
+    <g>
+      <circle class="origin-ring" cx="720" cy="160" r="14"/><circle class="origin-core" cx="720" cy="160" r="2.7"/>
+      <text class="origin-label" x="741" y="159">DAEWOO GROUP</text><text class="origin-sub" x="741" y="172">ONE ROOT · 1998</text>
+      <path class="trunk" d="M720 174 C720 194 720 210 720 228"/>
+      <circle class="event-ring" cx="720" cy="228" r="7"/><circle class="event-core" cx="720" cy="228" r="2"/>
+      <text class="event-date" x="735" y="224">1999-08-26</text><text class="event-source" x="735" y="236">12 AFFILIATES · WORKOUT</text>
+      <path class="trunk" d="M720 235 C720 274 720 310 720 328"/>
+      <circle class="group-cap" cx="720" cy="340" r="9"/><path class="group-cut" d="M711 340 H729"/>
+      <text class="event-date" x="735" y="337">2000-04</text><text class="event-source" x="735" y="349">GROUP DISSOLVED</text>
+    </g>
+
+    <g id="history"></g>
+    <g id="tracks"></g>
+
+    <g class="event" style="--event-delay:2.25s">
+      <circle class="exit-ring" cx="350" cy="445" r="5"/><circle class="exit-ring" cx="425" cy="445" r="5"/>
+      <text class="exit-copy" x="338" y="431" text-anchor="end">WORKOUT EXIT</text>
+      <text class="event-source" x="438" y="449">sed-10444915</text>
+    </g>
+
+    <g class="event" style="--event-delay:2.8s">
+      <rect class="event-diamond" x="661" y="496" width="8" height="8" transform="rotate(45 665 500)"/>
+      <text class="event-date" x="651" y="491" text-anchor="end">2002-04-30</text>
+      <text class="event-title" x="651" y="503" text-anchor="end">GM · $1.2B</text>
+      <text class="event-source" x="651" y="515" text-anchor="end">sed-10256784</text>
+      <path class="graft" style="--graft-delay:2.7s" d="M608 500 H657"/>
+      <text class="owner" style="--owner-delay:2.95s" x="603" y="496" text-anchor="end">GENERAL MOTORS</text>
+      <circle class="event-ring" cx="665" cy="535" r="4.5"/>
+      <text class="event-title" x="652" y="532" text-anchor="end">GM DAEWOO LAUNCH</text><text class="event-source" x="652" y="544" text-anchor="end">sed-10472690</text>
+    </g>
+
+    <g class="event" style="--event-delay:3.1s">
+      <circle class="event-ring" cx="735" cy="520" r="4.5"/>
+      <path class="side-split" style="--split-delay:3s" d="M735 520 C755 535 766 546 780 558"/>
+      <path class="liquidation-cut" d="M775 554 L785 562 M785 554 L775 562"/>
+      <text class="event-title" x="748" y="516">GOOD / BAD COMPANY SPLIT</text><text class="event-source" x="748" y="528">sed-10444915</text>
+    </g>
+
+    <g class="event" style="--event-delay:3.35s">
+      <circle class="event-ring" cx="1155" cy="520" r="4.5"/>
+      <path class="side-split" style="--split-delay:3.25s" d="M1155 520 l-25 24 M1155 520 l-12 30 M1155 520 l0 34 M1155 520 l12 30 M1155 520 l25 24"/>
+      <text class="event-title" x="1168" y="516">5 BUSINESS UNITS SPLIT FOR SALE</text><text class="event-source" x="1168" y="528">sed-10444915</text>
+      <circle class="exit-ring" cx="1225" cy="520" r="4.5"/>
+      <text class="exit-copy" x="1237" y="524">MOTOR SALES · EXIT</text>
+    </g>
+
+    <g class="event" style="--event-delay:3.75s">
+      <circle class="exit-ring" cx="80" cy="585" r="4.5"/><circle class="exit-ring" cx="155" cy="585" r="4.5"/>
+      <text class="exit-copy" x="169" y="597">E&amp;C + INTERNATIONAL · EXIT</text><text class="event-source" x="169" y="609">sed-10444915</text>
+    </g>
+
+    <g class="event" style="--event-delay:4.2s">
+      <rect class="event-diamond" x="941" y="641" width="8" height="8" transform="rotate(45 945 645)"/>
+      <path class="graft" style="--graft-delay:4.05s" d="M892 645 H937"/>
+      <text class="owner" style="--owner-delay:4.35s" x="887" y="641" text-anchor="end">SAIC</text>
+      <text class="event-title" x="958" y="641">SSANGYONG ACQUIRED</text><text class="event-source" x="958" y="653">sed-10444915</text>
+    </g>
+
+    <g class="event" style="--event-delay:4.75s">
+      <rect class="event-diamond" x="421" y="706" width="8" height="8" transform="rotate(45 425 710)"/>
+      <path class="graft" style="--graft-delay:4.6s" d="M375 710 H417"/>
+      <text class="owner" style="--owner-delay:4.9s" x="370" y="706" text-anchor="end">DOOSAN</text>
+      <text class="event-source" x="438" y="714">sed-10435004</text>
+      <path class="post-event" style="--post-delay:4.8s" d="M425 714 V748"/>
+    </g>
+
+    <g class="event" style="--event-delay:5s">
+      <rect class="event-diamond" x="1011" y="706" width="8" height="8" transform="rotate(45 1015 710)"/>
+      <path class="graft" style="--graft-delay:4.85s" d="M972 710 H1007"/>
+      <text class="owner" style="--owner-delay:5.1s" x="967" y="706" text-anchor="end">HYUNDAI MOTOR</text>
+      <path class="post-event" style="--post-delay:5s" d="M1015 714 V748"/>
+      <rect class="event-diamond" x="1081" y="706" width="8" height="8" transform="rotate(45 1085 710)"/>
+      <path class="graft" style="--graft-delay:4.9s" d="M1045 690 C1060 690 1070 700 1081 706"/>
+      <text class="owner" style="--owner-delay:5.15s" x="1040" y="686" text-anchor="end">MATLIN PATTERSON</text>
+    </g>
+
+    <g class="event" style="--event-delay:5.25s">
+      <rect class="event-diamond" x="801" y="706" width="8" height="8" transform="rotate(45 805 710)"/>
+      <text class="owner" style="--owner-delay:5.35s" x="792" y="706" text-anchor="end">KDB · LARGEST HOLDER</text>
+      <text class="event-source" x="818" y="714">sed-10444915</text>
+    </g>
+
+    <g class="event" style="--event-delay:5.45s">
+      <path class="liquidation-cut" d="M220 710 H240 M490 710 H510"/>
+      <text class="event-title" x="215" y="687" text-anchor="end">LIQUIDATION</text>
+      <text class="event-title" x="515" y="697">LIQUIDATION</text>
+      <text class="event-source" x="515" y="708">sed-10444915</text>
+    </g>
+
+    <g id="endpoints"></g>
+  </svg>
+
+  <div class="archive-rail"><b>ARCHIVE RAIL</b> · sed-10444915 supports 11 overview events · primary deal sources remain attached to key nodes</div>
+  <div class="scale-note">EVENT STEPS · NOT TO CALENDAR SCALE</div>
+  <div class="legend" aria-label="사건 기호 설명"><span><i class="exit"></i>WORKOUT EXIT</span><span><i class="acquired"></i>NEW OWNER</span><span><i class="liquidated"></i>LIQUIDATION</span><span><i class="context-key"></i>NON-LINEAGE CONTEXT</span></div>
+  <button class="replay" id="replay" type="button">REPLAY</button>
+  <div class="next">NEXT · 2006–2019 / NAMES CHANGE</div>
+  <i class="progress" aria-hidden="true"></i>
+</main>
+
+<script>
+const primary = [
+  { id:'daewoo-corp', x:230 },{ id:'daewoo-heavy', x:500, selected:true },{ id:'daewoo-motor', x:665 },
+  { id:'daewoo-electronics', x:735 },{ id:'daewoo-securities', x:805 },{ id:'daewoo-electronic-components', x:875 },
+  { id:'ssangyong-motor', x:945 },{ id:'diners-club-korea', x:1015 },{ id:'orion-electric', x:1085 },
+  { id:'daewoo-telecom', x:1155 },{ id:'daewoo-motor-sales', x:1225 },{ id:'daewoo-capital', x:1295 },{ id:'kyungnam-enterprises', x:1365 }
+];
+const leaves = [
+  { id:'daewoo-international', x:80, label:'DAEWOO INT’L', note:'WORKOUT EXIT · 2003' },
+  { id:'daewoo-enc', x:155, label:'DAEWOO E&C', note:'WORKOUT EXIT · 2003' },
+  { id:'daewoo-corp', x:230, label:'DAEWOO CORP', note:'LIQUIDATION', ended:true },
+  { id:'daewoo-shipbuilding', x:350, label:'DAEWOO SHIPBUILDING', note:'WORKOUT EXIT · 2001', selected:true },
+  { id:'daewoo-machinery', x:425, label:'DOOSAN INFRACORE', note:'ACQUIRED + RENAMED · 2005', changed:true },
+  { id:'daewoo-heavy', x:500, label:'DAEWOO HEAVY', note:'LIQUIDATION', ended:true },
+  { id:'daewoo-heavy-aerospace', x:575, label:'KAI', note:'AVIATION BUSINESS' },
+  { id:'daewoo-motor', x:665, label:'GM DAEWOO', note:'ACQUIRED + LAUNCHED · 2002', changed:true },
+  { id:'daewoo-electronics', x:735, label:'DAEWOO ELECTRONICS', note:'GOOD COMPANY CONTINUES' },
+  { id:'daewoo-securities', x:805, label:'DAEWOO SECURITIES', note:'KDB · LARGEST HOLDER' },
+  { id:'daewoo-electronic-components', x:875, label:'ELECTRONIC PARTS' },
+  { id:'ssangyong-motor', x:945, label:'SSANGYONG MOTOR', note:'SAIC · NEW OWNER', changed:true },
+  { id:'diners-club-korea', x:1015, label:'HYUNDAI CARD', note:'ACQUIRED + RENAMED', changed:true },
+  { id:'orion-electric', x:1085, label:'ORION ELECTRIC', note:'MATLIN PATTERSON', changed:true },
+  { id:'daewoo-telecom', x:1155, label:'DAEWOO TELECOM', note:'5 UNITS SPLIT FOR SALE' },
+  { id:'daewoo-motor-sales', x:1225, label:'MOTOR SALES', note:'WORKOUT EXIT · 2002' },
+  { id:'daewoo-capital', x:1295, label:'DAEWOO CAPITAL' },
+  { id:'kyungnam-enterprises', x:1365, label:'KYUNGNAM ENT.' }
+];
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,attrs={},text='')=>{const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text)el.textContent=text;return el};
+const history=document.querySelector('#history');
+primary.forEach((root,index)=>{
+  const endY=root.id==='daewoo-corp'||root.id==='daewoo-heavy'?330:370;
+  history.append(mk('path',{d:`M720 237 C720 285 ${root.x} 292 ${root.x} ${endY}`,class:`history-root${root.selected?' selected':''}`,style:`--delay:${(1.0+index*.02).toFixed(2)}s`}));
+});
+const forks=[
+  {d:'M230 330 C205 348 125 360 80 370'}, {d:'M230 330 C215 352 175 360 155 370'}, {d:'M230 330 V370'},
+  {d:'M500 330 C470 350 390 360 350 370',selected:true}, {d:'M500 330 C475 355 445 362 425 370'}, {d:'M500 330 V370'}, {d:'M500 330 C520 350 555 360 575 370'}
+];
+forks.forEach((f,i)=>history.append(mk('path',{d:f.d,class:`family-fork${f.selected?' selected':''}`,style:`--delay:${(1.45+i*.04).toFixed(2)}s`})));
+const tracks=document.querySelector('#tracks');
+leaves.forEach((leaf,index)=>{
+  const endY=leaf.ended?710:748;
+  tracks.append(mk('path',{d:`M${leaf.x} 370 V${endY}`,class:`track${leaf.selected?' selected':''}${leaf.ended?' ending':''}`,style:`--delay:${(1.75+index*.018).toFixed(2)}s`}));
+});
+const endpoints=document.querySelector('#endpoints');
+leaves.forEach((leaf,index)=>{
+  const y=leaf.ended?710:748,labelY=index%2===0?782:812,delay=`${(5.85+index*.015).toFixed(2)}s`;
+  const tipClass=['tip'];if(leaf.selected)tipClass.push('selected');if(leaf.changed)tipClass.push('changed');if(leaf.ended)tipClass.push('ended');
+  endpoints.append(mk('circle',{cx:leaf.x,cy:y,r:leaf.selected?3.7:3,class:tipClass.join(' '),style:`--label-delay:${delay}`}));
+  endpoints.append(mk('line',{x1:leaf.x,y1:y+5,x2:leaf.x,y2:labelY-11,class:'leader',style:`--label-delay:${delay}`}));
+  const labelClass=['company'];if(leaf.selected)labelClass.push('selected');if(leaf.changed)labelClass.push('changed');if(leaf.ended)labelClass.push('ended');
+  endpoints.append(mk('text',{x:leaf.x,y:labelY,'text-anchor':'middle',class:labelClass.join(' '),style:`--label-delay:${delay}`},leaf.label));
+  if(leaf.note)endpoints.append(mk('text',{x:leaf.x,y:labelY+10,'text-anchor':'middle',class:'company-note',style:`--label-delay:${delay}`},leaf.note));
+});
+const scene=document.querySelector('#scene');
+document.querySelector('#replay').addEventListener('click',()=>{scene.classList.add('skip');void scene.offsetWidth;scene.classList.remove('skip')});
+if(new URLSearchParams(location.search).get('still')==='1')scene.classList.add('skip');
+</script>
+</body>
+</html>
