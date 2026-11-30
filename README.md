@@ -10,23 +10,21 @@ Built at Seoul Economic Daily, founded in 1960.
 
 en.sedaily.com: Planned integration.
 
-**Status (2026-11-30): prototype.** `al.sedaily.ai` is planned by 2026-12-02 and the public repository around 2026-12-03. No login. The first screen shows the two cases
-(`Enron · Chapter 11, 2001` and `Daewoo affiliates · creditor workout, 1999`) and a
-`Trace Daewoo` button; the steps below take about 30 seconds.
-
+**Status (2026-11-30):** running at https://al.sedaily.ai/, no login. The repository becomes public
+around 2026-12-03. The first screen shows the two cases (`Enron · Chapter 11, 2001` and
+`Daewoo affiliates · creditor workout, 1999`) and a `Trace Daewoo` button; the steps below take
+about 30 seconds.
 ## Working URL
-
-https://d2bj9wyw7f27vv.cloudfront.net/ (static site on S3 + CloudFront, set up by the team from
-`main`; the SSH and telnet terminal is separate and local). The name is temporary: a company
-domain can be pointed at the same distribution later ([docs/DEPLOY.md](docs/DEPLOY.md)).
-
+https://al.sedaily.ai/ (static site on S3 + CloudFront, deployed from `main`; Ask the archive is a
+serverless function behind `/api/ask`). The SSH and telnet terminal is separate and local
+([docs/DEPLOY.md](docs/DEPLOY.md)).
 ## Try it in 30 seconds
-
-1. Open the app (see "Clone and run"). No login, no modem intro.
-2. Click **Trace Daewoo**: the trading arm's path appears, `Trading arm spun off in 2000 →
-   POSCO International`, one line per recorded step, each with its source IDs.
-3. Click a **source** button: the microfilm reader opens that source; **Open original article**
-   goes to the page.
+1. Open https://al.sedaily.ai/. No login, no modem intro.
+2. Click **Trace Daewoo**: the terminal lists the trading arm's story in Seoul Economic Daily
+   articles, in date order (`ARTICLES Daewoo International`: Daewoo International → POSCO
+   International).
+3. Type a **number**: the article's full text prints in the terminal. A Yonhap story carried on
+   sedaily.com shows our own one-sentence summary instead.
 4. Type `GO US`: the 10 selected U.S. case studies, each labelled by its own events
    (for example Kodak: `Chapter 11, 2012 · emerged 2013`).
 5. Type `WHOIS Apple`, then `TO 2026`: the 2026 graph opens with Apple still selected.
@@ -41,8 +39,14 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   `NEWS <company>`, `GO US`, `TO 2026`. Each lineage step is tagged [ENTITY] (the company
   changed) or [BUSINESS] (a business moved elsewhere) and carries its source IDs. 2400 bps
   streaming is an option (`2400 BPS` button or F2); it is off at start.
-- **First screen.** The two cases side by side and `Trace Daewoo`, which shows the
-  trading-arm path read from the data with one source button per step.
+- **First screen.** The two cases side by side and `Trace Daewoo`, which runs
+  `ARTICLES Daewoo International` in the terminal.
+- **Read it in Seoul Economic Daily articles.** `ARTICLES <company>` (menu item 7) lists one
+  company's events in date order, each source once, with the 2026 status at the end. A number
+  prints the article: `FULL <source id>` for a Seoul Economic Daily article (full text),
+  `READ <event> TEXT` for a wire story (our summary). The 2026 explorer shows the same list
+  ("Read it in Seoul Economic Daily articles"); a click opens the microfilm reader with the full
+  text.
 - **10 selected U.S. case studies.** Ten US companies traced from SEC EDGAR primary filings:
   44 events and 85 sources, all 85 quotes found in the filing text. They are labelled by event
   (Chapter 11 filing, emergence, spin-off, acquisition), never by a survived/dead binary. A
@@ -51,8 +55,8 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   slider). `TO 2026` and the top-bar toggle keep the company looked up in the terminal selected.
 - **Seoul Economic Daily English articles.** `tools/collect-en-sitemap.ts` reads the public
   sitemaps of en.sedaily.com and keeps the article addresses whose headline or address names a
-  company of the archive (`data/sources/en-sedaily-index.json`). They appear in `NEWS`, the
-  inspector and under `Trace Daewoo`.
+  company of the archive (`data/sources/en-sedaily-index.json`). They appear in `NEWS`, `PATH`
+  and the inspector; a number (`TEXT <address>`) prints the English article in the terminal.
 - **Story, signal and 2026 arrival.** `STORY 1998/1999/2000`, the signal view (one Daewoo line
   that splits into 18 and disperses by 2023) and the 2026 arrival: all 18 pieces on one screen
   with today's name, owner changes, splits and the empty seats where the archive has no record.
@@ -78,8 +82,11 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   before the contest. This repository uses only its group IDs
   (`data/verification/atlas-groups.json`) and links to its group pages, and contains no ATLAS
   code. A live connection to ATLAS or en.sedaily.com: Planned integration.
-- **en.sedaily.com** is read only, through its public sitemaps (`sitemap-index.xml` and the
-  sitemaps it lists). No article page is fetched by the app or the tools; nothing is written to it.
+- **en.sedaily.com** and **www.sedaily.com** are read only. The app itself requests nothing from
+  them. `tools/collect-en-sitemap.ts` reads the public sitemaps of en.sedaily.com
+  (`sitemap-index.xml` and the sitemaps it lists); `tools/fetch-fulltext.ts` opens the article
+  pages the app lists, 2 seconds apart, to build the git-ignored full-text files. Nothing is
+  written to either site.
 - **SEC EDGAR** filings are public records, read with `tools/collect-sec.ts` (filings cached
   under the git-ignored `.cache/`, only excerpts of up to 30 words and hashes committed).
 - **Open-source libraries** (Next.js, React, React Flow, ssh2 and others in package.json) under
@@ -97,10 +104,10 @@ git history of that day, and ran on the branch `handoff/seunghow-1124` before th
 | Material | In the public data | How it is shown |
 |---|---|---|
 | Seoul Economic Daily articles (www.sedaily.com) | 65 | excerpt of up to 200 characters, publisher, reporter, input date, link |
-| Seoul Economic Daily English edition (en.sedaily.com) | 13 cited + 871 sitemap addresses | cited: excerpt of up to 30 words; sitemap: address and date, headline only where the sitemap gives one |
+| Seoul Economic Daily English edition (en.sedaily.com) | 13 cited + 811 sitemap addresses | cited: excerpt of up to 30 words; sitemap: address and date, headline only where the sitemap gives one |
 | Seoul Economic Daily market notices | 2 | as articles |
 | Yonhap stories carried on sedaily.com | 3 | no excerpt: our own sentence, publisher, date, title, link |
-| Full text of the 80 Seoul Economic Daily sources above and of the en.sedaily.com articles the terminal lists (`NEWS`, `PATH`: the latest 8 per company, 118 on 2026-11-30) | not in the repository | shown in the app only, in the terminal and the microfilm reader, with Seoul Economic Daily's approval (2026-11-30): `npm run fetch:fulltext` writes the git-ignored `frontend/public/fulltext/` before a build; wire stories are left out |
+| Full text of the 80 Seoul Economic Daily sources above and of the en.sedaily.com articles the terminal lists (`NEWS`, `PATH`: the latest 8 per company, 108 on 2026-11-30; 188 files in all) | not in the repository | shown in the app only, in the terminal and the microfilm reader, with Seoul Economic Daily's approval (2026-11-30): `npm run fetch:fulltext` writes the git-ignored `frontend/public/fulltext/` before a build; wire stories are left out |
 | SEC EDGAR filings | 85 | excerpt of up to 30 words, form, fiscal period, filing date, hashes |
 
 - **BIGKinds.** Not accessed by this software, and no BIGKinds content is stored. "An outlet
