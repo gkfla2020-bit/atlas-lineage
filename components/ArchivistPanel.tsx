@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { L, publisherLabel } from '@/lib/archive/load';
 import { ask, type ArchivistAnswer } from '@/lib/archivist/compose';
+import { askRemote } from '@/lib/archivist/client';
+import type { AskMode } from '@/lib/archivist/contract';
 
 interface Props {
   lang: Lang;
@@ -24,17 +26,24 @@ export default function ArchivistPanel({ lang, onFilm }: Props) {
   const [asked, setAsked] = useState<string | null>(null);
   const [ans, setAns] = useState<ArchivistAnswer | null>(null);
   const [shown, setShown] = useState(0);
+  const [mode, setMode] = useState<AskMode | 'offline'>('offline');
+  const [busy, setBusy] = useState(false);
   const answerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     answerRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [asked]);
 
-  const run = (question: string) => {
-    const a = ask(question, lang);
-    setAsked(question);
-    setAns(a);
-    setShown(0);
+  // Server first (it may phrase the answer with a model, behind the citation check); the local grounded compiler answers when the server cannot.
+  const run = async (question: string) => {
+    if (busy) return;
+    setBusy(true);
     setQ('');
+    const remote = await askRemote(question, lang);
+    setAsked(question);
+    setAns(remote ? remote.answer : ask(question, lang));
+    setMode(remote ? remote.mode : 'offline');
+    setShown(0);
+    setBusy(false);
   };
 
   // Reveal the answer sentence by sentence, like a streamed reply.
@@ -50,8 +59,8 @@ export default function ArchivistPanel({ lang, onFilm }: Props) {
     <div className="panel archivist">
       <div className="demo-note">
         {ko
-          ? '언어 모델도, 외부 지식도 쓰지 않습니다. 회사 이름과 연도를 찾아 아카이브 기록의 문장만 이어 붙이고, 모든 문장에 출처 기사를 답니다. 기록에 없으면 답하지 않고 이유를 말합니다.'
-          : 'No language model, no outside knowledge. It finds the company or year in your question and strings together the archive\'s own sentences, each with its source article. If the records do not cover it, it says so and why.'}
+          ? '답은 아카이브 기록에서만 나오고, 모든 문장에 출처 기사를 답니다. 언어 모델이 문장을 다듬는 경우에도 출처가 없는 문장이나 기록에 없는 숫자는 걸러 내고, 걸러지면 아카이브의 문장을 그대로 보여 줍니다. 기록에 없으면 답하지 않고 이유를 말합니다.'
+          : 'Answers come only from the archive\'s records, each sentence with its source article. When a language model words the answer, any sentence without a source or with a number the records do not contain is dropped, and the archive\'s own sentences are shown instead. If the records do not cover it, it says so and why.'}
       </div>
       <div className="qchips">
         {EXAMPLES.map((x, i) => (
@@ -71,12 +80,19 @@ export default function ArchivistPanel({ lang, onFilm }: Props) {
         }}
       >
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={ko ? '계열사 이름이나 연도를 넣어 물어보세요 (예: 대우전자는 지금?)' : 'Name a company or a year (e.g. Where is Daewoo Electronics now?)'} maxLength={300} />
-        <button type="submit">{ko ? '질문' : 'Ask'}</button>
+        <button type="submit" disabled={busy}>{busy ? '···' : ko ? '질문' : 'Ask'}</button>
       </form>
 
       {asked && ans && (
         <div className="answer" ref={answerRef}>
           <div className="q-bubble">{asked}</div>
+          <div className="a-mode" data-mode={mode}>
+            {mode === 'llm'
+              ? (ko ? '언어 모델이 다듬은 답 · 모든 문장이 출처 검사를 통과함' : 'Worded by a language model · every sentence passed the source check')
+              : mode === 'offline'
+                ? (ko ? '오프라인 아카이브 답' : 'Offline archivist')
+                : (ko ? '아카이브 문장' : "The archive's own sentences")}
+          </div>
           {!ans.matched ? (
             shown > 0 ? (
               <div className="a-bubble none">
