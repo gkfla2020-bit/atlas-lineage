@@ -1,0 +1,13 @@
+/* The connect prologue (?prologue=connect): a black modem screen, then DOS blue once CONNECT appears (retro-ux-accessibility.md: #E0E0E0 on #000 and on #0000AA). */
+.cp { position: fixed; inset: 0; z-index: 400; display: grid; place-content: center; justify-items: start; gap: 22px; background: #000; color: #e0e0e0; font-family: 'NeoDunggeunmo Code', var(--mono); }
+.cp-connected, .cp-leaving { background: #0000aa; }
+.cp-leaving { opacity: 0; transition: opacity .45s ease-in; }
+.cp-screen { min-width: min(86vw, 360px); font-size: 28px; line-height: 1.8; }
+.cp-connect { color: #ffff55; font-weight: 700; }
+.cp-cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: .25em; vertical-align: text-bottom; background: #e0e0e0; }
+.cp-go { font: 18px 'NeoDunggeunmo Code', var(--mono); background: transparent; color: #9999ff; border: 1px solid #9999ff; border-radius: 0; padding: 8px 16px; cursor: pointer; }
+.cp-go:hover, .cp-go:focus-visible { color: #ffff55; border-color: #ffff55; outline: none; }
+.cp-sub { display: flex; align-items: center; gap: 18px; }
+.cp-sub small { font-size: 16px; color: #9999ff; }
+.cp-mute { font: 16px 'NeoDunggeunmo Code', var(--mono); background: transparent; color: #e0e0e0; border: 1px solid #9999ff; border-radius: 0; padding: 6px 14px; cursor: pointer; }
+.cp-mute:hover { border-color: #ffff55; color: #ffff55; }

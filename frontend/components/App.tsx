@@ -7,6 +7,7 @@ import TopBar, { type Mode } from './TopBar';
 import Modern2026 from './Modern2026';
 import Microfilm from './Microfilm';
 import DialRing, { shouldRing } from './DialRing';
+import ConnectPrologue from './ConnectPrologue';
 import CaseStory from './CaseStory';
 import Prologue from './Prologue';
 
@@ -25,6 +26,8 @@ export default function App() {
   /** 터미널에서 2026으로 갈 때 한 번 울리는 전화벨. 끝나면 2026을 연다. */
   const [dial, setDial] = useState(false);
   const [prologue, setPrologue] = useState(false);
+  /** 서막 종류: plain = 검은 화면과 한 줄(?prologue=1), connect = 모뎀 접속 시안(?prologue=connect). */
+  const [prologueKind, setPrologueKind] = useState<'plain' | 'connect'>('plain');
   const [caseOpen, setCaseOpen] = useState(false);
   const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
   const [modernCompanyKey, setModernCompanyKey] = useState<string | null>(null);
@@ -82,6 +85,10 @@ export default function App() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = !reduce && qp.get('prologue') === '1' && !seenP; // v4: 서막은 ?prologue=1 일 때만
     if (play) setPrologue(true);
+    if (!reduce && qp.get('prologue') === 'connect') {
+      setPrologueKind('connect');
+      setPrologue(true);
+    }
     let timer = 0;
     if (c === 'case') setCaseOpen(true);
     // v4(2026-11-29): 첫 화면은 두 사례와 'Trace Daewoo'가 바로 보이는 터미널. 질문 카드는 첫 화면 버튼이나
@@ -133,7 +140,7 @@ export default function App() {
         </div>
         {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} />}
       </main>
-      {prologue && <Prologue onDone={endPrologue} />}
+      {prologue && (prologueKind === 'connect' ? <ConnectPrologue lang={lang} onDone={endPrologue} /> : <Prologue onDone={endPrologue} />)}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
       {dial && <DialRing lang={lang} onDone={endDial} />}
       {film && (
