@@ -20,7 +20,8 @@ serverless function behind `/api/ask`). The SSH and telnet terminal is separate 
 ([docs/DEPLOY.md](docs/DEPLOY.md)).
 ## Try it in 30 seconds
 1. Open https://al.sedaily.ai/. No login, no modem intro.
-2. Press **F4 Trace** (in the earlier frame, `?term=1`, click **Trace Daewoo**): the trading arm's
+2. Press **F4** (Trace) on the keyboard or on the screen's bottom row (in the earlier frame, `?term=1`,
+   click **Trace Daewoo**): the trading arm's
    path, Daewoo International → POSCO International, one numbered step per recorded event.
    `ARTICLES Daewoo International` tells the same story in Seoul Economic Daily articles.
 3. Type a **number**: that step's article prints in the terminal, in full for a Seoul Economic Daily

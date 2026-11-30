@@ -120,13 +120,14 @@ export default function Terminal1998(props: Props) {
   const [flashKey, setFlashKey] = useState(0);
   const reducedMotion = useRef(false);
   const soundRef = useRef(false);
-  const [ver, setVer] = useState<TermVersion>('2');
+  // VER 3 (spec 06) is the visitor default since 2026-11-30; `?term=1|2` brings back the earlier designs.
+  const [ver, setVer] = useState<TermVersion>('3');
   /** The terminal switch is for the team too: `?term=` shows it. */
   const [showTermSwitch, setShowTermSwitch] = useState(false);
   /** F6 원문 대조(VER 2). 닫으면 연 키로 초점을 돌려준다. */
   const [compare, setCompare] = useState(false);
   const compareOpener = useRef<HTMLElement | null>(null);
-  const verRef = useRef<TermVersion>('2');
+  const verRef = useRef<TermVersion>('3');
   verRef.current = ver;
   /** Reading room (VER 2): the source the last command called up. */
   const [reading, setReading] = useState<Reading | null>(null);

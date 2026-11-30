@@ -8,8 +8,10 @@ research record IDs and must not be filmed.
 ## 30-second web path (no login)
 
 1. Open https://al.sedaily.ai/ (or http://127.0.0.1:3998 from the production build). The first
-   screen is the 1998 terminal as a CRT, with its functions on the F-key row inside the bezel; there
-   is no modem intro. (`?term=1` brings back the earlier frame with the case banner.)
+   screen is the 1998 terminal on a desk: a 4:3 monitor whose screen carries a status line on row 1
+   and the function keys on row 25. Press the keys on the keyboard or click them on row 25; there is
+   no modem intro. (`?term=2` brings back the 1998 gate with web F-key buttons, `?term=1` the earlier
+   frame with the case banner.)
 2. `F4 Trace` → the terminal runs `PATH Daewoo International`: the trading arm's events in
    Seoul Economic Daily articles, in date order, ending with the 2026 status.
 3. A number → the article's full text in the terminal (`FULL <source id>`). A Yonhap step shows our
@@ -21,7 +23,7 @@ research record IDs and must not be filmed.
 ## 3-minute judge path (web, no login)
 
 The whole story in one line of clicks. Visitors see the latest design only; the team adds
-`?ver=1|2|3|4` (2026 screens) or `?term=1|2` (terminal) to the address to bring back the version switch.
+`?ver=1|2|3|4` (2026 screens) or `?term=1|2|3` (terminal) to the address to bring back the version switch.
 
 | Step | Click | What it proves |
 |---|---|---|

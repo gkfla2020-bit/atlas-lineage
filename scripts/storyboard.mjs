@@ -63,7 +63,8 @@ try {
   log.push(`터미널 Trace Daewoo: 클릭 1회, 결과 표시까지 ${(Date.now() - t0) / 1000}s, 출처 ID 포함=${/sed-|en-20/.test(await live())}`);
 
   // S5 원문 대조
-  await page.locator('.fkeys button', { hasText: 'F6' }).click(); // F6 원문 대조 (VER 2)
+  await page.locator('.grid-input').focus();
+  await page.keyboard.press('F6'); // F6 원문 대조 (VER 3: 실제 키, 25행 기능키 줄)
   await page.waitForTimeout(800);
   await shot('s5-compare');
   await page.keyboard.press('Escape');
