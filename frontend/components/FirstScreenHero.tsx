@@ -9,8 +9,6 @@ interface Props {
   /** 터미널 접속이 끝나기 전에는 눌러도 동작하지 않는다. */
   ready: boolean;
   onTrace: () => void;
-  /** "Dial 1998": 신호 화면을 연다(앱 수준에서 관리) */
-  onDial: () => void;
   /** 질문 카드 열기 */
   onCase: () => void;
   /** 사건의 원문 출처(마이크로필름)를 연다 */
@@ -22,7 +20,7 @@ interface Props {
  * 낯선 방문자가 로그인·설명 없이 한 번의 클릭으로 체험을 시작하게 한다. 버튼은 공개 데이터로 답하는 LINEAGE Daewoo International(→ POSCO International)을 실행한다.
  * 사건 표기는 데이터에 있는 사건 그대로: Enron Chapter 11(2001-12-02), 대우 계열사 워크아웃(1999-08-26).
  */
-export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, onFilm }: Props) {
+export default function FirstScreenHero({ lang, ready, onTrace, onCase, onFilm }: Props) {
   const ko = lang === 'ko';
   const [compare, setCompare] = useState(false);
   return (
@@ -39,9 +37,6 @@ export default function FirstScreenHero({ lang, ready, onTrace, onDial, onCase, 
         <div className="hero1-actions">
           <button type="button" className="hero1-link" onClick={onCase}>
             {ko ? '옛 조선소는 지금?' : 'Who owns the shipyard?'}
-          </button>
-          <button type="button" className="hero1-link" onClick={onDial}>
-            {ko ? '1998 전화 걸기' : 'Dial 1998'}
           </button>
           <button type="button" className="hero1-link" onClick={() => setCompare(true)}>
             {ko ? '원문 나란히 보기' : 'Compare the sources'}

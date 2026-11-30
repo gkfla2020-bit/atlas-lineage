@@ -6,12 +6,9 @@ import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
 import Modern2026 from './Modern2026';
 import Microfilm from './Microfilm';
-import MorphOverlay from './MorphOverlay';
-import SignalStory from './SignalStory';
-import SignalBotanicalTransition, { type SignalTransitionSnapshot } from './botanical/SignalBotanicalTransition';
+import DialRing, { shouldRing } from './DialRing';
 import CaseStory from './CaseStory';
 import Prologue from './Prologue';
-import type { GridSnapshot } from './Terminal1998';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
 const Terminal1998 = dynamic(() => import('./Terminal1998'), { ssr: false });
@@ -24,9 +21,8 @@ export default function App() {
   const [crt, setCrt] = useState(true);
   const [phosphor, setPhosphor] = useState<'amber' | 'green' | 'ansi'>('amber');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
-  const [morph, setMorph] = useState<GridSnapshot | null>(null);
-  const [signal, setSignal] = useState(false);
-  const [signalTransition, setSignalTransition] = useState<{ snapshot: SignalTransitionSnapshot; selectedKey: string } | null>(null);
+  /** 터미널에서 2026으로 갈 때 한 번 울리는 전화벨. 끝나면 2026을 연다. */
+  const [dial, setDial] = useState(false);
   const [prologue, setPrologue] = useState(false);
   const [caseOpen, setCaseOpen] = useState(false);
   const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
@@ -45,41 +41,36 @@ export default function App() {
     [mode],
   );
 
-  /** Show modern mode with optional terminal company context. A snapshot enables the glyph morph. */
+  /** Show modern mode with the terminal's company context. */
   const showModern = useCallback(
-    (companyKey: string | null, snap?: GridSnapshot) => {
+    (companyKey: string | null) => {
       setModernCompanyKey(companyKey);
-      if (!snap || mode === 'modern') return switchMode('modern');
-      setMode('modern');
-      setShown('modern');
-      setMorph(snap);
+      switchMode('modern');
     },
-    [mode, switchMode],
+    [switchMode],
   );
 
   /** TO 2026 and the top-bar toggle continue the last unambiguous terminal lookup. */
-  const toModern = useCallback((snap?: GridSnapshot) => showModern(lastCompanyKey, snap), [lastCompanyKey, showModern]);
+  const toModern = useCallback(() => showModern(lastCompanyKey), [lastCompanyKey, showModern]);
 
-  /** 신호 화면에서 시킨 터미널 명령: 터미널이 아니면 먼저 터미널로 돌아온다. */
+  /** F5 · TO 2026: 세션의 첫 이동이면 전화벨을 먼저 울린다. 상단 전환은 바로 간다. */
+  const terminalToModern = useCallback(() => (shouldRing() ? setDial(true) : toModern()), [toModern]);
+  const endDial = useCallback(() => {
+    setDial(false);
+    toModern();
+  }, [toModern]);
+
+  /** 다른 화면(질문 카드, 2026 화면)이 시킨 터미널 명령: 터미널이 아니면 먼저 터미널로 돌아온다. */
   const runInTerminal = useCallback(
     (text: string) => {
-      setSignal(false);
       if (mode !== 'terminal') switchMode('terminal');
       setPending({ id: ++pendingSeq.current, text });
     },
     [mode, switchMode],
   );
-  const openModern = useCallback((snapshot: SignalTransitionSnapshot) => {
-    const selectedKey = lastCompanyKey ?? 'daewoo-shipbuilding';
-    setSignal(false);
-    setModernCompanyKey(selectedKey);
-    setMode('modern');
-    setShown('modern');
-    setSignalTransition({ snapshot, selectedKey });
-  }, [lastCompanyKey]);
   const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
 
-  // 첫 화면 시안 비교용: ?concept=signal(신호 지도 먼저) / ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
+  // 첫 화면 시안 비교용: ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
   useEffect(() => {
     const qp = new URLSearchParams(window.location.search);
     if (qp.get('lang') === 'ko') setLang('ko'); // 검토용: ?lang=ko
@@ -91,8 +82,7 @@ export default function App() {
     const play = !reduce && qp.get('prologue') === '1' && !seenP; // v4: 서막은 ?prologue=1 일 때만
     if (play) setPrologue(true);
     let timer = 0;
-    if (c === 'signal') setSignal(true);
-    else if (c === 'case') setCaseOpen(true);
+    if (c === 'case') setCaseOpen(true);
     // v4(2026-11-29): 첫 화면은 두 사례와 'Trace Daewoo'가 바로 보이는 터미널. 질문 카드는 첫 화면 버튼이나
     // ?concept=case로만 연다(첫 방문 자동 열기 없음).
     return () => window.clearTimeout(timer);
@@ -120,7 +110,6 @@ export default function App() {
         onLang={setLang}
         onCrt={setCrt}
         onPhosphor={setPhosphor}
-        onSignal={() => setSignal(true)}
       />
       <main className={`stage ${switching ? (shown === mode ? 'stage-in' : 'stage-out') : ''}`}>
         <div className={shown === 'terminal' ? 'pane' : 'pane hidden'}>
@@ -133,10 +122,9 @@ export default function App() {
             onLang={setLang}
             onCrt={setCrt}
             onPhosphor={setPhosphor}
-            onModern={toModern}
+            onModern={terminalToModern}
             onCompanyContext={setLastCompanyKey}
             onFilm={openFilm}
-            onSignal={() => setSignal(true)}
             onCase={() => setCaseOpen(true)}
             pending={pending}
             onPendingDone={onPendingDone}
@@ -145,10 +133,8 @@ export default function App() {
         {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} />}
       </main>
       {prologue && <Prologue onDone={endPrologue} />}
-      {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onSignal={() => { setCaseOpen(false); setSignal(true); }} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
-      {signal && <SignalStory lang={lang} onClose={() => setSignal(false)} onRun={runInTerminal} onModern={openModern} initialCompanyKey={lastCompanyKey ?? 'daewoo-shipbuilding'} />}
-      {signalTransition && <SignalBotanicalTransition snapshot={signalTransition.snapshot} selectedKey={signalTransition.selectedKey} onDone={() => setSignalTransition(null)} />}
-      {morph && <MorphOverlay snapshot={morph} onDone={() => setMorph(null)} />}
+      {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
+      {dial && <DialRing lang={lang} onDone={endDial} />}
       {film && (
         <Microfilm
           eventId={film.eventId}

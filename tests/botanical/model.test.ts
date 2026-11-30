@@ -10,7 +10,7 @@ describe('Botanical Lineage model', () => {
     expect(new Set(model.paths.map((path) => path.key))).toHaveLength(18);
   });
 
-  it('uses the same 12 / 2 / 2 / 2 states as Signal and the canonical archive', () => {
+  it('uses the same 12 / 2 / 2 / 2 states as the canonical archive', () => {
     expect(model.counts).toEqual({ live: 12, last: 2, ended: 2, gap: 2 });
   });
 

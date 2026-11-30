@@ -26,12 +26,13 @@ describe('STORY screen (act 1: the breakup, 1998-2000)', () => {
     expect(text).toMatch(/SOURCE sed-\d+/);
   });
 
-  it('does not repeat the signal map: no today-status counters or connector lines on the act-1 screen', () => {
+  it('does not show today: no today-status counters or connector lines on the 1998-2000 screen', () => {
     for (const y of STORY_YEARS) {
       const text = storyPage(y, 'en', 80, PublicRepo).lines.map(plain).join('\n');
       expect(text).not.toMatch(/\d live\s+\d last seen/);
       expect(text).not.toContain('===>');
-      expect(text).toContain('SIGNAL'); // points to the next act instead
+      expect(text).toContain('TO 2026'); // points to 2026 instead
+      expect(text).not.toContain('SIGNAL');
     }
   });
 
@@ -41,10 +42,10 @@ describe('STORY screen (act 1: the breakup, 1998-2000)', () => {
     expect(text).toContain('41 affiliates');
   });
 
-  it('a year after the breakup is refused and points to SIGNAL; a narrow screen is refused', () => {
+  it('a year after the breakup is refused and points to TO 2026; a narrow screen is refused', () => {
     const r = storyPage(2023, 'en', 80).lines.join(' ');
     expect(r).toContain('1998, 1999, 2000');
-    expect(r).toContain('SIGNAL');
+    expect(r).toContain('TO 2026');
     expect(storyPage(1999, 'en', 60).lines.join(' ')).toContain('80');
   });
 
@@ -59,16 +60,13 @@ describe('STORY screen (act 1: the breakup, 1998-2000)', () => {
   });
 });
 
-describe('SIGNAL command and the flow between screens', () => {
-  it('SIGNAL asks the web page to open the signal view and tells SSH users to use STORY', () => {
+describe('the flow between screens', () => {
+  it('SIGNAL is no longer a command: it opens nothing', () => {
     const r = run('SIGNAL', { repo: PublicRepo, lang: 'en' });
-    expect(r.result.effects).toContainEqual({ type: 'signal' });
-    expect(r.result.text).toContain('STORY');
+    expect(r.result.effects.some((e) => (e as { type: string }).type === 'signal')).toBe(false);
   });
 
-  it('the story screen points to SIGNAL, and every signal branch can open its own LINEAGE page', async () => {
-    const text = storyPage(1999, 'en', 80, PublicRepo).lines.map(plain).join('\n');
-    expect(text).toContain('SIGNAL');
+  it('every affiliate branch can open its own LINEAGE page', async () => {
     const { buildBranches } = await import('@/lib/story/model');
     for (const b of buildBranches('en', PublicRepo)) {
       expect(PublicRepo.findCompany(b.ref).match, b.key).not.toBeNull();

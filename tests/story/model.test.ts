@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PublicRepo } from '@/lib/archive/repo';
 import { buildBranches, countStates, isActive, STAGES, stageEvent } from '@/lib/story/model';
 
-describe('story model (signal map)', () => {
+describe('story model (affiliate branches)', () => {
   const branches = buildBranches('en', PublicRepo);
 
   it('has one branch per public affiliate record (18)', () => {

@@ -57,8 +57,8 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   sitemaps of en.sedaily.com and keeps the article addresses whose headline or address names a
   company of the archive (`data/sources/en-sedaily-index.json`). They appear in `NEWS`, `PATH`
   and the inspector; a number (`TEXT <address>`) prints the English article in the terminal.
-- **Story, signal and 2026 arrival.** `STORY 1998/1999/2000`, the signal view (one Daewoo line
-  that splits into 18 and disperses by 2023) and the 2026 arrival: all 18 pieces on one screen
+- **Story and 2026 arrival.** `STORY 1998/1999/2000`, then `TO 2026` (F5), which rings a 1998
+  phone once per session before the 2026 arrival: all 18 pieces on one screen
   with today's name, owner changes, splits and the empty seats where the archive has no record.
   The explorer below it holds the graph, the sources and Ask the archive.
 - **Ask the archive.** Answers about any of the 18 companies, a year or a date with no outside
@@ -160,7 +160,7 @@ Design decisions with before/after images: [docs/design](docs/design).
 frontend/            The web app (Next.js; `next dev frontend`, `next build frontend`)
   app/               app router: layout, page, global styles, icon
   components/        UI: App shell, TopBar, Terminal1998 (own 80×25 canvas), FirstScreenHero,
-                     Dashboard2026, dash/ (graph and inspector), Microfilm, story and signal screens
+                     Dashboard2026, dash/ (graph and inspector), Microfilm, DialRing, story screens
 backend/             Code that runs on a server
   api/               Ask the archive as a serverless function (validation, limits, Bedrock behind a citation check)
   bbs/               SSH and telnet servers on the same terminal session

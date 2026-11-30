@@ -10,8 +10,6 @@ export type Effect =
   | { type: 'mode'; mode: 'modern'; year?: number; requestedAt?: number }
   | { type: 'lang'; lang: Lang }
   | { type: 'color'; theme: 'amber' | 'green' | 'ansi' }
-  /** 신호(SIGNAL) 화면을 연다(main, 2026-11-29). */
-  | { type: 'signal' }
   /** 방금 조회한 회사(spec 04, PR #68). TO 2026·상단 전환에서 그 회사를 선택한 채로 연다. */
   | { type: 'company-context'; companyKey: string }
   /** 원문 사이트를 새 탭으로 연다(웹 화면만; SSH/telnet은 주소만 보인다). 주소는 엔진이 확인한 것만. */

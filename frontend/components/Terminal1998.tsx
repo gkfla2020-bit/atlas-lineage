@@ -39,25 +39,14 @@ interface Props {
   onLang: (l: Lang) => void;
   onCrt: (on: boolean) => void;
   onPhosphor: (p: Theme) => void;
-  onModern: (snapshot?: GridSnapshot) => void;
+  onModern: () => void;
   onCompanyContext: (companyKey: string) => void;
   onFilm: (eventId: string) => void;
-  /** 신호 화면 열기(앱 수준) */
-  onSignal: () => void;
   /** 질문 카드(Who owns the shipyard) 열기 */
   onCase: () => void;
-  /** 다른 화면이 터미널에 시킨 명령(예: 신호 화면에서 갈래를 누름) */
+  /** 다른 화면이 터미널에 시킨 명령(예: 질문 카드의 READ <사건 ID>) */
   pending: { id: number; text: string } | null;
   onPendingDone: (id: number) => void;
-}
-
-/** TO 2026 모핑용: 지금 화면에 보이는 글자 칸의 화면 좌표. */
-export interface GridSnapshot {
-  rect: { left: number; top: number; width: number; height: number };
-  cellW: number;
-  cellH: number;
-  glyphs: { x: number; y: number; ch: string }[];
-  theme: Theme;
 }
 
 const FONT = '"D2Coding", "NanumGothicCoding", "Cascadia Mono", Menlo, Consolas, "Malgun Gothic", monospace';
@@ -124,7 +113,6 @@ export default function Terminal1998(props: Props) {
   verRef.current = ver;
   /** Reading room (VER 2): the source the last command called up. */
   const [reading, setReading] = useState<Reading | null>(null);
-  const [menu, setMenu] = useState(false);
 
   const draw = useCallback(() => {
     const s = sessionRef.current;
@@ -240,21 +228,6 @@ export default function Terminal1998(props: Props) {
     dirty.current = true;
   }, []);
 
-  const snapshot = useCallback((): GridSnapshot | undefined => {
-    const s = sessionRef.current;
-    const cv = canvasRef.current;
-    if (!s || !cv) return undefined;
-    const r = cv.getBoundingClientRect();
-    const m = metrics.current;
-    const glyphs: GridSnapshot['glyphs'] = [];
-    s.grid.visibleRows().forEach((row, y) =>
-      row.forEach((c, x) => {
-        if (!c.wideTail && c.ch.trim()) glyphs.push({ x, y, ch: c.ch });
-      }),
-    );
-    return { rect: { left: r.left, top: r.top, width: r.width, height: r.height }, cellW: m.cellW, cellH: m.cellH, glyphs, theme: propsRef.current.phosphor };
-  }, []);
-
   const finish = useCallback(
     async (r: SubmitResult) => {
       await whenDrained();
@@ -267,7 +240,6 @@ export default function Terminal1998(props: Props) {
         if (e.type === 'company-context') p.onCompanyContext(e.companyKey);
         if (e.type === 'lang') p.onLang(e.lang);
         if (e.type === 'color') p.onPhosphor(e.theme);
-        if (e.type === 'signal') p.onSignal();
         if (e.type === 'crt') p.onCrt(e.on);
         if (e.type === 'microfilm' && room?.eventId !== e.eventId) p.onFilm(e.eventId);
         if (e.type === 'speed') setSpeed(sessionRef.current?.fast ?? false);
@@ -287,7 +259,7 @@ export default function Terminal1998(props: Props) {
             dirty.current = true;
           });
         }
-        if (e.type === 'mode') p.onModern(snapshot());
+        if (e.type === 'mode') p.onModern();
         // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
         if (e.type === 'tui') setTui(e.on);
         if (e.type === 'sound-state') {
@@ -329,7 +301,7 @@ export default function Terminal1998(props: Props) {
       if (s2?.tm && reducedMotion.current && s2.tm.flowing) s2.tmKey('FLOW_END');
       dirty.current = true;
     },
-    [setSpeed, snapshot, whenDrained],
+    [setSpeed, whenDrained],
   );
 
   /** 타임머신 입력 줄에 남은 글자를 비운다(누르지 않고 모달을 닫을 때). */
@@ -400,7 +372,7 @@ export default function Terminal1998(props: Props) {
     [finish],
   );
 
-  // 다른 화면(신호 화면)이 시킨 명령은 터미널이 보이고 접속이 끝난 뒤 실행한다.
+  // 다른 화면(질문 카드, 2026 화면)이 시킨 명령은 터미널이 보이고 접속이 끝난 뒤 실행한다.
   const { pending, onPendingDone } = props;
   useEffect(() => {
     if (!pending || !visible || !booted) return;
@@ -410,7 +382,7 @@ export default function Terminal1998(props: Props) {
 
   // 세션 + 접속 장면(ATZ → OK → ATDT 1998 → CONNECT 2400) + 주메뉴
   useEffect(() => {
-    // v4(2026-11-29): 모뎀 접속 연출과 2400bps 로딩 없이 바로 주메뉴. 접속 장면은 'Dial 1998'(신호 화면)로만 본다.
+    // v4(2026-11-29): 모뎀 접속 연출과 2400bps 로딩 없이 바로 주메뉴. 전화벨은 2026으로 넘어갈 때 한 번 울린다(DialRing).
     // 부팅이 끝나면 사용자가 전에 고른 속도(2400bps)를 다시 적용한다.
     const keepSlow = (() => {
       try { return window.localStorage.getItem(SPEED_KEY) !== null && readSpeed(window.localStorage) !== 'fast'; } catch { return false; }
@@ -740,9 +712,6 @@ export default function Terminal1998(props: Props) {
       { k: 'F3', label: ko ? '기사' : 'Articles', run: () => runChip(ko ? 'ARTICLES 대우' : 'ARTICLES DAEWOO') },
       { k: 'F4', label: ko ? '대우 추적' : 'Trace', run: () => runChip(ko ? 'PATH 대우인터내셔널' : 'PATH Daewoo International') },
       { k: 'F5', label: '2026', run: () => runChip('TO 2026') },
-      { k: 'F6', label: ko ? '1998 전화' : 'Dial 1998', run: props.onSignal },
-      { k: 'F7', label: ko ? '질문 카드' : 'Question', run: props.onCase },
-      { k: 'F8', label: ko ? '명령 목록' : 'Commands', run: () => setMenu((m) => !m), on: menu },
       { k: 'F10', label: ko ? '메인' : 'Main', run: () => runChip('GO MAIN') },
     ];
     return (
@@ -757,9 +726,6 @@ export default function Terminal1998(props: Props) {
         <div className={`gate-row ${reading ? 'with-paper' : ''}`}>
           <div className="bezel bezel-crt">
             {screen}
-            {menu && <div className="fk-menu" role="menu" aria-label={ko ? '빠른 명령' : 'Quick commands'}>
-              {CHIPS.map((c) => <button key={c} role="menuitem" type="button" disabled={!booted} onClick={() => { setMenu(false); runChip(c); }}>{c}</button>)}
-            </div>}
             <div className="fkeys" role="toolbar" aria-label={ko ? '기능 키' : 'Function keys'}>
               {streaming && !fast && <button type="button" className="fk-skip" onClick={skip}>▸▸ SKIP</button>}
               {keys.map((key) => <button key={key.k} type="button" className={key.on ? 'on' : ''} aria-pressed={key.on ?? undefined} disabled={!booted && key.k !== 'F2'} onClick={key.run}><b>{key.k}</b>{key.label}</button>)}
@@ -776,7 +742,7 @@ export default function Terminal1998(props: Props) {
 
   return (
     <section className={`term-wrap phosphor-${phosphor} ${crt ? 'crt-on' : 'crt-off'}`}>
-      <FirstScreenHero lang={lang} ready={booted} onDial={props.onSignal} onCase={props.onCase} onFilm={props.onFilm} onTrace={() => runChip(lang === 'ko' ? 'ARTICLES 대우인터내셔널' : 'ARTICLES Daewoo International')} />
+      <FirstScreenHero lang={lang} ready={booted} onCase={props.onCase} onFilm={props.onFilm} onTrace={() => runChip(lang === 'ko' ? 'ARTICLES 대우인터내셔널' : 'ARTICLES Daewoo International')} />
       <div className="bezel">
         <div className="bezel-head">
           <span className="bezel-title" lang="en">

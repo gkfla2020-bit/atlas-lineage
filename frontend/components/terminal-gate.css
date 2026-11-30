@@ -25,9 +25,6 @@
 .fkeys button:disabled{opacity:.45;cursor:default}
 .fkeys .fk-skip{flex:0 0 auto;background:#120c00;color:#ffd27a;box-shadow:inset 0 0 0 1px #ffb000}
 .phosphor-green .fkeys button{background:#33ff66;color:#001408}.phosphor-green .fkeys button.on,.phosphor-green .fkeys .fk-skip{background:#001408;color:#33ff66;box-shadow:inset 0 0 0 1px #33ff66}
-.fk-menu{position:absolute;z-index:20;left:32px;right:32px;bottom:78px;display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:#120c00;border:1px solid #ffb000;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.fk-menu button{padding:6px 10px;border:1px solid #6b4a00;background:transparent;color:#ffb000;font:12px var(--mono);cursor:pointer}.fk-menu button:hover,.fk-menu button:focus-visible{border-color:#ffb000;outline:none;background:#2a1c00}
-.phosphor-green .fk-menu{background:#001408;border-color:#33ff66}.phosphor-green .fk-menu button{color:#33ff66;border-color:#0f5a25}
 .term-gate .bezel-label{margin-top:10px;letter-spacing:1px;flex-wrap:wrap}
 /* reading room */
 .reading-room{min-height:0;overflow:auto;border-radius:4px}
@@ -44,6 +41,6 @@
 .rr-actions a,.rr-actions button{border:0;padding:0;background:transparent;color:#1d4f7a;font:12px var(--mono);text-decoration:underline;cursor:pointer}
 .rr-id{margin-top:10px;color:#7a715d;font:10px var(--mono)}
 @media(max-width:1100px){.gate-row.with-paper{grid-template-columns:1fr}.reading-room{max-height:none}}
-@media(max-width:720px){.gate-top{flex-direction:column;align-items:flex-start}.bezel-crt{min-height:0;border-radius:22px;padding:12px 10px 10px}.bezel-crt .screen{border-radius:16px;padding:8px}.bezel-crt .grid-host{inset:8px}.fkeys button{min-width:calc(33% - 6px);flex:1 1 calc(33% - 6px)}.fk-menu{left:10px;right:10px}}
+@media(max-width:720px){.gate-top{flex-direction:column;align-items:flex-start}.bezel-crt{min-height:0;border-radius:22px;padding:12px 10px 10px}.bezel-crt .screen{border-radius:16px;padding:8px}.bezel-crt .grid-host{inset:8px}.fkeys button{min-width:calc(33% - 6px);flex:1 1 calc(33% - 6px)}}
 /* 2026-11-30 (#103): the F-key number was 4.37:1 at opacity .62 (axe); .75 passes 4.5:1. */
 .fkeys button b{opacity:.75}
