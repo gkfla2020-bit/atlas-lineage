@@ -14,6 +14,8 @@ const MOBILE_MAX = 720;
 const WATCH_STEP_MS = 180;
 const WATCH_HOLD_MS = 6000;
 const WATCH_HOLD_REDUCED_MS = 8000;
+/** Watch shots come in from alternating sides, this many degrees off the usual camera direction. */
+const CINEMA_SIDE_DEG = 18;
 const prefersReduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const Icon = {
@@ -155,7 +157,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
   useEffect(() => {
     const w = worldRef.current;
     if (!watchDone || !w) return;
-    setSelected(null); w.select(null); w.goTo('world');
+    setSelected(null); w.select(null); w.goTo('world', { cinematic: true });
   }, [watchDone]);
   const counts = useMemo(() => answerCounts(), []);
   const watchRef = useRef(null);
@@ -167,8 +169,11 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
     const c = chapters[watchIndex]; const w = worldRef.current;
     if (!c || !w || watchDone) return;
     setSelected(c.focus);
-    w.select(c.focus, { focus: true });
+    // alternate the side the camera comes from, so consecutive shots do not repeat the same frame
+    w.select(c.focus, { focus: true, cinematic: true, azimuth: watchIndex % 2 ? -CINEMA_SIDE_DEG : CINEMA_SIDE_DEG });
   }, [watchIndex, watchDone, chapters]);
+  // the camera moves like a film while the story plays, and stops when the visitor leaves it
+  useEffect(() => { worldRef.current?.cinema(watching); }, [watching]);
   // the clock: step the year toward the chapter, then hold the card
   useEffect(() => {
     if (!watch || watch.paused) return undefined;

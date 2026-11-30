@@ -55,6 +55,8 @@ export const CAMERAS = {
 export const MOTION = {
   presetMs: 760, focusMs: 820, insetMs: 420, yearTweenMs: 450, labelFadeMs: 200,
   idleDriftDegPerSec: 2.1, playYearsPerSec: { early: 1.1, late: 3.4 }, reducedPlayStepMs: 700,
+  // Cinema (Watch only): a slower flight on an arc, then while the card holds a slow orbit and push-in, like a documentary camera.
+  cinemaFlightMs: 1900, cinemaPullBackMs: 2600, cinemaArc: 0.16, cinemaOrbitDegPerSec: 2.4, cinemaPushPerSec: 0.012, cinemaPushMin: 0.88,
 };
 
 /* ───────────────────────── layout ───────────────────────── */
@@ -84,6 +86,9 @@ const smootherstep = (x) => { x = clamp01(x); return x * x * x * (x * (x * 6 - 1
 const smoothstep = (a, b, x) => { const k = clamp01((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 const easeInOutCubic = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const easeOutCubic = (k) => 1 - Math.pow(1 - k, 3);
+const UP = new THREE.Vector3(0, 1, 0);
+/** Seconds over which a held cinema shot reaches its full drift speed. */
+const CINEMA_EASE_S = 0.8;
 const lerp = (a, b, k) => a + (b - a) * k;
 
 export function yearToY(tYear) {
@@ -581,7 +586,10 @@ export function createAtlasWorld(canvas, opts = {}) {
   const stopDrift = () => { userTouched = true; controls.autoRotate = false; };
   let tween = null;
   let dragging = false;
-  controls.addEventListener('start', () => { stopDrift(); tween = null; dragging = true; });
+  // Cinema mode: `shot` is the camera move held after a flight lands (start distance, orbit direction).
+  let cinemaOn = false, shot = null, orbitSign = 1;
+  // the visitor's hand wins: a drag ends this shot's drift; the next cinematic flight starts a new one
+  controls.addEventListener('start', () => { stopDrift(); tween = null; shot = null; dragging = true; });
   controls.addEventListener('end', () => { dragging = false; });
   controls.addEventListener('change', () => { if (dragging && activeView) { activeView = null; cb.onView(null); } });
 
@@ -699,16 +707,22 @@ export function createAtlasWorld(canvas, opts = {}) {
     }
     return { pos: target.clone().addScaledVector(dir, d), target };
   }
-  function flyTo(pos, target, ms) {
-    if (reduced || ms === 0) { tween = null; camera.position.copy(pos); controls.target.copy(target); controls.update(); dirty = true; return; }
-    tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, start: performance.now(), ms };
+  /** `arc` (share of the flight distance) lifts the camera along the way, so long moves read as one crane shot. */
+  function flyTo(pos, target, ms, { arc = 0 } = {}) {
+    shot = null;
+    if (reduced || ms === 0) { tween = null; camera.position.copy(pos); controls.target.copy(target); controls.update(); dirty = true; if (cinemaOn) landShot(); return; }
+    tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, start: performance.now(), ms, lift: arc * camera.position.distanceTo(pos) };
   }
-  function goTo(view, { instant = false } = {}) {
+  function landShot() {
+    const off0 = camera.position.clone().sub(controls.target);
+    shot = { t0: performance.now(), off0, dist0: off0.length() };
+  }
+  function goTo(view, { instant = false, cinematic = false } = {}) {
     stopDrift();
     if (view === 'reset') { pause(); setSelected(null, true); setYear(2026, { instant: true }); view = 'world'; }
     activeView = view; cb.onView(view);
     const { pos, target } = presetFor(view);
-    flyTo(pos, target, instant ? 0 : MOTION.presetMs);
+    flyTo(pos, target, instant ? 0 : cinematic ? MOTION.cinemaPullBackMs : MOTION.presetMs, { arc: cinematic ? MOTION.cinemaArc : 0 });
   }
   function anchorOf(id) {
     if (id === 'chamber') return { point: chamber.position.clone(), view: 'underground', dist: 60 };
@@ -719,14 +733,17 @@ export function createAtlasWorld(canvas, opts = {}) {
     if (typeof id === 'string' && id.startsWith('tower:')) { const tw = towers[Number(id.slice(6))]; if (tw) return { point: new THREE.Vector3(tw.x, tw.h + 0.2, tw.z), view: 'groups', dist: 52 }; }
     return null;
   }
-  function focusOn(id) {
+  /** `cinematic`: slower, on an arc, seen from `azimuth` degrees around the usual direction; the held orbit then sweeps back. */
+  function focusOn(id, { cinematic = false, azimuth = 0 } = {}) {
     const a = anchorOf(id); if (!a) return;
     stopDrift();
     const dir = new THREE.Vector3(...CAMERAS[a.view].dir).normalize();
+    if (azimuth) dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(azimuth));
+    orbitSign = azimuth > 0 ? -1 : 1;
     const aspect = size.w / Math.max(1, size.h);
     const k = aspect < 1.3 ? Math.pow(1.3 / aspect, 0.8) : 1;
     activeView = null; cb.onView(null);
-    flyTo(a.point.clone().addScaledVector(dir, a.dist * k), a.point, MOTION.focusMs);
+    flyTo(a.point.clone().addScaledVector(dir, a.dist * k), a.point, cinematic ? MOTION.cinemaFlightMs : MOTION.focusMs, { arc: cinematic ? MOTION.cinemaArc : 0 });
   }
 
   /* ───────────── year + playback ───────────── */
@@ -912,7 +929,16 @@ export function createAtlasWorld(canvas, opts = {}) {
     if (tween) {
       const k = Math.min(1, (now - tween.start) / tween.ms), e = easeInOutCubic(k);
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e);
-      if (k >= 1) tween = null;
+      if (tween.lift) camera.position.y += Math.sin(Math.PI * e) * tween.lift;
+      if (k >= 1) { tween = null; if (cinemaOn) landShot(); }
+      active = true;
+    } else if (cinemaOn && shot && !dragging && !reduced) {
+      // The held shot: orbit slowly around the subject and push in a little (never past cinemaPushMin of the landing
+      // distance). Driven by elapsed time, not frame time, so it moves the same on a slow GPU; it eases in after landing.
+      const s = (now - shot.t0) / 1000, eased = Math.max(0, s - CINEMA_EASE_S * (1 - Math.exp(-s / CINEMA_EASE_S)));
+      const off = shot.off0.clone().applyAxisAngle(UP, orbitSign * THREE.MathUtils.degToRad(MOTION.cinemaOrbitDegPerSec) * eased);
+      off.setLength(shot.dist0 * Math.max(MOTION.cinemaPushMin, 1 - MOTION.cinemaPushPerSec * eased));
+      camera.position.copy(controls.target).add(off);
       active = true;
     }
     if (insetTween) {
@@ -966,7 +992,9 @@ export function createAtlasWorld(canvas, opts = {}) {
   /* ───────────── public API ───────────── */
   const api = {
     goTo,
-    select(id, { focus = false } = {}) { setSelected(id, false); if (focus && id) focusOn(id); },
+    select(id, { focus = false, cinematic = false, azimuth = 0 } = {}) { setSelected(id, false); if (focus && id) focusOn(id, { cinematic, azimuth }); },
+    /** Cinema mode for Watch: flights land into a slow orbit and push-in. Off with reduced motion or `still`. */
+    cinema(on) { cinemaOn = !!on && !reduced && !still; if (cinemaOn) stopDrift(); else shot = null; },
     setYear(y, o) { pause(); setYear(y, o); },
     play, pause, togglePlay() { playing ? pause() : play(); },
     setLang(l) { if (l === lang) return; lang = l; labels.forEach(paintLabel); if (hovered) { const h = hovered; hovered = null; setHover(h); } dirty = true; },
