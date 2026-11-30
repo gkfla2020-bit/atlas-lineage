@@ -95,9 +95,15 @@ export default function Dashboard2026({ lang, onFilm, initialTab, onBack, focus 
   useEffect(() => {
     if (!focus || focusApplied.current === focus) return;
     const id = focusNodeId(graph.nodes, focus);
+    if (!id && (country !== 'ALL' || cohort !== 'all')) {
+      // spec 04 요구 3.2: 지금 필터가 그 회사를 가리면 필터를 풀고 다시 찾는다.
+      setCountry('ALL');
+      setCohort('all');
+      return;
+    }
     focusApplied.current = focus;
     if (id) setSelected(id);
-  }, [focus, graph]);
+  }, [focus, graph, country, cohort]);
   const nodeById = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph]);
   const selNode = selected ? nodeById.get(selected) : undefined;
   const companyKey = selNode?.companyKey ?? (selected?.startsWith('c:') ? selected.slice(2) : null);
