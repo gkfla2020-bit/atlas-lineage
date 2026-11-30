@@ -1656,3 +1656,5 @@ html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name {
 .paper-full-body { margin-top: 8px; max-height: 42vh; overflow: auto; padding-right: 6px; font-size: 14px; line-height: 1.7; }
 .paper-full-body p { margin: 0 0 8px; }
 .paper-full-body small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 11px; color: #7a6142; }
+.a-mode { margin: 6px 0 4px; font-size: 11px; letter-spacing: .02em; color: #64748b; }
+.a-mode[data-mode="llm"] { color: #0e7490; }

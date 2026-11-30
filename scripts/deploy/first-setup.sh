@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Deploys the static site to a NEW private S3 bucket behind a NEW CloudFront distribution (default *.cloudfront.net name).
 # It creates only new resources, changes no DNS, and touches nothing that exists. Run it yourself: it asks before it creates anything.
-#   bash scripts/deploy-aws.sh            create (or update) the site; asks first (YES=1 answers it)
-#   YES=delete bash scripts/deploy-aws.sh --destroy   remove the distribution and the bucket again
+#   bash scripts/deploy/first-setup.sh            create the site the first time; asks first (YES=1 answers it). To update later use scripts/deploy/front.sh
+#   YES=delete bash scripts/deploy/first-setup.sh --destroy   remove the distribution and the bucket again
 # Needs: aws CLI with permissions for S3 and CloudFront, Node 20.9+, npm ci already run.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 REGION="${AWS_REGION:-ap-northeast-2}"
 ACCOUNT="$(aws sts get-caller-identity --query Account --output text)"
@@ -36,7 +36,7 @@ fi
 # Without a terminal (for example when started from an assistant session) the question cannot be answered: use YES=1.
 a="${YES:-}"
 [ "$a" = "1" ] || [ "$a" = "y" ] || { read -r -p "Create/update bucket $BUCKET and a CloudFront distribution in account $ACCOUNT? (y/N) " a || a=""; }
-[ "$a" = "y" ] || [ "$a" = "1" ] || { echo "cancelled (no answer received; use: YES=1 bash scripts/deploy-aws.sh)"; exit 1; }
+[ "$a" = "y" ] || [ "$a" = "1" ] || { echo "cancelled (no answer received; use: YES=1 bash scripts/deploy/first-setup.sh)"; exit 1; }
 
 npm run build:static
 

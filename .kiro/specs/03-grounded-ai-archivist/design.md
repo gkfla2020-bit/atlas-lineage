@@ -76,7 +76,7 @@ function guardAnswer(draft: string, facts: Fact[]):
 
 ## LLM adapter (`lib/archivist/llm.ts`)
 - `ArchivistLLM` interface; `BedrockLLM` uses `@aws-sdk/client-bedrock-runtime` `ConverseCommand`
-  with model ID from `BEDROCK_MODEL_ID`, temperature 0, max 600 output tokens.
+  with model ID from `BEDROCK_MODEL_ID`, max 600 output tokens (no `temperature`: Sonnet 5.5 on Bedrock rejects it, found by a live call on 2026-11-30; the citation guard, not sampling settings, bounds the output).
 - System prompt: answer only from the numbered facts, cite after every sentence, say "not
   recorded" otherwise; facts and question are wrapped in delimiters and labelled as data.
 - Off unless `ARCHIVIST_LLM=bedrock`. Calling Bedrock costs money and needs AWS credentials,
@@ -115,3 +115,28 @@ citation that resolves to a source in the archive, or is one of the fixed notice
   fact texts with random corruptions: dropped markers, foreign IDs, altered numbers).
 - Example tests for the representative questions in both languages.
 - API route tests: rate limit, length limit, cache hit, fallback when the fake LLM fails.
+
+## Revision 2026-11-30: serverless endpoint (decision)
+| Question | Decision | Why |
+|---|---|---|
+| Where does `/api/ask` run? | One Lambda function, `server/api/ask.ts`, Function URL (no API Gateway) | The site is static on S3 + CloudFront; fastest path that keeps one domain |
+| How does the browser reach it? | CloudFront behavior `/api/*` to the Function URL, same domain | No CORS, no second URL to publish |
+| Shared logic | `lib/archivist/*` (facts, compiler, guard, llm) imported by the handler; the handler only parses, limits and calls | Same code in browser, BBS, MCP and function (Requirement 2.3) |
+| Model | Bedrock Converse, model id from `BEDROCK_MODEL_ID` (required, no default in the repository) | A call to the configured model succeeded in ap-northeast-2 on 2026-11-30 (22 tokens); speed not measured |
+| Rate limit and token budget | In-memory per instance, plus reserved concurrency and an AWS budget alert | A shared store (DynamoDB) is the upgrade if the per-instance limit proves too loose; not built |
+| Offline | Browser compiler fallback unchanged (Requirement 6) | The demo must work when the function does not |
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant CF as CloudFront al.sedaily.ai
+  participant F as Lambda server/api/ask.ts
+  participant M as Bedrock
+  B->>CF: POST /api/ask
+  CF->>F: /api/* behavior
+  F->>F: length, rate limit, cache
+  F->>M: facts with IDs + question
+  M-->>F: draft with [F:...] markers
+  F->>F: guardAnswer(draft, facts)
+  F-->>B: cited answer, or compiler answer on rejection
+```

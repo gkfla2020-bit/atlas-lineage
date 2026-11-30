@@ -42,7 +42,8 @@ SHALL NOT change the system prompt or the guard.
 
 ## Requirement 4: Cost and abuse controls
 4.1 THE SYSTEM SHALL limit `/api/ask` to 10 requests per minute per client IP and SHALL answer
-excess requests with HTTP 429 and `Retry-After`.
+excess requests with HTTP 429 and `Retry-After`. (Revision 2026-11-30: enforced per function instance; a
+reserved-concurrency cap bounds the total, see Requirement 7.)
 4.2 THE SYSTEM SHALL stop LLM calls for the rest of the UTC day once a configurable daily token
 budget is used, and SHALL keep answering with the grounded compiler.
 4.3 THE SYSTEM SHALL reject questions longer than 500 characters.
@@ -59,3 +60,17 @@ language, served without recomputation.
 the browser with the local grounded compiler and show an "offline archivist" label.
 6.2 THE SYSTEM SHALL keep the terminal, the lineage graph and the microfilm viewer fully
 working without the API.
+
+## Requirement 7: Serverless hosting (revision 2026-11-30)
+The site is static (S3 + CloudFront), so a Next.js route cannot serve `/api/ask`. The endpoint runs
+as one AWS Lambda function behind the same CloudFront domain.
+7.1 THE SYSTEM SHALL serve `POST /api/ask` from a Lambda function reached through a CloudFront
+`/api/*` behavior on the site's own domain, so the browser needs no cross-origin call.
+7.2 THE SYSTEM SHALL call Amazon Bedrock only from the function, using its execution role. No key
+or credential SHALL be present in the static bundle or in any committed file.
+7.3 THE SYSTEM SHALL send the model only records that are public in `data/groups/*.json`. Content
+from `private/` SHALL NOT reach the function bundle or the model (`npm run check:private` covers the bundle).
+7.4 THE SYSTEM SHALL cap the function's reserved concurrency and SHALL have an AWS budget alert
+before the first model call, so a public URL cannot produce an unbounded bill.
+(2026-11-30: the owner waived the budget alert. The caps that remain are reserved concurrency 5, 10 requests per minute per client, and a daily token budget per instance.)
+7.5 WHEN the function is unreachable or returns an error THE SYSTEM SHALL fall back as in Requirement 6.

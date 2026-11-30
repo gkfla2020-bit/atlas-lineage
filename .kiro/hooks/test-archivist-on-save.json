@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Archivist tests on save",
+      "description": "When the archivist (facts, compiler, guard, LLM interface) or the serverless ask handler is saved, runs the archivist tests so an uncited sentence or an ungrounded number is reported to the agent immediately.",
+      "trigger": "PostFileSave",
+      "matcher": "(lib[\\\\/]archivist|server[\\\\/]api)[\\\\/][^\\\\/]+\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run tests/archivist --reporter=dot"
+      },
+      "timeout": 120
+    }
+  ]
+}

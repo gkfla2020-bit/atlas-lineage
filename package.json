@@ -24,7 +24,6 @@
     "check:public": "node scripts/check-public-files.mjs",
     "validate:research": "tsx scripts/research/ingest.ts --check",
     "verify:sources": "tsx scripts/verify-sources.ts",
-    "build:cache": "tsx scripts/build-cache.ts",
     "mcp": "node --import tsx scripts/mcp/lineage-mcp.ts",
     "check:private": "node scripts/check-no-private.mjs",
     "test:private": "vitest run --config vitest.private.config.ts",
@@ -33,7 +32,9 @@
     "review": "tsx tools/review.ts",
     "shot": "tsx scripts/shot.ts",
     "build:static": "node scripts/build-static.mjs",
-    "fetch:fulltext": "tsx tools/fetch-fulltext.ts"
+    "fetch:fulltext": "tsx tools/fetch-fulltext.ts",
+    "deploy:front": "bash scripts/deploy/front.sh",
+    "deploy:back": "bash scripts/deploy/back.sh"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",

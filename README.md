@@ -57,9 +57,12 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   that splits into 18 and disperses by 2023) and the 2026 arrival: all 18 pieces on one screen
   with today's name, owner changes, splits and the empty seats where the archive has no record.
   The explorer below it holds the graph, the sources and Ask the archive.
-- **Ask the archive.** Answers about any of the 18 companies, a year or a date with no language
-  model and no outside knowledge: it strings together the archive's own sentences, each with its
-  source. If the records do not cover a question (a gap, a price, a prediction) it says so and why.
+- **Ask the archive.** Answers about any of the 18 companies, a year or a date with no outside
+  knowledge: it strings together the archive's own sentences, each with its source. A language
+  model (Amazon Bedrock, from a serverless function) may word the answer, but only from those
+  sentences: a citation check drops any sentence without a source or with a number the records do
+  not contain. The terminal `ASK` uses the rules only. If the records do not cover a question (a
+  gap, a price, a prediction) it says so and why.
 - **1998 time machine** (`TUI 1998`): six years, each with the year's split structure and the
   sources behind each line.
 - **Real dial-in.** The same session over SSH and telnet: `npm run bbs`, then
@@ -141,7 +144,7 @@ build), `npm run check:public` (no internal material tracked or unignored),
 `npx tsx scripts/demo-blocked.ts` (the source rules block a pasted wire excerpt and an
 unsourced event). Branch names and the PR flow: [docs/BRANCHING.md](docs/BRANCHING.md).
 Demo path and video notes: [docs/DEMO.md](docs/DEMO.md). How Kiro specs, steering, hooks and MCP
-shaped the project, and where Claude Code was used instead: [docs/kiro/README.md](docs/kiro/README.md).
+shaped the project: [docs/kiro/README.md](docs/kiro/README.md).
 Design decisions with before/after images: [docs/design](docs/design).
 
 ## Folder structure

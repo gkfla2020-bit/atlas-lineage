@@ -12,7 +12,7 @@ robots.txt와 이용약관만 확인했다. **기사 본문은 한 건도 받지
 | 사이트 | 결과 | 일반 UA(`*`) 차단 경로 | AI·크롤러 관련 | Crawl-delay |
 |---|---|---|---|---|
 | www.ftc.go.kr | 200 | `/www/search.do*`만 차단 | 별도 규칙 없음 | 없음 |
-| www.sedaily.com | 200 | `/_TP/` `/_CP/` `/_CT/` `/search` | 검색·사용자 요청형 봇(Googlebot, Claude-User, ChatGPT-User 등)은 같은 허용. 학습형 봇(GPTBot, ClaudeBot, CCBot 등)은 전체 차단 | 없음 |
+| www.sedaily.com | 200 | `/_TP/` `/_CP/` `/_CT/` `/search` | 검색·사용자 요청형 봇(Googlebot, ChatGPT-User 등)은 같은 허용. 학습형 봇(GPTBot, CCBot 등)은 전체 차단 | 없음 |
 | en.sedaily.com | 200 | `/api/` `/private/` `/search` `/*?embed=` 등 | 주요 봇별로 같은 규칙 | 없음 |
 | www.hankookilbo.com | 200 | `/search` `/api` `/auth` `/mypage` 등. 기사 경로는 허용 | 머리말에 "사전 서면 허락 없이 AI 학습·LLM 개발 목적 크롤링 금지" 취지 명시. AI 봇 다수 전체 차단 | 없음 |
 | www.imaeil.com | 200 | `/wcms_ad.php` `/api.php` | 별도 규칙 없음 | 없음 |
