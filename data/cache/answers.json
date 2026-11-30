@@ -1,0 +1,1922 @@
+{
+ "archiveHash": "22a164d2f58d30c7885897db3882667e97e431a1d9042a829d28b71b775433af",
+ "generatedAt": "2026-11-30T03:57:37.821Z",
+ "entries": [
+  {
+   "lang": "en",
+   "question": "Where is Daewoo Shipbuilding & Marine Engineering now?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "DSME is now part of Hanwha Group, which completed its acquisition.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "Shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "DSME is now part of Hanwha Group, which completed its acquisition. Shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "Daewoo Shipbuilding & Marine Engineering → Hanwha Ocean. Last verified 2026-10-05."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우조선해양은 지금 어디에 있나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "한화그룹이 대우조선해양 인수를 최종 완료했습니다.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "한화그룹이 대우조선해양 인수를 최종 완료했습니다. 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "대우조선해양 → 한화오션. 2026-10-05 기준으로 확인했습니다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Where is Daewoo International now?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "In April 2019 POSCO Daewoo, rooted in Daewoo Industrial, became POSCO International, dropping the Daewoo name POSCO had kept for several years after its 2010 acquisition.",
+      "eventNo": 67,
+      "eventId": "evt-2019-04-posco-international",
+      "source": {
+       "id": "sed-12499840",
+       "title": "[김우중 대우 회장 별세]재계 곳곳에 남아있는 대우그룹의 흔적",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12499840",
+       "lang": "ko",
+       "byline": "양철민 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우실업에서 출발한지 30여년 만인 1998년 대우그룹은 41개 계열사, 396개 해외법인을 거느린 재계 서열 2위 대기업으로까지 성장했다.",
+       "quote_hash": "295a9520e4ff416f33d8ae98f12eb7ff899d509d56d5fc3e18d01b916c300455",
+       "excerpt": "대우그룹 해체 20년을 맞은 올해 4월 대우실업이 모태인 포스코대우가 포스코인터내셔널로 사명을 변경했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "In April 2019 POSCO Daewoo, rooted in Daewoo Industrial, became POSCO International, dropping the Daewoo name POSCO had kept for several years after its 2010 acquisition.",
+    "entity": "daewoo-international",
+    "notes": [
+     "Daewoo International → POSCO International. Last verified 2026-11-19."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우인터내셔널은 지금 어디에 있나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "대우실업이 모태인 포스코대우는 2019년 4월 포스코인터내셔널로 사명을 바꿨다.",
+      "eventNo": 67,
+      "eventId": "evt-2019-04-posco-international",
+      "source": {
+       "id": "sed-12499840",
+       "title": "[김우중 대우 회장 별세]재계 곳곳에 남아있는 대우그룹의 흔적",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12499840",
+       "lang": "ko",
+       "byline": "양철민 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우실업에서 출발한지 30여년 만인 1998년 대우그룹은 41개 계열사, 396개 해외법인을 거느린 재계 서열 2위 대기업으로까지 성장했다.",
+       "quote_hash": "295a9520e4ff416f33d8ae98f12eb7ff899d509d56d5fc3e18d01b916c300455",
+       "excerpt": "대우그룹 해체 20년을 맞은 올해 4월 대우실업이 모태인 포스코대우가 포스코인터내셔널로 사명을 변경했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "포스코는 2010년 인수 뒤 몇 년간 '대우' 이름을 썼다.",
+      "eventNo": 67,
+      "eventId": "evt-2019-04-posco-international",
+      "source": {
+       "id": "sed-12499840",
+       "title": "[김우중 대우 회장 별세]재계 곳곳에 남아있는 대우그룹의 흔적",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12499840",
+       "lang": "ko",
+       "byline": "양철민 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우실업에서 출발한지 30여년 만인 1998년 대우그룹은 41개 계열사, 396개 해외법인을 거느린 재계 서열 2위 대기업으로까지 성장했다.",
+       "quote_hash": "295a9520e4ff416f33d8ae98f12eb7ff899d509d56d5fc3e18d01b916c300455",
+       "excerpt": "대우그룹 해체 20년을 맞은 올해 4월 대우실업이 모태인 포스코대우가 포스코인터내셔널로 사명을 변경했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "대우실업이 모태인 포스코대우는 2019년 4월 포스코인터내셔널로 사명을 바꿨다. 포스코는 2010년 인수 뒤 몇 년간 '대우' 이름을 썼다.",
+    "entity": "daewoo-international",
+    "notes": [
+     "대우인터내셔널 → 포스코인터내셔널. 2026-11-19 기준으로 확인했습니다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "When did Hanwha complete its takeover of DSME?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "The archive records that Hanwha Group completed its acquisition of DSME, and that DSME's shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "It does not separately state the completion date, so 23 May 2023 is the only date given for the takeover.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "The archive records that Hanwha Group completed its acquisition of DSME, and that DSME's shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023. It does not separately state the completion date, so 23 May 2023 is the only date given for the takeover.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "Daewoo Shipbuilding & Marine Engineering → Hanwha Ocean. Last verified 2026-10-05."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "한화는 언제 대우조선해양 인수를 마쳤나요?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "한화그룹은 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했다.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "한화그룹은 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했다.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "대우조선해양 → 한화오션. 2026-10-05 기준으로 확인했습니다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "What happened on 26 August 1999?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "On 26 August 1999, Daewoo's 100 creditor institutions formally selected 12 group companies for workout.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "They froze the claims on those companies for an initial three months.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "Daewoo Securities was left out, as creditors would take it over and sell it to a third party.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "On 26 August 1999, Daewoo's 100 creditor institutions formally selected 12 group companies for workout. They froze the claims on those companies for an initial three months. Daewoo Securities was left out, as creditors would take it over and sell it to a third party.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "1999년 8월 26일에 무슨 일이 있었나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했습니다.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌습니다.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했습니다. 대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌습니다.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "en",
+   "question": "What happened to Daewoo Corporation?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "Daewoo Corporation was split on 27 December 2000 into Daewoo International (trading), Daewoo E&C (construction) and a residual Daewoo Corporation.",
+      "eventNo": 25,
+      "eventId": "evt-2000-12-27-corp-split",
+      "source": {
+       "id": "sed-10162736",
+       "title": "㈜대우 예정대로 27일 회사분할",
+       "publishedAt": "2000-12-26",
+       "url": "https://www.sedaily.com/article/10162736",
+       "lang": "ko",
+       "byline": null,
+       "wire": "yonhap",
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": null,
+       "quote_hash": null,
+       "excerpt": null,
+       "wireSummary": {
+        "en": "A Yonhap story carried by Seoul Economic Daily on 26 December 2000 says Daewoo Corporation would be split as planned on the 27th into Daewoo International, Daewoo E&C and a residual Daewoo Corporation.",
+        "ko": "서울경제가 2000년 12월 26일 전재한 연합뉴스 기사는 ㈜대우가 예정대로 27일 ㈜대우인터내셔널, ㈜대우건설, 잔존 ㈜대우로 분할된다고 전했다."
+       },
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "As of June 2005, the residual Daewoo Corporation was going through liquidation.",
+      "eventNo": 43,
+      "eventId": "evt-2005-06-13-liquidation",
+      "source": {
+       "id": "sed-10444915",
+       "title": "[김우중 귀국] 대우 계열사들의 그룹 해체 '前'과 '後'",
+       "publishedAt": "2005-06-13",
+       "url": "https://www.sedaily.com/article/10444915",
+       "lang": "ko",
+       "byline": null,
+       "wire": "yonhap",
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": null,
+       "quote_hash": null,
+       "excerpt": null,
+       "wireSummary": {
+        "en": "A Yonhap story carried by Seoul Economic Daily on 13 June 2005 says the residual companies Daewoo Heavy Industries and Daewoo Corporation are going through liquidation.",
+        "ko": "서울경제가 2005년 6월 13일 전재한 연합뉴스 기사는 잔존법인인 대우중공업과 ㈜대우가 청산 절차를 진행 중이라고 전했다."
+       },
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "Daewoo Corporation was split on 27 December 2000 into Daewoo International (trading), Daewoo E&C (construction) and a residual Daewoo Corporation. As of June 2005, the residual Daewoo Corporation was going through liquidation.",
+    "entity": "daewoo-corp",
+    "notes": [
+     "SED staff article on the December 2000 split of Daewoo Corp.: Only a Yonhap story gives the split date."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "㈜대우는 어떻게 됐나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "㈜대우는 2000년 12월 27일 무역 부문의 ㈜대우인터내셔널, 건설 부문의 ㈜대우건설, 그리고 잔존법인 ㈜대우로 나뉘었다.",
+      "eventNo": 25,
+      "eventId": "evt-2000-12-27-corp-split",
+      "source": {
+       "id": "sed-10162736",
+       "title": "㈜대우 예정대로 27일 회사분할",
+       "publishedAt": "2000-12-26",
+       "url": "https://www.sedaily.com/article/10162736",
+       "lang": "ko",
+       "byline": null,
+       "wire": "yonhap",
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": null,
+       "quote_hash": null,
+       "excerpt": null,
+       "wireSummary": {
+        "en": "A Yonhap story carried by Seoul Economic Daily on 26 December 2000 says Daewoo Corporation would be split as planned on the 27th into Daewoo International, Daewoo E&C and a residual Daewoo Corporation.",
+        "ko": "서울경제가 2000년 12월 26일 전재한 연합뉴스 기사는 ㈜대우가 예정대로 27일 ㈜대우인터내셔널, ㈜대우건설, 잔존 ㈜대우로 분할된다고 전했다."
+       },
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "2005년 6월 현재 잔존법인 ㈜대우는 청산 절차를 밟고 있었다.",
+      "eventNo": 43,
+      "eventId": "evt-2005-06-13-liquidation",
+      "source": {
+       "id": "sed-10444915",
+       "title": "[김우중 귀국] 대우 계열사들의 그룹 해체 '前'과 '後'",
+       "publishedAt": "2005-06-13",
+       "url": "https://www.sedaily.com/article/10444915",
+       "lang": "ko",
+       "byline": null,
+       "wire": "yonhap",
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": null,
+       "quote_hash": null,
+       "excerpt": null,
+       "wireSummary": {
+        "en": "A Yonhap story carried by Seoul Economic Daily on 13 June 2005 says the residual companies Daewoo Heavy Industries and Daewoo Corporation are going through liquidation.",
+        "ko": "서울경제가 2005년 6월 13일 전재한 연합뉴스 기사는 잔존법인인 대우중공업과 ㈜대우가 청산 절차를 진행 중이라고 전했다."
+       },
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "㈜대우는 2000년 12월 27일 무역 부문의 ㈜대우인터내셔널, 건설 부문의 ㈜대우건설, 그리고 잔존법인 ㈜대우로 나뉘었다. 2005년 6월 현재 잔존법인 ㈜대우는 청산 절차를 밟고 있었다.",
+    "entity": "daewoo-corp",
+    "notes": [
+     "2000년 12월 ㈜대우 분할 서울경제 자체 기사: 분할일은 연합뉴스 전재 기사에만 있다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "What penalty did the Supreme Court order in 2005?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "In April 2005 the Supreme Court ordered seven people, including former Daewoo President Kang Byung-ho, to pay 23.0358 trillion won in penalties.",
+      "eventNo": 39,
+      "eventId": "evt-2005-04-supreme-court",
+      "source": {
+       "id": "en-2026-09-06-daewoo-forfeiture",
+       "title": "Korea to Launch Standalone Forfeiture as Daewoo Fines Go Uncollected",
+       "publishedAt": "2026-09-06",
+       "url": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
+       "lang": "en",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "In April that year, the Supreme Court's second division ordered seven people, including former Daewoo President Kang Byung-ho, to pay 23.0358 trillion won in penalties",
+       "quote_hash": "3a7d5d986e82e4b11f4d584b67f3365bb26998afbd453c12d768e9790bca7e3b",
+       "excerpt": "In April that year, the Supreme Court's second division ordered seven people, including former Daewoo President Kang Byung-ho, to pay 23.0358 trillion won in penalties",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "In April 2005 the Supreme Court ordered seven people, including former Daewoo President Kang Byung-ho, to pay 23.0358 trillion won in penalties.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "2005년 대법원은 어떤 추징을 명했나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "대법원은 2005년 4월 강병호 전 대우 사장 등 7명에게 추징금 23조358억원을 선고했습니다.",
+      "eventNo": 39,
+      "eventId": "evt-2005-04-supreme-court",
+      "source": {
+       "id": "en-2026-09-06-daewoo-forfeiture",
+       "title": "Korea to Launch Standalone Forfeiture as Daewoo Fines Go Uncollected",
+       "publishedAt": "2026-09-06",
+       "url": "https://en.sedaily.com/society/2026/09/06/korea-to-launch-standalone-forfeiture-as-daewoo-fines-go",
+       "lang": "en",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "In April that year, the Supreme Court's second division ordered seven people, including former Daewoo President Kang Byung-ho, to pay 23.0358 trillion won in penalties",
+       "quote_hash": "3a7d5d986e82e4b11f4d584b67f3365bb26998afbd453c12d768e9790bca7e3b",
+       "excerpt": "In April that year, the Supreme Court's second division ordered seven people, including former Daewoo President Kang Byung-ho, to pay 23.0358 trillion won in penalties",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "대법원은 2005년 4월 강병호 전 대우 사장 등 7명에게 추징금 23조358억원을 선고했습니다.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Who set up the company the group started from?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": "kim",
+    "sentences": [
+     {
+      "text": "Kim Woo-choong founded Daewoo Industrial, the textile company from which the Daewoo Group began, on 22 March 1967.",
+      "eventNo": 1,
+      "eventId": "evt-1967-03-22-founding",
+      "source": {
+       "id": "sed-12500036",
+       "title": "[김우중 대우 회장 별세]대우그룹 해체 후 20년…옛 '대우' DNA 가진 계열사들 현황은",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500036",
+       "lang": "ko",
+       "byline": "박시진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "quote_hash": "71e79f996954f76744da1e4418d4915d05071a8822c772921dd9d8359a4c52c3",
+       "excerpt": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "Kim Woo-choong founded Daewoo Industrial, the textile company from which the Daewoo Group began, on 22 March 1967.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "그룹이 출발한 회사는 누가 세웠나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": "kim",
+    "sentences": [
+     {
+      "text": "대우그룹은 김우중 전 회장이 1967년 3월 22일 세운 섬유 회사 대우실업에서 출발했습니다.",
+      "eventNo": 1,
+      "eventId": "evt-1967-03-22-founding",
+      "source": {
+       "id": "sed-12500036",
+       "title": "[김우중 대우 회장 별세]대우그룹 해체 후 20년…옛 '대우' DNA 가진 계열사들 현황은",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500036",
+       "lang": "ko",
+       "byline": "박시진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "quote_hash": "71e79f996954f76744da1e4418d4915d05071a8822c772921dd9d8359a4c52c3",
+       "excerpt": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "대우그룹은 김우중 전 회장이 1967년 3월 22일 세운 섬유 회사 대우실업에서 출발했습니다.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "en",
+   "question": "What happened to Daewoo Shipbuilding?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "Shareholders approved splitting Daewoo Heavy Industries on 27 June 2000, and from 1 August its shipbuilding arm would become Daewoo Shipbuilding.",
+      "eventNo": 21,
+      "eventId": "evt-2000-06-27-heavy-split",
+      "source": {
+       "id": "sed-10144107",
+       "title": "대우重 분할확정 8월 새법인 출범",
+       "publishedAt": "2000-06-27",
+       "url": "https://www.sedaily.com/article/10144107",
+       "lang": "ko",
+       "byline": "임석훈 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우중공업은 27일 임시 주주총회를 열고 조선해양부문과 종합기계부문으로 회사를 분할하는 안을 승인했다.",
+       "quote_hash": "a07a2775238b63851a55a1c421ace2d693ed8ca0eb314835336b5f44a7edca5e",
+       "excerpt": "대우중공업은 27일 임시 주주총회를 열고 조선해양부문과 종합기계부문으로 회사를 분할하는 안을 승인했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "In 2001 it was the first former Daewoo affiliate to leave its workout.",
+      "eventNo": 26,
+      "eventId": "evt-2001-dsme-exit",
+      "source": {
+       "id": "sed-13491045",
+       "title": "대우조선해양, 결국 한화에 팔린다…2조 유상증자",
+       "publishedAt": "2022-09-26",
+       "url": "https://www.sedaily.com/article/13491045",
+       "lang": "ko",
+       "byline": "유현욱 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-24",
+       "retrieved_basis": "open-check",
+       "quote": "대우조선해양이 돌고 돌아 한화그룹에 매각된다. 2001년 워크아웃(기업 재무구조 개선 작업) 졸업 이후 21년 만이자 2009년 한화에 매각이 무산된 지 13년 만이다.",
+       "quote_hash": "8b22f6289e2145db10feeac0e8b0e91c7b251539f17f8f54bfbec9abc594adba",
+       "excerpt": "대우조선해양이 돌고 돌아 한화그룹에 매각된다. 2001년 워크아웃(기업 재무구조 개선 작업) 졸업 이후 21년 만이자 2009년 한화에 매각이 무산된 지 13년 만이다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "Hanwha Group completed its acquisition of DSME in 2023, and shareholders approved the new name Hanwha Ocean on 23 May 2023.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "Shareholders approved splitting Daewoo Heavy Industries on 27 June 2000, and from 1 August its shipbuilding arm would become Daewoo Shipbuilding. In 2001 it was the first former Daewoo affiliate to leave its workout. Hanwha Group completed its acquisition of DSME in 2023, and shareholders approved the new name Hanwha Ocean on 23 May 2023.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "Seoul Economic Daily article of August 2001 on the shipyard's workout exit: The exit is recorded at year precision from a 2022 retrospective; the Seoul Economic Daily page of 23 August 2001 itself has not been found."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우조선해양은 어떻게 됐나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했습니다.",
+      "eventNo": 26,
+      "eventId": "evt-2001-dsme-exit",
+      "source": {
+       "id": "sed-13491045",
+       "title": "대우조선해양, 결국 한화에 팔린다…2조 유상증자",
+       "publishedAt": "2022-09-26",
+       "url": "https://www.sedaily.com/article/13491045",
+       "lang": "ko",
+       "byline": "유현욱 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-24",
+       "retrieved_basis": "open-check",
+       "quote": "대우조선해양이 돌고 돌아 한화그룹에 매각된다. 2001년 워크아웃(기업 재무구조 개선 작업) 졸업 이후 21년 만이자 2009년 한화에 매각이 무산된 지 13년 만이다.",
+       "quote_hash": "8b22f6289e2145db10feeac0e8b0e91c7b251539f17f8f54bfbec9abc594adba",
+       "excerpt": "대우조선해양이 돌고 돌아 한화그룹에 매각된다. 2001년 워크아웃(기업 재무구조 개선 작업) 졸업 이후 21년 만이자 2009년 한화에 매각이 무산된 지 13년 만이다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "이후 한화그룹이 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했습니다. 이후 한화그룹이 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "대우조선 워크아웃 졸업 당시(2001년 8월) 서울경제 기사: 졸업 사실은 2022년 회고 기사로 연 단위까지만 기록했다. 2001년 8월 23일자 서울경제 지면은 아직 찾지 못했다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "How did Daewoo Motor become GM Korea?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "Daewoo Motor was declared in final default in November 2000.",
+      "eventNo": 24,
+      "eventId": "evt-2000-11-motor-default",
+      "source": {
+       "id": "sed-10157013",
+       "title": "[대우車 최종부도] 금융권 6,000억 추가손실",
+       "publishedAt": "2000-11-08",
+       "url": "https://www.sedaily.com/article/10157013",
+       "lang": "ko",
+       "byline": "이진우 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우자동차가 최종 부도처리됨으로써 은행권이 추가로 부담해야할 손실이 5,000억원을 넘는 것으로 집계됐다.",
+       "quote_hash": "0882f16ef0dcf065b7325bd690efa63bfbc78e6989726e2d167a6591d41cd5a4",
+       "excerpt": "대우자동차가 최종 부도처리됨으로써 은행권이 추가로 부담해야할 손실이 5,000억원을 넘는 것으로 집계됐다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "It was sold to General Motors for $1.2 billion on 30 April 2002 and split into five companies, including GM Daewoo.",
+      "eventNo": 31,
+      "eventId": "evt-2002-04-30-gm-sale",
+      "source": {
+       "id": "sed-10256784",
+       "title": "[서울경제 선정] 2002년 국내 10대 경제뉴스",
+       "publishedAt": "2002-12-26",
+       "url": "https://www.sedaily.com/article/10256784",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "지난 4월30일 대우자동차가 '헐값' 시비에도 불구하고 마침내 12억 달러에 미국 제너럴모터스(GM)에 매각됐다.",
+       "quote_hash": "71c9283f1cf79464514b1f77c229218ee632e00bae7f34155c7f9ef2d7e365b0",
+       "excerpt": "지난 4월30일 대우자동차가 '헐값' 시비에도 불구하고 마침내 12억 달러에 미국 제너럴모터스(GM)에 매각됐다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "GM Daewoo was launched on 17 October 2002.",
+      "eventNo": 32,
+      "eventId": "evt-2002-10-17-gm-daewoo",
+      "source": {
+       "id": "sed-10472690",
+       "title": "GM대우 출범 3주년… 제2도약 준비",
+       "publishedAt": "2005-10-16",
+       "url": "https://www.sedaily.com/article/10472690",
+       "lang": "ko",
+       "byline": null,
+       "wire": "yonhap",
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": null,
+       "quote_hash": null,
+       "excerpt": null,
+       "wireSummary": {
+        "en": "A Yonhap story carried by Seoul Economic Daily on 16 October 2005 marks GM Daewoo's third anniversary on the 17th.",
+        "ko": "서울경제가 2005년 10월 16일 전재한 연합뉴스 기사는 17일이 GM대우 출범 3주년이라고 전했다."
+       },
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "On 20 January 2011 it said it would sell every model in Korea as a Chevrolet and rename itself GM Korea.",
+      "eventNo": 54,
+      "eventId": "evt-2011-01-20-gm-korea",
+      "source": {
+       "id": "sed-10854376",
+       "title": "33년 대우車브랜드 역사속으로",
+       "publishedAt": "2011-01-20",
+       "url": "https://www.sedaily.com/article/10854376",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "quote_hash": "acbbe589cdfc9b07699ae0bb1fcdfebedf3ec3e617888978e6e8b5127bc46681",
+       "excerpt": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "Daewoo Motor was declared in final default in November 2000. It was sold to General Motors for $1.2 billion on 30 April 2002 and split into five companies, including GM Daewoo. GM Daewoo was launched on 17 October 2002. On 20 January 2011 it said it would sell every model in Korea as a Chevrolet and rename itself GM Korea.",
+    "entity": "daewoo-motor",
+    "notes": [
+     "Launch-day article for GM Daewoo (Oct 2002): The date is derived from a 2005 Yonhap anniversary story."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우자동차는 어떻게 한국GM이 됐나요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "대우자동차는 2000년 11월 최종 부도 처리됐습니다.",
+      "eventNo": 24,
+      "eventId": "evt-2000-11-motor-default",
+      "source": {
+       "id": "sed-10157013",
+       "title": "[대우車 최종부도] 금융권 6,000억 추가손실",
+       "publishedAt": "2000-11-08",
+       "url": "https://www.sedaily.com/article/10157013",
+       "lang": "ko",
+       "byline": "이진우 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우자동차가 최종 부도처리됨으로써 은행권이 추가로 부담해야할 손실이 5,000억원을 넘는 것으로 집계됐다.",
+       "quote_hash": "0882f16ef0dcf065b7325bd690efa63bfbc78e6989726e2d167a6591d41cd5a4",
+       "excerpt": "대우자동차가 최종 부도처리됨으로써 은행권이 추가로 부담해야할 손실이 5,000억원을 넘는 것으로 집계됐다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "이후 2002년 4월 30일 '헐값' 논란 속에 12억 달러에 GM에 팔렸고, GM대우차 등 5개사로 나뉘었습니다.",
+      "eventNo": 31,
+      "eventId": "evt-2002-04-30-gm-sale",
+      "source": {
+       "id": "sed-10256784",
+       "title": "[서울경제 선정] 2002년 국내 10대 경제뉴스",
+       "publishedAt": "2002-12-26",
+       "url": "https://www.sedaily.com/article/10256784",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "지난 4월30일 대우자동차가 '헐값' 시비에도 불구하고 마침내 12억 달러에 미국 제너럴모터스(GM)에 매각됐다.",
+       "quote_hash": "71c9283f1cf79464514b1f77c229218ee632e00bae7f34155c7f9ef2d7e365b0",
+       "excerpt": "지난 4월30일 대우자동차가 '헐값' 시비에도 불구하고 마침내 12억 달러에 미국 제너럴모터스(GM)에 매각됐다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "GM대우는 2002년 10월 17일 출범했습니다.",
+      "eventNo": 32,
+      "eventId": "evt-2002-10-17-gm-daewoo",
+      "source": {
+       "id": "sed-10472690",
+       "title": "GM대우 출범 3주년… 제2도약 준비",
+       "publishedAt": "2005-10-16",
+       "url": "https://www.sedaily.com/article/10472690",
+       "lang": "ko",
+       "byline": null,
+       "wire": "yonhap",
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": null,
+       "quote_hash": null,
+       "excerpt": null,
+       "wireSummary": {
+        "en": "A Yonhap story carried by Seoul Economic Daily on 16 October 2005 marks GM Daewoo's third anniversary on the 17th.",
+        "ko": "서울경제가 2005년 10월 16일 전재한 연합뉴스 기사는 17일이 GM대우 출범 3주년이라고 전했다."
+       },
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "2011년 1월 20일 GM대우는 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔습니다.",
+      "eventNo": 54,
+      "eventId": "evt-2011-01-20-gm-korea",
+      "source": {
+       "id": "sed-10854376",
+       "title": "33년 대우車브랜드 역사속으로",
+       "publishedAt": "2011-01-20",
+       "url": "https://www.sedaily.com/article/10854376",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "quote_hash": "acbbe589cdfc9b07699ae0bb1fcdfebedf3ec3e617888978e6e8b5127bc46681",
+       "excerpt": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "대우자동차는 2000년 11월 최종 부도 처리됐습니다. 이후 2002년 4월 30일 '헐값' 논란 속에 12억 달러에 GM에 팔렸고, GM대우차 등 5개사로 나뉘었습니다. GM대우는 2002년 10월 17일 출범했습니다. 2011년 1월 20일 GM대우는 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔습니다.",
+    "entity": "daewoo-motor",
+    "notes": [
+     "GM대우 출범 당일(2002년 10월) 기사: 날짜를 2005년 연합뉴스 3주년 기사에서 역산했다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Why did the Daewoo Group collapse in 1999?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": "collapse",
+    "sentences": [
+     {
+      "text": "On 19 July 1999, 69 creditor institutions led by Korea First Bank voted new support for Daewoo after the group offered more collateral, including Chairman Kim's personal assets.",
+      "eventNo": 14,
+      "eventId": "evt-1999-07-19-new-funds",
+      "source": {
+       "id": "sed-10095095",
+       "title": "[대우 구조조정] 채권단, 대우에 4조 신규지원",
+       "publishedAt": "1999-07-19",
+       "url": "https://www.sedaily.com/article/10095095",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "주채권은행인 제일은행을 비롯한 69개 채권금융기관은 19일 서울 명동 은행회관에서 채권단협의회를 열고 이같은 내용을 의결했다.",
+       "quote_hash": "950f0ff9321fe03d819056e1df4727476f2fab20bb1d701eec765bcf8d47054b",
+       "excerpt": "주채권은행인 제일은행을 비롯한 69개 채권금융기관은 19일 서울 명동 은행회관에서 채권단협의회를 열고 이같은 내용을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "On 26 August 1999 Daewoo's 100 creditor institutions formally selected 12 group companies for workout and froze their claims for an initial three months. Daewoo Securities was left out: creditors would take it over and sell it to a third party.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "The Daewoo Group, once Korea's second-largest, was dissolved in April 2000.",
+      "eventNo": 19,
+      "eventId": "evt-2000-04-group-dissolved",
+      "source": {
+       "id": "sed-12500036",
+       "title": "[김우중 대우 회장 별세]대우그룹 해체 후 20년…옛 '대우' DNA 가진 계열사들 현황은",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500036",
+       "lang": "ko",
+       "byline": "박시진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "quote_hash": "71e79f996954f76744da1e4418d4915d05071a8822c772921dd9d8359a4c52c3",
+       "excerpt": "한때 재계 서열 2위 대기업으로 성장한 대우그룹은 2000년 4월 해체됐다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "On 19 July 1999, 69 creditor institutions led by Korea First Bank voted new support for Daewoo after the group offered more collateral, including Chairman Kim's personal assets. On 26 August 1999 Daewoo's 100 creditor institutions formally selected 12 group companies for workout and froze their claims for an initial three months. Daewoo Securities was left out: creditors would take it over and sell it to a third party. The Daewoo Group, once Korea's second-largest, was dissolved in April 2000.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우그룹은 1999년에 왜 무너졌나요?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": "collapse",
+    "sentences": [
+     {
+      "text": "1999년 7월 19일 제일은행 등 69개 채권금융기관은 대우 신규지원을 의결했고, 대우는 김우중 회장의 사재 등을 추가 담보로 내놓았다.",
+      "eventNo": 14,
+      "eventId": "evt-1999-07-19-new-funds",
+      "source": {
+       "id": "sed-10095095",
+       "title": "[대우 구조조정] 채권단, 대우에 4조 신규지원",
+       "publishedAt": "1999-07-19",
+       "url": "https://www.sedaily.com/article/10095095",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "주채권은행인 제일은행을 비롯한 69개 채권금융기관은 19일 서울 명동 은행회관에서 채권단협의회를 열고 이같은 내용을 의결했다.",
+       "quote_hash": "950f0ff9321fe03d819056e1df4727476f2fab20bb1d701eec765bcf8d47054b",
+       "excerpt": "주채권은행인 제일은행을 비롯한 69개 채권금융기관은 19일 서울 명동 은행회관에서 채권단협의회를 열고 이같은 내용을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했다. 대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌다.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "한때 재계 서열 2위였던 대우그룹은 2000년 4월 해체됐다.",
+      "eventNo": 19,
+      "eventId": "evt-2000-04-group-dissolved",
+      "source": {
+       "id": "sed-12500036",
+       "title": "[김우중 대우 회장 별세]대우그룹 해체 후 20년…옛 '대우' DNA 가진 계열사들 현황은",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500036",
+       "lang": "ko",
+       "byline": "박시진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "quote_hash": "71e79f996954f76744da1e4418d4915d05071a8822c772921dd9d8359a4c52c3",
+       "excerpt": "한때 재계 서열 2위 대기업으로 성장한 대우그룹은 2000년 4월 해체됐다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "1999년 7월 19일 제일은행 등 69개 채권금융기관은 대우 신규지원을 의결했고, 대우는 김우중 회장의 사재 등을 추가 담보로 내놓았다. 1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했다. 대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌다. 한때 재계 서열 2위였던 대우그룹은 2000년 4월 해체됐다.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Where did Daewoo Securities go?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "Daewoo Securities was bought from KDB by the Mirae Asset consortium, which paid the 2.082 trillion won balance on 7 April 2016.",
+      "eventNo": 61,
+      "eventId": "evt-2016-04-07-mirae-closing",
+      "source": {
+       "id": "sed-11366224",
+       "title": "미래에셋, 대우證 인수 잔금 납부…통합 가속화",
+       "publishedAt": "2016-04-07",
+       "url": "https://www.sedaily.com/article/11366224",
+       "lang": "ko",
+       "byline": "유주희 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "미래에셋증권·미래에셋자산운용으로 구성된 미래에셋컨소시엄은 7일 산업은행에 대우증권 인수 잔금 2조820억원을 납부했다고 밝혔다.",
+       "quote_hash": "b7d9d0b2edfa7d1ccaf9b5903f1aa319b87f27d3933d94062aa9a9f6c494eaac",
+       "excerpt": "미래에셋증권·미래에셋자산운용으로 구성된 미래에셋컨소시엄은 7일 산업은행에 대우증권 인수 잔금 2조820억원을 납부했다고 밝혔다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "It then merged with Mirae Asset Securities and was formally launched as Mirae Asset Daewoo on 29 December 2016.",
+      "eventNo": 63,
+      "eventId": "evt-2016-12-29-mirae-asset-daewoo",
+      "source": {
+       "id": "sed-11499665",
+       "title": "미래에셋대우 박현주호 출범...6조6,000억 초대형 IB로 재탄생",
+       "publishedAt": "2016-12-29",
+       "url": "https://www.sedaily.com/article/11499665",
+       "lang": "ko",
+       "byline": "김현상 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "미래에셋대우와 미래에셋증권의 통합 증권사인 ‘미래에셋대우’는 합병과정을 마무리하고 29일 공식 출범했다고 밝혔다.",
+       "quote_hash": "b99051b976c5460417152ab0ce1dc18e879d9c9ca8ee9b29eea49b5faa7e99c9",
+       "excerpt": "미래에셋대우와 미래에셋증권의 통합 증권사인 ‘미래에셋대우’는 합병과정을 마무리하고 29일 공식 출범했다고 밝혔다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "In March 2021 it said it would become Mirae Asset Securities, with the name to be confirmed at the 24 March shareholders' meeting.",
+      "eventNo": 74,
+      "eventId": "evt-2021-03-mirae-asset-securities",
+      "source": {
+       "id": "sed-13005053",
+       "title": "통합 5년 만에…미래에셋 '대우' 뗀다",
+       "publishedAt": "2021-03-09",
+       "url": "https://www.sedaily.com/article/13005053",
+       "lang": "ko",
+       "byline": "이혜진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "미래에셋대우가 통합 출범 5년 만에 사명에서 ‘대우’를 떼고 미래에셋증권으로 다시 태어난다.",
+       "quote_hash": "b94d14a301416c01653489a2c45062aab25663d79c4f1ed77d06458a2d34850a",
+       "excerpt": "미래에셋대우가 통합 출범 5년 만에 사명에서 ‘대우’를 떼고 미래에셋증권으로 다시 태어난다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "Daewoo Securities was bought from KDB by the Mirae Asset consortium, which paid the 2.082 trillion won balance on 7 April 2016. It then merged with Mirae Asset Securities and was formally launched as Mirae Asset Daewoo on 29 December 2016. In March 2021 it said it would become Mirae Asset Securities, with the name to be confirmed at the 24 March shareholders' meeting.",
+    "entity": "daewoo-securities",
+    "notes": [
+     "When KDB became Daewoo Securities' largest shareholder: Only the June 2005 status is recorded."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우증권은 어디로 갔나요?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "미래에셋대우는 2021년 3월 사명을 미래에셋증권으로 바꾼다고 밝혔고, 사명은 3월 24일 정기 주총에서 확정될 예정이었다.",
+      "eventNo": 74,
+      "eventId": "evt-2021-03-mirae-asset-securities",
+      "source": {
+       "id": "sed-13005053",
+       "title": "통합 5년 만에…미래에셋 '대우' 뗀다",
+       "publishedAt": "2021-03-09",
+       "url": "https://www.sedaily.com/article/13005053",
+       "lang": "ko",
+       "byline": "이혜진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "미래에셋대우가 통합 출범 5년 만에 사명에서 ‘대우’를 떼고 미래에셋증권으로 다시 태어난다.",
+       "quote_hash": "b94d14a301416c01653489a2c45062aab25663d79c4f1ed77d06458a2d34850a",
+       "excerpt": "미래에셋대우가 통합 출범 5년 만에 사명에서 ‘대우’를 떼고 미래에셋증권으로 다시 태어난다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "미래에셋대우는 2021년 3월 사명을 미래에셋증권으로 바꾼다고 밝혔고, 사명은 3월 24일 정기 주총에서 확정될 예정이었다.",
+    "entity": "daewoo-securities",
+    "notes": [
+     "대우증권 → 미래에셋증권. 2026-04-01 기준으로 확인했습니다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Who was Kim Woo-choong?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": "kim",
+    "sentences": [
+     {
+      "text": "Kim Woo-choong founded Daewoo Industrial, a textile company, on 22 March 1967, which was the beginning of the Daewoo Group.",
+      "eventNo": 1,
+      "eventId": "evt-1967-03-22-founding",
+      "source": {
+       "id": "sed-12500036",
+       "title": "[김우중 대우 회장 별세]대우그룹 해체 후 20년…옛 '대우' DNA 가진 계열사들 현황은",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500036",
+       "lang": "ko",
+       "byline": "박시진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "quote_hash": "71e79f996954f76744da1e4418d4915d05071a8822c772921dd9d8359a4c52c3",
+       "excerpt": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "He later became Daewoo Group Chairman, and on 14 June 2005 he returned to Incheon after more than five years and eight months abroad and surrendered to prosecutors.",
+      "eventNo": 44,
+      "eventId": "evt-2005-06-14-kim-returns",
+      "source": {
+       "id": "sed-10445219",
+       "title": "김우중 前회장 검찰자수",
+       "publishedAt": "2005-06-14",
+       "url": "https://www.sedaily.com/article/10445219",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "김우중 전 대우그룹 회장이 5년8개월여의 해외 도피생활을 마감하고 14일 새벽5시50분 인천국제공항을 통해 귀국, 검찰에 자수했다.",
+       "quote_hash": "073aa9eb7bf021478d9cba867086cbf5437dd9d18754f3c250564abd7ffb7f6f",
+       "excerpt": "김우중 전 대우그룹 회장이 5년8개월여의 해외 도피생활을 마감하고 14일 새벽5시50분 인천국제공항을 통해 귀국, 검찰에 자수했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "He died on 9 December 2019, and only 89.2 billion won of about 18 trillion won in penalties had been collected.",
+      "eventNo": 68,
+      "eventId": "evt-2019-12-09-kim-dies",
+      "source": {
+       "id": "sed-12500623",
+       "title": "김우중 추징금 18조 환수 못해…前대우 임원들이 부담해야",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500623",
+       "lang": "ko",
+       "byline": "윤경환 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "10일 법원에 따르면 2006년 11월 서울고등법원에서 열린 항소심에서 김 전 회장은 특정경제범죄 가중처벌 등에 관한 법률(특경법)상 횡령·배임 혐의로 징역 8년 6개월과 벌금 1,000만원 등을 확정받고 17조9,253억9,862만1,789원의 추징금을 명령받았다.",
+       "quote_hash": "bbac4fae36a638e60f917330e0a4836b4796129e8d47ee51e89ad1c7a4ecca6a",
+       "excerpt": "김우중 전 대우그룹 회장이 지난 9일 별세함에 따라 그가 남긴 18조원에 달하는 추징금은 공범으로 함께 유죄 판결을 받은 전직 대우그룹 임원들이 연대 책임으로 부담하게 될 것으로 전망된다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "Kim Woo-choong founded Daewoo Industrial, a textile company, on 22 March 1967, which was the beginning of the Daewoo Group. He later became Daewoo Group Chairman, and on 14 June 2005 he returned to Incheon after more than five years and eight months abroad and surrendered to prosecutors. He died on 9 December 2019, and only 89.2 billion won of about 18 trillion won in penalties had been collected.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "김우중 회장은 누구인가요?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": "kim",
+    "sentences": [
+     {
+      "text": "김우중은 대우그룹의 전 회장으로, 1967년 3월 22일 섬유 회사 대우실업을 세워 대우그룹의 출발점을 만들었다.",
+      "eventNo": 1,
+      "eventId": "evt-1967-03-22-founding",
+      "source": {
+       "id": "sed-12500036",
+       "title": "[김우중 대우 회장 별세]대우그룹 해체 후 20년…옛 '대우' DNA 가진 계열사들 현황은",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500036",
+       "lang": "ko",
+       "byline": "박시진 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "quote_hash": "71e79f996954f76744da1e4418d4915d05071a8822c772921dd9d8359a4c52c3",
+       "excerpt": "대우그룹은 김 전 회장이 1967년 3월22일 설립한 섬유 회사 대우실업에서 출발했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "그는 5년 8개월여의 해외 도피를 끝내고 2005년 6월 14일 인천공항으로 귀국해 검찰에 자수했다.",
+      "eventNo": 44,
+      "eventId": "evt-2005-06-14-kim-returns",
+      "source": {
+       "id": "sed-10445219",
+       "title": "김우중 前회장 검찰자수",
+       "publishedAt": "2005-06-14",
+       "url": "https://www.sedaily.com/article/10445219",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "김우중 전 대우그룹 회장이 5년8개월여의 해외 도피생활을 마감하고 14일 새벽5시50분 인천국제공항을 통해 귀국, 검찰에 자수했다.",
+       "quote_hash": "073aa9eb7bf021478d9cba867086cbf5437dd9d18754f3c250564abd7ffb7f6f",
+       "excerpt": "김우중 전 대우그룹 회장이 5년8개월여의 해외 도피생활을 마감하고 14일 새벽5시50분 인천국제공항을 통해 귀국, 검찰에 자수했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "2019년 12월 9일 별세했으며, 약 18조원의 추징금 가운데 집행된 것은 892억원뿐이었다.",
+      "eventNo": 68,
+      "eventId": "evt-2019-12-09-kim-dies",
+      "source": {
+       "id": "sed-12500623",
+       "title": "김우중 추징금 18조 환수 못해…前대우 임원들이 부담해야",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12500623",
+       "lang": "ko",
+       "byline": "윤경환 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "10일 법원에 따르면 2006년 11월 서울고등법원에서 열린 항소심에서 김 전 회장은 특정경제범죄 가중처벌 등에 관한 법률(특경법)상 횡령·배임 혐의로 징역 8년 6개월과 벌금 1,000만원 등을 확정받고 17조9,253억9,862만1,789원의 추징금을 명령받았다.",
+       "quote_hash": "bbac4fae36a638e60f917330e0a4836b4796129e8d47ee51e89ad1c7a4ecca6a",
+       "excerpt": "김우중 전 대우그룹 회장이 지난 9일 별세함에 따라 그가 남긴 18조원에 달하는 추징금은 공범으로 함께 유죄 판결을 받은 전직 대우그룹 임원들이 연대 책임으로 부담하게 될 것으로 전망된다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "김우중은 대우그룹의 전 회장으로, 1967년 3월 22일 섬유 회사 대우실업을 세워 대우그룹의 출발점을 만들었다. 그는 5년 8개월여의 해외 도피를 끝내고 2005년 6월 14일 인천공항으로 귀국해 검찰에 자수했다. 2019년 12월 9일 별세했으며, 약 18조원의 추징금 가운데 집행된 것은 892억원뿐이었다.",
+    "entity": null,
+    "notes": []
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Where is Daewoo Motor now?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "On 20 January 2011 GM Daewoo said it would sell every model in Korea as a Chevrolet and rename itself GM Korea, completing the change in the first quarter.",
+      "eventNo": 54,
+      "eventId": "evt-2011-01-20-gm-korea",
+      "source": {
+       "id": "sed-10854376",
+       "title": "33년 대우車브랜드 역사속으로",
+       "publishedAt": "2011-01-20",
+       "url": "https://www.sedaily.com/article/10854376",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "quote_hash": "acbbe589cdfc9b07699ae0bb1fcdfebedf3ec3e617888978e6e8b5127bc46681",
+       "excerpt": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "On 20 January 2011 GM Daewoo said it would sell every model in Korea as a Chevrolet and rename itself GM Korea, completing the change in the first quarter.",
+    "entity": "daewoo-motor",
+    "notes": [
+     "Daewoo Motor → GM Korea. Last verified 2026-04-10."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우자동차는 지금 어디에 있나요?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "GM대우는 2011년 1월 20일 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔다. 사명 변경은 1분기 중 마무리할 예정이었다.",
+      "eventNo": 54,
+      "eventId": "evt-2011-01-20-gm-korea",
+      "source": {
+       "id": "sed-10854376",
+       "title": "33년 대우車브랜드 역사속으로",
+       "publishedAt": "2011-01-20",
+       "url": "https://www.sedaily.com/article/10854376",
+       "lang": "ko",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "quote_hash": "acbbe589cdfc9b07699ae0bb1fcdfebedf3ec3e617888978e6e8b5127bc46681",
+       "excerpt": "GM대우가 앞으로 국내에서 판매되는 모든 차량 브랜드를 '쉐보레(Chevrolet)'로 바꾸고 사명도 '한국지엠주식회사(한국지엠)'로 교체하기로 했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "GM대우는 2011년 1월 20일 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔다. 사명 변경은 1분기 중 마무리할 예정이었다.",
+    "entity": "daewoo-motor",
+    "notes": [
+     "대우자동차 → 한국지엠(한국GM). 2026-04-10 기준으로 확인했습니다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Where is Daewoo Electronics now?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "The company was called Winia Electronics by November 2020. Seoul Economic Daily does not record the date the name changed.",
+      "eventNo": 70,
+      "eventId": "evt-2020-winia-electronics",
+      "source": {
+       "id": "sed-12883104",
+       "title": "1인 가구 겨냥한 위니아전자 전자레인지 신모델 2종 출시",
+       "publishedAt": "2020-11-05",
+       "url": "https://www.sedaily.com/article/12883104",
+       "lang": "ko",
+       "byline": "변수연 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-24",
+       "retrieved_basis": "open-check",
+       "quote": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다.",
+       "quote_hash": "4cfbd595e375493488793300e8d22b57c587f8b19da2660841e2536d3a10d024",
+       "excerpt": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "The company was called Winia Electronics by November 2020. Seoul Economic Daily does not record the date the name changed.",
+    "entity": "daewoo-electronics",
+    "notes": [
+     "Daewoo Electronics → Winia Electronics. Last verified state is 2025-06-24; no later record."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우전자는 지금 어디에 있나요?",
+   "wording": "compiler",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "회사는 2020년 11월 기사에 이미 ‘위니아전자’로 표기된다. 서울경제는 사명 변경일을 따로 적지 않았다.",
+      "eventNo": 70,
+      "eventId": "evt-2020-winia-electronics",
+      "source": {
+       "id": "sed-12883104",
+       "title": "1인 가구 겨냥한 위니아전자 전자레인지 신모델 2종 출시",
+       "publishedAt": "2020-11-05",
+       "url": "https://www.sedaily.com/article/12883104",
+       "lang": "ko",
+       "byline": "변수연 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-24",
+       "retrieved_basis": "open-check",
+       "quote": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다.",
+       "quote_hash": "4cfbd595e375493488793300e8d22b57c587f8b19da2660841e2536d3a10d024",
+       "excerpt": "위니아전자가 다양한 사용자 라이프 스타일에 맞춘 2021년형 전자레인지 신모델 2종을 선보인다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "회사는 2020년 11월 기사에 이미 ‘위니아전자’로 표기된다. 서울경제는 사명 변경일을 따로 적지 않았다.",
+    "entity": "daewoo-electronics",
+    "notes": [
+     "대우전자 → 위니아전자. 마지막으로 확인된 상태는 2025-06-24이며 이후 기록은 없습니다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Where is Daewoo Shipbuilding now?",
+   "wording": "llm",
+   "answer": {
+    "matched": true,
+    "topic": null,
+    "sentences": [
+     {
+      "text": "DSME, Daewoo Shipbuilding's company, is now part of Hanwha Group, which completed its acquisition.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "Its shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+      "eventNo": 83,
+      "eventId": "evt-2023-05-23-hanwha-ocean",
+      "source": {
+       "id": "sed-13680252",
+       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
+       "publishedAt": "2023-05-24",
+       "url": "https://www.sedaily.com/article/13680252",
+       "lang": "ko",
+       "byline": "박호현 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
+       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     }
+    ],
+    "text": "DSME, Daewoo Shipbuilding's company, is now part of Hanwha Group, which completed its acquisition. Its shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "Daewoo Shipbuilding & Marine Engineering → Hanwha Ocean. Last verified 2026-10-05."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "Where is Daewoo Telecom now?",
+   "wording": "compiler",
+   "answer": {
+    "matched": false,
+    "topic": null,
+    "sentences": [],
+    "text": "This information is not recorded in the archive.",
+    "entity": "daewoo-telecom",
+    "notes": [
+     "Daewoo Telecom: no successor or ownership change is on record.",
+     "Who bought Daewoo Telecom's divisions: The 2000 sale to Mercury and the 2005 Daewoo Computers merger are cited; the 2001 Daewoo Teletech spin-off, the 2002 split into Daewoo Precision, Daewoo Powertrain and Daewoo Plastics, and the closure of the remaining company on 21 June 2019 are not in Seoul Economic Daily."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "대우통신은 지금 어디에 있나요?",
+   "wording": "compiler",
+   "answer": {
+    "matched": false,
+    "topic": null,
+    "sentences": [],
+    "text": "아카이브에 기록되지 않은 정보입니다.",
+    "entity": "daewoo-telecom",
+    "notes": [
+     "대우통신: 기록된 후속 회사나 소유 변동이 없습니다.",
+     "대우통신 사업부문 인수자: 2000년 머큐리 매각과 2005년 대우컴퓨터 통합은 사료로 확인했다. 2001년 대우텔레텍 분리, 2002년 대우정밀·대우파워트레인·대우플라스틱 분할, 2019년 6월 21일 잔존법인 폐업은 서울경제에서 확인하지 못했다."
+    ]
+   }
+  },
+  {
+   "lang": "en",
+   "question": "What is Hanwha Ocean's market value?",
+   "wording": "compiler",
+   "answer": {
+    "matched": false,
+    "topic": null,
+    "sentences": [],
+    "text": "This information is not recorded in the archive.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "The archive holds dated events and cited articles only: no prices, valuations or predictions."
+    ]
+   }
+  },
+  {
+   "lang": "ko",
+   "question": "한화오션의 시가총액은 얼마인가요?",
+   "wording": "compiler",
+   "answer": {
+    "matched": false,
+    "topic": null,
+    "sentences": [],
+    "text": "아카이브에 기록되지 않은 정보입니다.",
+    "entity": "daewoo-shipbuilding",
+    "notes": [
+     "아카이브에는 날짜가 있는 사건과 출처 기사만 있습니다. 주가, 가치, 전망은 없습니다."
+    ]
+   }
+  }
+ ]
+}

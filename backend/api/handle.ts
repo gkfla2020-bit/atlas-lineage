@@ -12,6 +12,8 @@ export interface AskDeps {
   limiter: SlidingWindowLimiter;
   budget: DailyTokenBudget;
   /** Wired once facts and the citation guard exist (spec 03 tasks 1 and 3). Returns the guarded answer and tokens used, or null. */
+  /** Pre-computed answer for a representative question, or null. Checked after validation and the rate limit, before any model call. */
+  cache?: (req: AskRequest) => ArchivistAnswer | null;
   answerWithModel?: (req: AskRequest) => Promise<{ answer: ArchivistAnswer; tokens: number } | null>;
 }
 
@@ -37,6 +39,8 @@ export async function handleAsk(input: AskInput, deps: AskDeps): Promise<AskOutp
   if (wait > 0) return error('rate-limited', wait);
 
   const req = parsed.value;
+  const hit = deps.cache?.(req);
+  if (hit) return { status: 200, headers: JSON_HEADERS, body: JSON.stringify({ mode: 'cache', answer: hit } satisfies AskResponse) };
   let response: AskResponse | null = null;
   if (deps.answerWithModel && deps.budget.available(input.now)) {
     try {

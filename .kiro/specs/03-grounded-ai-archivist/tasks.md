@@ -22,9 +22,9 @@
   - [x] 4.2 Tests: 429 + Retry-After, 500-character limit, fallback when the model path fails or is rejected (`tests/archivist/handle.test.ts`)
   - [x] 4.3 `scripts/deploy/back-setup.sh` and `back.sh`. Run on 2026-11-30: role, function `atlas-lineage-ask` (model path off), reserved concurrency 5, Function URL created. Function URL checked: POST 200 in 0.5 s, GET 405, 413 over 500 characters, 429 after the tenth request in a minute. Still open: the CloudFront `/api/*` behavior (script `scripts/deploy/back-route.sh` written, not run: it changes the live distribution), turning the model path on (set `BEDROCK_MODEL_ID`), budget alert (waived)
   - _Requirements: 4.1–4.4_
-- [ ] 5. Cache
-  - [ ] 5.1 `scripts/build-cache.ts` → `data/cache/answers.json` (16 questions × en/ko)
-  - [ ] 5.2 Drift test (cache == recompiled answers)
+- [x] 5. Cache
+  - [x] 5.1 `scripts/build-cache.ts` → `data/cache/answers.json`: 17 representative questions in `lib/archivist/questions.ts` (33 entries after de-duplication, en and ko). Built 2026-11-30 with the model path on: 20 entries worded by the model and accepted by the guard, 13 rule-based (refusals, and answers the guard rejected). The model id is read from the environment, not stored
+  - [x] 5.2 Drift test, deviating from the design: model-worded entries cannot be recompiled, so `tests/archivist/cache.test.ts` checks that the cache hash equals the current archive, rule-based entries equal the compiler, and model-worded entries cite only the compiler's events and add no number. The function ignores a cache built from a different archive (5.2). A cache hit answers in about 0 ms in the bundle
   - _Requirements: 5.1–5.3_
 - [ ] 6. UI
   - [~] 6.1 Archivist panel: calls `/api/ask` first and shows a mode label (model-worded / archive's own sentences / offline); the existing chips and citations are kept. Not checked in a browser against a live endpoint

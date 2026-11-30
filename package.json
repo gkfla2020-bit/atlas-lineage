@@ -23,6 +23,7 @@
     "check:gitignore": "node scripts/check-gitignore.mjs",
     "check:public": "node scripts/check-public-files.mjs",
     "validate:research": "tsx scripts/research/ingest.ts --check",
+    "build:cache": "tsx scripts/build-cache.ts",
     "verify:sources": "tsx scripts/verify-sources.ts",
     "mcp": "node --import tsx scripts/mcp/lineage-mcp.ts",
     "check:private": "node scripts/check-no-private.mjs",
