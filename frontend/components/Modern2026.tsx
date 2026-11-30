@@ -65,7 +65,7 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
           <b>VER {version.id}</b>{ko ? version.ko : version.en}
         </button>)}
       </nav>
-      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} /> : <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3'); }} />}
+      {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} onOpenWorld={() => pick('4')} /> : <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3'); }} />}
     </>;
   }
   return <Dashboard2026 lang={lang} onFilm={onFilm} initialTab={tab} initialCompanyKey={companyKey} onBack={() => setLayer('arrival')} />;
