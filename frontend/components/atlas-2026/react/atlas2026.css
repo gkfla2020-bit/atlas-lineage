@@ -204,6 +204,25 @@
 .al-event-act { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; margin-left: -10px;
   border: 0; border-radius: 6px; background: transparent; font-size: 13px; font-weight: 500; color: var(--al-cyan); cursor: pointer; }
 .al-event-act:hover { background: rgba(62, 232, 255, 0.1); }
+/* Record log: the panel prints a building's record like a terminal (Atlas2026.jsx RecordLog). */
+.al-log { max-height: min(40vh, 380px); overflow-y: auto; padding: 10px 12px 12px; border: 1px solid var(--al-line-2); border-radius: var(--al-r-sm); background: #03060c; scrollbar-width: thin; }
+.al-root[data-mobile="true"] .al-log { max-height: 20vh; }
+.al-root[data-mobile="true"] .al-log .al-event { grid-template-columns: 1fr; }
+.al-root[data-mobile="true"] .al-log .al-log-src, .al-root[data-mobile="true"] .al-log .al-event-act { grid-column: 1; } /* the bottom sheet is short: the stream stays in view above the buttons */
+.al-log .al-events { border-top: 0; }
+.al-log .al-event { grid-template-columns: 78px 1fr; gap: 0 10px; padding: 4px 0; border-bottom: 0; }
+.al-log .al-event-date { color: var(--al-cyan); line-height: 1.5; }
+.al-log .al-event-title { font-family: var(--al-mono); font-size: 12px; line-height: 1.5; }
+.al-log .al-event-act { min-height: 24px; padding: 0 6px; margin-left: -6px; font-family: var(--al-mono); font-size: 12px; }
+.al-log-note { margin-top: 8px; }
+.al-log-cmd { margin: 0 0 8px; font-family: var(--al-mono); font-size: 12px; line-height: 1.5; color: var(--al-amber); overflow-wrap: anywhere; }
+.al-log-cursor { display: inline-block; width: 7px; height: 13px; margin-left: 4px; vertical-align: -2px; background: var(--al-amber); animation: al-blink 0.9s steps(1) infinite; }
+@keyframes al-blink { 50% { opacity: 0; } }
+.al-log .al-event { animation: al-line-in 0.16s ease-out; }
+@keyframes al-line-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+.al-log-src { grid-column: 2; font-family: var(--al-mono); font-size: 12px; line-height: 1.5; color: var(--al-ink-3); overflow-wrap: anywhere; }
+.al-log-end { margin: 10px 0 0; font-family: var(--al-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--al-cyan); }
+@media (prefers-reduced-motion: reduce) { .al-log-cursor, .al-log .al-event { animation: none; } }
 .al-rows { margin: 16px 0 0; padding: 0; list-style: none; }
 .al-rows button { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 8px 6px; border: 0; border-radius: 6px; background: transparent; text-align: left; cursor: pointer; }
 .al-rows button:hover { background: rgba(255, 255, 255, 0.05); }

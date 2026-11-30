@@ -6,6 +6,7 @@
  */
 import type { Lang } from '@/lib/types';
 import { PublicRepo } from '@/lib/archive/repo';
+import { publisherIn } from '@/lib/archive/load';
 import { usCorpus } from '@/lib/archive/global';
 import { buildBotanicalModel, type BotanicalPathState } from '@/lib/botanical/model';
 import { ATLAS_GROUP_COUNT, layoutWorld, outcomeOf } from '@/lib/botanical/world';
@@ -13,7 +14,9 @@ import { ATLAS_GROUP_COUNT, layoutWorld, outcomeOf } from '@/lib/botanical/world
 export type WorldState = 'still' | 'last' | 'ended' | 'gap';
 export interface Named { en: string; ko: string }
 export interface WorldGroup extends Named { id: string; atlasUrl: string | null }
-export interface WorldEvent { eventId: string; date: string; title: Named; sourceCount: number }
+/** One cited document, as the record log prints it: id, publisher, date (no headline, so wire stories stay out). */
+export interface WorldSource { id: string; publisher: Named; date: string }
+export interface WorldEvent { eventId: string; date: string; title: Named; sourceCount: number; sources: WorldSource[] }
 export interface WorldPath {
   /** The archive's company key (daewoo.json affiliate id). */
   id: string;
@@ -38,6 +41,12 @@ export interface WorldUS extends Named {
   filings: WorldUSFiling[];
 }
 
+/** Log lines are narrow: the English publisher labels in their short form (the terminal's tags). */
+const SHORT_PUB: Record<string, string> = {
+  'Seoul Economic Daily': 'SED',
+  'Seoul Economic Daily (English edition)': 'SED English',
+  'Yonhap News Agency via Seoul Economic Daily': 'Yonhap via SED',
+};
 const STATE: Record<BotanicalPathState, WorldState> = { live: 'still', last: 'last', ended: 'ended', gap: 'gap' };
 
 const modelEn = buildBotanicalModel('en', PublicRepo);
@@ -73,6 +82,11 @@ export const PATHS: WorldPath[] = modelEn.paths.map((p) => {
       date: e.date,
       title: { en: e.title.en ?? e.title.ko, ko: koEvent.get(e.id)?.title.ko ?? e.title.ko },
       sourceCount: e.sourceIds.length,
+      sources: e.sourceIds.map((id) => {
+        const doc = PublicRepo.source(id);
+        const pub = doc?.publisher ?? '';
+        return { id, publisher: { en: SHORT_PUB[publisherIn(pub, 'en')] ?? publisherIn(pub, 'en'), ko: publisherIn(pub, 'ko') }, date: doc?.published_at ?? '' };
+      }),
     }));
   return {
     id: p.key,

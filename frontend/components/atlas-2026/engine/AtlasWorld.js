@@ -716,6 +716,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     if (ln) return ln.path.state === 'still' ? { point: ln.labelAnchor.clone(), view: 'groups', dist: 52 } : { point: ln.end.clone(), view: 'underground', dist: 58 };
     const it = usItems.find((x) => x.u.id === id);
     if (it) return { point: it.anchor.clone(), view: 'us', dist: 30 };
+    if (typeof id === 'string' && id.startsWith('tower:')) { const tw = towers[Number(id.slice(6))]; if (tw) return { point: new THREE.Vector3(tw.x, tw.h + 0.2, tw.z), view: 'groups', dist: 52 }; }
     return null;
   }
   function focusOn(id) {
@@ -776,7 +777,8 @@ export function createAtlasWorld(canvas, opts = {}) {
     raycaster.setFromCamera(ndc, camera);
     const hits = raycaster.intersectObjects(pickables(), false);
     for (const h of hits) {
-      if (h.object === towerMesh) return towers[h.instanceId].pathId || null;
+      // A building with no Daewoo piece answers too (a tag), instead of doing nothing.
+      if (h.object === towerMesh) return towers[h.instanceId].pathId || `tower:${h.instanceId}`;
       if (h.object.isLine2) { if (h.faceIndex !== undefined && h.faceIndex >= h.object.geometry.instanceCount) continue; return h.object.userData.id; }
       if (h.object.userData.id) return h.object.userData.id;
     }
@@ -808,10 +810,12 @@ export function createAtlasWorld(canvas, opts = {}) {
     if (moved > 6) return;
     const id = pick(e.clientX, e.clientY);
     if (e.pointerType !== 'mouse') setHover(null);
+    if (id && id.startsWith('tower:')) { setHover(id); return; } // tag only: there is no record to open
     setSelected(id);
   };
   const onPointerMove = (e) => { if (e.pointerType === 'mouse' && !down) moveQueued = { x: e.clientX, y: e.clientY }; };
-  const onPointerLeave = () => { moveQueued = null; setHover(null); };
+  // A finger lifts with a pointerleave right after pointerup: keep the tag a tap just showed (the next tap clears it).
+  const onPointerLeave = (e) => { moveQueued = null; if (e.pointerType === 'mouse') setHover(null); };
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointermove', onPointerMove);

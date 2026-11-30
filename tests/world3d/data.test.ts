@@ -56,4 +56,16 @@ describe('3D world data', () => {
     const ids = indexSections('en').flatMap((s) => s.items.map((i: { id: string }) => i.id));
     expect(new Set(ids)).toEqual(new Set([...PATHS.map((p) => p.id), ...US.map((u) => u.id)]));
   });
+  it('the record log prints the sources of each event: archive ids with a publisher and a date, no headlines', () => {
+    for (const p of PATHS) {
+      for (const e of p.events) {
+        expect(e.sources).toHaveLength(e.sourceCount);
+        for (const x of e.sources) {
+          expect(PublicRepo.source(x.id)).not.toBeNull();
+          expect(x.date).toMatch(/^\d{4}/);
+          expect(x.publisher.en && x.publisher.ko).toBeTruthy();
+        }
+      }
+    }
+  });
 });
