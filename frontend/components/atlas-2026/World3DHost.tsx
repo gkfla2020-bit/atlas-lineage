@@ -27,11 +27,11 @@ interface Props {
   initialCompanyKey?: string | null;
   /** No WebGL in this browser: show another version instead. */
   onNoWebgl?: () => void;
-  /** The visitor redialed from the terminal: Watch starts by itself after the line drop (lib/world3d/watch.ts). */
-  continueStory?: boolean;
+  /** The visitor redialed from the terminal: Watch starts by itself, from chapter 1 or after the line drop (lib/world3d/watch.ts). */
+  autoWatch?: 'start' | 'after-drop' | null;
 }
 
-export default function World3DHost({ lang, onFilm, onTerminal, onExplore, onSelect, initialCompanyKey, onNoWebgl, continueStory = false }: Props) {
+export default function World3DHost({ lang, onFilm, onTerminal, onExplore, onSelect, initialCompanyKey, onNoWebgl, autoWatch = null }: Props) {
   const ui = lang === 'ko' ? 'ko' : 'en';
   const navigate = useCallback(
     (href: '#article' | '/graph' | '/terminal', ctx: { id: string; eventId?: string; cmd?: string }) => {
@@ -51,7 +51,7 @@ export default function World3DHost({ lang, onFilm, onTerminal, onExplore, onSel
         initialSelect={initialCompanyKey && KNOWN.has(initialCompanyKey) ? initialCompanyKey : null}
         onNavigate={navigate}
         onNoWebgl={onNoWebgl}
-        continueStory={continueStory}
+        autoWatch={autoWatch}
       />
     </div>
   );

@@ -46,6 +46,8 @@ interface Props {
   onCrt: (on: boolean) => void;
   onPhosphor: (p: Theme) => void;
   onModern: () => void;
+  /** The visitor saw STORY's line drop (NO CARRIER, 1999-08-26). */
+  onLineDrop?: () => void;
   onCompanyContext: (companyKey: string) => void;
   onFilm: (eventId: string) => void;
   /** 질문 카드(Who owns the shipyard) 열기 */
@@ -343,6 +345,7 @@ export default function Terminal1998(props: Props) {
         }
         if (e.type === 'dial') startDial();
         if (e.type === 'mode') p.onModern();
+        if (e.type === 'line-drop') p.onLineDrop?.();
         if (e.type === 'compare') {
           compareOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
           setCompare(true);

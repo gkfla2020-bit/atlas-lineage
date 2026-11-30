@@ -78,6 +78,12 @@ describe('STORY screen (act 1: the breakup, 1998-2000)', () => {
     expect(r.result.pages).toBe(1);
     expect(r.screen).toContain('[>1999<]');
     expect(run('STORY', { repo: PublicRepo, lang: 'en' }).screen).toContain('[>1999<]');
+    // the web continues the 2026 story after the line drop only when the visitor saw it
+    const drop = (cmd: string) => run(cmd, { repo: PublicRepo, lang: 'en' }).result.effects.some((e) => e.type === 'line-drop');
+    expect(drop('STORY 1999')).toBe(true);
+    expect(drop('STORY')).toBe(true);
+    expect(drop('STORY 1998')).toBe(false);
+    expect(drop('STORY 2000')).toBe(false);
     expect(run('STORY 3', { repo: PublicRepo, lang: 'en' }).screen).toContain('[>2000<]');
   });
 });

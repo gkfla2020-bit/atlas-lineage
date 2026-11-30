@@ -37,7 +37,7 @@ export const LegendGlyph = ({ kind }) => <span className="al-glyph" data-kind={k
  * @param {boolean} [props.hideLang]  the host page has its own language switch
  * @param {() => void} [props.onNoWebgl]  WebGL is not available: the host shows another view
  */
-export default function Atlas2026({ lang: langProp = 'en', initialView = 'world', initialSelect = null, initialYear = 2026, still = false, onNavigate, hideLang = false, onNoWebgl, continueStory = false }) {
+export default function Atlas2026({ lang: langProp = 'en', initialView = 'world', initialSelect = null, initialYear = 2026, still = false, onNavigate, hideLang = false, onNoWebgl, autoWatch = null }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const worldRef = useRef(null);
@@ -137,13 +137,14 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
     w.setYear(startYear, { instant: true }); setYearState(startYear);
     setWatch({ index: from, year: startYear, paused: false, done: false, from });
   }, [chapters]);
-  // the seam: a visitor who redialed from the terminal's line drop continues after it, once, when the world is ready
-  const continued = useRef(false);
+  // the seam: a visitor who redialed from the terminal gets the story by itself, once, when the world is ready.
+  // If they saw STORY's line drop, it goes on after it; otherwise it starts at 1998.
+  const autoStarted = useRef(false);
   useEffect(() => {
-    if (!continueStory || continued.current || status !== 'ready') return;
-    continued.current = true;
-    startWatch(continueIndex(chapters));
-  }, [continueStory, status, chapters, startWatch]);
+    if (!autoWatch || autoStarted.current || status !== 'ready') return;
+    autoStarted.current = true;
+    startWatch(autoWatch === 'after-drop' ? continueIndex(chapters) : 0);
+  }, [autoWatch, status, chapters, startWatch]);
   const gotoChapter = useCallback((i) => {
     const n = Math.max(0, Math.min(chapters.length - 1, i));
     worldRef.current?.setYear(chapters[n].year); setYearState(chapters[n].year);

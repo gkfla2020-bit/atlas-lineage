@@ -10,8 +10,8 @@ export interface Atlas2026Props {
   onNavigate?: (href: '#article' | '/graph' | '/terminal', ctx: { id: string; eventId?: string; cmd?: string }) => void;
   hideLang?: boolean;
   onNoWebgl?: () => void;
-  /** Start Watch by itself, right after the terminal's line drop (the visitor redialed from 1998). */
-  continueStory?: boolean;
+  /** Start Watch by itself (the visitor redialed from 1998): from chapter 1, or right after the terminal's line drop if they saw it. */
+  autoWatch?: 'start' | 'after-drop' | null;
 }
 declare function Atlas2026(props: Atlas2026Props): ReactElement;
 export default Atlas2026;

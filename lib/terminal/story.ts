@@ -120,6 +120,11 @@ export function stageIndex(year: number | null): number {
   return STORY_YEARS.indexOf(year as (typeof STORY_YEARS)[number]);
 }
 
+/** 이 STORY 화면이 회선이 끊기는 화면(NO CARRIER)인가. 웹은 이걸 보고 2026에서 이야기를 끊긴 다음부터 잇는다. */
+export function isLineDrop(year: number | null): boolean {
+  return stageIndex(year) === DROP_STAGE;
+}
+
 export function storyPage(year: number | null, lang: Lang, cols: number, _repo: ArchiveRepo = PublicRepo): { lines: string[]; menu?: string[] } {
   void _repo;
   const idx = stageIndex(year);
