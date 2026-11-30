@@ -23,6 +23,7 @@ import type { Hotspot, TmState } from '@/lib/timemachine/screen';
 import { tmApply, tmEnter, type TmRunCtx } from '@/lib/timemachine/tui';
 import type { TmYear } from '@/lib/timemachine/model';
 import { storyPage } from './story';
+import { compareLines } from './compare';
 
 export { A };
 
@@ -480,6 +481,9 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'CLS':
         effects.push({ type: 'clear' });
         return out([]);
+      case 'COMPARE':
+        effects.push({ type: 'compare' });
+        return out(compareLines(lang, cols));
       case 'STORY': {
         const page = storyPage(c.year, lang, cols, repo);
         if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'ansi' });
