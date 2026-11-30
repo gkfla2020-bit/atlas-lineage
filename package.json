@@ -21,8 +21,6 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "check:i18n": "tsx scripts/check-i18n.ts",
     "check:gitignore": "node scripts/check-gitignore.mjs",
-    "verify:sources": "tsx scripts/verify-sources.ts",
-    "build:cache": "tsx scripts/build-cache.ts",
     "mcp": "node --import tsx scripts/mcp/lineage-mcp.ts",
     "check:private": "node scripts/check-no-private.mjs",
     "test:private": "vitest run --config vitest.private.config.ts",
@@ -30,7 +28,8 @@
     "migrate:sources": "tsx scripts/migrate-sources.ts",
     "review": "tsx tools/review.ts",
     "shot": "tsx scripts/shot.ts",
-    "build:static": "node scripts/build-static.mjs"
+    "build:static": "node scripts/build-static.mjs",
+    "deploy:front": "bash scripts/deploy/front.sh"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1173.0",

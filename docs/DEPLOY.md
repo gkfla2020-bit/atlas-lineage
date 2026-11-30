@@ -11,7 +11,7 @@ npm run build:static
 - Needs Node 20.9 or later. Run `npm run verify` first (typecheck, tests, data checks, private-material check, build).
 
 ## 2. Upload
-One command does steps 1 to 3 for a fresh account: `bash scripts/deploy-aws.sh` (it asks before it creates a new private bucket and a CloudFront distribution under the default *.cloudfront.net name; it changes no DNS and touches nothing that exists; `--destroy` removes what it made). The steps below are what it does, for a team that prefers to do it by hand.
+One command does steps 1 to 3 for a fresh account: `bash scripts/deploy/first-setup.sh` (it asks before it creates a new private bucket and a CloudFront distribution under the default *.cloudfront.net name; it changes no DNS and touches nothing that exists; `--destroy` removes what it made). The steps below are what it does, for a team that prefers to do it by hand.
 
 Upload the **contents** of `site/` to the bucket root (not the folder itself). Nothing else is needed; there is no backend, database or secret.
 
@@ -54,10 +54,10 @@ This repository is an independent work. Hosting it on company infrastructure and
 | URL | https://d2bj9wyw7f27vv.cloudfront.net/ |
 | Bucket | `atlas-lineage-demo-887078546492` (ap-northeast-2, private; direct access answers 403) |
 | Distribution | `E98P1RADL4EZ2` (default name, no custom domain yet) |
-| Made by | `scripts/deploy-aws.sh` |
-| Update | `YES=1 bash scripts/deploy-aws.sh` again (re-uploads and invalidates `/` and `/index.html`) |
-| Remove | `YES=delete bash scripts/deploy-aws.sh --destroy` |
+| Made by | `scripts/deploy/first-setup.sh` |
+| Update | `YES=1 npm run deploy:front` (builds, uploads, invalidates `/` and `/index.html`; needs `.deploy-aws.json`, which is git-ignored, so copy it when deploying from another folder or worktree) |
+| Remove | `YES=delete bash scripts/deploy/first-setup.sh --destroy` |
 | Checked | title, question card, terminal command, 18-row arrival and Ask answer work in a browser; HTTP redirects to HTTPS; security headers present; one expected 404 (`/api/private-archive`) |
 
 ## Custom domain (al.sedaily.ai)
-`YES=1 bash scripts/attach-domain.sh` points `al.sedaily.ai` at the distribution. It adds the name and the already issued `*.sedaily.ai` certificate (us-east-1) to this one distribution and creates two alias records (A, AAAA) in the `sedaily.ai` Route 53 zone. It stops without changing anything if the name already has a record that is not this distribution. `--detach` undoes it (the certificate is left alone). Checked before writing the script: the zone `sedaily.ai` is in this AWS account, the wildcard certificate is ISSUED, and `al.sedaily.ai` had no record.
+`YES=1 bash scripts/deploy/attach-domain.sh` points `al.sedaily.ai` at the distribution. It adds the name and the already issued `*.sedaily.ai` certificate (us-east-1) to this one distribution and creates two alias records (A, AAAA) in the `sedaily.ai` Route 53 zone. It stops without changing anything if the name already has a record that is not this distribution. `--detach` undoes it (the certificate is left alone). Run on 2026-11-30 (the first run exposed a certificate-lookup bug, fixed in this change). Checked before writing the script: the zone `sedaily.ai` is in this AWS account, the wildcard certificate is ISSUED, and `al.sedaily.ai` had no record.
