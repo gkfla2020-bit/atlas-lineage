@@ -41,7 +41,7 @@ language. Japanese and Chinese are added after the core features are complete.
 | state: confirmed in 2026 | still here | 아직 여기에 | — | — |
 | state: only the last confirmed name is known | last known | 마지막 확인 | — | — |
 | state: wound up | ended | 끝남 | — | — |
-| state: no record of what became of it | empty seat (no record) | 빈자리 (기록 없음) | — | — |
+| state: no record of what became of it | Record gap | 후계 기록 없음 | — | — |
 
 ## Names used in the Daewoo archive
 
