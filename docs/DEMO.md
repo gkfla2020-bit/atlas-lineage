@@ -25,7 +25,7 @@ The whole story in one line of clicks. Visitors see the latest design only; the 
 
 | Step | Click | What it proves |
 |---|---|---|
-| 1 | Open the site → `F3 Reading` | The terminal calls up a 1999-08-27 Seoul Economic Daily story; the reading room shows it like that day's paper, excerpt verbatim with its character count |
+| 1 | Open the site → `F3 Articles` → `1` | Daewoo in Seoul Economic Daily articles; the number prints the article's full text inside the 80×25 terminal (articles stay in the terminal, decision of 2026-11-30) |
 | 2 | `F5 2026` | The lineage world: today's groups above ground (10 named because they hold a Daewoo piece), the vanished group below, the U.S. comparison across the sea, the 1998 gate |
 | 3 | `3 Vanished groups` | The Daewoo stratum, two verbatim excerpts (founded 1967; 41 affiliates, rank 2 in 1998) |
 | 4 | The lit `Hanwha Group` district → `Open in the time machine city` | The city with Hanwha Ocean selected |
