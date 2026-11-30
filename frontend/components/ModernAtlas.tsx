@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { daewoo, events, eventNo, L } from '@/lib/archive/load';
-import { YEAR_MIN, YEAR_MAX } from '@/lib/mock/lineage-state';
+import { YEAR_MIN, YEAR_MAX } from '@/lib/lineage/state';
 import { yearOf } from '@/lib/lineage/dates';
 import LineageGraph from './LineageGraph';
 import LineageList from './LineageList';

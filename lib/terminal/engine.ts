@@ -8,7 +8,7 @@ import { TRACE_AFFILIATE, tracePath } from '@/lib/archive/trace-path';
 import type { Affiliate, Lang } from '@/lib/types';
 import { daewoo, events, eventById, eventNo, L, publisherLabel, bylineLabel, shortSource } from '@/lib/archive/load';
 import { displayWidth, padEndToWidth, truncateToWidth, wrapToWidth } from '@/lib/text/width';
-import { children, stateAt, TRANSITION_LABEL, YEAR_MAX } from '@/lib/mock/lineage-state';
+import { children, stateAt, TRANSITION_LABEL, YEAR_MAX } from '@/lib/lineage/state';
 import { ask, PREPARED } from '@/lib/archivist/compose';
 import { yearOf } from '@/lib/lineage/dates';
 import { todayKst } from '@/lib/lineage/dates';

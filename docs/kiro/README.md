@@ -8,9 +8,9 @@ problem it caught. Every claim points to a committed file or a log entry in
 
 | Kiro feature | In this repository | Count |
 |---|---|---|
-| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-terminal-to-dashboard-continuity` | 4 specs |
-| Steering | `.kiro/steering/*.md` (4 always-on, 4 file-matched) | 8 files |
-| Agent hooks | `.kiro/hooks/*.json` (5 on file save, 2 before a tool runs) | 7 hooks |
+| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-research-ingest`, `04-terminal-to-dashboard-continuity`, `05-teammate-port` | 6 specs |
+| Steering | `.kiro/steering/*.md` | 9 files |
+| Agent hooks | `.kiro/hooks/*.json` | 10 hooks |
 | MCP | `.kiro/settings/mcp.json` → `scripts/mcp/lineage-mcp.ts` | 1 server, 6 tools |
 | Property-based testing | `fast-check` in `tests/terminal/cp949.test.ts`, `tests/terminal/parser.test.ts`, `tests/bbs/transport.test.ts` | 3 files |
 
@@ -21,8 +21,11 @@ Each spec has `requirements.md`, `design.md` and `tasks.md`.
 - **01 Terminal Resurrection.** One command engine serves the browser, SSH and telnet.
 - **02 Lineage Graph Engine.** One JSON file per business group becomes a time-aware succession
   graph; the graph view, the terminal tree and the archivist read the same engine output.
-- **03 Grounded AI Archivist.** Answers only from the verified archive; an optional LLM answer
-  must pass a citation guard first.
+- **03 Grounded AI Archivist.** Answers only from the verified archive; a language model may word
+  the answer, but a citation guard drops any sentence without a source or with a number the records
+  do not contain. Revised on 2026-11-30 for a serverless endpoint (Requirement 7 and the design
+  revision); `tasks.md` records what was run, including a live call that showed the model rejects a
+  `temperature` setting, and the live evaluation (15 of 15 questions as expected).
 - **04 Terminal to Dashboard Continuity.** Carries the company a visitor looked up in the terminal
   into the 2026 explorer. The spec compared three state-transfer designs, kept resolution in the
   isomorphic terminal engine, and added a pure graph-focus mapper. Eight focused tests and the

@@ -2,7 +2,7 @@
 
 import type { Lang } from '@/lib/types';
 import { affiliateById, L } from '@/lib/archive/load';
-import { groupExists, stateAt } from '@/lib/mock/lineage-state';
+import { groupExists, stateAt } from '@/lib/lineage/state';
 import { yearOf } from '@/lib/lineage/dates';
 import { affChip, DISPLAY_ORDER, ownerColor } from './LineageGraph';
 

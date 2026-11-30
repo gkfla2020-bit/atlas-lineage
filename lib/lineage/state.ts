@@ -1,5 +1,5 @@
 /**
- * Mockup: the state of each Daewoo affiliate at the end of a given year, computed only
+ * The state of each Daewoo affiliate at the end of a given year, computed only
  * from verified transitions in daewoo.json. Anything the data does not state becomes
  * "being verified" (an archive gap), never a guess.
  */

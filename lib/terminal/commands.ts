@@ -7,7 +7,7 @@ import { secLabel } from '@/lib/archive/sec-label';
 import type { Lang, Localized } from '@/lib/types';
 import type { ArchiveEvent, SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo, Company } from '@/lib/archive/repo';
-import { TRANSITION_LABEL } from '@/lib/mock/lineage-state';
+import { TRANSITION_LABEL } from '@/lib/lineage/state';
 import {
   FATE_LABEL,
   LAYER_LABEL,
