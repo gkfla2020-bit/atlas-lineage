@@ -28,11 +28,14 @@ const ACTIVE_STAGE = '30;46';
 export const STORY_WIDTH = 79;
 const LW = 44;
 const RW = 32;
-const CONTENT_ROWS = 10;
+/** 본문 줄 수. 화면 틀이 있으면 한 쪽이 21줄이라(session.ts PAGE_LINES_FRAMED) 전체가 21줄 안에 들어야 쪽이 넘어가지 않는다. */
+const CONTENT_ROWS = 9;
 
 /** 이 화면이 다루는 해. 그 뒤의 해는 TO 2026(타임머신 도시)이 다룬다. */
 export const STORY_YEARS = [1998, 1999, 2000] as const;
 const ACT1 = STAGES.slice(0, 3);
+/** 회선이 끊기는 단계(0=1998, 1=1999, 2=2000): 1999-08-26 워크아웃. */
+const DROP_STAGE = 1;
 
 /** 계열사의 그 해 기록 유형을 짧은 표시로. */
 const TAG: Record<string, { tag: string; color: string }> = {
@@ -164,7 +167,15 @@ export function storyPage(year: number | null, lang: Lang, cols: number, _repo: 
     lines.push(boxLine(t(lang, 'No article is linked to this stage.', '이 단계에 연결된 기사가 없습니다.')), boxLine(''), boxLine(''), boxLine(''), boxLine(''));
   }
   lines.push(bar + dash(STORY_WIDTH - 2) + bar);
-  lines.push(' ' + truncateToWidth(t(lang, '1-3 pick a year  |  TO 2026  |  GO MAIN', '1-3 연도 선택  |  TO 2026  |  GO MAIN'), STORY_WIDTH - 1));
+  const hint = t(lang, '1-3 pick a year  |  TO 2026  |  GO MAIN', '1-3 연도 선택  |  TO 2026  |  GO MAIN');
+  // 1999-08-26(워크아웃) 화면에서 회선이 끊긴다: 붕괴를 풀어 쓰지 않고 모뎀의 응답어 한 줄만 남긴다(narrative/pc-tongsin-storyline.md 막 2).
+  // 다시 걸려면 TO 2026(F5) 또는 ATDT 2026.
+  if (idx === DROP_STAGE) {
+    const redial = t(lang, 'ATDT 2026 to redial', 'ATDT 2026으로 다시 걸기');
+    lines.push(' ' + paint(RED, 'NO CARRIER') + '  ' + truncateToWidth(redial, STORY_WIDTH - 14));
+  } else {
+    lines.push(' ' + truncateToWidth(hint, STORY_WIDTH - 1));
+  }
   return { lines, menu: STORY_YEARS.map((y) => `STORY ${y}`) };
 }
 
