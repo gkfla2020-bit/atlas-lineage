@@ -95,3 +95,11 @@ npm ci
 npm run verify      # typecheck, tests, data validation, i18n, .gitignore guard, private-material check, build
 npm run dev         # http://127.0.0.1:3998
 ```
+
+## Video 0:45–1:15
+
+The demo segment "spec and Crew → a real block → the screen result once" is in
+[docs/DEMO.md](../DEMO.md#video-045115-spec-and-crew--a-real-block--the-screen-result-once).
+`npx tsx scripts/demo-blocked.ts` reruns the block: the validator that the
+`validate-lineage-json` hook calls refuses a pasted wire excerpt (`wire-excerpt`) and an
+unsourced event (`no-sources`) on a copy of the data in memory, and passes the archive itself.

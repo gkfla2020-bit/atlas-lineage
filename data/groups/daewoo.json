@@ -6774,6 +6774,6 @@
   "meta": {
     "lastVerified": "2026-11-24",
     "editor": "Kiro (agent), with Aside review, for Seoul Economic Daily",
-    "note": "Excerpts up to 200 characters, quoted with publisher, reporter, input date and link (BigKinds member rule, 2026-11-20). Yonhap stories are marked wire: yonhap. npm run verify:sources checks every cited URL and writes data/verification/sources.json (2026-11-24). reviewed: 0 (opened, not content-reviewed)."
+    "note": "Excerpts up to 200 characters, quoted with publisher, reporter, input date and link (BigKinds member rule, 2026-11-20). Yonhap stories are marked wire: yonhap. npm run verify:sources compares excerpts with saved article copies, offline; the one-time URL check of 2026-11-24 is data/verification/team-check-2026-11-24.json. reviewed: 0 (opened, not content-reviewed)."
   }
 }
