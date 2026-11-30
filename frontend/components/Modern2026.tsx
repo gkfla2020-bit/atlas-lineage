@@ -74,8 +74,8 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
     return <>
       <nav className="lv-switch" aria-label={ko ? '화면 버전' : 'Screen version'}>
         <span>{ko ? '화면 버전' : 'Version'}</span>
-        {VERSIONS.map((version) => <button key={version.id} aria-pressed={ver === version.id} className={ver === version.id ? 'on' : ''} onClick={() => pick(version.id)}>
-          <b>VER {version.id}</b>{ko ? version.ko : version.en}
+        {VERSIONS.map((version) => <button key={version.id} aria-pressed={ver === version.id} className={ver === version.id ? 'on' : ''} onClick={() => pick(version.id)} aria-label={`VER ${version.id} ${ko ? version.ko : version.en}`}>
+          <b>VER {version.id}</b><span className="lv-name">{ko ? version.ko : version.en}</span>
         </button>)}
       </nav>
       {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} onOpenWorld={() => pick('4', false)} /> : ver === '4' ? <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3', false); }} /> : <World3DHost lang={lang} onFilm={onFilm} onTerminal={onTerminal} onExplore={shared.onExplore} onSelect={onSelect} initialCompanyKey={companyKey} onNoWebgl={() => pick('4', false)} />}
