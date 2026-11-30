@@ -46,7 +46,7 @@ describe('lineage-archive MCP server', () => {
   it('never exposes private research', async () => {
     const c = await client();
     const t = textOf(await c.callTool({ name: 'run_terminal_command', arguments: { command: 'TRACE 37' } }));
-    expect(t).toContain('Private roster not connected');
+    expect(t).toContain('not in this public edition');
     const g = JSON.parse(textOf(await c.callTool({ name: 'list_gaps', arguments: {} })));
     expect(g.korea.length).toBeGreaterThan(0);
   });
