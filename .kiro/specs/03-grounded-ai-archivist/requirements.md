@@ -70,4 +70,5 @@ or credential SHALL be present in the static bundle or in any committed file.
 from `private/` SHALL NOT reach the function bundle or the model (`npm run check:private` covers the bundle).
 7.4 THE SYSTEM SHALL cap the function's reserved concurrency and SHALL have an AWS budget alert
 before the first model call, so a public URL cannot produce an unbounded bill.
+(2026-11-30: the owner waived the budget alert. The caps that remain are reserved concurrency 5, 10 requests per minute per client, and a daily token budget per instance.)
 7.5 WHEN the function is unreachable or returns an error THE SYSTEM SHALL fall back as in Requirement 6.
