@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Creates the ask function (spec 03 task 4.3). It prints each step and changes nothing unless YES=1.
-#   BUDGET_USD=50 BUDGET_EMAIL=you@example.com BEDROCK_MODEL_ID=<id> bash scripts/deploy/back-setup.sh        dry run: shows the plan
-#   BUDGET_USD=50 BUDGET_EMAIL=you@example.com BEDROCK_MODEL_ID=<id> YES=1 bash scripts/deploy/back-setup.sh  creates, in this order:
+#   BUDGET_USD=50 BUDGET_EMAIL=<your-email> BEDROCK_MODEL_ID=<id> bash scripts/deploy/back-setup.sh        dry run: shows the plan
+#   BUDGET_USD=50 BUDGET_EMAIL=<your-email> BEDROCK_MODEL_ID=<id> YES=1 bash scripts/deploy/back-setup.sh  creates, in this order:
 # 1 IAM role (Bedrock invoke + logs only)  2 Lambda function (model path on only with BEDROCK_MODEL_ID)  3 reserved concurrency
 # 4 Function URL  5 monthly AWS budget alert (only with BUDGET_USD and BUDGET_EMAIL)  6 prints the CloudFront step
 # The CloudFront /api/* behavior is NOT changed by this script: the live distribution serves al.sedaily.ai.
