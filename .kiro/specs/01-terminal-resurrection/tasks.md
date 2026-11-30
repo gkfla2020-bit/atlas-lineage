@@ -1,31 +1,33 @@
 # Tasks: 01 Terminal Resurrection
 
-- [ ] 1. Text helpers
-  - [ ] 1.1 `lib/text/width.ts`: `displayWidth()` and `wrapToWidth()` (Hangul/CJK = 2 columns, combining marks = 0)
+> Status 2026-11-30: reconciled with the repository (file and test evidence on each line). `[x]` done, `[~]` built but differently from the text, `[ ]` open. Paths follow the current layout (`frontend/`, `backend/`, `lib/`).
+
+- [x] 1. Text helpers
+  - [x] 1.1 `lib/text/width.ts`: `displayWidth()` and `wrapToWidth()` (Hangul/CJK = 2 columns, combining marks = 0) — `lib/text/width.ts` (`displayWidth`, `wrapToWidth`); `tests/terminal/width.test.ts`, `line-width.test.ts`, `cp949.test.ts`; combining marks = 0 not checked
   - _Requirements: 3.3, 4.4_
-- [ ] 2. Parser
-  - [ ] 2.1 `lib/terminal/parser.ts` with aliases (English and Korean) and closest-command suggestion
-  - [ ] 2.2 Write property test for **Property 4** (parser is total) — `tests/properties/p4-terminal-parser.test.ts`
+- [x] 2. Parser
+  - [x] 2.1 `lib/terminal/parser.ts` with aliases (English and Korean) and closest-command suggestion — `lib/terminal/parser.ts` (`suggest()`); `tests/terminal/parser.test.ts`
+  - [x] 2.2 Write property test for **Property 4** (parser is total) — `tests/properties/p4-terminal-parser.test.ts` — property test now in `tests/terminal/parser.test.ts` (fast-check)
   - _Requirements: 2.1–2.5_
-- [ ] 3. Commands and renderer
-  - [ ] 3.1 `lib/terminal/commands.ts`: LIST, TRACE, YEAR, EVENT(S), OPEN, ASK, GAPS, SOURCES, LANG, COLOR, SCAN, BAUD, CLEAR, ABOUT, MODE, BYE, HELP
-  - [ ] 3.2 `lib/terminal/ansi.ts`: blocks → ANSI with amber/green themes and `COLOR OFF`
-  - [ ] 3.3 Banner (ANSI art, modem CONNECT line) in en/ko
+- [~] 3. Commands and renderer
+  - [~] 3.1 `lib/terminal/commands.ts`: LIST, TRACE, YEAR, EVENT(S), OPEN, ASK, GAPS, SOURCES, LANG, COLOR, SCAN, BAUD, CLEAR, ABOUT, MODE, BYE, HELP — command set changed: SOURCES became SOURCE, BAUD became SPEED, CLEAR became CLS; SCAN, ABOUT, MODE are not built; WHOIS, LINEAGE, TO 2026, GO were added (`lib/terminal/commands.ts`, `engine.ts`)
+  - [~] 3.2 `lib/terminal/ansi.ts`: blocks → ANSI with amber/green themes and `COLOR OFF` — ANSI goes into a cell grid with amber, green and ANSI palettes (`lib/terminal/ansi.ts`, `render.ts`); a literal `COLOR OFF` is not verified
+  - [~] 3.3 Banner (ANSI art, modem CONNECT line) in en/ko — banner and modem CONNECT line exist (`lib/terminal/session.ts`, `engine.ts`); ANSI art and en/ko parity not verified
   - _Requirements: 2.2, 2.6, 5.1–5.3, 6.5, 7.1, 7.2_
-- [ ] 4. Session (line discipline)
-  - [ ] 4.1 `lib/terminal/session.ts`: echo, Backspace, history, Tab completion, Ctrl-C/L/U, pacing (BAUD)
-  - [ ] 4.2 Write property test for **Property 4b** (session never crashes, width respected)
+- [~] 4. Session (line discipline)
+  - [~] 4.1 `lib/terminal/session.ts`: echo, Backspace, history, Tab completion, Ctrl-C/L/U, pacing (BAUD) — built: echo, Backspace, 100-entry history, Ctrl-C/D/L/U, 2400 bps pacing (`lib/terminal/session.ts`, `keys.ts`, `stream.ts`); Tab completion not found
+  - [~] 4.2 Write property test for **Property 4b** (session never crashes, width respected) — covered by `tests/terminal/stream.test.ts`, `ksc5601-boundary.test.ts`, `grid.test.ts`, `tests/bbs/transport.test.ts`; no test named for Property 4b
   - _Requirements: 3.1–3.4, 8.1, 8.2_
-- [ ] 5. BBS server
-  - [ ] 5.1 `backend/bbs/telnet.ts`: IAC negotiation (ECHO, SGA, NAWS), CR handling
-  - [ ] 5.2 `backend/bbs/ssh.ts`: guest auth, pty/shell only, refuse exec/subsystem/forwarding, host key in `.bbs/`
-  - [ ] 5.3 `backend/bbs/index.ts`: loopback bind, limits (32 sessions, 10-minute idle, 4 KB/s input)
-  - [ ] 5.4 Write property test for **Property 6** (transport parity) and integration tests for SSH and telnet
+- [x] 5. BBS server
+  - [x] 5.1 `backend/bbs/telnet.ts`: IAC negotiation (ECHO, SGA, NAWS), CR handling — `backend/bbs/telnet.ts`; `tests/bbs/transport.test.ts`, `server.test.ts`; CR handling not checked
+  - [x] 5.2 `backend/bbs/ssh.ts`: guest auth, pty/shell only, refuse exec/subsystem/forwarding, host key in `.bbs/` — `backend/bbs/ssh.ts` (shell only, exec and subsystem refused); `tests/bbs/hostkey.test.ts`
+  - [x] 5.3 `backend/bbs/index.ts`: loopback bind, limits (32 sessions, 10-minute idle, 4 KB/s input) — `backend/bbs/index.ts` (127.0.0.1, 32 sessions), `connection.ts` (10-minute idle, 4096 B/s)
+  - [x] 5.4 Write property test for **Property 6** (transport parity) and integration tests for SSH and telnet — `tests/bbs/transport.test.ts` (parity, fast-check), `server.test.ts` (SSH and telnet)
   - _Requirements: 4.1–4.8_
-- [ ] 6. Web terminal and mode switch
-  - [ ] 6.1 `components/terminal/WebTerminal.tsx` (xterm.js, screen-reader toggle)
-  - [ ] 6.2 CRT overlay: scanlines (low, toggle), flicker off and reduced-motion aware
-  - [ ] 6.3 Top bar mode switch; URL state `?mode=&lang=`
+- [~] 6. Web terminal and mode switch
+  - [~] 6.1 `components/terminal/WebTerminal.tsx` (xterm.js, screen-reader toggle) — canvas renderer `frontend/components/Terminal1998.tsx` with a screen-reader mirror; xterm.js was removed (S14)
+  - [~] 6.2 CRT overlay: scanlines (low, toggle), flicker off and reduced-motion aware — scanlines and reduced-motion in `frontend/app/globals.css`; no test
+  - [~] 6.3 Top bar mode switch; URL state `?mode=&lang=` — mode switch in `frontend/components/TopBar.tsx`, `?lang=` read in `App.tsx`; `?mode=` and URL write-back not found
   - _Requirements: 1.1–1.4, 6.1–6.4_
 - [ ] 7. Demo check
   - [x] 7.1 Run `npm run bbs` and connect with OpenSSH (macOS `ssh`, 2026-11-23) and a raw TCP client; transcript in `docs/DEMO.md`
@@ -47,7 +49,7 @@
 - [x] S15. Response-time test (`tests/terminal/perf.test.ts`) — _S2.7_
 - [x] S16. Private snapshot tests, snapshots stored outside the repo (`vitest.private.config.ts`)
 - [ ] Step 2. Content review of research events; industry and breakup columns for the 37 rows
-- [ ] Step 3. 2026 graph view and the 4-second grid-to-graph transition
+- [x] Step 3. 2026 graph view and the 4-second grid-to-graph transition — built as T7-T9: `frontend/components/MorphOverlay.tsx`, `Dashboard2026.tsx`, `lib/terminal/morph.ts`, `tests/terminal/morph.test.ts`; the 4-second timing is not verified
 
 ## Step 2 (2026-11-23) — dial-up identity, US comparison, 2026 dashboard
 

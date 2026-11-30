@@ -1,5 +1,7 @@
 # Tasks: 04 Terminal to Dashboard Continuity
 
+> Status 2026-11-30: all tasks done; merged as PR #68.
+
 - [x] 1. Company-context effect in the terminal engine
   - [x] 1.1 Add `company-context` to `Effect` with a stable `companyKey`.
   - [x] 1.2 Emit it after an unambiguous `WHOIS` or `LINEAGE` lookup.

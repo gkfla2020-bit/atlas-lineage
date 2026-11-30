@@ -1,5 +1,7 @@
 # Tasks: 03 Grounded AI Archivist
 
+> Status 2026-11-30: built and deployed through a serverless endpoint (see "Revision 2026-11-30" in `design.md`). Open: 6.1 until the panel is confirmed in a browser. Deviations are written on the lines they concern (facts reuse the compiler, the cache drift test checks hash, events and numbers instead of recompiling).
+
 - [x] 0. Contract (added 2026-11-30, so frontend, handler and model adapter can be built in parallel)
   - [x] 0.1 `lib/archivist/contract.ts`: request/response/error types, `parseAskRequest`, `ArchivistLLM`, `FakeLLM`
   - [x] 0.2 `tests/archivist/contract.test.ts`
