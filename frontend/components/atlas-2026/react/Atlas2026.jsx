@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createAtlasWorld } from '../engine/AtlasWorld.js';
 import { t, search as searchArchive, indexSections, detail as getDetail, hoverText, chapters as getChapters, continueIndex, answerCounts, STATE_ORDER } from '../data/lineage';
+import { isTouchOnly } from '../../touch';
 import './atlas2026.css';
 
 const VIEWS = ['world', 'groups', 'underground', 'us'];
@@ -17,6 +18,8 @@ const WATCH_HOLD_REDUCED_MS = 8000;
 /** Watch shots come in from alternating sides, this many degrees off the usual camera direction. */
 const CINEMA_SIDE_DEG = 18;
 const prefersReduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+/** A phone has no Esc key, so its exit button does not name one. Client only: this file loads with ssr: false. */
+const TOUCH_ONLY = isTouchOnly();
 
 const Icon = {
   search: <svg className="al-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>,
@@ -61,6 +64,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
   const [watch, setWatch] = useState(null);
 
   const s = t(lang);
+  const exitLabel = TOUCH_ONLY ? s.watchExitTouch : s.watchExit;
   const chapters = useMemo(() => getChapters(lang), [lang]);
 
   // ── mount the world once ──
@@ -259,7 +263,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
             <button type="button" className="al-chip" onClick={() => startWatch(0)}>{s.watchAgain}</button>
             <button type="button" className="al-chip" onClick={() => { setWatch(null); setIndexOpen(true); }}>{s.answerIndex}</button>
             <button type="button" className="al-chip" data-kind="bye" onClick={() => { setWatch(null); navigate('/terminal', { id: '', cmd: 'BYE' }); }}>{s.answerBye} ▸</button>
-            <button type="button" className="al-chip" data-kind="reset" onClick={() => setWatch(null)}>{s.watchExit}</button>
+            <button type="button" className="al-chip" data-kind="reset" onClick={() => setWatch(null)}>{exitLabel}</button>
           </div>
         </section>
       )}
@@ -280,7 +284,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
               <button type="button" className="al-chip" disabled={watch.index === 0} onClick={() => gotoChapter(watch.index - 1)}>← {s.watchPrev}</button>
               <button type="button" className="al-chip" disabled={watch.index === chapters.length - 1} onClick={() => gotoChapter(watch.index + 1)}>{s.watchNext} →</button>
               <button type="button" className="al-chip" onClick={() => { setWatch((cur) => (cur ? { ...cur, paused: true } : cur)); navigate('#article', { id: c.focus, eventId: c.eventId }); }}>{s.watchArticle} ▸</button>
-              <button type="button" className="al-chip" data-kind="reset" onClick={() => setWatch(null)}>{s.watchExit}</button>
+              <button type="button" className="al-chip" data-kind="reset" onClick={() => setWatch(null)}>{exitLabel}</button>
             </div>
             <ol className="al-watch-dots">
               {chapters.map((x, i) => (

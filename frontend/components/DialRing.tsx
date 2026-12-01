@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { HANGUP_LEAD_MS, MODEM_CONNECT_DELAY_MS, modemEndMs, modemSegments } from '@/lib/terminal/modem';
 import { playModem } from './modem-audio';
+import { isTouchOnly } from './touch';
 import './dial-ring.css';
 
 /** 소리 설정(켬/끔). 방문자가 한 번 끄면 다음 방문에도 꺼져 있다. */
@@ -61,6 +62,7 @@ function script(sound: boolean): { lines: ScriptLine[]; end: number } {
  */
 export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => void }) {
   const ko = lang === 'ko';
+  const [touch] = useState(isTouchOnly);
   const audio = useRef<AudioContext | null>(null);
   const done = useRef(false);
   const timers = useRef<number[]>([]);
@@ -147,7 +149,7 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
           </div>
         ))}
       </div>
-      <small>{ko ? '아무 키나 누르면 건너뜁니다' : 'Press any key to skip'}</small>
+      <small>{touch ? (ko ? '화면을 누르면 건너뜁니다' : 'Tap to skip') : ko ? '아무 키나 누르면 건너뜁니다' : 'Press any key to skip'}</small>
       {sound && (
         <button type="button" className="dial-mute" onClick={mute}>
           {ko ? '소리 끄기' : 'Sound off'}

@@ -34,7 +34,11 @@ const clicks = opt('click');
 const wait = Number(opt('wait')[0] ?? 1500);
 const withBefore = !argv.includes('--no-before');
 
-const VIEWPORTS = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
+// The phone capture is a touch device too, so touch-only copy ("Tap to connect") shows as it does on a phone.
+const VIEWPORTS = {
+  desktop: { viewport: { width: 1440, height: 900 } },
+  mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+};
 const children: ChildProcess[] = [];
 
 async function up(url: string): Promise<boolean> {
@@ -90,8 +94,8 @@ async function capture(base: string, outDir: string): Promise<string[]> {
   const browser = await chromium.launch();
   const files: string[] = [];
   try {
-    for (const [vp, size] of Object.entries(VIEWPORTS)) {
-      const page: Page = await (await browser.newContext({ viewport: size })).newPage();
+    for (const [vp, device] of Object.entries(VIEWPORTS)) {
+      const page: Page = await (await browser.newContext(device)).newPage();
       for (const path of paths) {
         await page.goto(base + path, { waitUntil: 'networkidle' });
         // 접속 애니메이션 도중에 찍히지 않게 SKIP 을 먼저 누른다(없으면 무시).
