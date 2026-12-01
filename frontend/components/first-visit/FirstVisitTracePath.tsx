@@ -13,7 +13,7 @@ interface Props {
 
 const COPY = {
   en: {
-    kicker: '5–20 seconds · one path',
+    kicker: '2 / 3 · One path',
     dek: 'A path from the name you know today back through its recorded events.',
     eventSource: (n: number) => `${n} ${n === 1 ? 'source' : 'sources'}`,
     evidence: 'Open event and evidence',
@@ -22,7 +22,7 @@ const COPY = {
     retrospective: 'Later article',
   },
   ko: {
-    kicker: '5—20초 · 한 줄 계보',
+    kicker: '2 / 3 · 한 줄 계보',
     dek: '현재 이름에서 기록된 사건을 따라 과거로 내려가는 경로입니다.',
     eventSource: (n: number) => `출처 ${n}건`,
     evidence: '사건과 근거 보기',

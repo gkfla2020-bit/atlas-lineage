@@ -14,7 +14,7 @@ interface Props {
 
 const COPY = {
   en: {
-    kicker: '20–60 seconds · event and evidence',
+    kicker: '3 / 3 · Event and evidence',
     title: 'What changed, and how do we know?',
     relation: 'What relation?',
     when: 'When?',
@@ -28,7 +28,7 @@ const COPY = {
     gap: 'Where no accepted source supports a successor, the archive draws no line and records a gap.',
   },
   ko: {
-    kicker: '20—60초 · 사건과 증거',
+    kicker: '3 / 3 · 사건과 증거',
     title: '무엇이 바뀌었고, 어떻게 아나요?',
     relation: '무슨 관계인가',
     when: '언제인가',

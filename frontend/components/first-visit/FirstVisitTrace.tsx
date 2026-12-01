@@ -25,7 +25,7 @@ interface Props {
 
 const COPY = {
   en: {
-    kicker: '0–5 seconds · a question',
+    kicker: '1 / 3 · Find a company',
     title: <>Start with a company<br />you know today.</>,
     dek: 'Find a current name, then follow its former name, recorded events and source articles.',
     search: 'Search company or former name',
@@ -40,7 +40,7 @@ const COPY = {
     preview: 'Preview · the current visitor default is unchanged',
   },
   ko: {
-    kicker: '0—5초 · 질문',
+    kicker: '1 / 3 · 회사 찾기',
     title: <>지금 아는 회사에서<br />시작하세요.</>,
     dek: '현재 이름을 찾으면 이전 이름, 그 사이의 사건, 이를 확인할 기사를 차례로 보여 드립니다.',
     search: '회사명·옛 이름 검색',
