@@ -109,6 +109,8 @@ export default function Terminal1998(props: Props) {
   const metrics = useRef({ cellW: 9, cellH: 18, baseline: 14, font: 15 });
   const glyphWidths = useRef(new Map<string, number>());
   const narrowRef = useRef(false);
+  /** The input line the narrow glass last scrolled to; it follows the cursor only when this changes. */
+  const followedInput = useRef('');
   const dirty = useRef(true);
   const drained = useRef<(() => void)[]>([]);
   const skipWait = useRef<() => void>(() => {});
@@ -228,7 +230,13 @@ export default function Terminal1998(props: Props) {
     }
     ctx.shadowBlur = 0;
     const box = boxRef.current;
-    if (narrowRef.current && box && g.viewOffset === 0) {
+    // Narrow screens follow the cursor only when the visitor's own input line changes. While output
+    // streams (2400 bps) the cursor sweeps each line from column 0 to 79, and following it swung the
+    // glass left and right about five times a second (28 jumps in 6 s, measured 2026-12-01 at 375 px);
+    // following on every redraw also pulled a visitor who had swiped right back to the left.
+    const typed = s.input !== followedInput.current;
+    followedInput.current = s.input;
+    if (narrowRef.current && box && g.viewOffset === 0 && typed && !s.busy) {
       const cx = Math.min(g.col, COLS - 1) * m.cellW;
       if (cx < box.scrollLeft) box.scrollLeft = Math.max(0, cx - 4 * m.cellW);
       else if (cx + 2 * m.cellW > box.scrollLeft + box.clientWidth) box.scrollLeft = cx + 4 * m.cellW - box.clientWidth;
