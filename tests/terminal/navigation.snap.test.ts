@@ -12,21 +12,27 @@ describe('GO and the main menu', () => {
     expect(s.grid.scrollbackLength).toBe(0);
     expect(s.grid.toText()).toContain(FIXED_TODAY); // 배너 날짜 = 고정 시각에서 계산한 날짜
     expect(s.grid.toText()).toContain('ATLAS LINEAGE :: 주메뉴');
-    expect(s.menu).toHaveLength(8); // 2026-11-30: 7. 서울경제 기사로 읽는 대우
+    expect(s.menu).toHaveLength(8); // 2026-12-01: 1. 오늘 이름으로 찾기 · 2. 이야기 (명령어 전체는 F1)
+    expect(s.menu![0]).toBe('GO WHOIS');
+    expect(s.menu![1]).toBe('STORY 1998');
     expect(s.grid.toText()).toMatchSnapshot();
   });
 
   it('a bare number selects the menu item', () => {
     const s = session();
     s.boot(FIXED_TODAY);
-    const r = s.run('5');
+    const r = s.run('6');
     expect(r.ran).toBe('GO US');
     expect(r.text).toContain('한국 vs 미국');
   });
 
   it('GO codes and GO <number> reach the same screens', () => {
     expect(run('GO DAEWOO').result.text).toBe(run('TRACE 37').result.text);
-    expect(run('GO 1').result.text).toBe(run('TRACE 37').result.text);
+    expect(run('GO 3').result.text).toBe(run('TRACE 37').result.text);
+    // 2026-12-01: item 1 starts from today's name, item 2 is the story with the line drop
+    expect(run('GO 1').result.text).toBe(run('GO WHOIS').result.text);
+    expect(run('GO 2').result.text).toBe(run('STORY 1998').result.text);
+    expect(run('GO STORY').result.text).toBe(run('STORY 1998').result.text);
     expect(run('GO 2026').result.effects).toEqual([{ type: 'mode', mode: 'modern', year: 2026, requestedAt: 1_795_000_000_000 }]);
     expect(run('GO NOWHERE').result.text).toContain('없는 코드');
   });
@@ -153,13 +159,13 @@ describe('2400 bps streaming and FAST', () => {
 describe('summary header and entity/business tags', () => {
   it('WHOIS starts with owner changes, years, fate, source count', () => {
     const t = stripAnsi(run('WHOIS 대우조선해양').result.text).split('\n');
-    expect(t[1]).toMatch(/요약\s+손바뀜 2회 \| 25년 \(1998-2023\) \| 결과 매각 \| 근거 사료 \d+건/);
+    expect(t[1]).toMatch(/요약\s+손바뀜 2회 \| 25년 \(1998-2023\) \| 1998 법인: 매각 \| 근거 사료 \d+건/);
     expect(t[2]).toContain('2026 아직 여기에: 한화오션');
   });
 
   it('LINEAGE tags each step [법인] or [사업]; a split shell shows business branches', () => {
     const r = run('LINEAGE 대우중공업').result.text;
-    expect(r).toContain('결과 청산');
+    expect(r).toContain('1998 법인: 청산');
     expect(r).toMatch(/사업 \d갈래로 승계/);
     expect(r).toMatch(/\[법인\] 워크아웃/);
     expect(r).toMatch(/\[사업\] 갈래 :: 대우조선해양/);

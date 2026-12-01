@@ -60,7 +60,7 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   screen stay unchanged.
 - **First-visit preview** (`?entry=trace`). Start from a company you know today, see its one-line
   lineage, then the event and the evidence. The visitor default is unchanged until it is tested.
-- **Read it in Seoul Economic Daily articles.** `ARTICLES <company>` (menu item 7) lists one
+- **Read it in Seoul Economic Daily articles.** `ARTICLES <company>` (menu item 8) lists one
   company's events in date order, each source once, with the 2026 status at the end. A number
   prints the article: `FULL <source id>` for a Seoul Economic Daily article (full text),
   `READ <event> TEXT` for a wire story (our summary). The 2026 explorer shows the same list

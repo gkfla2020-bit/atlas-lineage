@@ -29,7 +29,7 @@ describe('US companies in the terminal', () => {
     expect(r.result.text).not.toMatch(/흥한|망한|생존/);
     // 근거 사료 건수는 숫자를 박아 두지 않고, 2026 인스펙터의 사료 목록 수와 같은지 본다.
     const n = inspect(fixtureRepo, fixtureRepo.findCompany('Apple').match!.key)!.sources.length;
-    expect(lines(r.result.text)[1]).toMatch(new RegExp(`손바뀜 0회 \\| 28년 \\(1998-2026\\) \\| 결과 존속 \\| 근거 사료 ${n}건`));
+    expect(lines(r.result.text)[1]).toMatch(new RegExp(`손바뀜 0회 \\| 28년 \\(1998-2026\\) \\| 1998 법인: 존속 \\| 근거 사료 ${n}건`));
     expect(r.result.text).toContain('0000320193');
     expect(r.screen).toMatchSnapshot();
   });
@@ -56,7 +56,7 @@ describe('US companies in the terminal', () => {
     const t = run('WHOIS Blockbuster').result.text;
     expect(t).toContain('Blockbuster Inc. (Viacom Inc. 소유)');
     expect(t).toMatch(/손바뀜 2회/);
-    expect(t).toContain('결과 청산');
+    expect(t).toContain('1998 법인: 청산');
   });
 
   it('LINEAGE Lehman separates [사업] asset sale from [법인] liquidation', () => {
@@ -65,7 +65,7 @@ describe('US companies in the terminal', () => {
     expect(t).toMatch(/2008-09-16 \[사업\] 자산 매각/);
     expect(t).toMatch(/2008-09-15 \[법인\] Chapter 11 신청/);
     expect(t).toMatch(/2012-03-06 \[법인\] 계획 발효/);
-    expect(t).toContain('결과 청산');
+    expect(t).toContain('1998 법인: 청산');
     expect(r.transcript).toMatchSnapshot();
   });
 
@@ -75,7 +75,7 @@ describe('US companies in the terminal', () => {
     expect(t).toMatch(/2012-01-19 \[ENTITY\] Chapter 11/);
     expect(t).toMatch(/2013-09-03 \[ENTITY\] emerged \*owner change/);
     expect(t).toMatch(/2013-09-03 \[BUSINESS\] asset sale/);
-    expect(t).toContain('Fate: survives');
+    expect(t).toContain('1998 entity: survives');
     expect(t).toContain('Chapter 11, 2012 · emerged 2013');
     expect(r.transcript).toMatchSnapshot();
   });

@@ -31,7 +31,7 @@ exports[`US companies in the terminal > GO US compares both sides from the recor
 exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence with owner change, entity survives 1`] = `
 "ATLAS> LINEAGE Kodak
  LINEAGE :: Eastman Kodak Company  1998 -> 2026
-   SUMMARY  Owner changes: 1 · 1998-2025 (27 yrs) · Fate: survives ·
+   SUMMARY  Owner changes: 1 · 1998-2025 (27 yrs) · 1998 entity: survives ·
             Sources: 10
             2026: Still here (Eastman Kodak Company) · 4 entity + 1 business
             events
@@ -59,7 +59,7 @@ exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence wit
 exports[`US companies in the terminal > LINEAGE Lehman separates [사업] asset sale from [법인] liquidation 1`] = `
 "ATLAS> LINEAGE Lehman
  LINEAGE :: Lehman Brothers Holdings Inc.  1998 -> 2026
-   요약  손바뀜 0회 | 14년 (1998-2012) | 결과 청산 | 근거 사료 9건
+   요약  손바뀜 0회 | 14년 (1998-2012) | 1998 법인: 청산 | 근거 사료 9건
          2026 법인 없음 · 지금: Lehman Brothers Holdings Inc. Plan Trust |
          사건: 법인 3 · 사업 1
   Lehman Brothers Holdings Inc.
@@ -87,7 +87,7 @@ exports[`US companies in the terminal > LINEAGE Lehman separates [사업] asset 
 exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary, CIK, evidence 1`] = `
 "ATLAS> WHOIS Apple
  WHOIS :: Apple Inc. (AAPL)
-   요약  손바뀜 0회 | 28년 (1998-2026) | 결과 존속 | 근거 사료 8건
+   요약  손바뀜 0회 | 28년 (1998-2026) | 1998 법인: 존속 | 근거 사료 8건
          2026 아직 여기에: Apple Inc. | 사건: 법인 3 · 사업 1
   1998        Apple Computer, Inc. · 미국 사례 10곳(선정) · 사명 변경 2007 ·
               인수 2014
@@ -106,7 +106,7 @@ exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary
   EDGAR       https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=00
               00320193
   근거        sec-320193-000104746998044981, sec-320193-000110465907001648,
-              sec-320193-000119312514383437 외 5건
+              sec-320193-000119312514383437 외 5건 · 열기: SOURCE <번호>
 
   연도별 흐름 1998 -> 2026
  -- 1/2  [N]다음  [P]이전  [Q]그만 --"
