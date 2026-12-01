@@ -143,7 +143,7 @@ function traceGroup(lang: Lang, cols: number): string[] {
     });
   });
   out.push('');
-  out.push(...para(t(lang, 'LINEAGE #<no> for one company.  EVENT 1999 for the year of the collapse.', 'LINEAGE #<번호>로 한 회사 보기.  EVENT 1999로 붕괴의 해 보기.'), cols, '  ', A.d));
+  out.push(...para(t(lang, 'LINEAGE #<no> for one company.  EVENT 1999 for the year of the workout.', 'LINEAGE #<번호>로 한 회사 보기.  EVENT 1999로 워크아웃의 해 보기.'), cols, '  ', A.d));
   return out;
 }
 
@@ -538,7 +538,6 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         effects.push({ type: 'clear' });
         return out([]);
       case 'COMPARE':
-        effects.push({ type: 'compare' });
         return out(compareLines(lang, cols));
       case 'STORY': {
         const page = storyPage(c.year, lang, cols, repo);

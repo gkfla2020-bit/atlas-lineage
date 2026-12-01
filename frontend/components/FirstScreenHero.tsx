@@ -1,8 +1,6 @@
 'use client';
 
-import { useState } from 'react';
 import type { Lang } from '@/lib/types';
-import SourceCompare from './SourceCompare';
 
 interface Props {
   lang: Lang;
@@ -22,7 +20,6 @@ interface Props {
  */
 export default function FirstScreenHero({ lang, ready, onTrace, onCase, onFilm }: Props) {
   const ko = lang === 'ko';
-  const [compare, setCompare] = useState(false);
   return (
     <div className="hero1" role="region" aria-label={ko ? '소개' : 'Intro'}>
       <div className="hero1-copy">
@@ -38,9 +35,6 @@ export default function FirstScreenHero({ lang, ready, onTrace, onCase, onFilm }
           <button type="button" className="hero1-link" onClick={onCase}>
             {ko ? '옛 조선소는 지금?' : 'Who owns the shipyard?'}
           </button>
-          <button type="button" className="hero1-link" onClick={() => setCompare(true)}>
-            {ko ? '원문 나란히 보기' : 'Compare the sources'}
-          </button>
           <button type="button" className="hero1-btn" disabled={!ready} onClick={onTrace}>
             {ko ? '대우 추적하기' : 'Trace Daewoo'} <span aria-hidden>▸</span>
           </button>
@@ -49,7 +43,6 @@ export default function FirstScreenHero({ lang, ready, onTrace, onCase, onFilm }
           {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'One click. Every line cites its source. The same record as 2026, read the way 1998 would.'}
         </div>
       </div>
-      {compare && <SourceCompare lang={lang} onClose={() => setCompare(false)} />}
     </div>
   );
 }
