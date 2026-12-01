@@ -33,18 +33,19 @@ const DAEWOO_KEYS = new Set(daewoo.affiliates.map((a) => a.id));
 const isVersion = (value: string | null): value is VersionId => VERSIONS.some((version) => version.id === value);
 
 /** 2026 has two layers: the arrival (a correction notice: who is alive) and, one step down, the explorer (graph, sources, Ask). `?v=old` opens the explorer directly; `?ver=1|2|3|4|5` picks the arrival design.
- * The version switch is always shown (2026-11-30 owner decision); without `?ver` the latest version opens. */
+ * Visitors see the latest version (VER 5) only. The version switch is for the team and shows when the address has `?ver=` (2026-12-01). */
 export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey, autoWatch = null }: Props) {
   const ko = lang === 'ko';
   const [layer, setLayer] = useState<'arrival' | 'explore'>('arrival');
   const [tab, setTab] = useState<'evidence' | 'archivist'>('evidence');
   const [ver, setVer] = useState<VersionId>(LATEST);
+  const [showSwitch, setShowSwitch] = useState(false);
   const [companyKey, setCompanyKey] = useState<string | null>(initialCompanyKey ?? null);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('v') === 'old') setLayer('explore');
     const fromUrl = params.get('ver');
-    if (isVersion(fromUrl)) setVer(fromUrl);
+    if (isVersion(fromUrl)) { setVer(fromUrl); setShowSwitch(true); }
   }, []);
   useEffect(() => {
     if (!initialCompanyKey) return;
@@ -58,6 +59,7 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
   const pick = (id: VersionId, share = true) => {
     setVer(id);
     if (!share) return;
+    setShowSwitch(true);
     const url = new URL(window.location.href);
     url.searchParams.set('ver', id);
     window.history.replaceState(null, '', url);
@@ -74,12 +76,12 @@ export default function Modern2026({ lang, onFilm, onTerminal, initialCompanyKey
       onAsk: () => { setTab('archivist'); setLayer('explore'); },
     };
     return <>
-      <nav className="lv-switch" aria-label={ko ? '화면 버전' : 'Screen version'}>
+      {showSwitch && <nav className="lv-switch" aria-label={ko ? '화면 버전' : 'Screen version'}>
         <span>{ko ? '화면 버전' : 'Version'}</span>
         {VERSIONS.map((version) => <button key={version.id} aria-pressed={ver === version.id} className={ver === version.id ? 'on' : ''} onClick={() => pick(version.id)} aria-label={`VER ${version.id} ${ko ? version.ko : version.en}`}>
           <b>VER {version.id}</b>{' '}<span className="lv-name">{ko ? version.ko : version.en}</span>
         </button>)}
-      </nav>
+      </nav>}
       {ver === '1' ? <BotanicalCanvas {...shared} /> : ver === '2' ? <ArchiveCity {...shared} /> : ver === '3' ? <TimeCity {...shared} onOpenWorld={() => pick('4', false)} /> : ver === '4' ? <LineageWorld {...shared} onOpenCity={(key) => { setCompanyKey(key); pick('3', false); }} /> : <World3DHost lang={lang} autoWatch={companyKey ? null : autoWatch} onFilm={onFilm} onTerminal={onTerminal} onExplore={shared.onExplore} onSelect={onSelect} initialCompanyKey={companyKey} onNoWebgl={() => pick('4', false)} />}
     </>;
   }
