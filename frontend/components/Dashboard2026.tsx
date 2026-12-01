@@ -225,7 +225,11 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
                   : `1998 ${L(insp.name, lang)} → 2026 · ${insp.summary.now.state === 'unknown' ? 'no verified record (unverified)' : L(insp.now, lang)}. Pick an event to see its sources and gaps ${narrow ? 'below' : 'on the right'}.`)
               : (ko ? '회사를 고르면 1998년부터 지금까지의 사건을 근거와 함께 확인합니다.' : 'Pick a company to check its events from 1998 to now against their sources.')}
           </p>
-          <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람·검수 전(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 검수 완료 사건 ${kpi.reviewed}건 · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened, not yet reviewed (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${kpi.reviewed} events reviewed · ${gapsAll.length + privateUnverified} gaps`}</p>
+          {/* the whole archive's totals (Korea + U.S.), folded: the picked company comes first; nothing is dropped from them */}
+          <details className="dx-totals">
+            <summary>{ko ? '아카이브 전체 집계 (한국 + 미국)' : 'Archive totals (Korea + U.S.)'}</summary>
+            <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람·검수 전(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 검수 완료 사건 ${kpi.reviewed}건 · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened, not yet reviewed (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${kpi.reviewed} events reviewed · ${gapsAll.length + privateUnverified} gaps`}</p>
+          </details>
         </div>
         {/* One row of labelled buttons. Time is played from the bar at the bottom only (it was in two places). */}
         <div className="dx-actions">
@@ -311,18 +315,38 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
         <button className="play" onClick={() => (year >= YEAR_END && !playing ? (setYear(YEAR0), setPlaying(true)) : setPlaying((p) => !p))} aria-label={playing ? 'Pause' : 'Play 1998 to 2026'}>
           {playing ? '❚❚' : '▶'}
         </button>
-        <input
-          type="range"
-          min={YEAR0}
-          max={YEAR_END}
-          value={year}
-          onChange={(e) => {
-            setPlaying(false);
-            setYear(Number(e.target.value));
-          }}
-          aria-label={ko ? '연도' : 'Year'}
-          aria-valuetext={String(year)}
-        />
+        <div className="time-track">
+          <input
+            type="range"
+            min={YEAR0}
+            max={YEAR_END}
+            value={year}
+            onChange={(e) => {
+              setPlaying(false);
+              setYear(Number(e.target.value));
+            }}
+            aria-label={ko ? '연도' : 'Year'}
+            aria-valuetext={String(year)}
+          />
+          {/* marks at the years the story turns on: the 2000 break-up, 2010, the 2019 renames, today */}
+          <div className="time-ticks">
+            {[2000, 2010, 2019, YEAR_END].map((y) => (
+              <button
+                key={y}
+                type="button"
+                className={year === y ? 'on' : ''}
+                style={{ left: `${((y - YEAR0) / (YEAR_END - YEAR0)) * 100}%` }}
+                aria-label={ko ? `${y}년으로 이동` : `Go to ${y}`}
+                onClick={() => {
+                  setPlaying(false);
+                  setYear(y);
+                }}
+              >
+                {y}
+              </button>
+            ))}
+          </div>
+        </div>
         <span className="num time-label">
           {YEAR0} → <b>{year}</b>
         </span>
