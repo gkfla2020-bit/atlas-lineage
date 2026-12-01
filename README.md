@@ -10,25 +10,38 @@ Built at Seoul Economic Daily, founded in 1960.
 
 en.sedaily.com: Planned integration.
 
-**Status (2026-11-30):** running at https://al.sedaily.ai/, no login. The repository becomes public
-around 2026-12-03. The first screen shows the two cases (`Enron · Chapter 11, 2001` and
-`Daewoo affiliates · creditor workout, 1999`) and a `Trace Daewoo` button; the steps below take
-about 30 seconds.
+**What is resurrected.** The interaction grammar of 1990s Korean dial-up PC communication: dial in
+(`ATDT`), pick from numbered menus, type commands, hang up (`NO CARRIER`). It is not a costume: one
+command engine draws the 80×25 screen, and the same screen reaches the browser, SSH and telnet.
+Daewoo is the first case the grammar is used on, not the thing being revived.
+
+**Why it matters.** People start from a company name they know today, not from history. The
+archive connects that name to the time, the relations, the evidence and the gaps behind it, so
+anyone can check where it came from.
+
+**Status (2026-12-01):** running at https://al.sedaily.ai/, no login. The repository becomes public
+around 2026-12-03. The steps below take about 30 seconds.
 ## Working URL
 https://al.sedaily.ai/ (static site on S3 + CloudFront, deployed from `main`; Ask the archive is a
 serverless function behind `/api/ask`). The SSH and telnet terminal is separate and local
 ([docs/DEPLOY.md](docs/DEPLOY.md)).
 ## Try it in 30 seconds
-1. Open https://al.sedaily.ai/. No login. A black modem screen waits: press any key (or click) to connect, about 7 seconds with the connect sound, and any key skips it. `?prologue=0` opens the terminal directly.
-2. Press **F4** (Trace) on the keyboard or on the screen's bottom row (in the earlier frame, `?term=1`,
-   click **Trace Daewoo**): the trading arm's
-   path, Daewoo International → POSCO International, one numbered step per recorded event.
-   `ARTICLES Daewoo International` tells the same story in Seoul Economic Daily articles.
+1. Open https://al.sedaily.ai/. No login. A black modem screen (`ATZ`, `OK`, `ATDT 1998`) waits:
+   press **Enter the archive** or any key for the connect sound, or wait 2 seconds to go in without
+   sound. `?prologue=0` opens the terminal directly.
+2. Press **F4** (Trace) on the keyboard or on the screen's bottom row: the trading arm's path,
+   Daewoo International → POSCO International, one numbered step per recorded event.
 3. Type a **number**: that step's article prints in the terminal, in full for a Seoul Economic Daily
    article. A Yonhap story carried on sedaily.com shows our own one-sentence summary instead.
-4. Type `GO US`: the 10 selected U.S. case studies, each labelled by its own events
+   On a phone, the key bar under the monitor sends the same keystrokes (numbers, F-keys), and the
+   numbered menu lines can be tapped.
+4. Press **F5** (2026): the line hangs up (`ATH0`, `NO CARRIER`) and dials 2026. The 3D world then
+   plays the story by itself, eleven chapters from 1998 to 2026, and ends with the four states of
+   the 18 traced companies.
+5. Pick a company and **check the record**: the explorer shows its lineage, each event's sources
+   and the gaps; `Read the original` opens the source in the microfilm reader.
+6. Type `GO US` in the terminal: the 10 selected U.S. case studies, each labelled by its own events
    (for example Kodak: `Chapter 11, 2012 · emerged 2013`).
-5. Type `WHOIS Apple`, then `TO 2026`: the 2026 graph opens with Apple still selected.
 
 ## 1. Code built for this project
 
@@ -40,8 +53,13 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   `NEWS <company>`, `GO US`, `TO 2026`. Each lineage step is tagged [ENTITY] (the company
   changed) or [BUSINESS] (a business moved elsewhere) and carries its source IDs. 2400 bps
   streaming is an option (`2400 BPS` button or F2); it is off at start.
-- **First screen.** The two cases side by side and `Trace Daewoo`, which runs
-  `ARTICLES Daewoo International` in the terminal.
+- **First screen.** The connect screen (`ATDT 1998`, `CONNECT 2400`) and the 1998 terminal object:
+  a 4:3 monitor whose screen carries a status line on row 1 and the function keys on row 25.
+- **Phones.** Touch copy ("Tap to connect"), a key bar under the monitor and tappable menu lines
+  that send the keystrokes a typist would (`lib/terminal/touch.ts`), so the engine and the SSH
+  screen stay unchanged.
+- **First-visit preview** (`?entry=trace`). Start from a company you know today, see its one-line
+  lineage, then the event and the evidence. The visitor default is unchanged until it is tested.
 - **Read it in Seoul Economic Daily articles.** `ARTICLES <company>` (menu item 7) lists one
   company's events in date order, each source once, with the 2026 status at the end. A number
   prints the article: `FULL <source id>` for a Seoul Economic Daily article (full text),
@@ -52,16 +70,21 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
   44 events and 85 sources, all 85 quotes found in the filing text. They are labelled by event
   (Chapter 11 filing, emergence, spin-off, acquisition), never by a survived/dead binary. A
   filing shows its fiscal year and its filing date apart, e.g. `FY1998 10-K · filed Mar 31, 1999`.
-- **2026 view.** A lineage graph (zoom, pan, path highlight, evidence inspector, year
-  slider). `TO 2026` and the top-bar toggle keep the company looked up in the terminal selected.
+- **2026 view: the 3D world.** One time axis (below is the past). Today's groups stand as towers,
+  the 1998 group lies in the chamber below, the U.S. cases sit across the water. **Watch** plays
+  eleven recorded events with a moving camera; the answer card counts the four states (Still here,
+  Last known, Ended, Record gap) from the 18 paths.
+- **2026 view: the explorer.** Where a visitor checks the record: the lineage graph (zoom, pan,
+  path highlight, year bar), the checked event's sources and status first, the gaps, and a
+  shareable address (`?v=old&co=…&ev=…&yr=…`). `TO 2026` keeps the company looked up in the
+  terminal selected.
 - **Seoul Economic Daily English articles.** `tools/collect-en-sitemap.ts` reads the public
   sitemaps of en.sedaily.com and keeps the article addresses whose headline or address names a
   company of the archive (`data/sources/en-sedaily-index.json`). They appear in `NEWS`, `PATH`
   and the inspector; a number (`TEXT <address>`) prints the English article in the terminal.
-- **Story and 2026 arrival.** `STORY 1998/1999/2000`, then `TO 2026` (F5), which rings a 1998
-  phone once per session before the 2026 arrival: all 18 pieces on one screen
-  with today's name, owner changes, splits and the empty seats where the archive has no record.
-  The explorer below it holds the graph, the sources and Ask the archive.
+- **Story and the line drop.** `STORY 1998/1999/2000`. After the 1999-08-26 workout line the
+  connection drops (`NO CARRIER`); a visitor who saw it continues the 2026 Watch from chapter 5
+  (`CONNECT 2026 · continuing from 2000`). `BYE` hangs up at the end.
 - **Ask the archive.** Answers about any of the 18 companies, a year or a date with no outside
   knowledge: it strings together the archive's own sentences, each with its source. A language
   model (Amazon Bedrock, from a serverless function) may word the answer, but only from those
