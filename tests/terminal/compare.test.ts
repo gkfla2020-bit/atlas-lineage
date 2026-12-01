@@ -6,7 +6,7 @@ import { eventById } from '@/lib/archive/load';
 import { usCorpus } from '@/lib/archive/global';
 import { run } from './helpers';
 
-// Spec 06 task 4.1: requirement 5. COMPARE prints the same two records as the web modal, verbatim.
+// Spec 06 task 4.1: requirement 5. COMPARE prints two archive records, verbatim, on every surface.
 const flat = (lang: 'ko' | 'en') => compareLines(lang, 80).map(stripAnsi).join(' ').replace(/\s+/g, ' ');
 const squash = (s: string) => s.replace(/\s+/g, ' ');
 
@@ -30,10 +30,17 @@ describe('COMPARE', () => {
       for (const l of compareLines(lang, 80)) expect(displayWidth(stripAnsi(l)), stripAnsi(l)).toBeLessThanOrEqual(80);
   });
 
-  it('runs as a command and asks the web page to open the modal', () => {
+  it('runs as a command and stays on the 80×25 screen (no web pop-up since 2026-12-01)', () => {
     const r = run('COMPARE', { lang: 'en' });
-    expect(r.result.effects).toContainEqual({ type: 'compare' });
+    expect(r.result.effects.map((e) => (e as { type: string }).type)).not.toContain('compare');
     expect(r.result.text).toContain('U.S. SEC FILING');
     expect(r.result.text).toContain('SEOUL ECONOMIC DAILY');
+  });
+
+  it('names the two records by event and year, never as collapses (design-copy-rules 2)', () => {
+    expect(flat('en')).toContain('Enron, Chapter 11 (2001)');
+    expect(flat('en')).toContain('Daewoo affiliates, workout (1999)');
+    expect(flat('ko')).toContain('대우 계열사 워크아웃(1999)');
+    for (const lang of ['ko', 'en'] as const) expect(flat(lang)).not.toMatch(/collapse|붕괴/i);
   });
 });

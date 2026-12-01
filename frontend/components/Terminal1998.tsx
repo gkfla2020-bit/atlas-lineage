@@ -21,7 +21,6 @@ import { cellsToDrawOps, fitWide, type Theme } from '@/lib/terminal/render';
 import { CPS, HANDSHAKE, TerminalSession, type SubmitResult } from '@/lib/terminal/session';
 import { charsDue, readSpeed, SPEED_KEY, writeSpeed } from '@/lib/terminal/stream';
 import FirstScreenHero from './FirstScreenHero';
-import SourceCompare from './SourceCompare';
 import type { Effect } from '@/lib/terminal/engine';
 import { clockFor, type TmState } from '@/lib/timemachine/screen';
 import { playCue } from '@/lib/timemachine/sound';
@@ -135,9 +134,6 @@ export default function Terminal1998(props: Props) {
   const [ver, setVer] = useState<TermVersion>('3');
   /** The terminal switch is for the team too: `?term=` shows it. */
   const [showTermSwitch, setShowTermSwitch] = useState(false);
-  /** F6 원문 대조(VER 2). 닫으면 연 키로 초점을 돌려준다. */
-  const [compare, setCompare] = useState(false);
-  const compareOpener = useRef<HTMLElement | null>(null);
   /**
    * Phones (lib/terminal/touch.ts): a key bar under the monitor and tappable menu lines. A tap sends the
    * keystrokes a typist would, and does not open the phone keyboard; the bar's "Type" key does.
@@ -389,10 +385,6 @@ export default function Terminal1998(props: Props) {
         if (e.type === 'dial') startDial();
         if (e.type === 'mode') p.onModern();
         if (e.type === 'line-drop') p.onLineDrop?.();
-        if (e.type === 'compare') {
-          compareOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-          setCompare(true);
-        }
         // --- 1998 타임머신 TUI의 화면 밖 디테일 ---
         if (e.type === 'tui') setTui(e.on);
         if (e.type === 'sound-state') {
@@ -982,15 +974,6 @@ export default function Terminal1998(props: Props) {
           </div>
         </div>
         <div className="tobj-desk" aria-hidden />
-        {compare && (
-          <SourceCompare
-            lang={lang}
-            onClose={() => {
-              setCompare(false);
-              compareOpener.current?.focus();
-            }}
-          />
-        )}
       </section>
     );
   }
@@ -1002,14 +985,7 @@ export default function Terminal1998(props: Props) {
       { k: 'F3', label: ko ? '기사' : 'Articles', run: () => runChip(ko ? 'ARTICLES 대우' : 'ARTICLES DAEWOO') },
       { k: 'F4', label: ko ? '대우 추적' : 'Trace', run: () => runChip(ko ? 'PATH 대우인터내셔널' : 'PATH Daewoo International') },
       { k: 'F5', label: '2026', run: () => runChip('TO 2026') },
-      {
-        k: 'F6',
-        label: ko ? '원문 대조' : 'Compare',
-        run: () => {
-          compareOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-          setCompare(true);
-        },
-      },
+      { k: 'F6', label: ko ? '원문대조' : 'Compare', run: () => runChip('COMPARE') },
       { k: 'F10', label: ko ? '메인' : 'Main', run: () => runChip('GO MAIN') },
     ];
     return (
@@ -1034,15 +1010,6 @@ export default function Terminal1998(props: Props) {
           </div>
           {reading && <ReadingRoom lang={lang} reading={reading} onClose={() => setReading(null)} onFilm={props.onFilm} />}
         </div>
-        {compare && (
-          <SourceCompare
-            lang={lang}
-            onClose={() => {
-              setCompare(false);
-              compareOpener.current?.focus();
-            }}
-          />
-        )}
       </section>
     );
   }
