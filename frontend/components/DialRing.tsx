@@ -16,13 +16,37 @@ const HOLD_MS = 350;
 /** 거는 번호는 가려는 해(연도)다. */
 const NUMBER = '2026';
 
-/** 2026으로 갈 때마다 접속음을 낸다(2026-11-30 결정: 첫 방문 제한 없음). 움직임 줄이기를 켠 방문자만 건너뛴다. */
+/** 2026으로 갈 때마다 다시 걸기 화면을 보여 준다. 움직임 줄이기를 켠 방문자만 건너뛴다. */
 export function shouldRing(): boolean {
   try {
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   } catch {
     return false;
   }
+}
+
+/** 탭 세션에서 2026으로 건너가며 접속음을 낸 적이 있는지. */
+const RUNG_KEY = 'atlas.dial.rung';
+/** sessionStorage를 쓸 수 없는 환경에서는 이 페이지 안에서만 기억한다. */
+let rungInPage = false;
+
+/**
+ * 이번 다시 걸기가 접속음 전체(약 8초)를 낼 차례인지 정하고 기록한다. 2026-12-01 결정: 접속음 전체는 탭 세션의
+ * 첫 전환에만 내고, 두 번째부터는 같은 모뎀 문구를 소리 없이 1.5초 보여 준다. 클릭·키 처리기에서 한 번만 부른다
+ * (렌더나 effect 안에서 부르면 개발 모드의 두 번 실행이 첫 접속음을 먹는다).
+ */
+export function takeFirstRing(): boolean {
+  let seen = rungInPage;
+  try {
+    // 소리를 끈 방문자는 소리 없는 화면을 본다. 첫 접속음 차례는 소리를 다시 켤 때까지 남겨 둔다.
+    if (window.localStorage.getItem(SOUND_KEY) === 'off') return false;
+    seen = seen || window.sessionStorage.getItem(RUNG_KEY) === '1';
+    window.sessionStorage.setItem(RUNG_KEY, '1');
+  } catch {
+    /* 저장 불가 환경은 이 페이지만 */
+  }
+  rungInPage = true;
+  return !seen;
 }
 
 interface ScriptLine {
@@ -58,9 +82,10 @@ function script(sound: boolean): { lines: ScriptLine[]; end: number } {
 /**
  * 1998에서 2026으로 건너가기 전의 다시 걸기(F5 · TO 2026). 끊고(ATH0, NO CARRIER) 번호 2026을 걸고(ATDT 2026)
  * 접속음이 끝나면 CONNECT가 뜬 뒤 넘어간다. 소리는 DIAL 명령과 같다(modem-audio.ts).
+ * `ring`이 false면(탭 세션의 두 번째 전환부터) 소리 없이 1.5초만 보여 준다.
  * 아무 키나 클릭으로 건너뛰면 onDone을 부른다.
  */
-export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => void }) {
+export default function DialRing({ lang, ring, onDone }: { lang: Lang; ring: boolean; onDone: () => void }) {
   const ko = lang === 'ko';
   const [touch] = useState(isTouchOnly);
   const audio = useRef<AudioContext | null>(null);
@@ -75,6 +100,7 @@ export default function DialRing({ lang, onDone }: { lang: Lang; onDone: () => v
     if (a && a.state !== 'closed') a.close().catch(() => {});
   };
   const [sound, setSound] = useState(() => {
+    if (!ring) return false;
     try {
       return window.localStorage.getItem(SOUND_KEY) !== 'off';
     } catch {
