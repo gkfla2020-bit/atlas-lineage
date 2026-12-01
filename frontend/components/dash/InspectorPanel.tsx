@@ -23,7 +23,14 @@ interface Props {
   gapsAll: { id: string; text: string; country: 'KR' | 'US' }[];
   privateUnverified: number;
   onFilm: (eventId: string, sourceIndex?: number) => void;
+  /** The event being checked (picked here, on the graph or in the event list): its sources come first. */
+  focusEventId?: string | null;
+  onFocusEvent?: (eventId: string | null) => void;
+  /** The time bar's year: events after it are marked, not hidden. */
+  year?: number;
 }
+
+const yearOfDate = (d: string) => Number(d.replace('<=', '').slice(0, 4));
 
 const L = (x: { en: string; ko: string }, lang: Lang) => (lang === 'ko' ? x.ko : x.en);
 
@@ -84,11 +91,25 @@ function docLabel(s: SourceDoc | undefined, fallback: string, ko: boolean): stri
   return `${pub} ${s.published_at}`.trim();
 }
 
-export default function InspectorPanel({ initialTab, lang, data, gapsAll, privateUnverified, onFilm }: Props) {
+export default function InspectorPanel({ initialTab, lang, data, gapsAll, privateUnverified, onFilm, focusEventId = null, onFocusEvent, year }: Props) {
   const ko = lang === 'ko';
   const [tab, setTab] = useState<Tab>(initialTab ?? 'evidence');
   const [focusDoc, setFocusDoc] = useState<string | null>(null);
-  useEffect(() => setFocusDoc(null), [data?.key]);
+  /** The full source list is folded; a source chip opens it at that source. */
+  const [allOpen, setAllOpen] = useState(false);
+  useEffect(() => {
+    setFocusDoc(null);
+    setAllOpen(false);
+  }, [data?.key]);
+  const showDoc = (d: string) => {
+    setFocusDoc(d);
+    setAllOpen(true);
+  };
+  const focused = data && focusEventId ? data.events.find((e) => e.id === focusEventId) ?? null : null;
+  // a new pick shows the evidence tab, where its sources are
+  useEffect(() => {
+    if (focusEventId) setTab('evidence');
+  }, [focusEventId]);
 
   return (
     <aside className="insp" aria-label={ko ? '근거 인스펙터' : 'Evidence inspector'}>
@@ -110,6 +131,40 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                 <p>{L(data.tag, lang)}</p>
               </div>
             </div>
+            {/* The checked event first: what the record says, its sources, and what is missing. */}
+            {focused ? (
+              <section className={`insp-focus ${focused.layer}`} aria-label={ko ? '확인 중인 사건' : 'Event being checked'}>
+                <header>
+                  <span>{ko ? '확인 중인 사건' : 'Checking this event'}</span>
+                  <button type="button" className="insp-focus-x" onClick={() => onFocusEvent?.(null)}>{ko ? '선택 해제' : 'Clear'}</button>
+                </header>
+                <p className="insp-focus-meta">
+                  <span className="num">{focused.date}</span>
+                  <span className={`pill pill-${focused.layer}`}>{focused.layer === 'entity' ? (ko ? '법인' : 'ENTITY') : ko ? '사업' : 'BUSINESS'}</span>
+                  {focused.ownerChange && <span className="pill pill-owner">{ko ? '손바뀜' : 'owner'}</span>}
+                  {year !== undefined && yearOfDate(focused.date) > year && <em>{ko ? `${year}년 이후의 일` : `after ${year}`}</em>}
+                </p>
+                <h4>{L(focused.title, lang)}</h4>
+                {focused.verified ? (
+                  <p className="insp-focus-st st-ok">
+                    {ko ? `출처 ${focused.docs.length}건 · ` : `${focused.docs.length} ${focused.docs.length === 1 ? 'source' : 'sources'} · `}
+                    {focused.review === 'approve' ? (ko ? '열람 확인·검수 완료' : 'opened and reviewed') : ko ? '열람 확인·검수 전' : 'opened, not yet reviewed'}
+                  </p>
+                ) : (
+                  <p className="insp-focus-st st-unv">{ko ? '근거 미확인: 이 사건을 뒷받침하는 공개 출처를 아직 열지 못했습니다.' : 'Unverified: no public source for this event has been opened yet.'}</p>
+                )}
+                {focused.publicEventId && (
+                  <button type="button" className="insp-focus-film" onClick={() => onFilm(focused.publicEventId!)}>{ko ? '마이크로필름으로 원문 읽기' : 'Read the original in the microfilm reader'} →</button>
+                )}
+                <div className="src-list">
+                  {data.sources.filter((s) => focused.docs.includes(s.doc_id)).map((s) => (
+                    <SourceCard key={s.doc_id} s={s} lang={lang} focus={false} />
+                  ))}
+                </div>
+              </section>
+            ) : (
+              <p className="insp-hint">{ko ? '사건을 고르면 그 사건의 출처와 상태가 여기에 먼저 나옵니다. 그래프의 단계나 아래 목록에서 고르세요.' : "Pick an event, on the graph or in the list below, and its sources and status show here first."}</p>
+            )}
             <div className="insp-kpis">
               <div>
                 <b className="num">{data.summary.ownerChanges}</b>
@@ -137,7 +192,7 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                 <span>{L(f.label, lang)}</span> {L(f.value, lang)}
                 <span className="ev-docs">
                   {f.docs.map((d) => (
-                    <button key={d} className="doc-chip" onClick={() => setFocusDoc(d)}>
+                    <button key={d} className="doc-chip" onClick={() => showDoc(d)}>
                       {d}
                     </button>
                   ))}
@@ -157,7 +212,7 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
             <h5>{ko ? '사건별 근거' : 'Sources by event'}</h5>
             <ol className="insp-events">
               {data.events.map((e) => (
-                <li key={e.id} className={`${e.layer} ${e.verified ? '' : 'unv'}`}>
+                <li key={e.id} className={`${e.layer} ${e.verified ? '' : 'unv'} ${focusEventId === e.id ? 'focus' : ''} ${year !== undefined && yearOfDate(e.date) > year ? 'later' : ''}`}>
                   <span className="num ev-date">{e.date}</span>
                   <span className={`pill pill-${e.layer}`}>{e.layer === 'entity' ? (ko ? '법인' : 'ENTITY') : ko ? '사업' : 'BUSINESS'}</span>
                   {e.ownerChange && <span className="pill pill-owner">{ko ? '손바뀜' : 'owner'}</span>}
@@ -167,10 +222,14 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                       {e.review === 'approve' ? (ko ? '검수 완료' : 'reviewed') : e.review === 'fix' ? (ko ? '수정 필요' : 'needs fix') : ko ? '기각' : 'rejected'}
                     </span>
                   )}
-                  <span className="ev-title">{L(e.title, lang)}</span>
+                  {onFocusEvent ? (
+                    <button type="button" className="ev-title ev-pick" aria-pressed={focusEventId === e.id} onClick={() => onFocusEvent(e.id)}>{L(e.title, lang)}</button>
+                  ) : (
+                    <span className="ev-title">{L(e.title, lang)}</span>
+                  )}
                   <span className="ev-docs">
                     {e.docs.map((d) => (
-                      <button key={d} className="doc-chip" title={d} onClick={() => setFocusDoc(d)}>
+                      <button key={d} className="doc-chip" title={d} onClick={() => showDoc(d)}>
                         {docLabel(data.sources.find((s) => s.doc_id === d), d, ko)}
                       </button>
                     ))}
@@ -195,14 +254,17 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                 </ul>
               </>
             )}
-            <h5>
-              {ko ? '1차 사료' : 'Primary sources'} <span className="num">{data.sources.length}</span>
-            </h5>
-            <div className="src-list">
-              {data.sources.map((s) => (
-                <SourceCard key={s.doc_id} s={s} lang={lang} focus={focusDoc === s.doc_id} />
-              ))}
-            </div>
+            {/* every source of the company, folded: the checked event's own sources are already above */}
+            <details className="insp-all" open={allOpen} onToggle={(ev) => setAllOpen(ev.currentTarget.open)}>
+              <summary>
+                {ko ? '1차 사료 모두 보기' : 'All primary sources'} <span className="num">{data.sources.length}</span>
+              </summary>
+              <div className="src-list">
+                {data.sources.map((s) => (
+                  <SourceCard key={s.doc_id} s={s} lang={lang} focus={allOpen && focusDoc === s.doc_id} />
+                ))}
+              </div>
+            </details>
             {(() => {
               // 서울경제 기사로 읽기(2026-11-30): 사건 순서대로, 누르면 판독기가 기사 전문을 펼친 채로 열린다.
               const ch = chronicleFor(PublicRepo.findCompany(data.key).match?.affiliate?.id ?? '__none__', lang);

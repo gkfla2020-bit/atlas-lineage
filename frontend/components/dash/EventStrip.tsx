@@ -19,6 +19,11 @@ interface Props {
   /** Shown when no company is selected: the companies in the chosen state, old name to today's name. */
   group?: StateGroup | null;
   onPick?: (key: string) => void;
+  /** The event being checked; picking a row checks it in the evidence panel. */
+  focusEventId?: string | null;
+  onEvent?: (eventId: string) => void;
+  /** The time bar's year: later events are marked as not yet happened. */
+  year?: number;
 }
 
 const GROUP_TITLE = {
@@ -28,7 +33,7 @@ const GROUP_TITLE = {
   gap: { en: 'Empty seats: no record, left blank, never guessed', ko: '빈자리: 기록 없음, 지어내지 않고 비워 둠' },
 } as const;
 
-export default function EventStrip({ lang, data, onFilm, group, onPick }: Props) {
+export default function EventStrip({ lang, data, onFilm, group, onPick, focusEventId, onEvent, year }: Props) {
   const ko = lang === 'ko';
   if (!data && group) {
     return (
@@ -70,11 +75,20 @@ export default function EventStrip({ lang, data, onFilm, group, onPick }: Props)
         </span>
       </div>
       <ol className="es-row">
-        {events.map((e) => (
-          <li key={e.id} className={`${e.layer} ${e.verified ? '' : 'unv'} ${e.ownerChange ? 'own' : ''}`}>
+        {events.map((e) => {
+          const later = year !== undefined && Number(e.date.replace('<=', '').slice(0, 4)) > year;
+          return (
+          <li key={e.id} className={`${e.layer} ${e.verified ? '' : 'unv'} ${e.ownerChange ? 'own' : ''} ${focusEventId === e.id ? 'focus' : ''} ${later ? 'later' : ''}`}>
             <span className="es-date num">{e.date.length > 7 ? e.date.slice(0, 7) : e.date}</span>
             <span className="es-dot" aria-hidden />
-            <span className="es-title">{L(e.title, lang)}</span>
+            {onEvent ? (
+              <button type="button" className="es-title es-pick" aria-pressed={focusEventId === e.id} onClick={() => onEvent(e.id)}>
+                {L(e.title, lang)}
+                {later && <small>{ko ? ` · ${year}년 이후` : ` · after ${year}`}</small>}
+              </button>
+            ) : (
+              <span className="es-title">{L(e.title, lang)}</span>
+            )}
             {e.publicEventId ? (
               <button className="es-film" onClick={() => onFilm(e.publicEventId!)}>
                 {ko ? '원문' : 'article'}
@@ -83,7 +97,8 @@ export default function EventStrip({ lang, data, onFilm, group, onPick }: Props)
               <em className="es-unv">{e.verified ? '' : ko ? '미확인' : 'unverified'}</em>
             )}
           </li>
-        ))}
+          );
+        })}
       </ol>
     </div>
   );
