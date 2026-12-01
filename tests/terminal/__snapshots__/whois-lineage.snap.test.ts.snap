@@ -11,7 +11,7 @@ exports[`LINEAGE > long company name wraps inside 80 columns 1`] = `
   [법인] 회사 자체가 바뀜(지분·합병·사명·워크아웃·청산) [사업] 사업부가
   다른 회사로 옮겨 감(분할·맞교환) <=날짜: 그 날짜 기준 상태 근거: SOURCE
   <문서ID>
-  1.지금 어디에 2.기사로 읽기 3.주메뉴
+  1. 지금 어디에 · 2. 기사로 읽기 · 3. 주메뉴
 ATLAS>
 
 
@@ -44,7 +44,7 @@ exports[`LINEAGE > roster company with an unverified event shows 미확인 1`] =
   [법인] 회사 자체가 바뀜(지분·합병·사명·워크아웃·청산) [사업] 사업부가
   다른 회사로 옮겨 감(분할·맞교환) <=날짜: 그 날짜 기준 상태 근거: SOURCE
   <문서ID>
-  1.지금 어디에 2.기사로 읽기 3.주메뉴
+  1. 지금 어디에 · 2. 기사로 읽기 · 3. 주메뉴
 ATLAS>
 
 
@@ -115,8 +115,8 @@ exports[`LINEAGE > 대우중공업: split tree with child branches to 2026 1`] =
 exports[`WHOIS > English alias finds the same company 1`] = `
 "ATLAS> WHOIS DSME
  WHOIS :: Daewoo Shipbuilding & Marine Engineering (DSME)
-   SUMMARY  owner changes 2 | 25y (1998-2023) | fate sold | sources 3
-            2026 still here: Hanwha Ocean | events: entity 4 · business 1
+   SUMMARY  Owner changes: 2 · 1998-2023 (25 yrs) · Fate: sold · Sources: 3
+            2026: Still here (Hanwha Ocean) · 4 entity + 1 business events
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        Hanwha Ocean / Hanwha Group
   AS OF       current (2026-10-05)
@@ -135,7 +135,7 @@ exports[`WHOIS > English alias finds the same company 1`] = `
   [ENTITY] company changed · [BUSINESS] business moved between companies ·
   *owner change: control moved · untagged: source opened, not reviewed ·
   sources per step: LINEAGE
-  1.lineage 2.first source 3.articles 4.main menu
+  1. Lineage · 2. First source · 3. Articles · 4. Main menu
 ATLAS>
 "
 `;
@@ -217,7 +217,7 @@ exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence 
   2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)
   [법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배
   주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
-  1.계보 보기 2.첫 근거 사료 3.기사로 읽기 4.주메뉴
+  1. 계보 보기 · 2. 첫 근거 사료 · 3. 기사로 읽기 · 4. 주메뉴
 ATLAS>
 
 
@@ -245,7 +245,7 @@ exports[`WHOIS year-by-year flow > 대우조선해양: company info, then one li
   2026         한화오션 / 한화그룹 · 현재 (2026-10-05 기준)
   [법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배
   주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
-  1.계보 보기 2.첫 근거 사료 3.기사로 읽기 4.주메뉴
+  1. 계보 보기 · 2. 첫 근거 사료 · 3. 기사로 읽기 · 4. 주메뉴
 ATLAS>
 
 

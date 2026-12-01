@@ -83,6 +83,8 @@ export interface GlobalCompany {
   events: GlobalEvent[];
   /** 근거가 없어 비워 둔 항목(사람이 읽는 말) */
   gaps: string[];
+  /** English text of `gaps`, same order (the Korean line is shown when an entry is missing). */
+  gaps_en?: string[];
   notes: string[];
   /** 회사 정보(직원 수 등). 값마다 인용한 공시가 있다 */
   profile?: GlobalProfile;
@@ -100,3 +102,6 @@ export interface GlobalCorpus {
 }
 
 export const usCorpus = raw as unknown as GlobalCorpus;
+
+/** One gap of a U.S. company, in both languages. */
+export const usGap = (c: Pick<GlobalCompany, 'gaps' | 'gaps_en'>, i: number): Localized => ({ ko: c.gaps[i]!, en: c.gaps_en?.[i] ?? c.gaps[i]! });

@@ -190,6 +190,12 @@ function read(argIn: string, lang: Lang, cols: number, effects: Effect[]): strin
   if (s.excerpt) out.push(...para(`"${s.excerpt}"`, cols, '    '));
   else if (s.wireSummary) out.push(...para(t(lang, 'Archive summary (our sentence, not article text): ', '아카이브 요약(우리가 쓴 문장, 기사 원문 아님): ') + L(s.wireSummary, lang), cols, '    ', A.d));
   if (s.editorNote) out.push(...para(L(s.editorNote, lang), cols, '    ', A.hi));
+  if (textOnly && !s.wire) {
+    // Above the full text: our own summary of the event, and which language the text below is in (no machine translation).
+    out.push('');
+    out.push(...para(`${t(lang, 'Summary', '요약')}: ${L(e.summary, lang)}`, cols, '    '));
+    if (s.lang === 'ko') out.push(...para(t(lang, 'Full text below: Korean original. The summary above is ours, not a translation.', '아래 전문은 한국어 원문입니다. 위 요약은 우리가 쓴 것이며 번역이 아닙니다.'), cols, '    ', A.d));
+  }
   out.push('');
   out.push(`  ${A.link(s.url)}`);
   if (textOnly) out.push(...para(t(lang, `${s.wire ? '' : `FULL ${s.id} = full text here. `}OPEN ${s.id} = original page. READ ${eventNo.get(e.id)} = microfilm reader.`, `${s.wire ? '' : `FULL ${s.id} = 전문을 여기에. `}OPEN ${s.id} = 원문 페이지. READ ${eventNo.get(e.id)} = 마이크로필름.`), cols, '  ', A.hi));
@@ -300,8 +306,8 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         const affId = f.match.affiliate?.id;
         const latest = c.kind === 'LINEAGE' && affId ? events.filter((e) => e.affiliateIds.includes(affId)).sort((x, y) => y.date.localeCompare(x.date))[0] : undefined;
         const menu = [`${other} ${companyRef(f.match)}`, ...(firstDoc ? [`SOURCE ${firstDoc}`] : []), ...(latest ? [`READ ${latest.id}`] : []), `ARTICLES ${companyRef(f.match)}`, 'GO MAIN'];
-        const labels = [other === 'LINEAGE' ? t(lang, 'lineage', '계보 보기') : t(lang, 'where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'first source', '첫 근거 사료')] : []), ...(latest ? [t(lang, 'original article', '원문 기사')] : []), t(lang, 'articles', '기사로 읽기'), t(lang, 'main menu', '주메뉴')];
-        lines.push(...para(labels.map((l, i) => `${i + 1}.${l}`).join('  '), cols, '  ', A.hi));
+        const labels = [other === 'LINEAGE' ? t(lang, 'Lineage', '계보 보기') : t(lang, 'Where now', '지금 어디에'), ...(firstDoc ? [t(lang, 'First source', '첫 근거 사료')] : []), ...(latest ? [t(lang, 'Original article', '원문 기사')] : []), t(lang, 'Articles', '기사로 읽기'), t(lang, 'Main menu', '주메뉴')];
+        lines.push(...para(labels.map((l, i) => `${i + 1}. ${l}`).join(' · '), cols, '  ', A.hi));
         return out(lines, menu);
       }
       case 'SOURCE': {
@@ -466,6 +472,24 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
           }
           if (ch.entries.some((e) => e.wire))
             lines.push(...para(t(lang, 'Yonhap = a Yonhap story carried by Seoul Economic Daily; only our summary is shown.', '연합 = 서울경제에 실린 연합뉴스 기사. 우리 요약만 보입니다.'), cols, '  ', A.d));
+          if (!m?.affiliate) {
+            // Whole group: say what the numbers count (one source can serve several events, so there are fewer sources than rows).
+            const wire = daewoo.sources.filter((x) => x.wire).length;
+            const en = daewoo.sources.filter((x) => !x.wire && x.lang === 'en').length;
+            const ko = daewoo.sources.length - wire - en;
+            lines.push(
+              ...para(
+                t(
+                  lang,
+                  `${daewoo.sources.length} sources cited: ${ko} Seoul Economic Daily · ${en} SED English edition · ${wire} Yonhap via SED`,
+                  `인용 출처 ${daewoo.sources.length}건: 서울경제 ${ko} · 서울경제 영문판 ${en} · 연합(서울경제 게재) ${wire}`,
+                ),
+                cols,
+                '  ',
+                A.d,
+              ),
+            );
+          }
         }
         lines.push(...para(t(lang, 'Type a number to read the article here.', '번호를 치면 기사 본문이 여기 나옵니다.'), cols, '  ', A.hi));
         return out(lines, menu.length ? menu : undefined);
@@ -487,7 +511,8 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
           return out(para(t(lang, 'FULL <source id>: Seoul Economic Daily articles only (not wire stories). e.g. FULL sed-10827577', 'FULL <출처 번호>: 서울경제 기사만(통신사 전재 제외). 예) FULL sed-10827577'), cols, ' '));
         }
         effects.push({ type: 'fulltext', sourceId: doc.doc_id });
-        return out([...header(t(lang, `FULL TEXT :: ${doc.doc_id}`, `기사 전문 :: ${doc.doc_id}`), cols), ...para(raw.title, cols, '  ', A.b), ...para(`${publisherLabel(raw, lang)} · ${bylineLabel(raw, lang)} · ${raw.publishedAt}`, cols, '  ', A.d)]);
+        const note = raw.lang === 'ko' ? para(t(lang, 'Full text below: Korean original (not translated).', '아래 전문은 한국어 원문입니다(번역 아님).'), cols, '  ', A.d) : [];
+        return out([...header(t(lang, `FULL TEXT :: ${doc.doc_id}`, `기사 전문 :: ${doc.doc_id}`), cols), ...para(raw.title, cols, '  ', A.b), ...para(`${publisherLabel(raw, lang)} · ${bylineLabel(raw, lang)} · ${raw.publishedAt}`, cols, '  ', A.d), ...note]);
       }
       case 'OPEN': {
         // 확인된 주소만 연다: 아카이브 출처의 주소, 또는 사이트맵 색인의 기사 주소. 출처 번호(doc id)도 받는다.
