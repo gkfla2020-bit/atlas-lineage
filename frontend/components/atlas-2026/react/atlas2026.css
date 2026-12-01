@@ -342,8 +342,22 @@
 .al-root[data-mobile="true"][data-watch="on"] .al-footnote { visibility: visible; }
 .al-root[data-mobile="true"] .al-watch { left: 16px; right: 16px; width: auto; max-width: none; bottom: 118px; padding: 12px 12px 10px; }
 .al-root[data-mobile="true"] .al-watch-title { font-size: 19px; }
-.al-root[data-mobile="true"] .al-watch-ctl .al-chip { height: 36px; padding: 0 11px; }
-.al-root[data-mobile="true"] .al-watch-dots button { width: 18px; }
+/* phones: finger-sized controls (44 px). Exit moves to the card's top right corner, the usual place to close
+   a card, so the four story controls share one row and the card stays short above the 3D scene. */
+.al-root[data-mobile="true"] .al-chip { height: 44px; }
+.al-root[data-mobile="true"] .al-watch-start { height: 44px; }
+.al-root[data-mobile="true"] .al-watch-ctl { flex-wrap: nowrap; gap: 6px; }
+.al-root[data-mobile="true"] .al-watch-ctl .al-chip { flex: 1 1 auto; min-width: 0; padding: 0 8px; white-space: nowrap; }
+.al-root[data-mobile="true"] .al-watch-ctl .al-chip[data-kind="reset"] { position: absolute; top: 4px; right: 4px; flex: none; height: 44px; padding: 0 12px; border: 0; }
+.al-root[data-mobile="true"] .al-watch-meta, .al-root[data-mobile="true"] .al-watch-continued { padding-right: 76px; }
+.al-root[data-mobile="true"] .al-answer .al-watch-ctl { flex-wrap: wrap; }
+.al-root[data-mobile="true"] .al-watch-dots { gap: 2px; margin-top: 4px; }
+/* the dots stay thin, but each one spreads over the card's width and a 32 px tall tap area */
+.al-root[data-mobile="true"] .al-watch-dots li { flex: 1; }
+.al-root[data-mobile="true"] .al-watch-dots button { width: 100%; height: 32px; padding: 13px 0; background: transparent; }
+.al-root[data-mobile="true"] .al-watch-dots button.on { background: transparent; }
+.al-root[data-mobile="true"] .al-watch-dots button::before { content: ""; display: block; height: 6px; border-radius: 3px; background: var(--al-line-2); }
+.al-root[data-mobile="true"] .al-watch-dots button.on::before { background: var(--al-cyan); }
 
 @media (prefers-reduced-motion: reduce) {
   .al-root *, .al-root *::before, .al-root *::after { animation: none !important; transition: none !important; }
