@@ -61,7 +61,7 @@ export default function TopBar({ mode, lang, crt, phosphor, onMode, onLang, onCr
               className="tool"
               onClick={() => onPhosphor(phosphor === 'pc' ? 'amber' : phosphor === 'amber' ? 'green' : phosphor === 'green' ? 'ansi' : 'pc')}
               title={ko ? '화면 색' : 'Phosphor colour'}
-              aria-label={`${ko ? '화면 색' : 'Phosphor colour'}: ${phosphor.toUpperCase()}`}
+              aria-label={`${ko ? '화면 색' : 'Phosphor colour'}: ${phosphor === 'pc' ? (ko ? 'PC통신' : 'PC BLUE') : phosphor.toUpperCase()}`}
             >
               <span className={`swatch ${phosphor}`} /> {phosphor === 'pc' ? (ko ? 'PC통신' : 'PC BLUE') : phosphor === 'amber' ? 'AMBER' : phosphor === 'green' ? 'GREEN' : 'ANSI'}
             </button>
