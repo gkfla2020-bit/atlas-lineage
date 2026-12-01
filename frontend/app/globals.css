@@ -1553,9 +1553,14 @@ html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name {
 .dx-copy > span { color: var(--d-cyan); font: 700 9px/1 var(--d-mono); letter-spacing: .14em; text-transform: uppercase; }
 .dx-copy h1 { margin: 4px 0 2px; color: #ece7da; font: 500 21px/1.15 var(--d-serif); }
 .dx-copy p { margin: 0; color: var(--d-sub); font: 9px/1.4 var(--d-mono); letter-spacing: .06em; }
-.dx-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
-.dx-actions button { border: 0; border-bottom: 1px solid #556174; background: transparent; color: #cbd3de; padding: 5px 0; font: 10px/1 var(--sans); cursor: pointer; }
-.dx-actions button:hover, .dx-actions button:focus-visible { color: #fff; border-color: var(--d-cyan); outline: none; }
+.dx-copy .dx-dek { margin: 2px 0 4px; color: #cbd3de; font: 13px/1.45 var(--sans); letter-spacing: 0; }
+/* labelled buttons a visitor can find (2026-12-01): 44 px tall, 13 px text, the way back drawn as the main one */
+.dx-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.dx-actions button { min-height: 44px; padding: 0 14px; border: 1px solid #3a4558; border-radius: 8px; background: transparent; color: #cbd3de; font: 13px/1 var(--sans); cursor: pointer; }
+.dx-actions button.dx-back { border-color: rgba(125, 151, 240, .6); color: #e8eefc; background: rgba(125, 151, 240, .1); }
+.dx-actions button[aria-pressed="true"] { border-color: var(--d-cyan); color: #fff; }
+.dx-actions button:hover { color: #fff; border-color: #6b7a92; }
+.dx-actions button:focus-visible { outline: 2px solid var(--d-cyan); outline-offset: 2px; }
 .dash.rail-closed { grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: 'kpi kpi' 'graph insp' 'time insp'; }
 @media (max-width: 1280px) { .dash.rail-closed { grid-template-columns: minmax(0, 1fr) 360px; } }
 @media (max-width: 720px) { .dash-explorer-head { align-items: flex-start; padding-inline: 2px; } .dx-actions { gap: 8px; } .dash.rail-closed { display: flex; } }

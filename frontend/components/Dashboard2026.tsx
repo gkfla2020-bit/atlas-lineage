@@ -154,14 +154,20 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
     <div className={`dash ${narrow ? 'narrow' : ''} ${!railOpen && !narrow ? 'rail-closed' : ''}`}>
       <section className="dash-explorer-head" aria-label={ko ? '그래프와 근거 탐색' : 'Graph and evidence explorer'}>
         <div className="dx-copy">
-          <span>{ko ? '계보 탐색기' : 'Lineage explorer'}</span>
-          <h1>{insp ? L(insp.name, lang) : (ko ? '회사와 사건을 선택하세요' : 'Choose a company or event')}</h1>
-          <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${gapsAll.length + privateUnverified} gaps`}</p>
+          {/* The explorer's one job (2026-12-01, agreed with the team lead): check the record behind an answer. */}
+          <span>{ko ? '계보 탐색기 · 기록 확인' : 'Lineage explorer · check the record'}</span>
+          <h1>{insp ? L(insp.name, lang) : (ko ? '회사를 고르세요' : 'Choose a company')}</h1>
+          <p className="dx-dek">
+            {insp
+              ? (ko ? `1998 ${L(insp.name, lang)} → 2026 · ${L(insp.now, lang)}. 오른쪽에서 사건별 근거와 빈칸을 확인하세요.` : `1998 ${L(insp.name, lang)} → 2026 · ${L(insp.now, lang)}. Check each event's sources and gaps on the right.`)
+              : (ko ? '회사를 고르면 1998년부터 지금까지의 사건을 근거와 함께 확인합니다.' : 'Pick a company to check its events from 1998 to now against their sources.')}
+          </p>
+          <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람·검수 전(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 검수 완료 사건 ${kpi.reviewed}건 · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened, not yet reviewed (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${kpi.reviewed} events reviewed · ${gapsAll.length + privateUnverified} gaps`}</p>
         </div>
+        {/* One row of labelled buttons. Time is played from the bar at the bottom only (it was in two places). */}
         <div className="dx-actions">
-          {onBack && <button onClick={onBack}>← {ko ? '계보 지도로' : 'Back to the root map'}</button>}
-          {!narrow && <button aria-pressed={railOpen} onClick={() => setRailOpen((open) => !open)}>{railOpen ? (ko ? '회사 목록 닫기' : 'Hide companies') : (ko ? '회사 목록' : 'Companies')}</button>}
-          <button onClick={() => { setSelected(null); setYear(YEAR0); setPlaying(true); }}>▶ {ko ? '시간 재생' : 'Play time'}</button>
+          {onBack && <button className="dx-back" onClick={onBack}>← {ko ? '2026 화면으로' : 'Back to the 2026 view'}</button>}
+          {!narrow && <button aria-pressed={railOpen} onClick={() => setRailOpen((open) => !open)}>{railOpen ? (ko ? '회사 목록 닫기' : 'Hide companies') : (ko ? '회사 찾기' : 'Find a company')}</button>}
         </div>
       </section>
 
@@ -223,7 +229,8 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
                 <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={null} />
               </ReactFlowProvider>
             </div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
+            {/* Wide screens: no event strip under the graph. The same events are on the graph and, with their
+                sources, in the evidence panel on the right; three copies made the screen feel repeated. */}
           </>
         )}
       </section>
