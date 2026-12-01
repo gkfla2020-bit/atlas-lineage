@@ -69,3 +69,32 @@
 /* Portrait phones only: the 80-column screen scrolls sideways inside the glass; say so. */
 .tobj-hint { display: none; margin: 10px 4px 0; font-size: 13px; line-height: 1.45; color: #b9ae99; }
 @media (max-width: 600px) and (orientation: portrait) { .tobj-hint { display: block; } }
+.grid-edge { display: none; }
+@media (max-width: 560px) {
+  /* a lasting signal on the glass itself: the edge with more columns behind it is shaded and marked */
+  .term-object .grid-edge { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; }
+  .grid-edge[data-right="true"] { box-shadow: inset -28px 0 22px -16px rgba(0, 0, 0, .85); }
+  .grid-edge[data-left="true"] { box-shadow: inset 28px 0 22px -16px rgba(0, 0, 0, .85); }
+  .grid-edge[data-left="true"][data-right="true"] { box-shadow: inset -28px 0 22px -16px rgba(0, 0, 0, .85), inset 28px 0 22px -16px rgba(0, 0, 0, .85); }
+  .grid-edge[data-right="true"]::after { content: '›'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: rgba(255, 255, 255, .7); font: 22px/1 var(--sans, system-ui), sans-serif; }
+}
+.tkeys-space { flex: none; width: 100%; }
+
+/* phones (lib/terminal/touch.ts): keycaps under the monitor, in the thumb zone. A tap sends the
+   keystroke a typist would; the screen bytes do not change. Shown only on touch devices. */
+/* fixed, not sticky: the page scrolls the document while main.stage (overflow: auto) would hold a sticky bar */
+.tkeys { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(12, 10, 7, .96); border-top: 1px solid #2b241a; display: grid; gap: 6px; }
+.tkeys-note { margin: 0; color: #c9bfa9; font: 12px/1.4 Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif; }
+.tkeys-row { display: grid; gap: 6px; }
+.tkeys-pick { grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); }
+.tkeys-page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tkeys-cmd { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tkeys button { min-height: 44px; min-width: 0; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; border-radius: 6px; background: var(--plastic); color: #2a2620; cursor: pointer; touch-action: manipulation;
+  font: 14px/1.1 'NeoDunggeunmo Code', var(--mono); box-shadow: inset 0 -3px 0 var(--plastic-lo), inset 0 1px 0 var(--plastic-hi); }
+.tkeys button b { font-size: 11px; font-weight: 400; color: #5b5444; }
+.tkeys-cmd button { font-size: 12px; }
+.tkeys button:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 var(--plastic-lo); }
+.tkeys button:focus-visible { outline: 2px solid #ffb000; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tkeys button:active { transform: none; } }
