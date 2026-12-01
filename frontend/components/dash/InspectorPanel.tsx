@@ -69,7 +69,9 @@ function SourceCard({ s, lang, focus }: { s: SourceDoc; lang: Lang; focus: boole
       {s.quote ? <blockquote>“{s.quote}”</blockquote> : <p className="src-noq">{ko ? '발췌 없음' : 'No excerpt'}</p>}
       <footer className="num">
         {s.quote_hash && <span title={s.quote_hash}>{ko ? '발췌' : 'quote'} sha256 {s.quote_hash.slice(0, 10)}…</span>}
-        <span title={s.source_hash ?? ''}>{ko ? '원문' : 'page'} {s.source_hash ? `sha256 ${s.source_hash.slice(0, 10)}…` : ko ? '수집 승인 대기' : 'pending approval'}</span>
+        <span title={s.source_hash ?? ''}>{s.source_hash
+          ? `${ko ? '원문' : 'Page'}: sha256 ${s.source_hash.slice(0, 10)}…`
+          : `${ko ? '원문' : 'Page'}: ${ko ? '수집 승인 대기' : 'pending approval'}`}</span>
       </footer>
     </article>
   );
