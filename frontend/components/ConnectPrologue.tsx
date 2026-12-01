@@ -9,6 +9,8 @@ import './connect-prologue.css';
 
 /** 소리를 끈 방문자가 접속 줄을 기다리는 시간. */
 const QUIET_MS = 500;
+/** 아무것도 누르지 않으면 이 시간 뒤에 소리 없이 들어간다(브라우저는 누르기 전에는 소리를 막는다). */
+const AUTO_ENTER_MS = 2000;
 /** CONNECT가 뜬 뒤 파란 화면으로 머무는 시간, 그리고 사라지는 시간. */
 const HOLD_MS = 700;
 const FADE_MS = 450;
@@ -19,7 +21,9 @@ type Phase = 'wait' | 'dial' | 'connected' | 'leaving';
  * 서막(시안, ?prologue=connect): 검은 화면에서 모뎀이 접속을 기다린다. 아무 키나 누르거나 누르면
  * 접속음이 나고(번호 1998), 끝에 CONNECT 2400이 뜬 뒤 화면이 파랗게 바뀌며 터미널로 넘어간다.
  * 브라우저는 키·클릭 없이는 소리를 막으므로 "누르는 순간"이 소리를 시작할 수 있는 유일한 자리다.
- * 접속음 중에 다시 누르면 건너뛴다. 화면의 줄은 모뎀의 표준 응답어이며 사실 주장이 아니다.
+ * 접속음 중에 다시 누르면 건너뛴다. 아무것도 안 누르면 2초 뒤에 소리 없이 들어간다.
+ * 모뎀 줄(ATZ·OK·ATDT)은 표준 응답어이며 사실 주장이 아니다. 그 아래 한 줄 소개는 아카이브의 인용 기사로 뒷받침된다
+ * (1998 재계 2위·2000-04 해체·추적한 경로 18개).
  */
 export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: () => void }) {
   const ko = lang === 'ko';
@@ -62,6 +66,7 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
 
   const begin = () => {
     if (phaseRef.current !== 'wait') return;
+    clearTimers();
     setPhase('dial');
     let playing = false;
     if (sound) {
@@ -89,6 +94,13 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
   const connectRef = useRef(connect);
   beginRef.current = begin;
   connectRef.current = connect;
+  // Nobody pressed anything: go in without sound.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      if (phaseRef.current === 'wait') connectRef.current(); // straight to CONNECT, no sound
+    }, AUTO_ENTER_MS);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     const down = (ev: MouseEvent) => {
@@ -130,10 +142,18 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
         </div>
         {connected && <div className="cp-line cp-connect">CONNECT 2400</div>}
       </div>
+      <p className="cp-tag">
+        {ko
+          ? '1998년 재계 2위였던 대우그룹은 2000년 해체됐다. 그 조각 가운데 18개가 어디로 갔는지 추적했다.'
+          : "By 1998 it was Korea's second-largest group. By 2000 it was gone. We traced where 18 of its pieces went."}
+      </p>
       {phase === 'wait' && (
-        <button type="button" className="cp-go" autoFocus>
-          {ko ? '아무 키나 누르면 접속합니다' : 'Press any key to connect'}
-        </button>
+        <div className="cp-enter">
+          <button type="button" className="cp-go" autoFocus>
+            {ko ? '[ 아카이브로 들어가기 → ]' : '[ Enter the archive → ]'}
+          </button>
+          <small>{ko ? '또는 2초 기다리기 · 아무 키나 누르면 접속음이 납니다' : 'or wait 2 seconds · press any key for the modem sound'}</small>
+        </div>
       )}
       {phase === 'dial' && (
         <div className="cp-sub">

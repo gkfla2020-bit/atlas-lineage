@@ -11,6 +11,9 @@ exports[`US companies in the terminal > GO US compares both sides from the recor
     존속 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0
     평균 손바뀜 0.6회 · 마지막 기록까지 평균 20.7년
     사건 법인 30 / 사업 나감 5 / 인수 9
+  '존속' = 1998년의 그 법인이 같은 법인으로 남아 있음. 2026 화면의 '아직
+  여기에' = 2026년 기록이 있는 회사가 옛 이름이나 사업을 이어 감(다른 법인일 수
+  있음).
     번호 회사                       결과        손바뀜  햇수   사료
   미국 · 파산보호 신청 기록 없음
     01 Apple Inc.                   존속        0       28     8
@@ -22,18 +25,16 @@ exports[`US companies in the terminal > GO US compares both sides from the recor
     06 Enron Corp.                  청산        1       6      9
     07 WorldCom, Inc.               합병        2       8      11
     08 Lehman Brothers Holdings I… 청산        0       14     9
-    09 Blockbuster Inc.             청산        2       13     7
-    10 Eastman Kodak Company        존속        1       27     10
-  번호를 누르면 WHOIS. 결과 = 1998년 법인에 일어난 일
-ATLAS>"
+ -- 1/2  [N]다음  [P]이전  [Q]그만 --"
 `;
 
 exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence with owner change, entity survives 1`] = `
 "ATLAS> LINEAGE Kodak
  LINEAGE :: Eastman Kodak Company  1998 -> 2026
-   SUMMARY  owner changes 1 | 27y (1998-2025) | fate exists | sources 10
-            2026 still here: Eastman Kodak Company | events: entity 4 ·
-            business 1
+   SUMMARY  Owner changes: 1 · 1998-2025 (27 yrs) · Fate: survives ·
+            Sources: 10
+            2026: Still here (Eastman Kodak Company) · 4 entity + 1 business
+            events
   Eastman Kodak Company
   (10 selected U.S. case studies · Chapter 11, 2012 · emerged 2013 · asset
   sale 2013)
@@ -52,7 +53,6 @@ exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence wit
   |     [sec-31235-000119312513361762] opened·unreviewed
   \`-- 2025-12-31 [ENTITY] latest state
         Latest: commercial print and advanced materials
-        [sec-31235-000119312526104214] opened·unreviewed
  -- 1/2  [N]ext  [P]rev  [Q]uit --"
 `;
 

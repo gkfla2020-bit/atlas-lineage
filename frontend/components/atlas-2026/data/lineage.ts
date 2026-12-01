@@ -33,7 +33,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     index: 'Index', indexLabel: `Open the index of ${N.paths} paths and ${N.us} U.S. companies`, indexTitle: 'Index · keyboard list', close: 'Close',
     states: stateNames('en'),
     stateLong: {
-      still: 'Reaches the surface in 2026.',
+      still: 'A company with a 2026 record carries the old name or business on, often under a new owner.',
       last: 'Stops at the year of the last record.',
       ended: 'Stops with an end mark.',
       gap: 'Fades where the record stops. No line beyond it.',
@@ -83,7 +83,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     index: '목록', indexLabel: `${N.paths}개 경로와 미국 기업 ${N.us}곳 목록 열기`, indexTitle: '목록 · 키보드 탐색', close: '닫기',
     states: stateNames('ko'),
     stateLong: {
-      still: '2026년 지표면까지 닿습니다.',
+      still: '2026년 기록이 있는 회사가 옛 이름이나 사업을 이어 갑니다. 소유주는 바뀌었을 수 있습니다.',
       last: '마지막 기록이 있는 해에서 멈춥니다.',
       ended: '끝 표시와 함께 멈춥니다.',
       gap: '기록이 끊긴 곳에서 흐려집니다. 그 너머는 그리지 않습니다.',

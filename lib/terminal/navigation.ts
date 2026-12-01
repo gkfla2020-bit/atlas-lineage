@@ -133,6 +133,7 @@ export function companyMenu(cmd: 'WHOIS' | 'LINEAGE', repo: ArchiveRepo, lang: L
 export function sourceMenu(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
   const docs = repo.group.sources;
   const lines = [...header(t(lang, `SOURCES :: ${docs.length} PUBLIC DOCUMENTS`, `근거 사료 :: 공개 문서 ${docs.length}건`), cols)];
+  lines.push(...para(t(lang, 'Every document the archive cites, listed by its own title. Korean articles keep their Korean titles; nothing here is machine-translated.', '아카이브가 인용한 문서 전체입니다. 제목은 문서 원래의 제목이며 기계 번역은 없습니다.'), cols, '  ', A.d));
   docs.forEach((s, i) => {
     lines.push(`  ${A.b(String(i + 1).padStart(2, '0'))}. ${s.publishedAt} ${truncateToWidth(s.title, 52)}`);
   });
@@ -232,6 +233,18 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
   ];
   lines.push(...row(t(lang, `KOREA · Daewoo Group, ${kr.total} companies with a lineage record`, `한국 · 대우그룹 계보 기록 ${kr.total}곳`), kr));
   lines.push(...row(t(lang, `US · ${us.total} selected case studies, SEC EDGAR`, `미국 · 선정 사례 ${us.total}곳, SEC EDGAR`), us));
+  lines.push(
+    ...para(
+      t(
+        lang,
+        "'Survives' = the 1998 legal entity is still the same entity. 'Still here' (2026 screens) = a company with a 2026 record carries the old name or business on, possibly as a different entity.",
+        "'존속' = 1998년의 그 법인이 같은 법인으로 남아 있음. 2026 화면의 '아직 여기에' = 2026년 기록이 있는 회사가 옛 이름이나 사업을 이어 감(다른 법인일 수 있음).",
+      ),
+      cols,
+      '  ',
+      A.d,
+    ),
+  );
   if (us.total === 0) {
     lines.push(...para(L2(repo.corpus.status_note, lang), cols, '    ', A.hi));
     return { lines };

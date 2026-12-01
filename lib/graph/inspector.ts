@@ -3,6 +3,7 @@
  * 터미널 WHOIS/LINEAGE와 같은 요약 함수(companySummary)를 써서 두 화면의 숫자가 늘 같다.
  */
 import { US_SECTION, usCaseTag } from '@/lib/archive/us-case';
+import { usGap } from '@/lib/archive/global';
 import type { Lang, Localized } from '@/lib/types';
 import type { SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
@@ -87,7 +88,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
         review: e.review?.verdict ?? null,
       });
     }
-    gaps.push(...g.gaps);
+    gaps.push(...g.gaps.map((_, i) => usGap(g, i)));
     for (const [label, pl] of [
       [{ en: 'Employees', ko: '직원 수' }, headcountSummary(g)],
       [{ en: 'Revenue', ko: '매출' }, revenueSummary(g)],
@@ -146,7 +147,7 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
   const nowName = summary.now.name;
   const now: Localized =
     summary.now.state === 'exists'
-      ? { en: `exists${nowName ? `: ${nowName.en}` : ''}`, ko: `존속${nowName ? `: ${nowName.ko}` : ''}` }
+      ? { en: `Still here${nowName ? `: ${nowName.en}` : ''}`, ko: `아직 여기에${nowName ? `: ${nowName.ko}` : ''}` }
       : summary.now.state === 'gone'
         ? { en: `no entity${nowName ? ` · now ${nowName.en}` : ''}`, ko: `법인 없음${nowName ? ` · 지금 ${nowName.ko}` : ''}` }
         : { en: 'unverified', ko: '미확인' };

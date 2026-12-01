@@ -23,7 +23,7 @@ import {
   type CompanySummary,
   type Layer,
 } from '@/lib/archive/summary';
-import type { GlobalCompany, GlobalEvent } from '@/lib/archive/global';
+import { usGap, type GlobalCompany, type GlobalEvent } from '@/lib/archive/global';
 import { A, displayWidth, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
 
 const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
@@ -131,8 +131,20 @@ export function traceCount(n: number | null, raw: string, repo: ArchiveRepo, lan
     if (!roster) {
       // Public edition: the 37-company roster is research data and is not shipped. List what the archive does trace.
       const list = publicTraceList(repo);
-      const un = lb('unverified', lang);
       const nameW = 38;
+      out.push('');
+      out.push(
+        ...para(
+          t(
+            lang,
+            `Counts: ${37} affiliates on the KFTC list of 1998-04 · 41 in the Dec 1998 restructuring reports · ${list.length} traced in this edition.`,
+            `계열사 수: 공정위 1998-04 지정 37곳 · 1998-12 구조조정 보도 41곳 · 이 판에서 추적한 곳 ${list.length}곳.`,
+          ),
+          cols,
+          '  ',
+          A.hi,
+        ),
+      );
       out.push('');
       out.push(
         ...para(
@@ -151,10 +163,12 @@ export function traceCount(n: number | null, raw: string, repo: ArchiveRepo, lan
         const nowName = s.now.name ? L(s.now.name, lang) : null;
         const now =
           s.now.state === 'exists'
-            ? (nowName ?? t(lang, 'still here', '아직 여기에'))
+            ? (nowName ?? t(lang, 'Still here', '아직 여기에'))
             : s.now.state === 'gone'
-              ? t(lang, 'no entity', '법인 없음')
-              : `${un}${nowName ? ` · ${nowName}` : ''}`;
+              ? t(lang, 'No entity', '법인 없음')
+              : nowName
+                ? t(lang, `Last known: ${nowName}`, `마지막 확인: ${nowName}`)
+                : t(lang, 'Record gap', '기록 끊김');
         const name = truncateToWidth(lang === 'en' && c.name_en ? c.name_en : c.name_ko, nameW - 1);
         out.push(`  ${A.b(padEndToWidth(String(i + 1).padStart(2, '0'), 5))}${padEndToWidth(name, nameW)}${truncateToWidth(now, Math.max(12, cols - nameW - 8))}`);
       });
@@ -266,23 +280,23 @@ export const layerTag = (l: Layer, lang: Lang) => `[${L(LAYER_LABEL[l], lang)}]`
 export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: number): string[] {
   const s = companySummary(c, repo);
   const un = lb('unverified', lang);
-  const span = s.years === null ? un : t(lang, `${s.years}y (1998-${s.lastChangeYear})`, `${s.years}년 (1998-${s.lastChangeYear})`);
+  const span = s.years === null ? un : t(lang, `1998–${s.lastChangeYear} (${s.years} ${s.years === 1 ? 'yr' : 'yrs'})`, `${s.years}년 (1998-${s.lastChangeYear})`);
   const nowName = s.now.name ? L(s.now.name, lang) : null;
   const now =
     s.now.state === 'exists'
-      ? t(lang, `still here${nowName ? `: ${nowName}` : ''}`, `아직 여기에${nowName ? `: ${nowName}` : ''}`)
+      ? t(lang, `Still here${nowName ? ` (${nowName})` : ''}`, `아직 여기에${nowName ? `: ${nowName}` : ''}`)
       : s.now.state === 'gone'
-        ? t(lang, `no entity${nowName ? ` · now: ${nowName}` : ''}`, `법인 없음${nowName ? ` · 지금: ${nowName}` : ''}`)
-        : t(lang, `entity ${un}`, `법인 ${un}`);
+        ? t(lang, `No entity${nowName ? ` (now ${nowName})` : ''}`, `법인 없음${nowName ? ` · 지금: ${nowName}` : ''}`)
+        : t(lang, `Entity ${un}`, `법인 ${un}`);
   const kids = repo.children(c).length;
   const line1 = t(
     lang,
-    `owner changes ${s.ownerChanges} | ${span} | fate ${L(FATE_LABEL[s.fate], lang)} | sources ${s.evidenceDocs.length}`,
+    `Owner changes: ${s.ownerChanges} · ${span} · Fate: ${L(FATE_LABEL[s.fate], lang)} · Sources: ${s.evidenceDocs.length}`,
     `손바뀜 ${s.ownerChanges}회 | ${span} | 결과 ${L(FATE_LABEL[s.fate], lang)} | 근거 사료 ${s.evidenceDocs.length}건`,
   );
   const line2 = t(
     lang,
-    `2026 ${now} | events: entity ${s.layers.entity} · business ${s.layers.business}${kids ? ` | business carried on in ${kids} branch(es)` : ''}`,
+    `2026: ${now} · ${s.layers.entity} entity + ${s.layers.business} business ${s.layers.entity + s.layers.business === 1 ? 'event' : 'events'}${kids ? ` · business carried on in ${kids} ${kids === 1 ? 'branch' : 'branches'}` : ''}`,
     `2026 ${now} | 사건: 법인 ${s.layers.entity} · 사업 ${s.layers.business}${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
   );
   // 머리표는 첫 줄에만. 둘째 줄부터와 2026 줄은 머리표 폭만큼 들여 쓴다(영어 'SUMMARY'가 길어도 맞게).
@@ -447,7 +461,7 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
   out.push(...field('SEC CIK', g.cik, cols));
   out.push(...field('EDGAR', edgarUrl(g.cik), cols));
   out.push(...field(t(lang, 'EVIDENCE', '근거'), docs.slice(0, 3).join(', ') + (docs.length > 3 ? t(lang, ` +${docs.length - 3} more`, ` 외 ${docs.length - 3}건`) : ''), cols));
-  for (const gap of g.gaps) out.push(...field(t(lang, 'GAP', '빈칸'), gap, cols, LW, A.hi));
+  g.gaps.forEach((_, i) => out.push(...field(t(lang, 'GAP', '빈칸'), L(usGap(g, i), lang), cols, LW, A.hi)));
   out.push(...flowBlock(c, repo, null, lang, cols));
   out.push(...flowLegend(lang, cols));
   out.push(...para(t(lang, 'Quotes were matched to the SEC originals.', '발췌는 SEC 원문과 대조함'), cols, '  ', A.d));
@@ -471,7 +485,7 @@ function lineageGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: La
     out.push(...wrapTree(cont + '  ', cont + '  ', `[${ids}] ${eventLabel(e, lang, true)}`, cols, eventOk(e) ? A.d : A.hi));
     if (e.note) out.push(...wrapTree(cont + '  ', cont + '  ', e.note, cols, A.hi));
   });
-  for (const gap of g.gaps) out.push(...para(`${t(lang, 'GAP', '빈칸')}: ${gap}`, cols, '  ', A.hi));
+  g.gaps.forEach((_, i) => out.push(...para(`${t(lang, 'GAP', '빈칸')}: ${L(usGap(g, i), lang)}`, cols, '  ', A.hi)));
   out.push('');
   out.push(...para(t(lang, '[ENTITY] the 1998 company itself changed. [BUSINESS] a business moved between companies (sold, or acquired by this company). *owner change = a quoted filing states control moved.', '[법인] 1998년 회사 자체가 바뀜  [사업] 사업이 회사 사이를 옮겨 감(매각, 또는 이 회사가 인수)  *손바뀜 = 인용한 공시가 지배권 이동을 밝힘'), cols, '  '));
   return out;

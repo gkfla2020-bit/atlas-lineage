@@ -75,7 +75,7 @@ describe('US companies in the terminal', () => {
     expect(t).toMatch(/2012-01-19 \[ENTITY\] Chapter 11/);
     expect(t).toMatch(/2013-09-03 \[ENTITY\] emerged \*owner change/);
     expect(t).toMatch(/2013-09-03 \[BUSINESS\] asset sale/);
-    expect(t).toContain('fate exists');
+    expect(t).toContain('Fate: survives');
     expect(t).toContain('Chapter 11, 2012 · emerged 2013');
     expect(r.transcript).toMatchSnapshot();
   });
