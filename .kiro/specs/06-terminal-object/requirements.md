@@ -78,9 +78,9 @@ can use the terminal without reading help first.
 **User story:** As a visitor on SSH, I want F6 to show me the two primary sources too.
 
 #### Acceptance criteria
-1. THE engine SHALL add a `COMPARE` command. It prints the Enron Chapter 11 filing quote and the Seoul Economic Daily workout excerpt that `SourceCompare` shows. Each quote is verbatim, with its character count and its source line (publisher, date, link).
+1. THE engine SHALL add a `COMPARE` command. It prints the Enron Chapter 11 filing quote and the Seoul Economic Daily workout excerpt. Each quote is verbatim, with its character count and its source line (publisher, date, link). The header names the two records by event and year (`Enron, Chapter 11 (2001) · Daewoo affiliates, workout (1999)`), not as collapses (`design-copy-rules.md` rule 2; amended 2026-12-01).
 2. THE command SHALL take both quotes from the archive records (`us-enron-2001-ch11` and `evt-1999-08-26-workout`) and write no new sentence about either event.
-3. IN the browser, `COMPARE` SHALL also emit an effect that opens the `SourceCompare` modal, as F6 does today.
+3. ~~IN the browser, `COMPARE` SHALL also emit an effect that opens the `SourceCompare` modal, as F6 does today.~~ Withdrawn on 2026-12-01 (owner decision): the modal laid a modern web card over the 1998 screen and showed something SSH never shows. `COMPARE` stays on the 80×25 screen on every surface; `SourceCompare` and the `compare` effect were removed.
 
 ### Requirement 6: The web monitor (terminal VER 3)
 **User story:** As a judge watching the video, I want the first frame to look like a 1998 terminal on a desk.
