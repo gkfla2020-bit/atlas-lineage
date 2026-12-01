@@ -340,7 +340,8 @@
 .al-root[data-mobile="true"][data-watch="on"] .al-presets { display: none; }
 .al-root[data-mobile="true"][data-watch="on"] .al-timeline,
 .al-root[data-mobile="true"][data-watch="on"] .al-footnote { visibility: visible; }
-.al-root[data-mobile="true"] .al-watch { left: 16px; right: 16px; width: auto; max-width: none; bottom: 118px; padding: 12px 12px 10px; }
+/* the card takes the camera row's place, 7 px above the timeline (design v2 moved the timeline up to 68 px) */
+.al-root[data-mobile="true"] .al-watch { left: 16px; right: 16px; width: auto; max-width: none; bottom: 140px; padding: 12px 12px 10px; }
 .al-root[data-mobile="true"] .al-watch-title { font-size: 19px; }
 /* phones: finger-sized controls (44 px). Exit moves to the card's top right corner, the usual place to close
    a card, so the four story controls share one row and the card stays short above the 3D scene. */
