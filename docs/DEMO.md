@@ -1,6 +1,6 @@
 # Demo paths
 
-The web first screen starts with the connect screen: a black modem screen (`ATZ`, `OK`, `ATDT 1998`) that waits for one key or click, plays the connect sound for about 7 seconds and ends with `CONNECT 2400`. Any key skips it, it plays once per browser tab session, and `?prologue=0` opens the terminal directly (automated browsers skip it by default; `?prologue=connect` always shows it). The SSH and telnet dial-in below keeps its own text intro.
+The web first screen starts with the connect screen: a black modem screen (`ATZ`, `OK`, `ATDT 1998`) with an **Enter the archive** button. A key, click or tap plays the connect sound for about 7 seconds and ends with `CONNECT 2400`; with no input it goes in without sound after 2 seconds. Any key skips the sound, it plays once per browser tab session, and `?prologue=0` opens the terminal directly (automated browsers skip it by default; `?prologue=connect` always shows it). The SSH and telnet dial-in below keeps its own text intro.
 Record every demo and the video from the production build (`npm run build` and `npm start`),
 which shows public data only. A development server connected to private research shows
 research record IDs and must not be filmed.
@@ -22,8 +22,8 @@ research record IDs and must not be filmed.
 
 ## 3-minute judge path (web, no login)
 
-The whole story in one line of clicks. The 2026 screen opens the latest design (VER 5) and always
-shows the `VER 1-5` switch above it; `?ver=1|2|3|4|5` opens one directly. The terminal switch stays
+The whole story in one line of clicks. Visitors see the 2026 3D world (VER 5) only; the `VER 1-5`
+switch appears when `?ver=1|2|3|4|5` is in the address (#146). The terminal switch stays
 hidden unless `?term=1|2|3` is in the address.
 
 | Step | Click | What it proves |
@@ -33,7 +33,8 @@ hidden unless `?term=1|2|3` is in the address.
 | 3 | Let it play, or `→` | Eleven chapters, 1998 → 2026, one recorded event each. The camera flies on an arc and holds each shot with a slow orbit and push-in. Time runs to the chapter's year and the camera rises from the 1998 chamber to today's groups; the card shows date, title and source, the record panel opens beside it. `Open the article` reads it in the microfilm reader; Esc returns to the paused story |
 | 4 | After chapter 11 | The answer: the terminal's own question ("In 1999 it was said to be over. Where did its pieces go?") and the four states counted from the 18 paths |
 | 5 | `Hang up (BYE)` | Back in the terminal: `NO CARRIER`, the last line of the story |
-| 6 | Optional: `2026 NOW` → `▶ Watch the story` → `From 1998`, or any piece, `Index`, `VER 1-5` | The whole story from 1998, or free exploring and the earlier designs |
+| 6 | Any piece → `Graph and all sources` → pick an event | The explorer: the checked event's sources and status first, the gaps, and the microfilm reader (PR #145) |
+| 7 | Optional: `2026 NOW` → `▶ Watch the story` → `From 1998`, or `Index`, or `?ver=1-4` | The whole story from 1998, or free exploring and the earlier designs |
 
 ## Video 0:45–1:15: spec and Crew → a real block → the screen result once
 
