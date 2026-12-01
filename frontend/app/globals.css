@@ -1568,6 +1568,11 @@ html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name {
 .ln.on { color: #fff; }
 .react-flow__edge.le-dim path.react-flow__edge-path { stroke: #121a2a; }
 
+/* explorer: the fate word ("unverified", "liquidated") is wider than a number: its cell is wider, and a
+   word that still does not fit wraps instead of running into the next cell ("unverified1", 2026-12-01) */
+.insp-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+.insp-kpis b { overflow-wrap: anywhere; line-height: 1.15; }
+
 /* explorer: the event being checked, first in the evidence panel */
 .insp-hint { margin: 8px 0 10px; padding: 10px 12px; border: 1px dashed #2c3a52; border-radius: 8px; color: #b5c0d0; font-size: 13px; line-height: 1.5; }
 .insp-focus { margin: 8px 0 14px; padding: 12px; border: 1px solid rgba(125, 151, 240, .55); border-radius: 10px; background: rgba(125, 151, 240, .07); }

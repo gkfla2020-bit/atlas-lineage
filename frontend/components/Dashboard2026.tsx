@@ -201,7 +201,10 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
   const pick = (c: Company) => {
     const out = nodeById.get(`o:${c.key}`);
     selectNode(out ? out.id : `c:${c.key}`);
-    if (narrow) setFindOpen(false); // phones: the list folds away and the picked company's path reads next
+    // The list closes after a pick: on phones the path reads next; on wide screens the graph gets the
+    // list's width back (the list and the graph's own name column showed the same 18 names side by side).
+    if (narrow) setFindOpen(false);
+    else setRailOpen(false);
   };
   /** Phones: the company list is a fold at the top, open until a company is picked. */
   const [findOpen, setFindOpen] = useState(!startKey);
@@ -217,7 +220,9 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
           <h1>{insp ? L(insp.name, lang) : (ko ? '회사를 고르세요' : 'Choose a company')}</h1>
           <p className="dx-dek">
             {insp
-              ? (ko ? `1998 ${L(insp.name, lang)} → 2026 · ${L(insp.now, lang)}. ${narrow ? '사건을 누르면 아래에' : '오른쪽에'} 근거와 빈칸이 나옵니다.` : `1998 ${L(insp.name, lang)} → 2026 · ${L(insp.now, lang)}. Pick an event to see its sources and gaps ${narrow ? 'below' : 'on the right'}.`)
+              ? (ko
+                  ? `1998 ${L(insp.name, lang)} → 2026 · ${insp.summary.now.state === 'unknown' ? '확인된 기록 없음(미확인)' : L(insp.now, lang)}. ${narrow ? '사건을 누르면 아래에' : '오른쪽에'} 근거와 빈칸이 나옵니다.`
+                  : `1998 ${L(insp.name, lang)} → 2026 · ${insp.summary.now.state === 'unknown' ? 'no verified record (unverified)' : L(insp.now, lang)}. Pick an event to see its sources and gaps ${narrow ? 'below' : 'on the right'}.`)
               : (ko ? '회사를 고르면 1998년부터 지금까지의 사건을 근거와 함께 확인합니다.' : 'Pick a company to check its events from 1998 to now against their sources.')}
           </p>
           <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람·검수 전(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 검수 완료 사건 ${kpi.reviewed}건 · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened, not yet reviewed (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${kpi.reviewed} events reviewed · ${gapsAll.length + privateUnverified} gaps`}</p>
@@ -291,7 +296,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
           <>
             <div className="dg-flow">
               <ReactFlowProvider>
-                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={selectNode} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={null} />
+                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={selectNode} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={null} focusCompany={companyKey} />
               </ReactFlowProvider>
             </div>
             {/* Wide screens: no event strip under the graph. The same events are on the graph and, with their
