@@ -1,5 +1,9 @@
 /* Host of the 3D world: it fills the rest of the 2026 stage (a flex column below the top bar, and below the version switch when the team shows it). */
 .w3d-host { position: relative; flex: 1 0 auto; min-height: 560px; background: #05080f; }
+/* Phones: the world fits the screen under the top bar and the version switch (133 px, measured at 375 and
+   390 px in both languages), so the footnote is not cut and the page does not scroll. svh, not dvh: the
+   address bar showing or hiding does not resize the 3D canvas. A 560 px floor overflowed a 667 px iPhone SE. */
+@media (max-width: 720px) { .w3d-host { min-height: max(440px, calc(100svh - 133px)); } }
 .w3d-loading { position: absolute; inset: 0; background: #05080f; }
 /* The world is pinned to the host box: a 100 % height inside a flex item came out 0 on phones (blank canvas). */
 .w3d-host > .al-root { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; }

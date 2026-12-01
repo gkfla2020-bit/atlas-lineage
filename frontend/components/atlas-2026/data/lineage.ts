@@ -59,7 +59,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     loading: 'Loading the 3D world…', noWebgl: 'This browser cannot draw the 3D world. The index lists every path.',
     paths18: `${N.paths} paths`, list: 'List',
     watch: 'Watch the story', watchLabel: 'Watching the story', watchPause: 'Pause', watchResume: 'Resume', watchPrev: 'Previous', watchNext: 'Next',
-    watchArticle: 'Open the article', watchExit: 'Exit (Esc)', watchExitTouch: 'Exit', watchLater: 'Later article', watchAgain: 'Watch again',
+    watchArticle: 'Open the article', watchExit: 'Exit (Esc)', watchExitTouch: 'Exit', watchPrevShort: 'Prev', watchArticleShort: 'Article', watchLater: 'Later article', watchAgain: 'Watch again',
     watchChapter: (i: number, n: number) => `Chapter ${i} of ${n}`,
     watchContinued: (y: string) => `CONNECT 2026 · continuing from ${y}`, watchFromStart: 'From 1998',
     // The question is the 1998 terminal's own plaque line; the answer is counted from the paths.
@@ -109,7 +109,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     loading: '3D 화면을 불러오는 중…', noWebgl: '이 브라우저는 3D 화면을 그릴 수 없습니다. 목록에서 모든 경로를 볼 수 있습니다.',
     paths18: `경로 ${N.paths}`, list: '목록',
     watch: '이야기 보기', watchLabel: '이야기 보는 중', watchPause: '멈춤', watchResume: '이어서', watchPrev: '이전', watchNext: '다음',
-    watchArticle: '원문 열기', watchExit: '나가기 (Esc)', watchExitTouch: '나가기', watchLater: '회고 기사', watchAgain: '다시 보기',
+    watchArticle: '원문 열기', watchExit: '나가기 (Esc)', watchExitTouch: '나가기', watchPrevShort: '이전', watchArticleShort: '원문', watchLater: '회고 기사', watchAgain: '다시 보기',
     watchChapter: (i: number, n: number) => `${n}장 중 ${i}장`,
     watchContinued: (y: string) => `CONNECT 2026 · ${y}년부터 이어서`, watchFromStart: '1998부터 보기',
     // 질문은 1998 단말기 안내판의 문장 그대로, 답은 경로에서 센 수.
