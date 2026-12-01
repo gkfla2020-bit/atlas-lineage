@@ -76,6 +76,17 @@ const RELATION_LABEL: Record<string, Record<UiLang, string>> = {
   delisted: { en: 'Delisted', ko: '상장폐지' },
   default: { en: 'Default', ko: '부도' },
   'self-rescue': { en: 'Restructuring plan', ko: '자구안' },
+  'acquisition-decision': { en: 'Acquisition decision', ko: '인수 결정' },
+  alliance: { en: 'Alliance', ko: '제휴' },
+  approval: { en: 'Approval', ko: '승인' },
+  'big-deal': { en: 'Big Deal', ko: '빅딜' },
+  'court-ruling': { en: 'Court ruling', ko: '법원 결정' },
+  divested: { en: 'Divestment', ko: '매각' },
+  launch: { en: 'Launch', ko: '출범' },
+  rehabilitation: { en: 'Rehabilitation', ko: '회생' },
+  sale: { en: 'Sale', ko: '매각' },
+  'sale-failed': { en: 'Failed sale', ko: '매각 무산' },
+  separation: { en: 'Separation', ko: '분리' },
 };
 
 const L = (value: Named, lang: Lang) => value[uiLang(lang)] || value.ko || value.en;

@@ -91,7 +91,6 @@
   .fv-arrow { position: static; display: block; padding: 8px 0; transform: rotate(90deg); transform-origin: left center; }
   .fv-entity { min-height: 0; }
   .fv-evidence-grid { grid-template-columns: 1fr; }
-  .fv-contract { order: -1; }
   .fv-actions > * { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .fv-screen * { scroll-behavior: auto !important; } }

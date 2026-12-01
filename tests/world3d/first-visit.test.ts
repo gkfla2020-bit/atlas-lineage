@@ -59,6 +59,9 @@ describe('first-visit public trace projection', () => {
     expect(trace.events.find((event) => event.eventId === 'evt-1978-okpo')!.date).toBe('1978');
     expect(relationLabel('split', 'en')).toBe('Split');
     expect(relationLabel('acquisition', 'ko')).toBe('인수');
+    expect(relationLabel('acquisition-decision', 'en')).toBe('Acquisition decision');
+    expect(relationLabel('sale', 'ko')).toBe('매각');
+    expect(relationLabel('approval', 'ko')).toBe('승인');
     expect(relationLabel('not-mapped', 'ko')).toBe('기록');
   });
 
