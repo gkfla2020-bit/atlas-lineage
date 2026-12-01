@@ -55,6 +55,9 @@ export interface GEdge {
   ownerChange: boolean;
   label: Localized;
   companyKey: string;
+  /** The inspector event this edge draws (a Korean transition id or a U.S. event id), so the graph and
+   *  the evidence panel can point at the same event. Absent on structural edges (membership, now). */
+  eventId?: string;
 }
 
 export interface Graph {
@@ -208,7 +211,7 @@ function buildKorea(repo: ArchiveRepo, b: Builder, laneStart: number): { company
               }).id,
             ];
         for (const target of targets) {
-          b.edge({ id: edgeId(cur.id, target, t.id), source: cur.id, target, type: t.type, layer, date: t.date, year: yr, docs, verified: docs.length > 0, ownerChange: false, label, companyKey: c.key });
+          b.edge({ id: edgeId(cur.id, target, t.id), source: cur.id, target, type: t.type, layer, date: t.date, year: yr, docs, verified: docs.length > 0, ownerChange: false, label, companyKey: c.key, eventId: t.id });
         }
         return;
       }
@@ -224,7 +227,7 @@ function buildKorea(repo: ArchiveRepo, b: Builder, laneStart: number): { company
         y,
         year: yr,
       });
-      b.edge({ id: edgeId(cur.id, next.id), source: cur.id, target: next.id, type: t.type, layer, date: t.date, year: yr, docs, verified: docs.length > 0, ownerChange: !!owner, label, companyKey: c.key });
+      b.edge({ id: edgeId(cur.id, next.id), source: cur.id, target: next.id, type: t.type, layer, date: t.date, year: yr, docs, verified: docs.length > 0, ownerChange: !!owner, label, companyKey: c.key, eventId: t.id });
       cur = next;
     });
     // 분할 기록 없이 사업부로 시작한 자식(예: 항공부문)은 부모의 1998 노드에서 갈래로 잇는다.
@@ -351,7 +354,7 @@ function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter:
           // 매각·분할은 회사 -> 갈래(사업이 나감), 이 회사가 한 인수는 갈래 -> 회사(사업이 들어옴)
           const inbound = INBOUND_TYPES.has(e.type);
           const [from, to] = inbound ? [t.id, cur.id] : [cur.id, t.id];
-          b.edge({ id: edgeId(from, to), source: from, target: to, type: e.type, layer: 'business', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key });
+          b.edge({ id: edgeId(from, to), source: from, target: to, type: e.type, layer: 'business', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key, eventId: e.id });
           continue;
         }
         const isLast = e === lastEntity;
@@ -374,7 +377,7 @@ function buildUS(repo: ArchiveRepo, b: Builder, laneStart: number, cohortFilter:
           fate: isLast ? fate : undefined,
           cohort,
         });
-        b.edge({ id: edgeId(cur.id, next.id), source: cur.id, target: next.id, type: e.type, layer: 'entity', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key });
+        b.edge({ id: edgeId(cur.id, next.id), source: cur.id, target: next.id, type: e.type, layer: 'entity', date: e.date, year: yr, docs, verified: e.verified, ownerChange: e.owner_change, label, companyKey: c.key, eventId: e.id });
         cur = next;
       }
       lane++;

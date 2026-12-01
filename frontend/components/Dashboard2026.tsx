@@ -13,6 +13,7 @@ import { FATE_LABEL } from '@/lib/archive/summary';
 import { usGap } from '@/lib/archive/global';
 import { buildGraph, YEAR0, YEAR_END, type Country } from '@/lib/graph/build';
 import { focusNodeForCompany } from '@/lib/graph/focus';
+import { eventForNode, nodeForEvent } from '@/lib/graph/link';
 import { inspect } from '@/lib/graph/inspector';
 import { companySummary } from '@/lib/terminal/commands';
 import { buildBranches } from '@/lib/story/model';
@@ -36,6 +37,14 @@ type CohortF = 'all' | 'thrived' | 'failed';
 
 const L = (x: { en: string; ko: string }, lang: Lang) => (lang === 'ko' ? x.ko : x.en);
 
+/** Explorer keys of the address: company key, event id, year. Unknown values are dropped later. */
+function readExplorerUrl(): { co: string | null; ev: string | null; yr: number | null } {
+  if (typeof window === 'undefined') return { co: null, ev: null, yr: null };
+  const q = new URLSearchParams(window.location.search);
+  const yr = Number(q.get('yr'));
+  return { co: q.get('co'), ev: q.get('ev'), yr: Number.isInteger(yr) && yr >= YEAR0 && yr < YEAR_END ? yr : null };
+}
+
 function useNarrow() {
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
@@ -51,9 +60,12 @@ function useNarrow() {
 export default function Dashboard2026({ lang, onFilm, initialTab, initialCompanyKey, onBack }: Props) {
   const ko = lang === 'ko';
   const narrow = useNarrow();
-  const initialCompany = initialCompanyKey ? PublicRepo.findCompany(initialCompanyKey).match : null;
+  /** A shared link (?v=old&co=…&ev=…&yr=…) reopens the same company, event and year. Read once. */
+  const initialUrl = useRef(readExplorerUrl());
+  const startKey = initialCompanyKey ?? initialUrl.current.co;
+  const initialCompany = startKey ? PublicRepo.findCompany(startKey).match : null;
   const [repo, setRepo] = useState<ArchiveRepo>(PublicRepo);
-  const [year, setYear] = useState(YEAR_END);
+  const [year, setYear] = useState(initialUrl.current.yr ?? YEAR_END);
   const [playing, setPlaying] = useState(false);
   const [country, setCountry] = useState<CountryF>(initialCompany?.country ?? 'KR');
   const [cohort, setCohort] = useState<CohortF>('all');
@@ -89,20 +101,63 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
   const graph = useMemo(() => buildGraph(repo, { year, country, cohort: country === 'KR' ? 'all' : cohort }), [repo, year, country, cohort]);
   const nodeById = useMemo(() => new Map(graph.nodes.map((n) => [n.id, n])), [graph]);
   useEffect(() => {
-    if (!initialCompanyKey || initialApplied.current === initialCompanyKey) return;
-    const company = repo.findCompany(initialCompanyKey).match;
+    if (!startKey || initialApplied.current === startKey) return;
+    const company = repo.findCompany(startKey).match;
     if (!company) return; // The private archive may still be loading.
     if (country !== company.country) {
       setCountry(company.country);
       setCohort('all');
       return;
     }
-    initialApplied.current = initialCompanyKey;
-    setSelected(focusNodeForCompany(graph, initialCompanyKey));
-  }, [cohort, country, graph, initialCompanyKey, repo]);
+    initialApplied.current = startKey;
+    // a shared event lights its own node when it belongs to this company; otherwise the company's latest node
+    const evNode = initialUrl.current.ev ? nodeForEvent(graph, initialUrl.current.ev) : null;
+    setSelected(evNode && nodeById.get(evNode)?.companyKey === company.key ? evNode : focusNodeForCompany(graph, startKey));
+  }, [cohort, country, graph, nodeById, startKey, repo]);
   const selNode = selected ? nodeById.get(selected) : undefined;
-  const companyKey = selNode?.companyKey ?? (selected?.startsWith('c:') ? selected.slice(2) : null);
+  // Node ids carry their company (c:/s:/b:/o:<key>…), so moving the year bar before a picked step keeps
+  // the company and its evidence even while that step's node is not drawn yet.
+  const companyKey = selNode?.companyKey ?? (selected && /^[csbo]:/.test(selected) ? selected.split(':')[1]! : null);
   const insp = useMemo(() => (companyKey ? inspect(repo, companyKey) : null), [repo, companyKey]);
+
+  /** The event being checked: picked on the graph (a step node) or in the evidence panel / event list. */
+  const [eventId, setEventId] = useState<string | null>(initialUrl.current.ev);
+  // A company without that event (another pick, the private archive arriving) drops it.
+  useEffect(() => {
+    if (eventId && insp && !insp.events.some((e) => e.id === eventId)) setEventId(null);
+  }, [eventId, insp]);
+  /** Graph pick: the node's company, and the event that node stands for (lib/graph/link.ts). */
+  const selectNode = (nodeId: string | null) => {
+    setSelected(nodeId);
+    setEventId(nodeId ? eventForNode(graph, nodeId) : null);
+  };
+  /** Evidence or event-list pick: the event, and its node on the graph when it is this company's. */
+  const focusEvent = (id: string | null) => {
+    setEventId(id);
+    const n = id ? nodeForEvent(graph, id) : null;
+    if (n && nodeById.get(n)?.companyKey === companyKey) setSelected(n);
+    if (id && narrow) window.requestAnimationFrame(() => document.querySelector('.insp')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  };
+
+  // Shareable state (?v=old opens the explorer): company, event and year. replaceState, so moving around
+  // the explorer does not fill the browser history; leaving the explorer removes the keys.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', 'old');
+    for (const [k, v] of [['co', companyKey], ['ev', eventId], ['yr', year === YEAR_END ? null : String(year)]] as const) {
+      if (v) url.searchParams.set(k, v);
+      else url.searchParams.delete(k);
+    }
+    window.history.replaceState(null, '', url);
+  }, [companyKey, eventId, year]);
+  useEffect(
+    () => () => {
+      const url = new URL(window.location.href);
+      for (const k of ['v', 'co', 'ev', 'yr']) url.searchParams.delete(k);
+      window.history.replaceState(null, '', url);
+    },
+    [],
+  );
 
   // 실제 집계 카드
   const kpi = useMemo(() => {
@@ -145,8 +200,11 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
 
   const pick = (c: Company) => {
     const out = nodeById.get(`o:${c.key}`);
-    setSelected(out ? out.id : `c:${c.key}`);
+    selectNode(out ? out.id : `c:${c.key}`);
+    if (narrow) setFindOpen(false); // phones: the list folds away and the picked company's path reads next
   };
+  /** Phones: the company list is a fold at the top, open until a company is picked. */
+  const [findOpen, setFindOpen] = useState(!startKey);
 
   const fitKey = `${country}|${cohort}|${narrow}|${railOpen}`; // the company list narrows the graph: fit again (#103)
 
@@ -154,18 +212,31 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
     <div className={`dash ${narrow ? 'narrow' : ''} ${!railOpen && !narrow ? 'rail-closed' : ''}`}>
       <section className="dash-explorer-head" aria-label={ko ? '그래프와 근거 탐색' : 'Graph and evidence explorer'}>
         <div className="dx-copy">
-          <span>{ko ? '계보 탐색기' : 'Lineage explorer'}</span>
-          <h1>{insp ? L(insp.name, lang) : (ko ? '회사와 사건을 선택하세요' : 'Choose a company or event')}</h1>
-          <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${gapsAll.length + privateUnverified} gaps`}</p>
+          {/* The explorer's one job (2026-12-01, agreed with the team lead): check the record behind an answer. */}
+          <span>{ko ? '계보 탐색기 · 기록 확인' : 'Lineage explorer · check the record'}</span>
+          <h1>{insp ? L(insp.name, lang) : (ko ? '회사를 고르세요' : 'Choose a company')}</h1>
+          <p className="dx-dek">
+            {insp
+              ? (ko ? `1998 ${L(insp.name, lang)} → 2026 · ${L(insp.now, lang)}. ${narrow ? '사건을 누르면 아래에' : '오른쪽에'} 근거와 빈칸이 나옵니다.` : `1998 ${L(insp.name, lang)} → 2026 · ${L(insp.now, lang)}. Pick an event to see its sources and gaps ${narrow ? 'below' : 'on the right'}.`)
+              : (ko ? '회사를 고르면 1998년부터 지금까지의 사건을 근거와 함께 확인합니다.' : 'Pick a company to check its events from 1998 to now against their sources.')}
+          </p>
+          <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람·검수 전(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 검수 완료 사건 ${kpi.reviewed}건 · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened, not yet reviewed (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${kpi.reviewed} events reviewed · ${gapsAll.length + privateUnverified} gaps`}</p>
         </div>
+        {/* One row of labelled buttons. Time is played from the bar at the bottom only (it was in two places). */}
         <div className="dx-actions">
-          {onBack && <button onClick={onBack}>← {ko ? '계보 지도로' : 'Back to the root map'}</button>}
-          {!narrow && <button aria-pressed={railOpen} onClick={() => setRailOpen((open) => !open)}>{railOpen ? (ko ? '회사 목록 닫기' : 'Hide companies') : (ko ? '회사 목록' : 'Companies')}</button>}
-          <button onClick={() => { setSelected(null); setYear(YEAR0); setPlaying(true); }}>▶ {ko ? '시간 재생' : 'Play time'}</button>
+          {onBack && <button className="dx-back" onClick={onBack}>← {ko ? '2026 화면으로' : 'Back to the 2026 view'}</button>}
+          {!narrow && <button aria-pressed={railOpen} onClick={() => setRailOpen((open) => !open)}>{railOpen ? (ko ? '회사 목록 닫기' : 'Hide companies') : (ko ? '회사 찾기' : 'Find a company')}</button>}
         </div>
       </section>
 
-      {(railOpen || narrow) && <nav className="dash-rail" aria-label={ko ? '필터와 회사 목록' : 'Filters and companies'}>
+      {narrow && (
+        <button type="button" className="dash-find" aria-expanded={findOpen} onClick={() => setFindOpen((o) => !o)}>
+          <span>{ko ? '회사 찾기' : 'Find a company'}</span>
+          <small>{insp ? L(insp.name, lang) : ko ? `${laneCompanies.length}곳` : `${laneCompanies.length} companies`}</small>
+          <b aria-hidden>{findOpen ? '▴' : '▾'}</b>
+        </button>
+      )}
+      {(railOpen || (narrow && findOpen)) && <nav className="dash-rail" aria-label={ko ? '필터와 회사 목록' : 'Filters and companies'}>
         <div className="rail-group">
           <span className="rail-k">{ko ? '나라' : 'Country'}</span>
           <div className="seg2" role="group">
@@ -213,22 +284,23 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
       <section className="dash-graph" aria-label={ko ? '계보 지식 그래프' : 'Lineage knowledge graph'}>
         {narrow ? (
           <>
-            <div className="dash-narrow-note">{ko ? '좁은 화면에서는 그래프 대신 목록에서 회사를 고르면 아래에 이야기가 나옵니다.' : 'On narrow screens, pick a company from the list and its story reads below.'}</div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
+            {/* Phones, in reading order: the answer (header), this path, the picked event's evidence, time. */}
+            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} focusEventId={eventId} onEvent={focusEvent} year={year} />
           </>
         ) : (
           <>
             <div className="dg-flow">
               <ReactFlowProvider>
-                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={setSelected} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={null} />
+                <LineageFlow graph={graph} lang={lang} selected={selected && nodeById.has(selected) ? selected : null} onSelect={selectNode} year={year} fitKey={fitKey} stateByKey={stateByKey} stateFilter={null} />
               </ReactFlowProvider>
             </div>
-            <EventStrip lang={lang} data={insp} onFilm={(id) => onFilm(id)} group={group} onPick={(key) => { const c = PublicRepo.findCompany(key).match ?? null; if (c) pick(c); }} />
+            {/* Wide screens: no event strip under the graph. The same events are on the graph and, with their
+                sources, in the evidence panel on the right; three copies made the screen feel repeated. */}
           </>
         )}
       </section>
 
-      <InspectorPanel initialTab={initialTab} lang={lang} data={insp} gapsAll={gapsAll} privateUnverified={privateUnverified} onFilm={(id, i) => onFilm(id, i)} />
+      <InspectorPanel initialTab={initialTab} lang={lang} data={insp} gapsAll={gapsAll} privateUnverified={privateUnverified} onFilm={(id, i) => onFilm(id, i)} focusEventId={eventId} onFocusEvent={focusEvent} year={year} />
 
       <footer className="dash-time">
         <button className="play" onClick={() => (year >= YEAR_END && !playing ? (setYear(YEAR0), setPlaying(true)) : setPlaying((p) => !p))} aria-label={playing ? 'Pause' : 'Play 1998 to 2026'}>

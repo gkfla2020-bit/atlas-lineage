@@ -105,6 +105,13 @@ export default function App() {
       setShown('modern');
       setPrologue(false);
     }
+    // A shared explorer link (?v=old&co=…&ev=…&yr=…, written by Dashboard2026) opens 2026 directly.
+    const explorerLink = qp.get('v') === 'old' && qp.has('co');
+    if (explorerLink) {
+      setMode('modern');
+      setShown('modern');
+      setPrologue(false);
+    }
     if (qp.get('lang') === 'ko') setLang('ko'); // 검토용: ?lang=ko
     const c = qp.get('concept');
     // 서막: 세션당 한 번, 기본 진입(?concept 없음)에서만. 움직임 줄이기면 생략. 종류는 아래 두 가지.
@@ -118,7 +125,7 @@ export default function App() {
     // 자동화 브라우저(Playwright 등, navigator.webdriver)는 기본으로 건너뛴다: 캡처·영상·점검 도구가 키를 기다리며 멈추지 않게.
     const forced = qp.get('prologue');
     const automated = navigator.webdriver === true;
-    if (!tracePreview && !reduce && (forced === 'connect' || (forced === null && !c && !seenP && !automated))) {
+    if (!tracePreview && !explorerLink && !reduce && (forced === 'connect' || (forced === null && !c && !seenP && !automated))) {
       setPrologueKind('connect');
       setPrologue(true);
     }
