@@ -23,34 +23,34 @@ import {
 export const PALETTE = {
   night: '#05080f', horizon: '#0b1526', sea: '#060b16',
   cyan: '#3ee8ff', blue: '#4d7cff', amber: '#ffb000', lavender: '#b7a6ff', red: '#e0766b', grey: '#8a94a6', paper: '#efe6d2',
-  towerDim: '#141c2b', plate: '#0a1222', glassEdge: '#5b7db3', ink: '#e8eef7', ink2: '#a9b5c8',
+  towerDim: '#1b2537', plate: '#0a1222', glassEdge: '#5b7db3', ink: '#e8eef7', ink2: '#a9b5c8',
 };
 const STATE_COLOR = { still: PALETTE.cyan, last: PALETTE.lavender, ended: PALETTE.red, gap: PALETTE.grey, us: PALETTE.paper };
 
 export const T_SURFACE = 2026 + 11 / 12; // "today" = end of Nov 2026; the surface plane
-export const T_CHAMBER_TOP = 1998 + 5 / 7; // where lines leave the chamber
+export const T_CHAMBER_TOP = 1998 + 2.6 / 3; // where lines leave the chamber
 
 export const BANDS = [
-  { key: 'y1998', from: 1998, to: 1999, y0: -34, y1: -27 },
-  { key: 'y1999', from: 1999, to: 2000, y0: -27, y1: -22 },
-  { key: 'y2000', from: 2000, to: 2001, y0: -22, y1: -16 },
-  { key: 'y2026', from: 2001, to: T_SURFACE, y0: -16, y1: 0 },
+  { key: 'y1998', from: 1998, to: 1999, y0: -20, y1: -17 },
+  { key: 'y1999', from: 1999, to: 2000, y0: -17, y1: -14.5 },
+  { key: 'y2000', from: 2000, to: 2001, y0: -14.5, y1: -9.5 },
+  { key: 'y2026', from: 2001, to: T_SURFACE, y0: -9.5, y1: 0 },
 ];
-export const BLOCK = { w: 44, d: 32, bottom: -34 };
-const SEA_Y = -35.5;
+export const BLOCK = { w: 58, d: 42, bottom: -20 };
+const SEA_Y = -24;
 export const BASE_FOV = 40;
-const CHAMBER = { x: 0, y: -31, z: 0, r: 4.2, h: 4 };
-const BUNDLE_R = 1.3;
-const FAN = { t0: 2000.0, len: 1.4 };
-export const US_CENTER = new THREE.Vector3(47, SEA_Y + 1.1, 27); // a low island at sea level
+const CHAMBER = { x: 0, y: -18.6, z: 0, r: 2.7, h: 2.4 };
+const BUNDLE_R = 0.85;
+const FAN = { t0: 2000.0, len: 1.6 };
+export const US_CENTER = new THREE.Vector3(54, 0, -14); // a second island behind-right of the city, same ground level, across the sea
 
 // Camera presets: a viewing direction, a look-at point and the points that must fit on screen.
 // The distance (and a small lateral shift) is solved per viewport so presets frame well at any aspect.
 export const CAMERAS = {
-  world: { dir: [-0.6, 0.34, 0.72], target: [16, -16, 10] },
+  world: { dir: [-0.45, 0.4, 0.8], target: [4, 2, 0] },
   groups: { dir: [-0.54, 0.56, 0.63], target: [0, 0, 1] },
-  underground: { dir: [-0.62, 0.1, 0.78], target: [0, -17, 0] },
-  us: { dir: [-0.52, 0.42, 0.74], target: [0, 0, 0] }, // relative to the island; filled in below
+  underground: { dir: [-0.62, 0.06, 0.78], target: [0, -9, 0] },
+  us: { dir: [-0.5, 0.78, 0.5], target: [0, 0, 0] }, // relative to the island; filled in below
 };
 export const MOTION = {
   presetMs: 760, focusMs: 820, insetMs: 420, yearTweenMs: 450, labelFadeMs: 200,
@@ -61,10 +61,10 @@ export const MOTION = {
 
 /* ───────────────────────── layout ───────────────────────── */
 
-const COLS = 12, ROWS = 9, PITCH = 2.6, FOOT = 1.5;
+const COLS = 12, ROWS = 9, PITCH = 3.6, FOOT = 2.5;
 function slotXZ(c, r) {
-  const x = (c - (COLS - 1) / 2) * PITCH + ((c > 3) + (c > 7) - 1) * 1.0;
-  const z = (r - (ROWS - 1) / 2) * PITCH + ((r > 2) + (r > 5) - 1) * 1.0;
+  const x = (c - (COLS - 1) / 2) * PITCH + ((c > 3) + (c > 7) - 1) * 1.4;
+  const z = (r - (ROWS - 1) / 2) * PITCH + ((r > 2) + (r > 5) - 1) * 1.4;
   return [x, z];
 }
 const hash01 = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -73,7 +73,7 @@ const NAMED_SLOTS = [[1, 1], [5, 1], [10, 0], [3, 4], [8, 3], [11, 5], [0, 6], [
 // Empty plazas above the lines that never reach the surface, and spots beside the city for pieces that
 // reach 2026 without an ATLAS group. Assigned in archive order, so the layout follows the data (ATLAS Lineage port).
 const PLAZA_LIST = [[7, 7], [3, 2], [5, 4], [9, 5], [1, 7], [10, 2], [4, 7], [8, 1]];
-const BESIDE_LIST = [[11.5, 14.1], [17.5, 14.1], [5.5, 14.1], [-0.5, 14.1]];
+const BESIDE_LIST = [[14, 19.2], [22, 19.2], [6, 19.2], [-2, 19.2]];
 const PLAZA_SLOTS = Object.fromEntries(PATHS.filter((p) => !p.group && p.state !== 'still').map((p, i) => [p.id, PLAZA_LIST[i % PLAZA_LIST.length]]));
 const BESIDE_CITY = Object.fromEntries(PATHS.filter((p) => !p.group && p.state === 'still').map((p, i) => [p.id, BESIDE_LIST[i % BESIDE_LIST.length]])); // front margin of the plate
 // U.S. pier: ordinal positions by filed-event date (near → far = earlier → later).
@@ -104,7 +104,7 @@ let MONO = '"JetBrains Mono", "Noto Sans KR", ui-monospace, SFMono-Regular, Menl
 
 /* ───────────────────────── label textures (canvas 2D → sprite) ───────────────────────── */
 
-function drawLabel({ title, sub, color = PALETTE.ink, border = null, accent = null, kind = 'tag', size = 13 }) {
+function drawLabel({ title, sub, color = PALETTE.ink, border = null, accent = null, kind = 'tag', size = 13, slim = false }) {
   const dpr = 2;
   const c = document.createElement('canvas');
   const ctx = c.getContext('2d');
@@ -112,7 +112,7 @@ function drawLabel({ title, sub, color = PALETTE.ink, border = null, accent = nu
   const subFont = `400 ${Math.max(12, size - 1)}px ${MONO}`;
   const ls = kind === 'kicker' ? '0.08em' : '0px';
   const measure = (txt, font) => { ctx.font = font; if ('letterSpacing' in ctx) ctx.letterSpacing = ls; return ctx.measureText(txt).width; };
-  const padX = kind === 'plain' ? 2 : 8, padY = kind === 'plain' ? 2 : 5, dot = accent ? 12 : 0, gap = 4;
+  const padX = kind === 'plain' ? 2 : 8, padY = kind === 'plain' ? 2 : slim ? 3 : 5, dot = accent ? 12 : 0, gap = 4;
   const tw = measure(title, titleFont);
   const sw = sub ? measure(sub, subFont) : 0;
   const lineH = Math.round(size * 1.35), subH = sub ? Math.round((size - 1) * 1.35) : 0;
@@ -224,41 +224,23 @@ export function createAtlasWorld(canvas, opts = {}) {
   const seaGrid = new THREE.Mesh(track(new THREE.PlaneGeometry(260, 260)), track(new THREE.MeshBasicMaterial({
     map: track(gridTexture(130, 130, 2, 10, 0.035, 0.07)), transparent: true, depthWrite: false, opacity: 0.55, blending: THREE.AdditiveBlending,
   })));
-  seaGrid.rotation.x = -Math.PI / 2; seaGrid.position.set(26, SEA_Y + 0.02, 18); scene.add(seaGrid);
+  seaGrid.rotation.x = -Math.PI / 2; seaGrid.position.set(30, SEA_Y + 0.02, 14); scene.add(seaGrid);
 
-  /* ── underground: glass strata ── */
+  /* ── underground: no box, just a slim year ruler and a scan outline for the playing year ── */
   const strata = new THREE.Group(); scene.add(strata);
-  const bandMeshes = BANDS.map((b, i) => {
-    const h = b.y1 - b.y0;
-    const geo = track(new THREE.BoxGeometry(BLOCK.w, h, BLOCK.d));
-    const isHeritage = b.key === 'y1998';
-    const mat = track(new THREE.MeshStandardMaterial({
-      color: isHeritage ? '#3a2a08' : '#14223f', emissive: isHeritage ? PALETTE.amber : PALETTE.blue, emissiveIntensity: isHeritage ? 0.05 : 0.025,
-      roughness: 0.6, metalness: 0.0, transparent: true, opacity: isHeritage ? 0.16 : 0.1, depthWrite: false,
-    }));
-    const mesh = new THREE.Mesh(geo, mat); mesh.position.y = (b.y0 + b.y1) / 2; mesh.renderOrder = 1;
-    const edges = new THREE.LineSegments(track(new THREE.EdgesGeometry(geo)), track(new THREE.LineBasicMaterial({
-      color: isHeritage ? '#a8771a' : PALETTE.glassEdge, transparent: true, opacity: 0.38, depthWrite: false,
-    })));
-    edges.position.copy(mesh.position);
-    strata.add(mesh, edges);
-    if (i > 0) { // boundary sheet with a faint grid
-      const sheet = new THREE.Mesh(track(new THREE.PlaneGeometry(BLOCK.w, BLOCK.d)), track(new THREE.MeshBasicMaterial({
-        map: track(gridTexture(BLOCK.w, BLOCK.d, 2, 8, 0.05, 0.1)), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending,
-      })));
-      sheet.rotation.x = -Math.PI / 2; sheet.position.y = b.y0; strata.add(sheet);
-    }
-    return { band: b, mesh, edges };
-  });
-  // year ticks on the front-left edge of the 2026 band
   const tickYears = [2005, 2010, 2015, 2020, 2025];
+  const RX = -BLOCK.w / 2, RZ = BLOCK.d / 2; // ruler hangs from the plate's front-left corner
   {
-    const pts = [];
-    const ex = -BLOCK.w / 2, ez = BLOCK.d / 2;
-    for (const yr of tickYears) { const y = yearToY(yr); pts.push(ex, y, ez, ex - 0.9, y, ez, ex, y, ez, ex, y, ez - 0.9); }
+    const pts = [RX, 0, RZ, RX, BANDS[0].y0, RZ];
+    for (const b of BANDS) pts.push(RX, b.y0, RZ, RX - 1.4, b.y0, RZ);
+    for (const yr of tickYears) { const y = yearToY(yr); pts.push(RX, y, RZ, RX - 0.7, y, RZ); }
     const g = track(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-    strata.add(new THREE.LineSegments(g, track(new THREE.LineBasicMaterial({ color: PALETTE.glassEdge, transparent: true, opacity: 0.6 }))));
+    strata.add(new THREE.LineSegments(g, track(new THREE.LineBasicMaterial({ color: PALETTE.glassEdge, transparent: true, opacity: 0.7 }))));
   }
+  const scanMat = track(new THREE.LineBasicMaterial({ color: PALETTE.cyan, transparent: true, opacity: 0.32 }));
+  const scanGeo = track(new THREE.BufferGeometry());
+  scanGeo.setAttribute('position', new THREE.Float32BufferAttribute([RX, 0, RZ, -RX, 0, RZ, -RX, 0, -RZ, RX, 0, -RZ], 3));
+  const scan = new THREE.LineLoop(scanGeo, scanMat); scan.visible = false; strata.add(scan);
 
   /* ── the Daewoo chamber ── */
   const chamber = new THREE.Group(); chamber.position.set(CHAMBER.x, CHAMBER.y, CHAMBER.z); scene.add(chamber);
@@ -268,10 +250,10 @@ export function createAtlasWorld(canvas, opts = {}) {
   })));
   chamberShell.userData.id = 'chamber'; chamberShell.renderOrder = 2;
   const chamberCoreMat = track(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.amber).multiplyScalar(1.15), transparent: true, opacity: 0.85 }));
-  const chamberCore = new THREE.Mesh(track(new THREE.CylinderGeometry(2.3, 2.3, 2.2, 8, 1)), chamberCoreMat);
+  const chamberCore = new THREE.Mesh(track(new THREE.CylinderGeometry(1.5, 1.5, 1.3, 8, 1)), chamberCoreMat);
   const chamberEdgesMat = track(new THREE.LineBasicMaterial({ color: new THREE.Color(PALETTE.amber).multiplyScalar(2.2), transparent: true, opacity: 0.9 }));
   const chamberEdges = new THREE.LineSegments(track(new THREE.EdgesGeometry(chamberGeo)), chamberEdgesMat);
-  const chamberLight = new THREE.PointLight(PALETTE.amber, 26, 22, 1.6);
+  const chamberLight = new THREE.PointLight(PALETTE.amber, 18, 16, 1.6);
   chamber.add(chamberShell, chamberCore, chamberEdges, chamberLight);
   // soft volumetric shaft rising from the chamber
   const shaftMat = track(new THREE.ShaderMaterial({
@@ -280,13 +262,13 @@ export function createAtlasWorld(canvas, opts = {}) {
     vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform vec3 color; uniform float strength; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - vUv.y, 1.6); float rim = pow(abs(dot(vN, vV)), 1.5); gl_FragColor = vec4(color * strength * f * rim, 1.0); }',
   }));
-  const shaft = new THREE.Mesh(track(new THREE.CylinderGeometry(3.6, 2.4, 13, 24, 1, true)), shaftMat);
-  shaft.position.set(CHAMBER.x, CHAMBER.y + CHAMBER.h / 2 + 6.5, CHAMBER.z); shaft.renderOrder = 3; scene.add(shaft);
+  const shaft = new THREE.Mesh(track(new THREE.CylinderGeometry(2.2, 1.5, 7, 24, 1, true)), shaftMat);
+  shaft.position.set(CHAMBER.x, CHAMBER.y + CHAMBER.h / 2 + 3.5, CHAMBER.z); shaft.renderOrder = 3; scene.add(shaft);
 
   /* ── above ground: plate + city ── */
-  const plateGeo = track(new THREE.BoxGeometry(BLOCK.w, 0.5, BLOCK.d));
-  const plate = new THREE.Mesh(plateGeo, track(new THREE.MeshStandardMaterial({ color: PALETTE.plate, roughness: 0.7, metalness: 0.1, transparent: true, opacity: 0.82, depthWrite: false })));
-  plate.position.y = -0.25; plate.renderOrder = 7; scene.add(plate);
+  const plateGeo = track(new THREE.BoxGeometry(BLOCK.w, 1.2, BLOCK.d));
+  const plate = new THREE.Mesh(plateGeo, track(new THREE.MeshStandardMaterial({ color: PALETTE.plate, roughness: 0.7, metalness: 0.1, transparent: true, opacity: 0.74, depthWrite: false })));
+  plate.position.y = -0.6; plate.renderOrder = 7; scene.add(plate);
   const plateEdges = new THREE.LineSegments(track(new THREE.EdgesGeometry(plateGeo)), track(new THREE.LineBasicMaterial({ color: '#6f95cc', transparent: true, opacity: 0.5 })));
   plateEdges.position.copy(plate.position); scene.add(plateEdges);
   const plateGrid = new THREE.Mesh(track(new THREE.PlaneGeometry(BLOCK.w, BLOCK.d)), track(new THREE.MeshBasicMaterial({
@@ -304,7 +286,9 @@ export function createAtlasWorld(canvas, opts = {}) {
     const [x, z] = slotXZ(c, r);
     const gi = namedIndex.get(key);
     const group = gi !== undefined ? GROUPS[gi] : null;
-    towers.push({ x, z, h: 2.5 + hash01(c, r) * 2.3, groupId: group?.id || null, pathId: group ? PATHS.find((p) => p.group === group.id).id : null });
+    // The 10 named groups share one height; the 92 with no record are low blocks. Height marks only
+    // whether the archive has a record — never revenue, rank or value.
+    towers.push({ x, z, h: group ? 11 : 1.3 + hash01(c, r) * 1.3, foot: group ? FOOT : 1.8, groupId: group?.id || null, pathId: group ? PATHS.find((p) => p.group === group.id).id : null });
   }
   if (towers.length !== 102) console.warn('expected 102 towers, got', towers.length);
 
@@ -312,33 +296,37 @@ export function createAtlasWorld(canvas, opts = {}) {
   const aLit = new Float32Array(towers.length), aSel = new Float32Array(towers.length);
   towerGeo.setAttribute('aLit', new THREE.InstancedBufferAttribute(aLit, 1));
   towerGeo.setAttribute('aSel', new THREE.InstancedBufferAttribute(aSel, 1));
-  const towerMat = track(new THREE.MeshStandardMaterial({ color: PALETTE.towerDim, roughness: 0.5, metalness: 0.4 }));
-  const towerUniforms = { uLitColor: { value: new THREE.Color(PALETTE.cyan) }, uDimColor: { value: new THREE.Color('#6d86b3') } };
-  towerMat.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, towerUniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aLit; attribute float aSel; varying float vLit; varying float vSel; varying vec3 vWPos; varying vec3 vONormal; varying vec3 vOPos;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit = aLit; vSel = aSel; vONormal = normal; vOPos = position; vWPos = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz;');
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uLitColor; uniform vec3 uDimColor; varying float vLit; varying float vSel; varying vec3 vWPos; varying vec3 vONormal; varying vec3 vOPos;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= 0.45 + 0.55 * smoothstep(0.0, 1.0, vOPos.y);')
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        {
-          float top = step(0.5, vONormal.y);
-          float side = 1.0 - step(0.5, abs(vONormal.y));
-          float u = abs(vONormal.x) > 0.5 ? vOPos.z : vOPos.x;
-          float edge = smoothstep(0.40, 0.5, abs(u)) * side;
-          float floors = step(0.6, fract(vWPos.y * 2.3)) * side * (1.0 - edge) * step(0.12, vOPos.y);
-          float mull = 1.0 - smoothstep(0.05, 0.09, abs(fract(u * 3.0 + 0.5) - 0.5));
-          floors *= (1.0 - mull);
-          float lit = vLit * (0.12 + 1.15 * floors + 1.6 * edge + 1.8 * top) * (0.55 + 0.45 * vOPos.y);
-          float dim = (1.0 - vLit) * (0.035 * top + 0.02 * edge);
-          totalEmissiveRadiance += uLitColor * lit * (1.0 + 0.9 * vSel) + uDimColor * dim;
-        }`);
-  };
+  function makeTowerMaterial(base, litHex, dimHex) {
+    const mat = track(new THREE.MeshStandardMaterial({ color: base, roughness: 0.5, metalness: 0.4 }));
+    const uniforms = { uLitColor: { value: new THREE.Color(litHex) }, uDimColor: { value: new THREE.Color(dimHex) } };
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute float aLit; attribute float aSel; varying float vLit; varying float vSel; varying vec3 vWPos; varying vec3 vONormal; varying vec3 vOPos;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit = aLit; vSel = aSel; vONormal = normal; vOPos = position; vWPos = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform vec3 uLitColor; uniform vec3 uDimColor; varying float vLit; varying float vSel; varying vec3 vWPos; varying vec3 vONormal; varying vec3 vOPos;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= 0.45 + 0.55 * smoothstep(0.0, 1.0, vOPos.y);')
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          {
+            float top = step(0.5, vONormal.y);
+            float side = 1.0 - step(0.5, abs(vONormal.y));
+            float u = abs(vONormal.x) > 0.5 ? vOPos.z : vOPos.x;
+            float edge = smoothstep(0.42, 0.5, abs(u)) * side;
+            float floors = step(0.62, fract(vWPos.y * 1.6)) * side * (1.0 - edge) * step(0.08, vOPos.y);
+            float mull = 1.0 - smoothstep(0.04, 0.07, abs(fract(u * 4.0 + 0.5) - 0.5));
+            floors *= (1.0 - mull);
+            float lit = vLit * (0.1 + 1.1 * floors + 1.4 * edge + 1.5 * top) * (0.6 + 0.4 * vOPos.y);
+            float dim = (1.0 - vLit) * (0.07 * top + 0.05 * edge + 0.11 * floors);
+            totalEmissiveRadiance += uLitColor * lit * (1.0 + 0.9 * vSel) + uDimColor * dim;
+          }`);
+    };
+    return mat;
+  }
+  const towerMat = makeTowerMaterial(PALETTE.towerDim, PALETTE.cyan, '#7f97c2');
   const towerMesh = new THREE.InstancedMesh(towerGeo, towerMat, towers.length);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), p3 = new THREE.Vector3();
-  towers.forEach((tw, i) => { m4.compose(p3.set(tw.x, 0, tw.z), q, s3.set(FOOT, tw.h, FOOT)); towerMesh.setMatrixAt(i, m4); });
+  towers.forEach((tw, i) => { m4.compose(p3.set(tw.x, 0, tw.z), q, s3.set(tw.foot, tw.h, tw.foot)); towerMesh.setMatrixAt(i, m4); });
   towerMesh.instanceMatrix.needsUpdate = true; towerMesh.computeBoundingSphere();
   scene.add(towerMesh);
   const towerOfPath = new Map(towers.map((tw, i) => [tw.pathId, i]).filter(([k]) => k));
@@ -431,33 +419,30 @@ export function createAtlasWorld(canvas, opts = {}) {
     lines.push({ path: p, line, mat, ts, tEnd, marker, baseBoost, end, labelAnchor, towerTopY, label: null, hidden: false });
   }
 
-  /* ── across the sea: the U.S. pier ── */
+  /* ── across the sea: the U.S. island — 10 equal buildings in filed-event date order ── */
   const usGroup = new THREE.Group(); usGroup.position.copy(US_CENTER); scene.add(usGroup);
-  const PIER = { w: 7, l: 23, spacing: 2.05 };
-  const pierGeo = track(new THREE.BoxGeometry(PIER.w, 0.6, PIER.l));
-  const pier = new THREE.Mesh(pierGeo, track(new THREE.MeshStandardMaterial({ color: '#0c1321', roughness: 0.5, metalness: 0.3 })));
-  pier.position.y = -0.3; usGroup.add(pier);
-  const pierEdges = new THREE.LineSegments(track(new THREE.EdgesGeometry(pierGeo)), track(new THREE.LineBasicMaterial({ color: '#8f8a7c', transparent: true, opacity: 0.45 })));
-  pierEdges.position.copy(pier.position); usGroup.add(pierEdges);
-  const pierBody = new THREE.Mesh(track(new THREE.BoxGeometry(PIER.w - 0.6, 1.6, PIER.l - 0.6)), track(new THREE.MeshStandardMaterial({ color: '#080d18', roughness: 0.85, metalness: 0.05 })));
-  pierBody.position.y = -1.4; usGroup.add(pierBody);
-  const usLight = new THREE.PointLight(PALETTE.paper, 26, 30, 1.4); usLight.position.set(-3, 7, 2); usGroup.add(usLight);
-  { // timeline rail along the pier
-    const g = track(new THREE.BufferGeometry());
-    g.setAttribute('position', new THREE.Float32BufferAttribute([1.6, 0.03, PIER.l / 2 - 1.2, 1.6, 0.03, -PIER.l / 2 + 1.2], 3));
-    usGroup.add(new THREE.Line(g, track(new THREE.LineBasicMaterial({ color: '#b9b09a', transparent: true, opacity: 0.5 }))));
-  }
-  const pillarGeo = track(new THREE.BoxGeometry(0.34, 2.2, 0.34).translate(0, 1.1, 0));
-  const pillarCapGeo = track(new THREE.BoxGeometry(0.42, 0.14, 0.42));
+  const ISLE = { w: 8, l: 38, spacing: 3.4, foot: 1.9, h: 5.2 };
+  const isleGeo = track(new THREE.BoxGeometry(ISLE.w, 1.2, ISLE.l));
+  const isle = new THREE.Mesh(isleGeo, track(new THREE.MeshStandardMaterial({ color: '#0c1321', roughness: 0.6, metalness: 0.2 })));
+  isle.position.y = -0.6; usGroup.add(isle);
+  const isleEdges = new THREE.LineSegments(track(new THREE.EdgesGeometry(isleGeo)), track(new THREE.LineBasicMaterial({ color: '#a59d88', transparent: true, opacity: 0.45 })));
+  isleEdges.position.copy(isle.position); usGroup.add(isleEdges);
+  const isleGrid = new THREE.Mesh(track(new THREE.PlaneGeometry(ISLE.w, ISLE.l)), track(new THREE.MeshBasicMaterial({
+    map: track(gridTexture(ISLE.w, ISLE.l, 1, 4, 0.04, 0.09, '230,215,185')), transparent: true, depthWrite: false, opacity: 0.8, blending: THREE.AdditiveBlending,
+  })));
+  isleGrid.rotation.x = -Math.PI / 2; isleGrid.position.y = 0.01; usGroup.add(isleGrid);
+  const usLight = new THREE.PointLight(PALETTE.paper, 10, 34, 1.4); usLight.position.set(-4, 10, 2); usGroup.add(usLight);
+  const usGeo = track(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0));
+  const usLit = new Float32Array(US_ORDER.length).fill(0.32), usSel = new Float32Array(US_ORDER.length);
+  usGeo.setAttribute('aLit', new THREE.InstancedBufferAttribute(usLit, 1));
+  usGeo.setAttribute('aSel', new THREE.InstancedBufferAttribute(usSel, 1));
+  const usTowerMesh = new THREE.InstancedMesh(usGeo, makeTowerMaterial('#24221d', PALETTE.paper, '#8f8a7c'), US_ORDER.length);
   const usItems = US_ORDER.map((u, i) => {
-    const z = PIER.l / 2 - 1.6 - i * PIER.spacing;
-    const mat = track(new THREE.MeshStandardMaterial({ color: '#7d786c', roughness: 0.55, metalness: 0.15, emissive: PALETTE.paper, emissiveIntensity: 0.02 }));
-    const capMat = track(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.paper).multiplyScalar(1.1) }));
-    const pillar = new THREE.Mesh(pillarGeo, mat); pillar.position.set(0, 0, z); pillar.userData.id = u.id;
-    const cap = new THREE.Mesh(pillarCapGeo, capMat); cap.position.set(0, 2.28, z); cap.userData.id = u.id;
-    usGroup.add(pillar, cap);
-    return { u, pillar, cap, mat, capMat, anchor: new THREE.Vector3(US_CENTER.x + 0.3, US_CENTER.y + 2.4, US_CENTER.z + z), label: null };
+    const z = ISLE.l / 2 - 2.2 - i * ISLE.spacing;
+    m4.compose(p3.set(0, 0, z), q, s3.set(ISLE.foot, ISLE.h, ISLE.foot)); usTowerMesh.setMatrixAt(i, m4);
+    return { u, index: i, anchor: new THREE.Vector3(US_CENTER.x + ISLE.foot / 2 + 0.2, US_CENTER.y + ISLE.h + 0.2, US_CENTER.z + z), label: null };
   });
+  usTowerMesh.instanceMatrix.needsUpdate = true; usTowerMesh.computeBoundingSphere(); usGroup.add(usTowerMesh);
 
   /* ── dust ── */
   const dustCount = mobile ? 220 : 420;
@@ -496,53 +481,50 @@ export function createAtlasWorld(canvas, opts = {}) {
     const p = ln.path;
     if (p.state === 'still') {
       ln.label = makeLabel({
-        anchor: ln.labelAnchor, align: 'above', offsetPx: 10, id: p.id, prio: 2,
+        anchor: ln.labelAnchor, align: 'above', offsetPx: 10, id: p.id, prio: p.group ? 2 : 1,
         content: () => (p.group
           ? { title: nameOf(groupById(p.group)), accent: litOf(ln) > 0.5 ? PALETTE.cyan : '#3b4a63', kind: 'tag' }
           : { title: nameOf(p.to), sub: S().noGroup, accent: litOf(ln) > 0.5 ? PALETTE.cyan : '#3b4a63', kind: 'tag' }),
-        // A piece without an ATLAS group is named on hover or selection only: its two-line tag sat on top of the POSCO and SM tags.
-        rule: (st) => (st.isSel(p.id) ? 1 : st.mobile || !p.group ? 0 : st.camY > -4 && st.dist(ln.labelAnchor) < 98 ? (litOf(ln) > 0.5 ? 1 : 0.55) : 0),
+        rule: (st) => (st.isSel(p.id) ? 1 : st.mobile ? 0 : !st.nearUS && st.camY > -4 && st.dist(ln.labelAnchor) < 150 ? (litOf(ln) > 0.5 ? 1 : 0.55) : 0),
       });
     } else {
       ln.label = makeLabel({
         anchor: ln.end, align: 'right', offsetPx: 12, id: p.id, prio: 2,
         content: () => ({ title: nameOf(p.to || p.from), sub: `${S().states[p.state]} · ${p.date}`, accent: STATE_COLOR[p.state], kind: 'tag' }),
-        rule: (st) => (st.isSel(p.id) ? 1 : st.mobile || st.progress < ln.tEnd ? 0 : st.camY < 10 && st.dist(ln.end) < 96 ? 1 : 0),
+        rule: (st) => (st.isSel(p.id) ? 1 : st.mobile || st.progress < ln.tEnd ? 0 : !st.nearUS && st.camY < 8 && st.dist(ln.end) < 120 ? 1 : 0),
       });
     }
   }
   const cityLabel = makeLabel({
-    anchor: new THREE.Vector3(0, 6.2, -BLOCK.d / 2 + 2), align: 'above', offsetPx: 4, prio: 1,
+    anchor: new THREE.Vector3(0, 12.5, -BLOCK.d / 2 + 2), align: 'above', offsetPx: 4, prio: 1,
     content: () => ({ title: S().atlasLine.toUpperCase(), color: '#cfe9ff', kind: 'kicker', size: 12 }),
-    rule: ((o) => (st) => (!st.mobile && st.dist(o) >= 98 && st.camY > -4 ? 1 : 0))(new THREE.Vector3(0, 0, 0)),
+    rule: ((o) => (st) => (!st.mobile && !st.nearUS && st.dist(o) >= 150 && st.camY > -4 ? 1 : 0))(new THREE.Vector3(0, 0, 0)),
   });
   const chamberLabel = makeLabel({
     anchor: new THREE.Vector3(CHAMBER.x + CHAMBER.r + 0.4, CHAMBER.y + 0.6, CHAMBER.z + 1.8), align: 'right', offsetPx: 10, prio: 3,
     content: () => ({ title: S().chamber, color: PALETTE.amber, kind: 'kicker', size: 14 }),
-    rule: (st) => (st.dist(chamber.position) < 150 ? 1 : 0),
+    rule: (st) => (!st.nearUS && st.dist(chamber.position) < 200 ? 1 : 0),
   });
   const bandLabels = BANDS.map((b) => makeLabel({
-    anchor: new THREE.Vector3(-BLOCK.w / 2 - 0.6, (b.y0 + b.y1) / 2, BLOCK.d / 2 + 0.6), align: 'left', offsetPx: 8,
+    anchor: new THREE.Vector3(RX - 1.6, b.key === 'y2026' ? -1.2 : (b.y0 + b.y1) / 2, RZ), align: 'left', offsetPx: 6,
     content: () => ({ title: (mobile ? S().strataShort : S().strata)[b.key].toUpperCase(), color: b.key === 'y1998' ? PALETTE.amber : '#9db3d9', kind: 'plain', size: 12 }),
-    rule: ((ref) => (st) => (st.dist(ref) < 140 ? (st.bandKey === b.key ? 1 : 0.72) : 0))(new THREE.Vector3(-BLOCK.w / 2, (b.y0 + b.y1) / 2, BLOCK.d / 2)),
+    rule: ((ref) => (st) => (!st.nearUS && st.camY < 30 && st.dist(ref) < 200 ? (st.bandKey === b.key ? 1 : 0.72) : 0))(new THREE.Vector3(RX, (b.y0 + b.y1) / 2, RZ)),
   }));
   const tickLabels = tickYears.map((yr) => makeLabel({
-    anchor: new THREE.Vector3(-BLOCK.w / 2 + 0.25, yearToY(yr), BLOCK.d / 2 + 0.25), align: 'right', offsetPx: 6,
+    anchor: new THREE.Vector3(RX + 0.2, yearToY(yr), RZ), align: 'right', offsetPx: 5,
     content: () => ({ title: String(yr), color: '#8e9cb5', kind: 'plain', size: 12 }),
-    rule: ((ref) => (st) => (!st.mobile && st.camY < 18 && st.dist(ref) < 85 ? 0.9 : 0))(new THREE.Vector3(-BLOCK.w / 2, yearToY(yr), BLOCK.d / 2)),
+    rule: ((ref) => (st) => (!st.mobile && st.camY < 12 && st.dist(ref) < 115 ? 0.9 : 0))(new THREE.Vector3(RX, yearToY(yr), RZ)),
   }));
   const usTitle = makeLabel({
-    anchor: new THREE.Vector3(US_CENTER.x, US_CENTER.y + 3.4, US_CENTER.z - PIER.l / 2 + 1), align: 'above', offsetPx: 6, prio: 1,
+    anchor: new THREE.Vector3(US_CENTER.x, US_CENTER.y + ISLE.h + 1.6, US_CENTER.z - ISLE.l / 2 + 1), align: 'above', offsetPx: 6, prio: 1,
     content: () => ({ title: (mobile ? S().usSection : S().usIsland).toUpperCase(), color: PALETTE.paper, kind: 'kicker', size: 12 }),
-    rule: (st) => (st.dist(US_CENTER) > 34 ? 1 : 0),
+    rule: (st) => (!st.mobile && !st.nearUS && st.camY > 6 && st.dist(US_CENTER) > 62 ? 1 : 0), // up close the island's own tags say it
   });
-  // Tags alternate sides: the far pillars sit closer together on screen than one tag is tall.
-  usItems.forEach((it, i) => {
-    const left = i % 2 === 1;
+  usItems.forEach((it) => {
     it.label = makeLabel({
-      anchor: left ? it.anchor.clone().setX(it.anchor.x - 0.6) : it.anchor, align: left ? 'left' : 'right', offsetPx: 10, id: it.u.id, prio: 2,
-      content: () => ({ title: `${nameOf(it.u)} · ${nameOf(US_EVENTS[it.u.event])} · ${it.u.date}`, accent: PALETTE.paper, kind: 'tag', size: 12 }),
-      rule: (st) => (st.isSel(it.u.id) ? 1 : st.mobile ? 0 : st.dist(US_CENTER) < 44 ? 1 : 0),
+      anchor: it.anchor, align: 'right', offsetPx: 10, id: it.u.id, prio: 2,
+      content: () => ({ title: `${nameOf(it.u)} · ${nameOf(US_EVENTS[it.u.event])} · ${it.u.date}`, accent: PALETTE.paper, kind: 'tag', size: 12, slim: true }), // slim: the far buildings sit closer on screen than a full tag is tall
+      rule: (st) => (st.isSel(it.u.id) ? 1 : st.mobile ? 0 : st.dist(US_CENTER) < 110 ? 1 : 0),
     });
   });
   let hoverContent = null;
@@ -619,12 +601,8 @@ export function createAtlasWorld(canvas, opts = {}) {
     towerGeo.attributes.aLit.needsUpdate = true;
     if (beam.visible && selected && !selected.startsWith('us-')) beamMat.uniforms.strength.value = 0.55 * beamLit();
     if (litKey !== lastLitKey) { lastLitKey = litKey; for (const ln of lines) if (ln.path.state === 'still') paintLabel(ln.label); }
-    const bk = bandOf(progress);
-    for (const bm of bandMeshes) {
-      const on = bm.band.key === bk;
-      bm.edges.material.opacity = on ? 0.75 : 0.32;
-      bm.mesh.material.emissiveIntensity = (bm.band.key === 'y1998' ? 0.05 : 0.025) * (on ? 3 : 1);
-    }
+    scan.visible = progress < T_SURFACE - 0.01 && progress > T_CHAMBER_TOP;
+    scan.position.y = yearToY(progress);
     const y = displayYear(progress);
     if (y !== shownYear) { shownYear = y; cb.onYear(y); }
     dirty = true;
@@ -643,12 +621,13 @@ export function createAtlasWorld(canvas, opts = {}) {
       if (ln.path.group) aSel[towerOfPath.get(ln.path.id)] = isSel ? 1 : isHov ? 0.55 : selected ? -0.55 : 0;
     }
     towerGeo.attributes.aSel.needsUpdate = true;
+    const usPicked = !!selected && selected.startsWith('us-');
     for (const it of usItems) {
       const isSel = selected === it.u.id, isHov = hovered === it.u.id;
-      it.mat.emissiveIntensity = isSel ? 0.22 : isHov ? 0.12 : 0.02;
-      it.capMat.color.set(PALETTE.paper).multiplyScalar(isSel ? 2.2 : isHov ? 1.7 : selected && selected.startsWith('us-') ? 0.6 : 1.1);
+      usSel[it.index] = isSel ? 0.6 : isHov ? 0.35 : usPicked ? -0.5 : 0;
     }
-    // a beam only rises where a line reaches the surface (or over a U.S. pillar); ended, last-known and
+    usGeo.attributes.aSel.needsUpdate = true;
+    // a beam only rises where a line reaches the surface (or over a U.S. building); ended, last-known and
     // gap lines get a halo at their last record instead, so nothing is drawn beyond the record.
     const a = selected ? anchorOf(selected) : null;
     const st = !selected ? null : selected.startsWith('us-') ? 'us' : (lines.find((l) => l.path.id === selected)?.path.state || null);
@@ -657,7 +636,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     if (beam.visible) {
       beamMat.uniforms.color.value.set(STATE_COLOR[st]);
       beamMat.uniforms.strength.value = st === 'us' ? 0.09 : 0.55 * beamLit();
-      beam.position.copy(a.point);
+      beam.position.copy(a.beamPoint || a.point);
       beam.scale.set(st === 'us' ? 0.45 : 1, st === 'us' ? 0.4 : 1, st === 'us' ? 0.45 : 1);
     }
     if (halo.visible) { haloMat.color.set(STATE_COLOR[st]).multiplyScalar(1.6); halo.position.copy(a.point); }
@@ -669,11 +648,11 @@ export function createAtlasWorld(canvas, opts = {}) {
 
   /* ───────────── camera presets ───────────── */
   const FIT = {
-    world: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, -34, 5, -BLOCK.d / 2, BLOCK.d / 2).concat(boxPts(US_CENTER.x - 4, US_CENTER.x + 4, US_CENTER.y, US_CENTER.y + 4, US_CENTER.z - 12, US_CENTER.z + 12)),
-      box: [-0.86, 0.86, -0.62, 0.5], mbox: [-0.94, 0.94, -0.5, 0.66] },
-    groups: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, 0, 5.5, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.6, 0.8, -0.6, 0.62], mbox: [-0.96, 0.96, -0.5, 0.62] },
-    underground: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, -34, 1, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.72, 0.8, -0.66, 0.62], mbox: [-0.96, 0.96, -0.5, 0.66] },
-    us: { pts: boxPts(US_CENTER.x - 3.5, US_CENTER.x + 3.5, US_CENTER.y, US_CENTER.y + 3, US_CENTER.z - 11.5, US_CENTER.z + 11.5), box: [-0.85, 0.2, -0.62, 0.55], mbox: [-0.9, 0.1, -0.45, 0.62] },
+    // World frames the city itself; the U.S. island sits behind-right and the roots hang below the plate
+    world: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, -1.2, 11.5, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.86, 0.86, -0.64, 0.68], mbox: [-0.96, 0.96, -0.36, 0.56] },
+    groups: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, 0, 11.5, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.66, 0.84, -0.66, 0.7], mbox: [-0.96, 0.96, -0.5, 0.62] },
+    underground: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, BLOCK.bottom, 3, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.72, 0.82, -0.66, 0.6], mbox: [-0.96, 0.96, -0.5, 0.66] },
+    us: { pts: boxPts(US_CENTER.x - 4, US_CENTER.x + 4, 0, 6, US_CENTER.z - 19, US_CENTER.z + 19), box: [-0.85, 0.18, -0.62, 0.55], mbox: [-0.9, 0.1, -0.45, 0.62] },
   };
   function boxPts(x0, x1, y0, y1, z0, z1) { const o = []; for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) o.push(new THREE.Vector3(x, y, z)); return o; }
   const fitCam = new THREE.PerspectiveCamera();
@@ -725,12 +704,12 @@ export function createAtlasWorld(canvas, opts = {}) {
     flyTo(pos, target, instant ? 0 : cinematic ? MOTION.cinemaPullBackMs : MOTION.presetMs, { arc: cinematic ? MOTION.cinemaArc : 0 });
   }
   function anchorOf(id) {
-    if (id === 'chamber') return { point: chamber.position.clone(), view: 'underground', dist: 60 };
+    if (id === 'chamber') return { point: chamber.position.clone(), view: 'underground', dist: 46 };
     const ln = lines.find((l) => l.path.id === id);
-    if (ln) return ln.path.state === 'still' ? { point: ln.labelAnchor.clone(), view: 'groups', dist: 52 } : { point: ln.end.clone(), view: 'underground', dist: 58 };
+    if (ln) return ln.path.state === 'still' ? { point: ln.labelAnchor.clone(), view: 'groups', dist: 66 } : { point: ln.end.clone(), view: 'underground', dist: 52 };
     const it = usItems.find((x) => x.u.id === id);
-    if (it) return { point: it.anchor.clone(), view: 'us', dist: 30 };
-    if (typeof id === 'string' && id.startsWith('tower:')) { const tw = towers[Number(id.slice(6))]; if (tw) return { point: new THREE.Vector3(tw.x, tw.h + 0.2, tw.z), view: 'groups', dist: 52 }; }
+    if (it) return { point: it.anchor.clone(), beamPoint: it.anchor.clone().setX(US_CENTER.x).setY(US_CENTER.y + ISLE.h), view: 'us', dist: 40 };
+    if (typeof id === 'string' && id.startsWith('tower:')) { const tw = towers[Number(id.slice(6))]; if (tw) return { point: new THREE.Vector3(tw.x, tw.h + 0.2, tw.z), view: 'groups', dist: 66 }; }
     return null;
   }
   /** `cinematic`: slower, on an arc, seen from `azimuth` degrees around the usual direction; the held orbit then sweeps back. */
@@ -784,7 +763,7 @@ export function createAtlasWorld(canvas, opts = {}) {
   const pickables = () => {
     const arr = [towerMesh, chamberShell, ...lines.filter((l) => l.line.visible).map((l) => l.line)];
     for (const l of lines) if (l.marker && l.marker.visible) { if (l.marker.userData.pick) arr.push(...l.marker.userData.pick); else if (l.marker.userData.id) arr.push(l.marker); }
-    for (const it of usItems) arr.push(it.pillar, it.cap);
+    arr.push(usTowerMesh);
     return arr;
   };
   function pick(clientX, clientY) {
@@ -796,6 +775,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     for (const h of hits) {
       // A building with no Daewoo piece answers too (a tag), instead of doing nothing.
       if (h.object === towerMesh) return towers[h.instanceId].pathId || `tower:${h.instanceId}`;
+      if (h.object === usTowerMesh) return usItems[h.instanceId].u.id;
       if (h.object.isLine2) { if (h.faceIndex !== undefined && h.faceIndex >= h.object.geometry.instanceCount) continue; return h.object.userData.id; }
       if (h.object.userData.id) return h.object.userData.id;
     }
@@ -874,7 +854,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     const pm = camera.projectionMatrix.elements;
     const kx = 2 / (pm[0] * size.w), ky = 2 / (pm[5] * size.h);
     const st = {
-      mobile, progress, camY: camera.position.y, bandKey: bandOf(progress),
+      mobile, progress, camY: camera.position.y, bandKey: bandOf(progress), nearUS: controls.target.distanceTo(US_CENTER) < 26,
       isSel: (id) => selected === id,
       dist: (v) => tmpV.copy(v).distanceTo(camera.position),
     };
@@ -898,7 +878,7 @@ export function createAtlasWorld(canvas, opts = {}) {
       }
     }
     want.sort((a, b) => b.rank - a.rank);
-    const placed = [], pad = 3;
+    const placed = [], pad = 2;
     for (const L of want) {
       const [x0, y0, x1, y1] = L.rect;
       if (placed.some((r) => x0 < r[2] + pad && x1 > r[0] - pad && y0 < r[3] + pad && y1 > r[1] - pad)) L.target = 0;
@@ -963,7 +943,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     if (ambient && now - lastAmbient > 33) {
       lastAmbient = now; tAmb += 0.033;
       const br = 0.9 + 0.1 * Math.sin(tAmb * 1.25);
-      chamberCoreMat.opacity = 0.85 * br; chamberLight.intensity = 26 * br; shaftMat.uniforms.strength.value = 0.1 * br;
+      chamberCoreMat.opacity = 0.85 * br; chamberLight.intensity = 18 * br; shaftMat.uniforms.strength.value = 0.1 * br;
       dust.rotation.y += 0.0004;
       active = true;
     }
@@ -1008,6 +988,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     resize,
     get state() { return { selected, hovered, year: displayYear(progress), progress, playing, view: activeView, userTouched }; },
     screenOf(id) { const a = anchorOf(id); if (!a) return null; const v = a.point.clone().project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height }; },
+    ndcOf(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [+v.x.toFixed(3), +v.y.toFixed(3)]; },
     get debug() { return { size: { ...size }, cam: camera.position.toArray().map((n) => +n.toFixed(2)), target: controls.target.toArray().map((n) => +n.toFixed(2)), fov: camera.fov, aspect: camera.aspect, mobile }; },
     dispose() {
       disposed = true; cancelAnimationFrame(raf); clearInterval(playTimer);

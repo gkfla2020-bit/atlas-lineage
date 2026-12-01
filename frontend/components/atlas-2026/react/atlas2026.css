@@ -123,7 +123,7 @@
 .al-ico-fill { display: block; fill: currentColor; stroke: none; }
 
 /* ── camera presets ── */
-.al-presets { position: absolute; z-index: 4; left: var(--al-gap); bottom: 54px; display: flex; flex-direction: column; gap: 8px; }
+.al-presets { position: absolute; z-index: 4; left: var(--al-gap); bottom: 62px; display: flex; flex-direction: column; gap: 8px; }
 .al-presets-label { font-family: var(--al-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--al-ink-3); }
 .al-presets-row { display: flex; flex-wrap: wrap; gap: 6px; max-width: 470px; }
 .al-chip { height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--al-line-2); background: var(--al-surface);
@@ -133,10 +133,10 @@
 .al-chip[aria-pressed="true"] { color: var(--al-night); background: var(--al-ink); border-color: var(--al-ink); }
 .al-chip[data-kind="reset"] { color: var(--al-ink-2); background: transparent; }
 
-.al-footnote { position: absolute; z-index: 4; left: var(--al-gap); bottom: 20px; margin: 0; max-width: 560px; font-size: 12px; line-height: 1.4; color: var(--al-ink-3); }
+.al-footnote { position: absolute; z-index: 4; left: var(--al-gap); bottom: 16px; margin: 0; max-width: calc(100% - 2 * var(--al-gap) - var(--al-panel-w)); font-size: 12px; line-height: 1.4; color: var(--al-ink-3); }
 
 /* ── timeline / year scrubber ── */
-.al-timeline { position: absolute; z-index: 4; bottom: 46px; left: 512px; width: 500px; max-width: calc(100% - 2 * var(--al-gap));
+.al-timeline { position: absolute; z-index: 4; bottom: 52px; left: 512px; width: 500px; max-width: calc(100% - 2 * var(--al-gap));
   display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 12px 16px 12px 12px;
   border-radius: 14px; background: var(--al-surface); border: 1px solid var(--al-line-2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   }
@@ -157,7 +157,7 @@
 .al-yearout strong { display: block; font-family: var(--al-mono); font-size: 28px; font-weight: 500; line-height: 1.05; color: var(--al-ink); font-variant-numeric: tabular-nums; }
 
 /* ── legend ── */
-.al-legend { position: absolute; z-index: 4; right: var(--al-gap); bottom: 46px; width: 248px; margin: 0; padding: 14px 16px; list-style: none;
+.al-legend { position: absolute; z-index: 4; right: var(--al-gap); bottom: 52px; width: 248px; margin: 0; padding: 14px 16px; list-style: none;
   border-radius: 14px; background: var(--al-surface); border: 1px solid var(--al-line-2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   transition: opacity 0.25s; }
 .al-root[data-panel="open"] .al-legend { opacity: 0; pointer-events: none; }
@@ -273,12 +273,12 @@
 .al-root[data-mobile="true"] .al-search { position: absolute; top: 52px; right: 0; width: calc(100vw - 32px); }
 .al-root[data-mobile="true"] .al-iconbtn { padding: 0 12px; }
 .al-root[data-mobile="true"] .al-legend { display: none; }
-.al-root[data-mobile="true"] .al-presets { left: 0; right: 0; bottom: 118px; }
+.al-root[data-mobile="true"] .al-presets { left: 0; right: 0; bottom: 136px; }
 .al-root[data-mobile="true"] .al-presets-label { display: none; }
 .al-root[data-mobile="true"] .al-presets-row { flex-wrap: nowrap; overflow-x: auto; max-width: none; padding: 2px 16px; scrollbar-width: none; }
 .al-root[data-mobile="true"] .al-presets-row::-webkit-scrollbar { display: none; }
 .al-root[data-mobile="true"] .al-chip { flex: none; height: 40px; }
-.al-root[data-mobile="true"] .al-timeline { left: 16px; right: 16px; width: auto; max-width: none; transform: none; bottom: 50px; grid-template-columns: 44px 1fr auto; gap: 10px; padding: 8px 12px 8px 8px; }
+.al-root[data-mobile="true"] .al-timeline { left: 16px; right: 16px; width: auto; max-width: none; transform: none; bottom: 68px; grid-template-columns: 44px 1fr auto; gap: 10px; padding: 8px 12px 8px 8px; }
 .al-root[data-mobile="true"] .al-yearout strong { font-size: 22px; }
 .al-root[data-mobile="true"] .al-yearout small { display: none; }
 .al-root[data-mobile="true"] .al-yearout { min-width: 52px; }

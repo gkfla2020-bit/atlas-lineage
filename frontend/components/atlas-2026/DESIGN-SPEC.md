@@ -1,10 +1,12 @@
-# ATLAS Lineage · 2026 NOW — design spec (v1, 2026-11-30)
+# ATLAS Lineage · 2026 NOW — design spec (v2, 2026-12-01)
 
-One 3D world in three layers. **Above ground:** Korea's 102 ATLAS groups as a city. **Below ground:** glass strata by year, with 18 lineage lines rising from the Daewoo Group of 1998. **Across the sea:** 10 U.S. companies, labelled by their deciding filed event.
+One 3D world in three layers. **Above ground:** Korea's 102 ATLAS groups as a city — the hero of the frame. **Below ground:** 18 lineage lines hang like roots down to the Daewoo Group of 1998, read against a slim year ruler (no glass box). **Across the sea:** 10 U.S. companies as buildings, labelled by their deciding filed event.
+
+v2 changes: the 92 unnamed towers are low blocks and the 10 named towers share one height; the glass strata box is gone (ruler + rising scan outline instead), the city is about twice as large (2.5u footprint, 6–13u tall), the World camera frames the city, and the U.S. pillars became windowed buildings on an island behind-right of the city.
 
 Two rules hold everywhere:
 - **Invent nothing.** Every company, state and date comes from the brief. Event titles are marked *Placeholder*. Korean names are draft translations to verify.
-- **Layout encodes nothing.** Heights, sizes and positions never encode revenue, rank or value. The footer says so on screen.
+- **Layout encodes nothing but the record.** Height marks one thing only: whether this archive has a record for the group (10 named towers, all the same height; 92 low blocks). Heights, sizes and positions never encode revenue, rank or value, and the footer says so on screen.
 
 ---
 
@@ -22,7 +24,7 @@ Contrast is measured on night `#05080f` (and on the panel `#0a1020`).
 | red (muted) | `#e0766b` | **Ended** | 6.7 |
 | grey | `#8a94a6` | **Record gap** (dashed, fades) | 6.6 |
 | paper | `#efe6d2` | U.S. pillars and tags | 16.1 |
-| tower dim | `#141c2b` | the 92 unnamed groups | — |
+| tower dim | `#1b2537` | the 92 unnamed groups (faint blue-grey windows) | — |
 | focus | `#ffd166` | 2px focus ring, 2px offset | — |
 
 States never rely on hue alone. Each has its own end mark and line style: a ring at the tower, an open ring, an end bar, a dashed fade.
@@ -54,19 +56,19 @@ Korean: Noto Serif KR / Noto Sans KR sit second in every stack, mono included. A
 
 | Object | Build | Material |
 |---|---|---|
-| 102 towers | one `InstancedMesh`, 12×9 grid minus 6 plazas | Standard `#141c2b`, roughness .5, metalness .4. A shader patch adds cyan floors, edges and roof when lit (`aLit`), ×1.9 when selected, ×0.5 for the other lit towers while something is selected (`aSel`). |
-| Plate | 44×32 slab, grid map | dark glass `#0a1222` @ .82, drawn after the lines so underground lines read as beneath it |
-| Strata | 4 transparent boxes | opacity .10 (1998 band .16, amber tint), edges `#5b7db3` .38 → .75 for the band the scrubber is in |
-| Chamber | octagonal prism r 4.2, h 4 | amber glass, emissive core ×1.15, soft additive light shaft, 5s breath |
+| 102 towers | one `InstancedMesh`, 12×9 grid minus 6 plazas. Named 10: 2.5u footprint, all 11u tall. Unnamed 92: 1.8u, 1.3–2.6u (hash of the slot) | Standard `#1b2537`, roughness .5, metalness .4. A shader patch draws faint blue-grey windows on unnamed towers and cyan floors, edges and roof when lit (`aLit`), ×1.9 when selected, ×0.5 for the other lit towers while something is selected (`aSel`). |
+| Plate | 58×42×1.2 slab, grid map | dark glass `#0a1222` @ .74, drawn after the lines so the roots read as beneath it |
+| Underground | no box | slim year ruler from the plate's front-left corner (`#5b7db3`), cyan footprint outline that rises with the playing year |
+| Chamber | octagonal prism r 2.7, h 2.4 | amber glass, emissive core ×1.15, soft additive light shaft, 5s breath |
 | Lines | `Line2` (fat lines) | 2.4px (mobile 2.8), +2.4px selected, opacity .2 when another item is selected. Amber until 2000, then the state colour. Gap lines are dashed and fade to night over their last 2.4 years. |
 | End marks | meshes | ring at the tower base, beacon beside the city, open ring (last known), end bar (ended), none for a gap |
 | Selection | additive cone | beam over a tower / beacon / pillar. Ended, last-known and gap lines get a flat halo at their last record instead, so nothing is drawn above the record. |
-| U.S. pier | 7×23 slab at sea level | 10 slim pillars `#7d786c` with glowing paper caps |
+| U.S. island | 8×38 slab at ground level, behind-right of the city | 10 identical buildings (1.9u, 5.2u tall) — same tower shader with warm paper windows at a fixed level |
 
 ## 5. Light and post
 
 - Hemisphere `#33476e` / night @ .5 · moon `#b9ccff` @ .85 · RoomEnvironment @ .14.
-- Amber point light in the chamber (26 cd, 22u). Paper point light over the U.S. pier.
+- Amber point light in the chamber (18 cd, 16u). Soft paper point light over the U.S. island.
 - `FogExp2(night, .0052)`, gradient sky dome, sea `#060b16` with a faint grid.
 - Half-float target → UnrealBloom (strength .9, radius .6, threshold .62) → ACES output → FXAA. No MSAA: MSAA with half-float fails on some drivers.
 - Labels are sprites in a second scene drawn after bloom: crisp, constant pixel size, never tone-mapped.
@@ -77,12 +79,12 @@ FOV 40°, damping .07, distance 9–340, polar angle ≤ 0.64π. Each preset is 
 
 | Preset | Direction (to camera) | Look-at | Must fit · safe box |
 |---|---|---|---|
-| World | (−.60, .34, .72) | (16, −16, 10) | block + U.S. pier · x ±.86, y −.62….50 |
-| Groups today | (−.54, .56, .63) | (0, 0, 1) | plate + towers · x −.6….8, y −.6….62 |
-| Underground | (−.62, .10, .78) | (0, −17, 0) | strata 1998 → surface · x −.72….8 |
-| U.S. | (−.52, .42, .74) | pier centre | pier · x −.85….2 (room for tags on the right) |
+| World | (−.45, .40, .80) | (4, 2, 0) | city plate + towers (island sits behind-right) · x ±.86, y −.64….68 |
+| Groups today | (−.54, .56, .63) | (0, 0, 1) | plate + towers · x −.66….84, y −.66….7 |
+| Underground | (−.62, .06, .78) | (0, −9, 0) | roots 1998 → surface · x −.72….82 |
+| U.S. | (−.52, .42, .74) | island centre | island · x −.85….18 (room for tags on the right) |
 
-Reset = World + year 2026 + no selection. Choosing an item from the index or search flies to it (groups / underground / U.S. direction, at 52 / 58 / 30u).
+Reset = World + year 2026 + no selection. Choosing an item from the index or search flies to it (groups / underground / U.S. direction, at 66 / 52 / 40u).
 
 ## 7. Motion
 
@@ -98,7 +100,7 @@ Reset = World + year 2026 + no selection. Choosing an item from the index or sea
 
 ## 8. Encoding
 
-- **Height below ground is time.** Bands: 1998 (7u) · 1999 (5u) · 2000 (6u) · 2001 to Nov 2026 (16u). The surface is today.
+- **Depth below the plate is time.** Ruler bands: 1998 (3u) · 1999 (2.5u) · 2000 (5u) · 2001 to Nov 2026 (9.5u). The plate is today.
 - Lines leave the chamber in one bundle, stay bundled through the 1999 workout, fan out during the 2000 breakup, then rise straight up.
 - **Still here (12):** reaches the surface at its group's tower. The two with no ATLAS group reach a beacon on the plate's front margin, beside the city. A tower lights when the scrubber passes the path's as-of month (the brief gives as-of dates, not arrival years).
 - **Last known (2):** stops at the last-record date, open ring.
@@ -106,17 +108,16 @@ Reset = World + year 2026 + no selection. Choosing an item from the index or sea
 - **Record gap (2):** dashed grey, fades out at the last record. No line, beam or mark beyond it.
 - The six lines that never reach the surface sit under empty plazas, so no unnamed tower is implied.
 - Dates: `YYYY-MM` → mid-month, `YYYY` → mid-year.
-- **U.S. pier:** 10 equal pillars ordered by filed-event date (ordinal; near = earlier). The five bare dates in the brief are read as "2026 state", the event given for Apple.
+- **U.S. island:** 10 identical buildings ordered by filed-event date (ordinal; near = earlier). The four bare dates in the brief are read as "2026 state", the event given for Apple.
 
 ## 9. Label rules
 
 - Full names only, never truncated. HTML wraps; 3D tags widen.
-- **World:** city line, chamber, strata bands, U.S. title.
-- **Groups today:** group names within 98u of the camera (dimmer before their tower lights).
-- **Underground** (camera below +10u, within 96u): end-mark tags with state and date; year ticks 2005–2025.
-- **U.S.** (within 44u): one tag per company — name · filed event · date.
+- **World / Groups today:** group names within 150u of the camera (dimmer before their tower lights), chamber, U.S. title. Ruler bands only from lower angles.
+- **Underground** (camera below +8u, within 120u): end-mark tags with state and date; year ticks 2005–2025.
+- **U.S.** (within 62u): one tag per company — name · filed event · date. Korean tags step aside.
 - **Hover:** one bright tag with the full name and state, replacing that item's own tag. **Selection:** its tag is always shown.
-- **Mobile:** chamber, short strata years, the short U.S. title and the selected item only.
+- **Mobile:** chamber, short ruler years and the selected item only.
 
 ## 10. Accessibility, mobile, performance
 
