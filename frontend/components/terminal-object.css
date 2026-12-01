@@ -66,3 +66,6 @@
   .tobj-knob { display: none; }
   .tobj-stand { width: 160px; height: 14px; }
 }
+/* Portrait phones only: the 80-column screen scrolls sideways inside the glass; say so. */
+.tobj-hint { display: none; margin: 10px 4px 0; font-size: 13px; line-height: 1.45; color: #b9ae99; }
+@media (max-width: 600px) and (orientation: portrait) { .tobj-hint { display: block; } }

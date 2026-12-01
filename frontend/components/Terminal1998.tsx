@@ -860,6 +860,7 @@ export default function Terminal1998(props: Props) {
               </div>
             </div>
             <div className="tobj-stand" aria-hidden />
+            <p className="tobj-hint">{ko ? '휴대폰을 가로로 돌리면 80칸 화면이 한눈에 보입니다. 세로에서는 화면을 옆으로 밀어 보세요.' : 'Turn your phone sideways to see the full 80-column screen. In portrait, swipe the screen sideways.'}</p>
           </div>
         </div>
         <div className="tobj-desk" aria-hidden />
