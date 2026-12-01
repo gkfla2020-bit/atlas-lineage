@@ -26,15 +26,20 @@ interface MenuItem {
   short: { en: string; ko: string };
 }
 
+/**
+ * 2026-12-01: 1번은 오늘 이름으로 찾기(미션: 사람들은 오늘의 회사 이름에서 출발한다), 2번은 이야기(STORY:
+ * 1999-08-26 회선이 끊기는 장면). 전에는 1번이 1998년 목록이고 STORY는 메뉴·도움말 어디에도 없었다.
+ * 명령어 전체(HELP)는 F1과 아래 안내 줄에 남아 있어 메뉴에서 뺐다(8칸 유지: 휴대폰 키 막대 한 줄).
+ */
 export const MAIN_MENU: MenuItem[] = [
+  { code: 'WHOIS', cmd: 'GO WHOIS', en: "Find by today's name (e.g. Hanwha Ocean)", ko: '오늘 이름으로 찾기 (예: 한화오션)', short: { en: "Find by today's name", ko: '오늘 이름으로 찾기' } },
+  { code: 'STORY', cmd: 'STORY 1998', en: 'The story, 1998 -> 2000', ko: '이야기 1998 -> 2000', short: { en: 'The story 1998 -> 2000', ko: '이야기 1998 -> 2000' } },
   { code: 'DAEWOO', cmd: 'TRACE 37', en: 'Daewoo Group 1998: 37 on the KFTC list', ko: '대우그룹 1998: 공정위 지정 37곳', short: { en: 'Daewoo Group 1998 (KFTC 37)', ko: '대우그룹 1998 (공정위 37곳)' } },
-  { code: 'WHOIS', cmd: 'GO WHOIS', en: 'Where is it now? (pick a company)', ko: '지금 어디에? (회사 고르기)', short: { en: 'Where is it now?', ko: '지금 어디에? (회사 고르기)' } },
   { code: 'LINEAGE', cmd: 'GO LINEAGE', en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026', short: { en: 'Lineage tree 1998 -> 2026', ko: '계보 나무 1998 -> 2026' } },
   { code: 'SOURCE', cmd: 'GO SOURCE', en: 'Primary sources', ko: '근거 사료', short: { en: 'Primary sources', ko: '근거 사료' } },
   { code: 'US', cmd: 'GO US', en: 'Korea vs 10 selected U.S. case studies', ko: '한국 vs 미국 사례 10곳', short: { en: 'Korea vs 10 U.S. cases', ko: '한국 vs 미국 사례 10곳' } },
   { code: '2026', cmd: 'TO 2026', en: 'Open the 2026 knowledge graph', ko: '2026 지식 그래프 열기', short: { en: 'Open the 2026 graph', ko: '2026 지식 그래프 열기' } },
   { code: 'ARTICLES', cmd: 'ARTICLES DAEWOO', en: 'Daewoo in Seoul Economic Daily articles', ko: '서울경제 기사로 읽는 대우', short: { en: 'Seoul Economic Daily news', ko: '서울경제 기사로 읽는 대우' } },
-  { code: 'HELP', cmd: 'HELP', en: 'All commands', ko: '명령어 전체', short: { en: 'All commands', ko: '명령어 전체' } },
 ];
 
 /**
@@ -43,12 +48,12 @@ export const MAIN_MENU: MenuItem[] = [
  */
 const MENU_BOXES: { title: { en: string; ko: string }; items: number[] }[][] = [
   [
-    { title: { en: 'DAEWOO 1998', ko: '대우 1998' }, items: [1, 2, 3] },
-    { title: { en: 'SOURCES', ko: '사료실' }, items: [4, 7] },
+    { title: { en: 'START HERE', ko: '여기서 시작' }, items: [1, 2, 3] },
+    { title: { en: 'LINEAGE · SOURCES', ko: '계보 · 사료실' }, items: [4, 5] },
   ],
   [
-    { title: { en: 'COMPARE · 2026', ko: '비교 · 2026' }, items: [5, 6] },
-    { title: { en: 'HELP', ko: '도움말' }, items: [8] },
+    { title: { en: 'COMPARE · 2026', ko: '비교 · 2026' }, items: [6, 7] },
+    { title: { en: 'NEWS', ko: '기사' }, items: [8] },
   ],
 ];
 
@@ -127,6 +132,8 @@ export function companyMenu(cmd: 'WHOIS' | 'LINEAGE', repo: ArchiveRepo, lang: L
     lines.push(`  ${A.b(String(i + 1).padStart(2, '0'))}. ${padEndToWidth(name, 34)}${A.d(src)}`);
   });
   lines.push(...para(t(lang, `Type a number to run ${cmd}. US companies: GO US.`, `번호를 누르면 ${cmd}. 미국 회사는 GO US`), cols, '  ', A.hi));
+  // the list shows 1998 names; today's name works too (menu item 1 says so)
+  lines.push(...para(t(lang, `Today's name works too: ${cmd} Hanwha Ocean`, `오늘 이름으로도 됩니다: ${cmd} 한화오션`), cols, '  ', A.d));
   return { lines, menu: list.map((c) => `${cmd} ${companyRef(c)}`) };
 }
 
@@ -275,6 +282,8 @@ export function goTarget(target: string, repo: ArchiveRepo, lang: Lang, cols: nu
     TRACE: 'TRACE 37',
     '2026': 'TO 2026',
     HELP: 'HELP',
+    STORY: 'STORY 1998',
+    이야기: 'STORY 1998',
     ARTICLES: 'ARTICLES DAEWOO',
     기사: 'ARTICLES DAEWOO',
   };

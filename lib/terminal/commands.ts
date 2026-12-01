@@ -291,8 +291,10 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
   const kids = repo.children(c).length;
   const line1 = t(
     lang,
-    `Owner changes: ${s.ownerChanges} · ${span} · Fate: ${L(FATE_LABEL[s.fate], lang)} · Sources: ${s.evidenceDocs.length}`,
-    `손바뀜 ${s.ownerChanges}회 | ${span} | 결과 ${L(FATE_LABEL[s.fate], lang)} | 근거 사료 ${s.evidenceDocs.length}건`,
+    // "1998 entity: sold" beside "2026: Still here": the outcome belongs to the 1998 legal entity, the second
+    // line to today's company. A bare "Fate: sold" next to "Still here" read as a contradiction (2026-12-01).
+    `Owner changes: ${s.ownerChanges} · ${span} · 1998 entity: ${L(FATE_LABEL[s.fate], lang)} · Sources: ${s.evidenceDocs.length}`,
+    `손바뀜 ${s.ownerChanges}회 | ${span} | 1998 법인: ${L(FATE_LABEL[s.fate], lang)} | 근거 사료 ${s.evidenceDocs.length}건`,
   );
   const line2 = t(
     lang,
@@ -460,7 +462,7 @@ function whoisGlobal(c: Company, g: GlobalCompany, repo: ArchiveRepo, lang: Lang
   out.push(...field(t(lang, 'STATUS', '상태'), verifiedLabel(g.events.every((e) => e.verified), lang), cols));
   out.push(...field('SEC CIK', g.cik, cols));
   out.push(...field('EDGAR', edgarUrl(g.cik), cols));
-  out.push(...field(t(lang, 'EVIDENCE', '근거'), docs.slice(0, 3).join(', ') + (docs.length > 3 ? t(lang, ` +${docs.length - 3} more`, ` 외 ${docs.length - 3}건`) : ''), cols));
+  out.push(...field(t(lang, 'EVIDENCE', '근거'), docs.slice(0, 3).join(', ') + (docs.length > 3 ? t(lang, ` +${docs.length - 3} more`, ` 외 ${docs.length - 3}건`) : '') + ` · ${t(lang, 'open one: SOURCE <id>', '열기: SOURCE <번호>')}`, cols));
   g.gaps.forEach((_, i) => out.push(...field(t(lang, 'GAP', '빈칸'), L(usGap(g, i), lang), cols, LW, A.hi)));
   out.push(...flowBlock(c, repo, null, lang, cols));
   out.push(...flowLegend(lang, cols));
@@ -543,7 +545,11 @@ export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): s
     if (gaps.length) out.push(...field(t(lang, 'GAP', '빈칸'), gaps.map((g) => `${g.id}: ${L(g.subject, lang)}`).join(' · '), cols));
     else out.push(...field(t(lang, 'GAP', '빈칸'), t(lang, 'no verified source for the 2026 state', '2026년 상태를 뒷받침하는 확인된 출처 없음'), cols));
   }
-  if (docs.length) out.push(...field(t(lang, 'EVIDENCE', '근거'), [...new Set(docs)].join(', '), cols));
+  // The evidence line lists the same sources the summary counts ("Sources: 3"), and says how to open one.
+  // It listed only the 2026-state sources before, so the summary said 3 and the line showed 2.
+  const counted = companySummary(c, repo).evidenceDocs;
+  const evidence = counted.length ? counted : [...new Set(docs)];
+  if (evidence.length) out.push(...field(t(lang, 'EVIDENCE', '근거'), `${evidence.join(', ')} · ${t(lang, 'open one: SOURCE <id>', '열기: SOURCE <번호>')}`, cols));
   if (c.roster) {
     out.push(
       ...field(
