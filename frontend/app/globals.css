@@ -1562,11 +1562,24 @@ html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name {
 .dx-actions button:hover { color: #fff; border-color: #6b7a92; }
 .dx-actions button:focus-visible { outline: 2px solid var(--d-cyan); outline-offset: 2px; }
 
+/* explorer: the year axis pinned to the top of the graph pane (LineageFlow), over a fade so lanes pass under it */
+.yr-axis { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 30px; pointer-events: none; background: linear-gradient(#060b16 65%, rgba(6, 11, 22, 0)); }
+.yr-axis span { position: absolute; top: 8px; transform: translateX(-50%); color: #6f7c92; font: 11px/1 var(--d-mono); letter-spacing: .04em; }
+.yr-axis span.past { color: #b5c0d0; }
+
 /* explorer: the picked lineage stands out, the rest recedes (labels stay above 4.5:1) */
 .ln.dim { background: #080c15; border-color: #141b29; color: #7d8aa1; }
+/* outcome names keep their state colour (`.ln-outcome.st-live .ln-label`) unless dimmed too */
+.ln.dim .ln-label { color: #7d8aa1; }
+.ln.dim.ln-outcome { background: #080c15; border-color: #1a2336; }
 .ln.dim .ln-dot { opacity: .45; }
 .ln.on { color: #fff; }
 .react-flow__edge.le-dim path.react-flow__edge-path { stroke: #121a2a; }
+
+/* explorer: the fate word ("unverified", "liquidated") is wider than a number: its cell is wider, and a
+   word that still does not fit wraps instead of running into the next cell ("unverified1", 2026-12-01) */
+.insp-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+.insp-kpis b { overflow-wrap: anywhere; line-height: 1.15; }
 
 /* explorer: the event being checked, first in the evidence panel */
 .insp-hint { margin: 8px 0 10px; padding: 10px 12px; border: 1px dashed #2c3a52; border-radius: 8px; color: #b5c0d0; font-size: 13px; line-height: 1.5; }
@@ -1591,6 +1604,14 @@ html[lang='ko'] .ar-name, html[lang='ko'] .ar-result, html[lang='ko'] .rl-name {
 .insp-events li.later, .es-row li.later { opacity: .6; }
 .es-pick small { color: #e3c58a; font-size: 11px; }
 .insp-all { margin-top: 10px; }
+.insp-fold { margin: 6px 0 10px; }
+.insp-fold > summary { min-height: 32px; display: flex; align-items: center; color: #9aa7bb; font-size: 12px; cursor: pointer; }
+.insp-fold > summary:focus-visible { outline: 2px solid var(--d-cyan); outline-offset: 2px; }
+/* a flex summary loses its triangle: draw one, so a fold reads as something to open */
+.insp-fold > summary, .insp-all > summary { list-style: none; }
+.insp-fold > summary::-webkit-details-marker, .insp-all > summary::-webkit-details-marker { display: none; }
+.insp-fold > summary::before, .insp-all > summary::before { content: '▸'; display: inline-block; width: 14px; color: var(--d-cyan); }
+.insp-fold[open] > summary::before, .insp-all[open] > summary::before { content: '▾'; }
 .insp-all > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: #e8eefc; font: 600 12px/1 var(--sans); cursor: pointer; }
 .insp-all > summary:focus-visible { outline: 2px solid var(--d-cyan); outline-offset: 2px; }
 

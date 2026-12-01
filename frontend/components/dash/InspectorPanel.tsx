@@ -186,7 +186,11 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
             <p className="insp-now">
               <span>2026</span> {L(data.now, lang)} · {ko ? `사건 법인 ${data.summary.layers.entity} / 사업 ${data.summary.layers.business}` : `${data.summary.layers.entity} entity ${data.summary.layers.entity === 1 ? 'event' : 'events'} / ${data.summary.layers.business} business ${data.summary.layers.business === 1 ? 'event' : 'events'}`}
             </p>
-            <p className="insp-def">{ko ? "'존속'은 1998년의 그 법인이 같은 법인으로 남아 있다는 뜻입니다. '아직 여기에'는 2026년 기록이 있는 회사가 옛 이름이나 사업을 이어 간다는 뜻입니다(다른 법인일 수 있음)." : "'Survives' means the 1998 legal entity is still the same entity. 'Still here' means a company with a 2026 record carries the old name or business on (possibly as a different entity)."}</p>
+            {/* the same definition for every company: folded, one tap away, so the events come up sooner */}
+            <details className="insp-fold">
+              <summary>{ko ? "'존속'과 '아직 여기에'의 차이" : "'Survives' vs 'Still here'"}</summary>
+              <p className="insp-def">{ko ? "'존속'은 1998년의 그 법인이 같은 법인으로 남아 있다는 뜻입니다. '아직 여기에'는 2026년 기록이 있는 회사가 옛 이름이나 사업을 이어 간다는 뜻입니다(다른 법인일 수 있음)." : "'Survives' means the 1998 legal entity is still the same entity. 'Still here' means a company with a 2026 record carries the old name or business on (possibly as a different entity)."}</p>
+            </details>
             {data.facts.map((f) => (
               <p key={f.label.en} className="insp-now insp-fact">
                 <span>{L(f.label, lang)}</span> {L(f.value, lang)}
@@ -275,11 +279,12 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                 const i = [ev.sourceArticle, ...ev.additionalSources].findIndex((x) => x.id === sid);
                 onFilm(ev.id, Math.max(0, i));
               };
+              // folded like the full source list: the same articles already sit under their events above
               return (
-                <>
-                  <h5>
+                <details className="insp-all">
+                  <summary>
                     {ko ? '서울경제 기사로 읽기' : 'Read it in Seoul Economic Daily articles'} <span className="num">{ch.entries.length}</span>
-                  </h5>
+                  </summary>
                   <ol className="insp-chron">
                     {ch.entries.map((en) => (
                       <li key={en.sourceId}>
@@ -290,7 +295,7 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                       </li>
                     ))}
                   </ol>
-                </>
+                </details>
               );
             })()}
             {(() => {
