@@ -63,8 +63,8 @@ interface Props {
   focusCompany?: string | null;
 }
 
-/** Space kept clear above the content for the year ticks (they sit 44 px above the first lane). */
-const TOP_PAD = 72;
+/** Space kept clear above the content for the year axis pinned to the top of the pane. */
+const TOP_PAD = 44;
 const SIDE_PAD = 24;
 
 /**
@@ -181,13 +181,9 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
     return t;
   }, []);
   const maxY = Math.max(0, ...graph.nodes.map((n) => n.y)) + 60;
-  // The year ticks ride just above the picked lineage, so the time axis stays in view when the camera
-  // is on a lower lane; with nothing picked they sit above the first lane.
-  const tickTop = useMemo(() => {
-    if (!path) return 0;
-    const ys = graph.nodes.filter((n) => path.nodes.has(n.id) && !n.id.startsWith('g:')).map((n) => n.y);
-    return ys.length ? Math.min(...ys) : 0;
-  }, [graph, path]);
+  // The year axis is pinned to the top of the pane and follows only the horizontal pan and the zoom,
+  // so it stays in view on any lane and never runs over a company's row (it did when it rode in the graph).
+  const [tx, , tz] = useStore((st) => st.transform);
 
   return (
     <ReactFlow
@@ -210,13 +206,15 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
     >
       <FitOnChange fitKey={fitKey} focusCompany={focusCompany} focusIds={() => (path ? [...path.nodes].filter((id) => !id.startsWith('g:')) : null)} />
       <ViewportPortal>
-        {ticks.map((y) => (
-          <div key={y} className={`yr-tick ${y <= year ? 'past' : ''}`} style={{ transform: `translate(${X0 + (y - YEAR0) * PX_YEAR}px, ${tickTop - 44}px)` }}>
-            {y}
-          </div>
-        ))}
-        <div className="yr-now" style={{ transform: `translate(${X0 + (year - YEAR0 + 0.999) * PX_YEAR}px, ${tickTop - 50}px)`, height: maxY - tickTop + 60 }} aria-hidden />
+        <div className="yr-now" style={{ transform: `translate(${X0 + (year - YEAR0 + 0.999) * PX_YEAR}px, -50px)`, height: maxY + 60 }} aria-hidden />
       </ViewportPortal>
+      <div className="yr-axis" aria-hidden>
+        {ticks.map((y) => (
+          <span key={y} className={y <= year ? 'past' : ''} style={{ left: Math.round(tx + (X0 + (y - YEAR0) * PX_YEAR) * tz) }}>
+            {y}
+          </span>
+        ))}
+      </div>
       <Background variant={BackgroundVariant.Dots} gap={26} size={1} color="#1c2a44" />
       {/* top right: bottom left covered the company names once the graph fills the pane */}
       <Controls showInteractive={false} position="top-right" />
