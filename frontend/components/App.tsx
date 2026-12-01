@@ -6,7 +6,7 @@ import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
 import Modern2026 from './Modern2026';
 import Microfilm from './Microfilm';
-import DialRing, { shouldRing } from './DialRing';
+import DialRing, { shouldRing, takeFirstRing } from './DialRing';
 import ConnectPrologue from './ConnectPrologue';
 import CaseStory from './CaseStory';
 import FirstVisitTrace from './first-visit/FirstVisitTrace';
@@ -25,7 +25,8 @@ export default function App() {
   const [phosphor, setPhosphor] = useState<'pc' | 'amber' | 'green' | 'ansi'>('pc');
   const [film, setFilm] = useState<{ eventId: string; sourceIndex: number } | null>(null);
   /** 터미널에서 2026으로 갈 때 한 번 울리는 전화벨. 끝나면 2026을 연다. */
-  const [dial, setDial] = useState(false);
+  /** 다시 걸기 화면: null = 닫힘, 'ring' = 접속음 전체(탭 세션의 첫 전환), 'quiet' = 소리 없이 1.5초. */
+  const [dial, setDial] = useState<null | 'ring' | 'quiet'>(null);
   const [prologue, setPrologue] = useState(false);
   /** 서막 종류: plain = 검은 화면과 한 줄(?prologue=1), connect = 모뎀 접속 시안(?prologue=connect). */
   const [prologueKind, setPrologueKind] = useState<'plain' | 'connect'>('plain');
@@ -71,11 +72,11 @@ export default function App() {
   const autoWatch: 'start' | 'after-drop' | null = arrival === 'redial' ? (sawDrop ? 'after-drop' : 'start') : null;
   const terminalToModern = useCallback(() => {
     setArrival('redial');
-    if (shouldRing()) setDial(true);
+    if (shouldRing()) setDial(takeFirstRing() ? 'ring' : 'quiet');
     else toModern();
   }, [toModern]);
   const endDial = useCallback(() => {
-    setDial(false);
+    setDial(null);
     toModern();
   }, [toModern]);
 
@@ -211,7 +212,7 @@ export default function App() {
       </main>
       {prologue && (prologueKind === 'connect' ? <ConnectPrologue lang={lang} onDone={endPrologue} /> : <Prologue onDone={endPrologue} />)}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
-      {dial && <DialRing lang={lang} onDone={endDial} />}
+      {dial && <DialRing lang={lang} ring={dial === 'ring'} onDone={endDial} />}
       {film && (
         <Microfilm
           eventId={film.eventId}
