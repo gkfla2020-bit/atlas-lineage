@@ -82,6 +82,11 @@ export function fkeyCommand(k: FKey, lang: Lang): string | null {
 const label = (d: KeyDef, state: FrameState, lang: Lang) =>
   d.k === 'F2' ? (state.fast ? 'FAST' : '2400') : lang === 'ko' ? d.ko : d.en;
 
+/** The name row 25 prints after a key (`F1 Help`): the phone key bar shows the same words. */
+export function fkeyLabel(k: FKey, state: FrameState, lang: Lang): string {
+  return label(KEYS.find((x) => x.k === k)!, state, lang);
+}
+
 const GAP = '  ';
 
 /** 25행의 각 키 칸 위치(0-based 열, 끝 열 포함). 웹의 클릭 영역에 쓴다. */

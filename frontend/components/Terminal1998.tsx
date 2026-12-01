@@ -10,7 +10,7 @@
 import { fullTextLines } from '@/lib/archive/fulltext-lines';
 import { loadFullText } from '@/lib/archive/fulltext';
 import { wrapToWidth } from '@/lib/text/width';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { fetchPrivateArchive } from '@/lib/archive/client-private';
 import { createRepo, PublicRepo } from '@/lib/archive/repo';
@@ -35,6 +35,8 @@ import './botanical/version-switch.css';
 import './terminal-gate.css';
 import './terminal-object.css';
 import { keyCells, type FKey } from '@/lib/terminal/frame';
+import { menuHit, touchKeys, type TouchKey } from '@/lib/terminal/touch';
+import { isTouchOnly } from './touch';
 
 interface Props {
   visible: boolean;
@@ -107,6 +109,8 @@ export default function Terminal1998(props: Props) {
   const metrics = useRef({ cellW: 9, cellH: 18, baseline: 14, font: 15 });
   const glyphWidths = useRef(new Map<string, number>());
   const narrowRef = useRef(false);
+  /** The input line the narrow glass last scrolled to; it follows the cursor only when this changes. */
+  const followedInput = useRef('');
   const dirty = useRef(true);
   const drained = useRef<(() => void)[]>([]);
   const skipWait = useRef<() => void>(() => {});
@@ -134,6 +138,39 @@ export default function Terminal1998(props: Props) {
   /** F6 원문 대조(VER 2). 닫으면 연 키로 초점을 돌려준다. */
   const [compare, setCompare] = useState(false);
   const compareOpener = useRef<HTMLElement | null>(null);
+  /**
+   * Phones (lib/terminal/touch.ts): a key bar under the monitor and tappable menu lines. A tap sends the
+   * keystrokes a typist would, and does not open the phone keyboard; the bar's "Type" key does.
+   */
+  const [touch, setTouch] = useState(false);
+  const touchRef = useRef(false);
+  /** What the key bar offers: the numbered list and the pager, read from the session each frame. */
+  const [keyState, setKeyState] = useState({ menuLength: 0, pager: false });
+  const keySig = useRef('');
+  /** The phone keyboard is open on the command line: the key bar steps aside. */
+  const [typing, setTyping] = useState(false);
+  /** Where the 80-column screen is scrolled on a phone: more columns to the left / right. */
+  const [edge, setEdge] = useState({ left: false, right: false });
+  const barRef = useRef<HTMLElement>(null);
+  const [barH, setBarH] = useState(0);
+  useLayoutEffect(() => {
+    setBarH(barRef.current?.offsetHeight ?? 0);
+  }, [touch, booted, typing, visible, keyState.menuLength > 0, keyState.pager]);
+  useEffect(() => {
+    touchRef.current = isTouchOnly();
+    setTouch(touchRef.current);
+  }, []);
+  /** Focus the command line, except on a phone, where focusing opens the keyboard over the screen. */
+  const focusInput = useCallback(() => {
+    if (!touchRef.current) inputRef.current?.focus();
+  }, []);
+  const readEdge = useCallback(() => {
+    const b = boxRef.current;
+    if (!b) return;
+    const left = b.scrollLeft > 2;
+    const right = b.scrollLeft + b.clientWidth < b.scrollWidth - 2;
+    setEdge((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+  }, []);
   const verRef = useRef<TermVersion>('3');
   verRef.current = ver;
   /** Reading room (VER 2): the source the last command called up. */
@@ -193,7 +230,13 @@ export default function Terminal1998(props: Props) {
     }
     ctx.shadowBlur = 0;
     const box = boxRef.current;
-    if (narrowRef.current && box && g.viewOffset === 0) {
+    // Narrow screens follow the cursor only when the visitor's own input line changes. While output
+    // streams (2400 bps) the cursor sweeps each line from column 0 to 79, and following it swung the
+    // glass left and right about five times a second (28 jumps in 6 s, measured 2026-12-01 at 375 px);
+    // following on every redraw also pulled a visitor who had swiped right back to the left.
+    const typed = s.input !== followedInput.current;
+    followedInput.current = s.input;
+    if (narrowRef.current && box && g.viewOffset === 0 && typed && !s.busy) {
       const cx = Math.min(g.col, COLS - 1) * m.cellW;
       if (cx < box.scrollLeft) box.scrollLeft = Math.max(0, cx - 4 * m.cellW);
       else if (cx + 2 * m.cellW > box.scrollLeft + box.clientWidth) box.scrollLeft = cx + 4 * m.cellW - box.clientWidth;
@@ -448,6 +491,15 @@ export default function Terminal1998(props: Props) {
       const col = Math.floor((e.clientX - rect.left) / m.cellW);
       const row = Math.floor((e.clientY - rect.top) / m.cellH);
       if (!s.tm) {
+        // Phones: a numbered menu line runs as if its number were typed (lib/terminal/touch.ts).
+        if (touchRef.current && s.menu && !s.pager && row >= 0 && row < ROWS - 1) {
+          const n = menuHit(s.grid.visibleRows()[row] ?? [], col, s.menu.length);
+          if (n !== null) {
+            e.stopPropagation(); // a picked line does not open the phone keyboard
+            runChipRef.current(String(n));
+            return;
+          }
+        }
         // VER 3: 25행 기능키 줄의 칸을 누르면 그 키(spec 06 요구 4.4).
         if (!s.frame || row !== ROWS - 1) return;
         const cell = keyCells({ fast: s.fast, elapsedMs: 0 }, s.lang).find((c) => col >= c.from && col <= c.to);
@@ -469,10 +521,12 @@ export default function Terminal1998(props: Props) {
       const r = s.enter(cmd);
       dirty.current = true;
       void finish(r);
-      inputRef.current?.focus();
+      focusInput();
     },
-    [finish],
+    [finish, focusInput],
   );
+  const runChipRef = useRef(runChip);
+  runChipRef.current = runChip;
 
   pressFKeyRef.current = (k: FKey) => {
     const s = sessionRef.current;
@@ -482,7 +536,24 @@ export default function Terminal1998(props: Props) {
     const r = s.pressKey(k);
     dirty.current = true;
     if (r) void finish(r);
-    inputRef.current?.focus();
+    focusInput();
+  };
+
+  /** A key on the phone key bar: the same path as the keystroke it stands for. */
+  const onTouchKey = (key: TouchKey) => {
+    const s = sessionRef.current;
+    if (!s || bootingRef.current) return;
+    const a = key.action;
+    if (a.kind === 'keyboard') {
+      inputRef.current?.focus(); // a tap: the phone opens its keyboard
+      return;
+    }
+    if (a.kind === 'fkey') return pressFKeyRef.current(a.k);
+    // While output is still arriving a typed key only shows the rest at once; a tapped key does the same.
+    if (s.busy) return skip();
+    if (a.kind === 'enter') return runChip(a.line);
+    s.key(a.k);
+    dirty.current = true;
   };
 
   // 다른 화면(질문 카드, 2026 화면)이 시킨 명령은 터미널이 보이고 접속이 끝난 뒤 실행한다.
@@ -531,7 +602,7 @@ export default function Terminal1998(props: Props) {
         setFastState(false);
       }
       setBooted(true);
-      inputRef.current?.focus();
+      focusInput();
       if (!data) {
         const late = await priv;
         if (late && !cancelled) {
@@ -576,6 +647,15 @@ export default function Terminal1998(props: Props) {
         list.forEach((f) => f());
       }
       if (dirty.current) draw();
+      if (s && touchRef.current) {
+        const menuLength = s.tm ? 0 : (s.menu?.length ?? 0);
+        const pager = !s.tm && !!s.pager;
+        const sig = `${menuLength}|${pager}`;
+        if (sig !== keySig.current) {
+          keySig.current = sig;
+          setKeyState({ menuLength, pager });
+        }
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -667,10 +747,22 @@ export default function Terminal1998(props: Props) {
     if (!visible) return;
     const id = window.setTimeout(() => {
       layout();
-      if (!filmOpen) inputRef.current?.focus();
+      readEdge();
+      if (!filmOpen) focusInput();
     }, 50);
     return () => window.clearTimeout(id);
-  }, [visible, filmOpen, layout]);
+  }, [visible, filmOpen, layout, focusInput, readEdge]);
+
+  // Phones: when the keyboard opens over the page, keep the screen's last line (the prompt) in view.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!touch || !vv) return;
+    const onResize = () => {
+      if (document.activeElement === inputRef.current) boxRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    };
+    vv.addEventListener('resize', onResize);
+    return () => vv.removeEventListener('resize', onResize);
+  }, [touch]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     const s = sessionRef.current;
@@ -779,6 +871,7 @@ export default function Terminal1998(props: Props) {
         className="grid-host"
         aria-hidden={tmState ? true : undefined}
         onClick={onGridClick}
+        onScroll={readEdge}
         onWheel={(e) => {
           sessionRef.current?.grid.scrollView(e.deltaY < 0 ? 3 : -3);
           dirty.current = true;
@@ -786,6 +879,9 @@ export default function Terminal1998(props: Props) {
       >
         <canvas ref={canvasRef} className="grid-canvas" role="img" aria-label={ko ? '80×25 문자 단말기 화면' : '80×25 character terminal screen'} />
       </div>
+      {/* phones: a shaded edge where more of the 80 columns lies beyond the glass */}
+      <div className="grid-edge" data-left={edge.left} data-right={edge.right} aria-hidden />
+
       {tmState ? (
         <TimemachineView
           state={tmState}
@@ -811,6 +907,8 @@ export default function Terminal1998(props: Props) {
         spellCheck={false}
         onKeyDown={onKeyDown}
         onInput={onInput}
+        onFocus={() => touchRef.current && setTyping(true)}
+        onBlur={() => setTyping(false)}
         onCompositionStart={() => (composing.current = true)}
         onCompositionEnd={(e) => {
           composing.current = false;
@@ -861,6 +959,26 @@ export default function Terminal1998(props: Props) {
             </div>
             <div className="tobj-stand" aria-hidden />
             <p className="tobj-hint">{ko ? '휴대폰을 가로로 돌리면 80칸 화면이 한눈에 보입니다. 세로에서는 화면을 옆으로 밀어 보세요.' : 'Turn your phone sideways to see the full 80-column screen. In portrait, swipe the screen sideways.'}</p>
+            {/* the bar is fixed to the bottom of the phone screen; this keeps the page's last lines above it */}
+            {barH > 0 && <div className="tkeys-space" style={{ height: barH }} aria-hidden />}
+            {touch && booted && !typing && visible && (() => {
+              const bar = touchKeys({ ...keyState, fast }, lang);
+              const btn = (k: TouchKey) => (
+                <button key={k.id} type="button" onClick={() => onTouchKey(k)} aria-label={k.action.kind === 'enter' ? `${ko ? '번호' : 'Number'} ${k.label}` : undefined}>
+                  {k.code && <b>{k.code}</b>}
+                  {k.label}
+                </button>
+              );
+              return (
+                <nav ref={barRef} className="tkeys" aria-label={ko ? '터치 키' : 'Touch keys'}>
+                  {bar.pick.length > 0 && <>
+                    <p className="tkeys-note">{keyState.pager ? (ko ? '긴 글: 쪽을 넘기세요' : 'Long output: turn the page') : ko ? '번호 고르기 · 화면의 메뉴 줄도 누를 수 있습니다' : 'Pick a number · menu lines on the screen work too'}</p>
+                    <div className={`tkeys-row ${keyState.pager ? 'tkeys-page' : 'tkeys-pick'}`}>{bar.pick.map(btn)}</div>
+                  </>}
+                  <div className="tkeys-row tkeys-cmd">{bar.commands.map(btn)}</div>
+                </nav>
+              );
+            })()}
           </div>
         </div>
         <div className="tobj-desk" aria-hidden />

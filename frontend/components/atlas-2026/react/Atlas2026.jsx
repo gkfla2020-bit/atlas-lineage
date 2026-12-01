@@ -281,9 +281,9 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
             </div>
             <div className="al-watch-ctl">
               <button type="button" className="al-chip" onClick={() => setWatch({ ...watch, paused: !watch.paused })}>{watch.paused ? s.watchResume : s.watchPause}</button>
-              <button type="button" className="al-chip" disabled={watch.index === 0} onClick={() => gotoChapter(watch.index - 1)}>← {s.watchPrev}</button>
+              <button type="button" className="al-chip" disabled={watch.index === 0} onClick={() => gotoChapter(watch.index - 1)} aria-label={s.watchPrev}>← {mobile ? s.watchPrevShort : s.watchPrev}</button>
               <button type="button" className="al-chip" disabled={watch.index === chapters.length - 1} onClick={() => gotoChapter(watch.index + 1)}>{s.watchNext} →</button>
-              <button type="button" className="al-chip" onClick={() => { setWatch((cur) => (cur ? { ...cur, paused: true } : cur)); navigate('#article', { id: c.focus, eventId: c.eventId }); }}>{s.watchArticle} ▸</button>
+              <button type="button" className="al-chip" onClick={() => { setWatch((cur) => (cur ? { ...cur, paused: true } : cur)); navigate('#article', { id: c.focus, eventId: c.eventId }); }} aria-label={s.watchArticle}>{mobile ? s.watchArticleShort : s.watchArticle} ▸</button>
               <button type="button" className="al-chip" data-kind="reset" onClick={() => setWatch(null)}>{exitLabel}</button>
             </div>
             <ol className="al-watch-dots">
