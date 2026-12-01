@@ -59,49 +59,57 @@ interface Props {
   stateByKey?: Record<string, 'live' | 'last' | 'ended' | 'gap'>;
   /** When set, lines of the other states are dimmed (arrival state bar). */
   stateFilter?: 'live' | 'last' | 'ended' | 'gap' | null;
+  /** The picked company. The camera moves when it changes, not when the year or the picked step does. */
+  focusCompany?: string | null;
 }
 
-/** 고른 회사가 있으면 그 계보 경로에 맞춰 읽을 수 있는 크기로 확대하고, 없으면 전체를 보인다. */
-function FitOnChange({ fitKey, focus }: { fitKey: string; focus: string[] | null }) {
+/** Space kept clear above the content for the year ticks (they sit 44 px above the first lane). */
+const TOP_PAD = 72;
+const SIDE_PAD = 24;
+
+/**
+ * One camera move per change of company (or layout), never per year (2026-12-01 fix).
+ * Before, a pick zoomed in to the path and a second "tidy" pass zoomed out again to fit every node,
+ * and the year bar re-ran both on every step: the graph kept zooming in and out, and never stayed on
+ * the picked company. Now the picked lineage fills the width (the time axis sets it) and its lanes
+ * sit near the top; with nothing picked the whole graph is fitted and top-aligned.
+ */
+function FitOnChange({ fitKey, focusCompany, focusIds }: { fitKey: string; focusCompany: string | null; focusIds: () => string[] | null }) {
   const rf = useReactFlow();
-  const focusKey = focus ? focus.join('|') : '';
   useEffect(() => {
     const id = window.setTimeout(() => {
-      // 맞춘 뒤, 내용이 위에서 떠 있으면(선택 계열사가 위쪽 줄일 때) 맨 위 줄이 위쪽에 붙게 시점을 올린다.
-      const tidy = () => {
-        const el = document.querySelector('.dash-graph .react-flow') as HTMLElement | null;
-        if (!el) return;
-        let vp = rf.getViewport();
-        const b = rf.getNodesBounds(rf.getNodes());
-        const W = el.clientWidth, H = el.clientHeight;
-        // 가로: 왼쪽 회사 이름 열과 오른쪽 2026 이름이 잘리지 않게 한다. 내용이 화면보다 넓으면 알맞게 축소한다.
-        let zoom = vp.zoom;
-        if (b.width * zoom > W - 48) zoom = Math.max(0.3, (W - 48) / b.width);
-        const zoomH = (H - 100) / b.height; // 세로로도 넘치지 않게
-        if (zoom > zoomH) zoom = Math.max(0.16, zoomH);
-        let x = vp.x;
-        const left = b.x * zoom + (zoom === vp.zoom ? vp.x : 0);
-        if (zoom !== vp.zoom) x = 24 - b.x * zoom;
-        else if (left < 24 || left + b.width * zoom > W - 24) x = Math.min(24 - b.x * zoom, Math.max(vp.x, W - 24 - (b.x + b.width) * zoom));
-        // 세로: 내용이 위에서 떠 있으면(선택 계열사가 위쪽 줄일 때) 맨 위 줄이 위쪽에 붙게 한다.
-        let y = vp.y;
-        if (zoom !== vp.zoom) y = vp.y + (b.y * vp.zoom + vp.y) * 0; // 아래에서 다시 계산
-        const topAt = (yy: number) => b.y * zoom + yy;
-        if (zoom !== vp.zoom) y = b.height * zoom + 140 < H ? Math.round((H - b.height * zoom) / 2 + 20 - b.y * zoom) : 90 - b.y * zoom;
-        else if (b.height * zoom + 140 < H) y = Math.round((H - b.height * zoom) / 2 + 20 - b.y * zoom); // 세로 가운데
-        if (x !== vp.x || y !== vp.y || zoom !== vp.zoom) rf.setViewport({ x, y, zoom }, { duration: 250 });
-      };
-      // 축소하면 이름 상자가 커지므로(의미 확대) 한 번 더 맞춘다.
-      const after = () => {
-        window.setTimeout(tidy, 60);
-        window.setTimeout(tidy, 520);
-      };
-      if (focus && focus.length) void rf.fitView({ nodes: focus.map((id) => ({ id })), padding: 0.12, duration: 450, minZoom: 0.45, maxZoom: 1.15 }).then(after);
-      else void rf.fitView({ padding: 0.06, duration: 350 }).then(after);
+      const el = document.querySelector('.dash-graph .react-flow') as HTMLElement | null;
+      if (!el) return;
+      const ids = focusIds();
+      const all = rf.getNodes();
+      const set = ids && ids.length ? new Set(ids) : null;
+      const nodes = set ? all.filter((n) => set.has(n.id)) : all;
+      if (!nodes.length) return;
+      const b = rf.getNodesBounds(nodes);
+      const W = el.clientWidth;
+      const H = el.clientHeight;
+      const fitW = (W - 2 * SIDE_PAD) / Math.max(1, b.width);
+      const fitH = (H - TOP_PAD - SIDE_PAD) / Math.max(1, b.height);
+      // a picked lineage is a few lanes: width decides; the whole graph must fit both ways
+      // At 0.9 and above the step names show at full size and collide (steps are 112 px apart, names up
+      // to 150 px), so a picked lineage stops at 0.85: steps as dots, names in the evidence panel.
+      const zoom = set ? Math.min(0.85, Math.max(0.45, Math.min(fitW, fitH))) : Math.min(1, Math.max(0.15, Math.min(fitW, fitH)));
+      const x = Math.round((W - b.width * zoom) / 2 - b.x * zoom);
+      // A picked lineage sits in the middle, its neighbours (dimmed) above and below; the whole graph
+      // starts just under the year ticks instead of floating in the middle with empty space above it.
+      // Never past the graph's own edges: a lineage near the first lane does not leave empty space above,
+      // one near the last lane does not leave empty space below.
+      const g = rf.getNodesBounds(all);
+      const yTop = TOP_PAD - g.y * zoom;
+      const yBottom = H - SIDE_PAD - (g.y + g.height) * zoom;
+      const centred = (H + TOP_PAD / 2) / 2 - (b.y + b.height / 2) * zoom;
+      const y = Math.round(!set || yBottom > yTop ? yTop : Math.min(yTop, Math.max(yBottom, centred)));
+      void rf.setViewport({ x, y, zoom }, { duration: 350 });
     }, 40);
     return () => window.clearTimeout(id);
+    // focusIds is read at move time; only the company and the layout decide when to move
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fitKey, focusKey, rf]);
+  }, [fitKey, focusCompany, rf]);
   return null;
 }
 
@@ -111,7 +119,7 @@ export function semanticZoom(zoom: number): { far: boolean; kz: number } {
   return { far: z < 0.9, kz: Math.max(1, Math.min(3, 12 / (11.5 * z))) };
 }
 
-export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey, stateByKey, stateFilter }: Props) {
+export default function LineageFlow({ graph, lang, selected, onSelect, year, fitKey, stateByKey, stateFilter, focusCompany = null }: Props) {
   const ko = lang === 'ko';
   const zoom = useStore((st) => st.transform[2]);
   const sz = semanticZoom(zoom);
@@ -173,6 +181,13 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
     return t;
   }, []);
   const maxY = Math.max(0, ...graph.nodes.map((n) => n.y)) + 60;
+  // The year ticks ride just above the picked lineage, so the time axis stays in view when the camera
+  // is on a lower lane; with nothing picked they sit above the first lane.
+  const tickTop = useMemo(() => {
+    if (!path) return 0;
+    const ys = graph.nodes.filter((n) => path.nodes.has(n.id) && !n.id.startsWith('g:')).map((n) => n.y);
+    return ys.length ? Math.min(...ys) : 0;
+  }, [graph, path]);
 
   return (
     <ReactFlow
@@ -193,17 +208,18 @@ export default function LineageFlow({ graph, lang, selected, onSelect, year, fit
       className={sz.far ? 'lf far' : 'lf'}
       style={{ ['--kz' as string]: sz.far ? sz.kz.toFixed(2) : '1' }}
     >
-      <FitOnChange fitKey={fitKey} focus={path ? [...path.nodes].filter((id) => !id.startsWith('g:')) : null} />
+      <FitOnChange fitKey={fitKey} focusCompany={focusCompany} focusIds={() => (path ? [...path.nodes].filter((id) => !id.startsWith('g:')) : null)} />
       <ViewportPortal>
         {ticks.map((y) => (
-          <div key={y} className={`yr-tick ${y <= year ? 'past' : ''}`} style={{ transform: `translate(${X0 + (y - YEAR0) * PX_YEAR}px, -44px)` }}>
+          <div key={y} className={`yr-tick ${y <= year ? 'past' : ''}`} style={{ transform: `translate(${X0 + (y - YEAR0) * PX_YEAR}px, ${tickTop - 44}px)` }}>
             {y}
           </div>
         ))}
-        <div className="yr-now" style={{ transform: `translate(${X0 + (year - YEAR0 + 0.999) * PX_YEAR}px, -50px)`, height: maxY + 60 }} aria-hidden />
+        <div className="yr-now" style={{ transform: `translate(${X0 + (year - YEAR0 + 0.999) * PX_YEAR}px, ${tickTop - 50}px)`, height: maxY - tickTop + 60 }} aria-hidden />
       </ViewportPortal>
       <Background variant={BackgroundVariant.Dots} gap={26} size={1} color="#1c2a44" />
-      <Controls showInteractive={false} position="bottom-left" />
+      {/* top right: bottom left covered the company names once the graph fills the pane */}
+      <Controls showInteractive={false} position="top-right" />
     </ReactFlow>
   );
 }
