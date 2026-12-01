@@ -36,7 +36,7 @@ describe('ARTICLES: the chronicle in Seoul Economic Daily articles', () => {
     expect((s.run('ARTICLES DAEWOO') as any).text).toContain('in Seoul Economic Daily articles');
     s.run('Q');
     expect((s.run('ARTICLES Apple') as any).text).toContain('SEC filings');
-    expect((s.run('WHOIS 대우조선해양') as any).text).toMatch(/\d\.articles/);
+    expect((s.run('WHOIS 대우조선해양') as any).text).toMatch(/\d\.\s+articles/);
     expect((s.run('GO ARTICLES') as any).text).toContain('in Seoul Economic Daily articles');
   });
 });
