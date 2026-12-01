@@ -13,8 +13,8 @@ const QUIET_MS = 500;
 /** 아무것도 누르지 않으면 이 시간 뒤에 소리 없이 들어간다(브라우저는 누르기 전에는 소리를 막는다). */
 const AUTO_ENTER_MS = 2000;
 /** CONNECT가 뜬 뒤 파란 화면으로 머무는 시간, 그리고 사라지는 시간. */
-const HOLD_MS = 700;
-const FADE_MS = 450;
+const HOLD_MS = 350;
+const FADE_MS = 250;
 
 type Phase = 'wait' | 'dial' | 'connected' | 'leaving';
 
@@ -87,7 +87,7 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
   const onKey = useCallback((ev: KeyboardEvent) => {
     // 이동용 키(Tab, Shift 등)는 접속으로 세지 않는다. 소리 끄기 버튼까지 키보드로 갈 수 있어야 한다.
     if (['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(ev.key)) return;
-    if (ev.target instanceof Element && ev.target.closest('.cp-mute') && (ev.key === 'Enter' || ev.key === ' ')) return;
+    if (ev.target instanceof Element && ev.target.closest('.cp-mute, .cp-alt') && (ev.key === 'Enter' || ev.key === ' ')) return;
     ev.preventDefault();
     ev.stopPropagation();
     if (phaseRef.current === 'wait') beginRef.current();
@@ -107,7 +107,7 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
 
   useEffect(() => {
     const down = (ev: MouseEvent) => {
-      if (ev.target instanceof Element && ev.target.closest('.cp-mute')) return;
+      if (ev.target instanceof Element && ev.target.closest('.cp-mute, .cp-alt')) return;
       if (phaseRef.current === 'wait') beginRef.current();
       else if (phaseRef.current === 'dial') connectRef.current();
     };
@@ -147,9 +147,10 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
       </div>
       <p className="cp-tag">
         {ko
-          ? '1998년 재계 2위였던 대우그룹은 2000년 해체됐다. 그 조각 가운데 18개가 어디로 갔는지 추적했다.'
-          : "By 1998 it was Korea's second-largest group. By 2000 it was gone. We traced where 18 of its pieces went."}
+          ? '1998년 재계 2위였던 대우그룹은 2000년 해체됐다. 그 조각 가운데 18개가 어디로 갔는지 추적하고, 모든 단계에 출처를 달았다.'
+          : "By 1998 it was Korea's second-largest group. By 2000 it was gone. We traced where 18 of its pieces went, and cite a source for every step."}
       </p>
+      <p className="cp-case">{ko ? '예) 대우인터내셔널(1998) → 포스코인터내셔널(2026)' : 'e.g. Daewoo International (1998) → POSCO International (2026)'}</p>
       {phase === 'wait' && (
         <div className="cp-enter">
           <button type="button" className="cp-go" autoFocus>
@@ -160,6 +161,9 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
               ? ko ? '또는 2초 기다리기 · 화면을 누르면 접속음이 납니다' : 'or wait 2 seconds · tap for the modem sound'
               : ko ? '또는 2초 기다리기 · 아무 키나 누르면 접속음이 납니다' : 'or wait 2 seconds · press any key for the modem sound'}
           </small>
+          <a className="cp-go cp-alt" href={`/?v=old&co=daewoo-international&ev=t-daewoo-international-2019-rename${ko ? '&lang=ko' : ''}`}>
+            {ko ? '[ 그래프 탐색기로 바로 가기 → ]' : '[ Open the graph explorer → ]'}
+          </a>
         </div>
       )}
       {phase === 'dial' && (

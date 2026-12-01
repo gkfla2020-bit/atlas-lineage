@@ -14,3 +14,5 @@
 .cp-tag { margin: 0; max-width: min(86vw, 560px); font-size: 20px; line-height: 1.5; color: #e0e0e0; }
 .cp-enter { display: grid; gap: 8px; justify-items: start; }
 .cp-enter small { font-size: 16px; color: #9999ff; }
+.cp-case { margin: 0; font-size: 18px; color: #ffff55; }
+.cp-alt { display: inline-block; margin-top: 6px; text-decoration: none; font-size: 16px; }
