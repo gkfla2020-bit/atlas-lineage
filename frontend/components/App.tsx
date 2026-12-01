@@ -9,6 +9,7 @@ import Microfilm from './Microfilm';
 import DialRing, { shouldRing } from './DialRing';
 import ConnectPrologue from './ConnectPrologue';
 import CaseStory from './CaseStory';
+import FirstVisitTrace from './first-visit/FirstVisitTrace';
 import Prologue from './Prologue';
 
 // The canvas terminal measures fonts with `window`; load it only in the browser.
@@ -32,7 +33,11 @@ export default function App() {
   const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
   const [modernCompanyKey, setModernCompanyKey] = useState<string | null>(null);
   const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
+  /** Safe preview only: `?entry=trace`. The visitor default stays the terminal until a separate decision. */
+  const [firstVisit, setFirstVisit] = useState(false);
+  const [firstVisitKey, setFirstVisitKey] = useState<string | null>(null);
   const pendingSeq = useRef(0);
+  const filmOpener = useRef<HTMLElement | null>(null);
 
   const switchMode = useCallback(
     (m: Mode) => {
@@ -83,10 +88,23 @@ export default function App() {
     [mode, switchMode],
   );
   const onPendingDone = useCallback((id: number) => setPending((p) => (p && p.id === id ? null : p)), []);
+  const leaveFirstVisitUrl = useCallback(() => {
+    const url = new URL(window.location.href);
+    for (const key of ['entry', 'trace', 'traceStep', 'event']) url.searchParams.delete(key);
+    window.history.replaceState(null, '', url);
+  }, []);
 
   // 첫 화면 시안 비교용: ?concept=case(질문 하나에 답하는 카드 먼저). 기본은 터미널.
   useEffect(() => {
     const qp = new URLSearchParams(window.location.search);
+    const tracePreview = qp.get('entry') === 'trace';
+    if (tracePreview) {
+      setFirstVisit(true);
+      setFirstVisitKey(qp.get('trace'));
+      setMode('modern');
+      setShown('modern');
+      setPrologue(false);
+    }
     if (qp.get('lang') === 'ko') setLang('ko'); // 검토용: ?lang=ko
     const c = qp.get('concept');
     // 서막: 세션당 한 번, 기본 진입(?concept 없음)에서만. 움직임 줄이기면 생략. 종류는 아래 두 가지.
@@ -100,7 +118,7 @@ export default function App() {
     // 자동화 브라우저(Playwright 등, navigator.webdriver)는 기본으로 건너뛴다: 캡처·영상·점검 도구가 키를 기다리며 멈추지 않게.
     const forced = qp.get('prologue');
     const automated = navigator.webdriver === true;
-    if (!reduce && (forced === 'connect' || (forced === null && !c && !seenP && !automated))) {
+    if (!tracePreview && !reduce && (forced === 'connect' || (forced === null && !c && !seenP && !automated))) {
       setPrologueKind('connect');
       setPrologue(true);
     }
@@ -119,8 +137,14 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const openFilm = useCallback((eventId: string, sourceIndex = 0) => setFilm({ eventId, sourceIndex }), []);
-  const closeFilm = useCallback(() => setFilm(null), []);
+  const openFilm = useCallback((eventId: string, sourceIndex = 0) => {
+    filmOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setFilm({ eventId, sourceIndex });
+  }, []);
+  const closeFilm = useCallback(() => {
+    setFilm(null);
+    window.requestAnimationFrame(() => filmOpener.current?.focus());
+  }, []);
 
   return (
     <div className={`app mode-${shown}`}>
@@ -129,7 +153,11 @@ export default function App() {
         lang={lang}
         crt={crt}
         phosphor={phosphor}
-        onMode={(m) => { if (m === 'modern') { setArrival('switch'); toModern(); } else switchMode(m); }}
+        onMode={(m) => {
+          if (m === 'modern') { setArrival('switch'); toModern(); return; }
+          if (firstVisit) { setFirstVisit(false); leaveFirstVisitUrl(); }
+          switchMode(m);
+        }}
         onLang={setLang}
         onCrt={setCrt}
         onPhosphor={setPhosphor}
@@ -154,7 +182,25 @@ export default function App() {
             onPendingDone={onPendingDone}
           />
         </div>
-        {shown === 'modern' && <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} autoWatch={autoWatch} />}
+        {shown === 'modern' && (firstVisit ? (
+          <FirstVisitTrace
+            lang={lang}
+            initialCompanyKey={firstVisitKey}
+            onFilm={openFilm}
+            onWorld={(companyKey) => {
+              setModernCompanyKey(companyKey);
+              setFirstVisit(false);
+              leaveFirstVisitUrl();
+            }}
+            onStory={() => {
+              setFirstVisit(false);
+              leaveFirstVisitUrl();
+              runInTerminal('STORY 1998');
+            }}
+          />
+        ) : (
+          <Modern2026 lang={lang} onFilm={openFilm} onTerminal={runInTerminal} initialCompanyKey={modernCompanyKey} autoWatch={autoWatch} />
+        ))}
       </main>
       {prologue && (prologueKind === 'connect' ? <ConnectPrologue lang={lang} onDone={endPrologue} /> : <Prologue onDone={endPrologue} />)}
       {caseOpen && <CaseStory lang={lang} onClose={() => setCaseOpen(false)} onRun={(cmd) => { setCaseOpen(false); runInTerminal(cmd); }} />}
