@@ -5,6 +5,7 @@ import type { Lang } from '@/lib/types';
 import { MODEM_CONNECT_DELAY_MS, MODEM_SOUND_END_MS } from '@/lib/terminal/modem';
 import { playModem } from './modem-audio';
 import { SOUND_KEY } from './DialRing';
+import { isTouchOnly } from './touch';
 import './connect-prologue.css';
 
 /** 소리를 끈 방문자가 접속 줄을 기다리는 시간. */
@@ -27,6 +28,8 @@ type Phase = 'wait' | 'dial' | 'connected' | 'leaving';
  */
 export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: () => void }) {
   const ko = lang === 'ko';
+  // A phone has no keys: its visitor is told to tap (the click listener below already starts the dial).
+  const [touch] = useState(isTouchOnly);
   const [phase, setPhaseState] = useState<Phase>('wait');
   const phaseRef = useRef<Phase>('wait');
   const ctx = useRef<AudioContext | null>(null);
@@ -152,12 +155,16 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
           <button type="button" className="cp-go" autoFocus>
             {ko ? '[ 아카이브로 들어가기 → ]' : '[ Enter the archive → ]'}
           </button>
-          <small>{ko ? '또는 2초 기다리기 · 아무 키나 누르면 접속음이 납니다' : 'or wait 2 seconds · press any key for the modem sound'}</small>
+          <small>
+            {touch
+              ? ko ? '또는 2초 기다리기 · 화면을 누르면 접속음이 납니다' : 'or wait 2 seconds · tap for the modem sound'
+              : ko ? '또는 2초 기다리기 · 아무 키나 누르면 접속음이 납니다' : 'or wait 2 seconds · press any key for the modem sound'}
+          </small>
         </div>
       )}
       {phase === 'dial' && (
         <div className="cp-sub">
-          <small>{ko ? '아무 키나 누르면 건너뜁니다' : 'Press any key to skip'}</small>
+          <small>{touch ? (ko ? '화면을 누르면 건너뜁니다' : 'Tap to skip') : ko ? '아무 키나 누르면 건너뜁니다' : 'Press any key to skip'}</small>
           {sound && (
             <button type="button" className="cp-mute" onClick={mute}>
               {ko ? '소리 끄기' : 'Sound off'}
