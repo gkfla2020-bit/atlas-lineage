@@ -1076,6 +1076,9 @@
       "gaps": [
         "법인 최종 해산 공시는 없음(EDGAR 확인 범위는 2004-11-17 계획 발효까지, 마지막 공시 2005-11-29)"
       ],
+      "gaps_en": [
+        "No filing records the legal entity's final dissolution (EDGAR checked through the plan taking effect on 2004-11-17; last filing 2005-11-29)."
+      ],
       "notes": [],
       "profile": {
         "employees": [
@@ -1670,6 +1673,9 @@
       ],
       "gaps": [
         "Chapter 7 전환·법인 소멸이 실제로 끝났다는 공시는 없음(2011 10-K는 \"예정\"까지만, EDGAR 마지막 공시 2012-01-10)"
+      ],
+      "gaps_en": [
+        "No filing confirms that the Chapter 7 conversion or the end of the entity was completed (the 2011 10-K only says \"expected\"; last EDGAR filing 2012-01-10)."
       ],
       "notes": [],
       "profile": {

@@ -11,3 +11,6 @@
 .cp-sub small { font-size: 16px; color: #9999ff; }
 .cp-mute { font: 16px 'NeoDunggeunmo Code', var(--mono); background: transparent; color: #e0e0e0; border: 1px solid #9999ff; border-radius: 0; padding: 6px 14px; cursor: pointer; }
 .cp-mute:hover { border-color: #ffff55; color: #ffff55; }
+.cp-tag { margin: 0; max-width: min(86vw, 560px); font-size: 20px; line-height: 1.5; color: #e0e0e0; }
+.cp-enter { display: grid; gap: 8px; justify-items: start; }
+.cp-enter small { font-size: 16px; color: #9999ff; }

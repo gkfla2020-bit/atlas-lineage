@@ -599,6 +599,7 @@ a { color: inherit; }
 .insp-kpis .fate-merged b { color: #9db6ff; }
 .insp-now { margin: 0; font-size: 12.5px; color: var(--d-text); }
 .insp-now span { font: 700 11px var(--d-mono); color: var(--d-cyan); margin-right: 4px; }
+.insp-def { margin: 0; font-size: 12px; line-height: 1.45; color: var(--d-sub); }
 .insp-links { margin: 0; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; }
 .insp-links a { color: var(--d-cyan); text-decoration: none; border-bottom: 1px dotted rgba(125,151,240,.5); }
 .insp h5 { margin: 6px 0 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--d-sub); }

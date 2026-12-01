@@ -117,7 +117,7 @@ describe('the flow between screens', () => {
 describe('LINEAGE → original article', () => {
   it('offers the latest event\'s source as menu option 2 and opens the microfilm reader with one number', () => {
     const r = run('LINEAGE #6', { repo: PublicRepo, lang: 'en' });
-    expect(r.result.text).toContain('2. original article');
+    expect(r.result.text).toContain('2. Original article');
     const next = r.session.run('2');
     expect(next.effects.some((e) => e.type === 'microfilm')).toBe(true);
   });

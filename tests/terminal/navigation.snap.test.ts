@@ -170,6 +170,6 @@ describe('summary header and entity/business tags', () => {
     const r = run('LINEAGE 대우중공업', { lang: 'en' }).result.text;
     expect(r).toContain('[ENTITY]');
     expect(r).toContain('[BUSINESS]');
-    expect(r).toMatch(/owner changes \d+ \| \d+y/);
+    expect(r).toMatch(/Owner changes: \d+ · 1998–\d{4} \(\d+ yrs?\)/);
   });
 });

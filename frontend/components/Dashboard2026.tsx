@@ -10,6 +10,7 @@ import type { Lang } from '@/lib/types';
 import { PublicRepo, type ArchiveRepo, type Company } from '@/lib/archive/repo';
 import { loadRepo } from '@/lib/archive/client-private';
 import { FATE_LABEL } from '@/lib/archive/summary';
+import { usGap } from '@/lib/archive/global';
 import { buildGraph, YEAR0, YEAR_END, type Country } from '@/lib/graph/build';
 import { focusNodeForCompany } from '@/lib/graph/focus';
 import { inspect } from '@/lib/graph/inspector';
@@ -114,6 +115,8 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
       roster: roster?.rows.length ?? null,
       us: repo.companiesIn('US').length,
       events: events.length,
+      usEvents: repo.corpus.companies.reduce((n, c) => n + c.events.length, 0),
+      usSources: repo.corpus.sources.length,
       unverified: events.filter((e) => !e.verified).length,
       reviewed: events.filter((e) => e.review?.verdict === 'approve').length,
       opened: sources.filter((s) => s.access === 'opened' && s.verified).length,
@@ -129,7 +132,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
   const gapsAll = useMemo(
     () => [
       ...repo.group.gaps.map((g) => ({ id: g.id, text: L(g.subject, lang), country: 'KR' as const })),
-      ...repo.corpus.companies.flatMap((c) => c.gaps.map((t, i) => ({ id: `${c.id}-gap-${i}`, text: `${c.name} · ${t}`, country: 'US' as const }))),
+      ...repo.corpus.companies.flatMap((c) => c.gaps.map((_, i) => ({ id: `${c.id}-gap-${i}`, text: `${c.name} · ${L(usGap(c, i), lang)}`, country: 'US' as const }))),
     ],
     [repo, lang],
   );
@@ -153,7 +156,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
         <div className="dx-copy">
           <span>{ko ? '계보 탐색기' : 'Lineage explorer'}</span>
           <h1>{insp ? L(insp.name, lang) : (ko ? '회사와 사건을 선택하세요' : 'Choose a company or event')}</h1>
-          <p className="num">{ko ? `사건 ${kpi.events} · 출처 ${kpi.opened}/${kpi.sources} · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events · ${kpi.opened}/${kpi.sources} sources · ${gapsAll.length + privateUnverified} gaps`}</p>
+          <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${gapsAll.length + privateUnverified} gaps`}</p>
         </div>
         <div className="dx-actions">
           {onBack && <button onClick={onBack}>← {ko ? '계보 지도로' : 'Back to the root map'}</button>}

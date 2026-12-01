@@ -47,7 +47,7 @@ export const LAYER_LABEL: Record<Layer, Localized> = {
 /** 대우그룹 지배가 끝난 방식. 사용자 지정 4분류 + 미확인. */
 export type Fate = 'alive' | 'merged' | 'sold' | 'liquidated' | 'unknown';
 export const FATE_LABEL: Record<Fate, Localized> = {
-  alive: { en: 'exists', ko: '존속' },
+  alive: { en: 'survives', ko: '존속' },
   merged: { en: 'merged', ko: '합병' },
   sold: { en: 'sold', ko: '매각' },
   liquidated: { en: 'liquidated', ko: '청산' },

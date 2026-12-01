@@ -115,8 +115,8 @@ exports[`LINEAGE > 대우중공업: split tree with child branches to 2026 1`] =
 exports[`WHOIS > English alias finds the same company 1`] = `
 "ATLAS> WHOIS DSME
  WHOIS :: Daewoo Shipbuilding & Marine Engineering (DSME)
-   SUMMARY  owner changes 2 | 25y (1998-2023) | fate sold | sources 3
-            2026 still here: Hanwha Ocean | events: entity 4 · business 1
+   SUMMARY  Owner changes: 2 · 1998-2023 (25 yrs) · Fate: sold · Sources: 3
+            2026: Still here (Hanwha Ocean) · 4 entity + 1 business events
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        Hanwha Ocean / Hanwha Group
   AS OF       current (2026-10-05)
@@ -135,7 +135,7 @@ exports[`WHOIS > English alias finds the same company 1`] = `
   [ENTITY] company changed · [BUSINESS] business moved between companies ·
   *owner change: control moved · untagged: source opened, not reviewed ·
   sources per step: LINEAGE
-  1. lineage · 2. first source · 3. articles · 4. main menu
+  1. Lineage · 2. First source · 3. Articles · 4. Main menu
 ATLAS>
 "
 `;
