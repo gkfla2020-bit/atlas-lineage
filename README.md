@@ -6,8 +6,6 @@ Visitors explore it through a 1998-style PC-communication terminal and a 2026 li
 Every fact links to its source, shown in a microfilm-style viewer. Kiroween 2026 entry
 (Resurrection category), submitted by Seoul Economic Daily (Organization).
 
-Built at Seoul Economic Daily, founded in 1960.
-
 en.sedaily.com: Planned integration.
 
 **What is resurrected.** The interaction grammar of 1990s Korean dial-up PC communication: dial in
@@ -19,8 +17,8 @@ Daewoo is the first case the grammar is used on, not the thing being revived.
 archive connects that name to the time, the relations, the evidence and the gaps behind it, so
 anyone can check where it came from.
 
-**Status (2026-12-01):** running at https://al.sedaily.ai/, no login. The repository becomes public
-around 2026-12-03. The steps below take about 30 seconds.
+**Status (2026-12-01):** running at https://al.sedaily.ai/, no login. The steps below take about 30
+seconds.
 ## Working URL
 https://al.sedaily.ai/ (static site on S3 + CloudFront, deployed from `main`; Ask the archive is a
 serverless function behind `/api/ask`). The SSH and telnet terminal is separate and local
