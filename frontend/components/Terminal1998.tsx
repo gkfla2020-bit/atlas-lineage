@@ -861,7 +861,15 @@ export default function Terminal1998(props: Props) {
   const ss = String(online % 60).padStart(2, '0');
   const ko = lang === 'ko';
   const screen = (
-    <div className="screen" onClick={() => inputRef.current?.focus()}>
+    <div
+      className="screen"
+      onClick={(e) => {
+        // A text box drawn over the screen (the time machine's WHOIS and command prompt) keeps its own focus;
+        // pulling focus back to the hidden terminal input here sent the visitor's next keys to the wrong place.
+        if (e.target instanceof Element && e.target.closest('.tmw-prompt, input, select')) return;
+        inputRef.current?.focus();
+      }}
+    >
       <div
         ref={boxRef}
         className="grid-host"
