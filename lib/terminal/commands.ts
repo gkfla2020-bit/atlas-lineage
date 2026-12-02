@@ -213,8 +213,8 @@ export function traceCount(n: number | null, raw: string, repo: ArchiveRepo, lan
       ...para(
         t(
           lang,
-          `${roster.rows.length} rows · industry unverified ${noInd} · breakup unverified ${noDis} · membership source unverified ${unv} · reviewed 0`,
-          `${roster.rows.length}행 · 업종 미확인 ${noInd} · 해체 방식 미확인 ${noDis} · 명단 근거 미확인 ${unv} · 검수 0`,
+          `${roster.rows.length} rows · industry unverified ${noInd} · breakup unverified ${noDis} · membership source unverified ${unv} · editor review not started`,
+          `${roster.rows.length}행 · 업종 미확인 ${noInd} · 해체 방식 미확인 ${noDis} · 명단 근거 미확인 ${unv} · 편집자 검수 전`,
         ),
         cols,
         '  ',
@@ -277,7 +277,7 @@ export function companySummary(c: Company, repo: ArchiveRepo): RecordedSummary {
       ? summarizeAffiliate(c.affiliate, repo.eventsFor(c), repo.children(c).length)
       : summarizeResearch(repo.eventsFor(c), r?.status_2026 ?? null, r?.status_sources ?? [], r?.membership_sources ?? []);
   // Korean affiliates: the public timeline (what the 3D world draws). Others: their own events and documents.
-  const record = c.affiliate ? publicRecord(repo.allEvents(), c.affiliate.id) : { events: base.layers.entity + base.layers.business, sources: base.evidenceDocs.length, sourceIds: base.evidenceDocs };
+  const record = c.affiliate ? publicRecord(repo.allEvents(), c.affiliate.id, new Set(c.affiliate.transitions.map((x) => x.eventId))) : { events: base.layers.entity + base.layers.business, sources: base.evidenceDocs.length, sourceIds: base.evidenceDocs, context: 0 };
   return { ...base, record };
 }
 
@@ -305,8 +305,8 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
   );
   const line2 = t(
     lang,
-    `2026: ${now} · ${s.record.events} events (changes: ${s.layers.entity} entity + ${s.layers.business} business)${kids ? ` · business carried on in ${kids} ${kids === 1 ? 'branch' : 'branches'}` : ''}`,
-    `2026 ${now} | 사건 ${s.record.events}건(변화: 법인 ${s.layers.entity} · 사업 ${s.layers.business})${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
+    `2026: ${now} · ${s.record.events} events (changes: ${s.layers.entity} entity + ${s.layers.business} business${s.record.context ? `; ${s.record.context} of the ${s.record.events} ${s.record.context === 1 ? 'is' : 'are'} not a change` : ''})${kids ? ` · business carried on in ${kids} ${kids === 1 ? 'branch' : 'branches'}` : ''}`,
+    `2026 ${now} | 사건 ${s.record.events}건(변화: 법인 ${s.layers.entity} · 사업 ${s.layers.business}${s.record.context ? ` · 변화 아님 ${s.record.context}건` : ''})${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
   );
   // 머리표는 첫 줄에만. 둘째 줄부터와 2026 줄은 머리표 폭만큼 들여 쓴다(영어 'SUMMARY'가 길어도 맞게).
   const tag = t(lang, ' SUMMARY ', ' 요약 ');
@@ -390,6 +390,14 @@ function companyFlow(c: Company, repo: ArchiveRepo, lang: Lang): FlowItem[] {
         style: flowStyle(ev),
       });
     }
+    // Public events that are not a change of this company (a contract signing, a status report, an approval). They are in the
+    // summary's "N events", so they are listed here too, untagged by layer, instead of leaving the list one short.
+    const changeIds = new Set(a.transitions.map((x) => x.eventId));
+    for (const e of repo.allEvents()) {
+      if (e.origin !== 'public' || !e.company_ids.includes(a.id) || changeIds.has(e.id) || e.date < '1998') continue; // the list runs 1998 -> 2026
+      const title = lang === 'en' && e.title.en ? e.title.en : e.title.ko;
+      items.push({ date: e.date, shown: e.date, text: `${t(lang, '[CONTEXT]', '[참고]')} ${title}${flowTag(e, lang)}`, style: flowStyle(e) });
+    }
     for (const k of repo.children(c)) {
       const split = k.affiliate?.transitions.find((x) => x.type === 'split' || x.type === 'separated');
       items.push({
@@ -435,8 +443,8 @@ function flowLegend(lang: Lang, cols: number): string[] {
   return para(
     t(
       lang,
-      '[ENTITY] company changed · [BUSINESS] business moved between companies · *owner change: control moved · untagged: source opened, not reviewed · sources per step: LINEAGE',
-      '[법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배 주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE',
+      '[ENTITY] company changed · [BUSINESS] business moved between companies · [CONTEXT] recorded event that is not itself a change · *owner change: control moved · no tag after a line: its source page was opened (an editor has not read it yet) · UNVERIFIED: no source page opened yet, not a finding that it is wrong · sources per step: LINEAGE',
+      '[법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · [참고] 변화 자체는 아닌 기록된 사건 · *손바뀜: 지배 주체 변경 · 줄 끝에 표시 없음: 출처 페이지를 열어 봄(편집자 내용 검수는 아직) · 미확인: 열어 본 출처가 아직 없음(틀렸다는 뜻 아님) · 줄별 근거: LINEAGE',
     ),
     cols,
     '  ',
@@ -777,6 +785,14 @@ export function help(lang: Lang, cols: number): string[] {
     ...para(t(lang, 'Auxiliary commands', '보조 명령'), cols, '  ', A.u),
     ...rows(aux),
     '',
-    ...para(t(lang, `Labels: "${LABEL.opened.en}" = the source page was opened; content review is still pending. "${LABEL.unverified.en}" = no opened source.`, `표시: '${LABEL.opened.ko}' = 출처 페이지를 열어 확인함, 내용 검수는 아직. '${LABEL.unverified.ko}' = 열어 확인한 출처 없음.`), cols, '  '),
+    ...para(
+      t(
+        lang,
+        `Labels: "${LABEL.opened.en}" = the cited page was opened and checked to exist; an editor has not read the content yet (editor review: not started). "${LABEL.unverified.en}" = no source page opened yet. It marks a gap in the record, not a finding that the event is wrong.`,
+        `표시: '${LABEL.opened.ko}' = 인용한 출처 페이지를 열어 확인함. 편집자가 내용을 읽는 검수는 아직 시작 전입니다. '${LABEL.unverified.ko}' = 열어 본 출처가 아직 없음. 기록의 빈칸이라는 뜻이지 사건이 틀렸다는 뜻은 아닙니다.`,
+      ),
+      cols,
+      '  ',
+    ),
   ];
 }

@@ -54,9 +54,11 @@ describe('WHOIS year-by-year flow', () => {
     const r = run('WHOIS 대우조선해양');
     const flow = flowLines(r.result.text);
     // 워크아웃 졸업은 연도만(2026-11-24 검수 항목 b: 1차 인쇄 원문이 없으면 연도)
-    expect(flow.map((l) => l.slice(2, 14).trim())).toEqual(['1999', '2000', '2001', '2015', '2023-05-23', '2026']);
-    expect(flow[4]).toContain('[법인] 인수 -> 한화그룹 *손바뀜');
-    expect(flow[5]).toContain('한화오션 / 한화그룹 · 현재 (2026-10-05 기준)');
+    // [참고] lines are recorded events that are not a change (a status report, an approval); the summary counts them in "사건 N건"
+    expect(flow.map((l) => l.slice(2, 14).trim())).toEqual(['1999', '2000', '2001', '2015', '2019-12-10', '2023-04-27', '2023-05-23', '2026']);
+    expect(flow[4]).toContain('[참고]');
+    expect(flow[6]).toContain('[법인] 인수 -> 한화그룹 *손바뀜');
+    expect(flow[7]).toContain('한화오션 / 한화그룹 · 현재 (2026-10-05 기준)');
     // 회사 정보는 흐름보다 위에 그대로 있다
     expect(r.result.text.indexOf('기준        현재')).toBeLessThan(r.result.text.indexOf('연도별 흐름'));
     expect(r.screen).toMatchSnapshot();

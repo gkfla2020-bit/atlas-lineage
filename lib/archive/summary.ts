@@ -74,14 +74,23 @@ export interface CompanySummary {
   acquisitionsIn: number | null;
 }
 
-/** What the record holds for one company, counted one way on every screen: its events and the distinct sources those events cite. */
-export interface RecordCounts { events: number; sources: number; sourceIds: string[] }
+/**
+ * What the record holds for one company, counted one way on every screen: its events and the distinct sources those events cite.
+ * `context` = events that are not themselves a change (a contract signing, a status report, an approval): they are in `events`
+ * but not in the entity/business counts. events = entity + business + context.
+ */
+export interface RecordCounts { events: number; sources: number; sourceIds: string[]; context: number }
 export type RecordedSummary = CompanySummary & { record: RecordCounts };
 /** Public events of one Korean affiliate (the timeline the 3D world draws) and the distinct sources they cite. */
-export function publicRecord(events: { origin: string; company_ids: string[]; sources: { doc_id: string }[] }[], affiliateId: string): RecordCounts {
+export function publicRecord(
+  events: { id?: string; origin: string; company_ids: string[]; sources: { doc_id: string }[] }[],
+  affiliateId: string,
+  changeEventIds?: ReadonlySet<string>,
+): RecordCounts {
   const mine = events.filter((e) => e.origin === 'public' && e.company_ids.includes(affiliateId));
   const sourceIds = [...new Set(mine.flatMap((e) => e.sources.map((s) => s.doc_id)))];
-  return { events: mine.length, sources: sourceIds.length, sourceIds };
+  const context = changeEventIds ? mine.filter((e) => !changeEventIds.has(e.id ?? '')).length : 0;
+  return { events: mine.length, sources: sourceIds.length, sourceIds, context };
 }
 
 /** 미국 비교군에서 '이 회사가 사 온' 사건 유형 */

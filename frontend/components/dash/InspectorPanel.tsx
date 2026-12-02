@@ -184,7 +184,7 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
               </div>
             </div>
             <p className="insp-now">
-              <span>2026</span> {L(data.now, lang)} · {ko ? `사건 법인 ${data.summary.layers.entity} / 사업 ${data.summary.layers.business}` : `${data.summary.layers.entity} entity ${data.summary.layers.entity === 1 ? 'event' : 'events'} / ${data.summary.layers.business} business ${data.summary.layers.business === 1 ? 'event' : 'events'}`}
+              <span>2026</span> {L(data.now, lang)} · {ko ? `사건 법인 ${data.summary.layers.entity} / 사업 ${data.summary.layers.business}${data.summary.record.context ? ` / 변화 아님 ${data.summary.record.context}건` : ''}` : `${data.summary.layers.entity} entity ${data.summary.layers.entity === 1 ? 'event' : 'events'} / ${data.summary.layers.business} business ${data.summary.layers.business === 1 ? 'event' : 'events'}${data.summary.record.context ? ` / ${data.summary.record.context} not a change` : ''}`}
             </p>
             {/* the same definition for every company: folded, one tap away, so the events come up sooner */}
             <details className="insp-fold">

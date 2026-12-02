@@ -132,6 +132,9 @@ export default function Terminal1998(props: Props) {
   const soundRef = useRef(false);
   // VER 3 (spec 06) is the visitor default since 2026-11-30; `?term=1|2` brings back the earlier designs.
   const [ver, setVer] = useState<TermVersion>('3');
+  /** The glass opens from a line once. The pane is hidden with display:none while 2026 shows, and a CSS animation restarts
+   *  every time its element is shown again, so the class is dropped after the first run (a blue band flashed on every return to 1998). */
+  const [glassOpened, setGlassOpened] = useState(false);
   /** The terminal switch is for the team too: `?term=` shows it. */
   const [showTermSwitch, setShowTermSwitch] = useState(false);
   /**
@@ -948,7 +951,7 @@ export default function Terminal1998(props: Props) {
             {termSwitch}
           </div>
           <div className="tobj-unit">
-            <div className="tobj-monitor power-on">
+            <div className={glassOpened ? 'tobj-monitor' : 'tobj-monitor power-on'} onAnimationEnd={(e) => { if (e.animationName === 'tobjPower') setGlassOpened(true); }}>
               <div className="tobj-inset">{screen}</div>
               <div className="tobj-chin">
                 <span className="tobj-plate">ATLAS-98</span>

@@ -215,7 +215,7 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
   const us = sideStats(repo, 'US');
   const row = (label: string, s: SideStats) => [
     ...para(label, cols, '  ', A.b),
-    ...para(order.map((k) => `${L2(FATE_LABEL[k], lang)} ${s.fates[k]}`).join(' · '), cols, '    '),
+    ...para(order.map((k) => `${k === 'unknown' ? t(lang, 'not determined', '판단 못 함') : L2(FATE_LABEL[k], lang)} ${s.fates[k]}`).join(' · '), cols, '    '),
     ...para(
       t(
         lang,
@@ -230,8 +230,8 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
     ...para(
       t(
         lang,
-        `events: entity ${s.entity} / business out ${s.businessOut} / acquired ${s.acquisitionsIn ?? 'not collected'}`,
-        `사건 법인 ${s.entity} / 사업 나감 ${s.businessOut} / 인수 ${s.acquisitionsIn ?? '수집 안 함'}`,
+        `events: entity ${s.entity} / business out ${s.businessOut} / acquired ${s.acquisitionsIn ?? '0 (not collected)'}`,
+        `사건 법인 ${s.entity} / 사업 나감 ${s.businessOut} / 인수 ${s.acquisitionsIn ?? '0 (수집 안 함)'}`,
       ),
       cols,
       '    ',
@@ -240,6 +240,24 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
   ];
   lines.push(...row(t(lang, `KOREA · Daewoo Group, ${kr.total} companies with a lineage record`, `한국 · 대우그룹 계보 기록 ${kr.total}곳`), kr));
   lines.push(...row(t(lang, `US · ${us.total} selected case studies, SEC EDGAR`, `미국 · 선정 사례 ${us.total}곳, SEC EDGAR`), us));
+  // The Korea line counts one change per company (an event that changed two companies counts twice). Show how it ties to the event
+  // total the home screen prints, so the two numbers can be checked against each other.
+  const krIds = new Set(repo.group.events.map((e) => e.id));
+  const pub = repo.allEvents().filter((e) => krIds.has(e.id));
+  const changeIds = new Set(repo.companiesIn('KR').flatMap((c) => (c.affiliate ? c.affiliate.transitions.map((x) => x.eventId) : [])));
+  const links = kr.entity + kr.businessOut + (kr.acquisitionsIn ?? 0);
+  lines.push(
+    ...para(
+      t(
+        lang,
+        `Korea sums to ${links} company changes (${kr.entity} + ${kr.businessOut} + ${kr.acquisitionsIn ?? 0}). The Korea archive's ${pub.length} events (the home screen's count) = ${changeIds.size} change events (${links} company links; some events changed 2+ companies) + ${pub.length - changeIds.size} context events (status reports, approvals, signings).`,
+        `한국 합계 = 회사별 변화 ${links}건(${kr.entity} + ${kr.businessOut} + ${kr.acquisitionsIn ?? 0}). 홈 화면의 한국 사건 ${pub.length}건 = 변화 사건 ${changeIds.size}건(회사별로 ${links}건, 한 사건이 두 회사 이상을 바꾼 경우 포함) + 변화가 아닌 참고 사건 ${pub.length - changeIds.size}건(현황 보고·승인·계약 체결 등).`,
+      ),
+      cols,
+      '  ',
+      A.d,
+    ),
+  );
   lines.push(
     ...para(
       t(
