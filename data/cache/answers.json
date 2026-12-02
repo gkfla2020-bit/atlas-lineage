@@ -1,6 +1,6 @@
 {
- "archiveHash": "22a164d2f58d30c7885897db3882667e97e431a1d9042a829d28b71b775433af",
- "generatedAt": "2026-11-30T03:57:37.821Z",
+ "archiveHash": "c24789a7e3fff3203abb4b673e7768701c6b5fa373acdaf807bcd9318dd4bd75",
+ "generatedAt": "2026-12-02T04:54:26.044Z",
  "entries": [
   {
    "lang": "en",
@@ -11,31 +11,7 @@
     "topic": null,
     "sentences": [
      {
-      "text": "DSME is now part of Hanwha Group, which completed its acquisition.",
-      "eventNo": 83,
-      "eventId": "evt-2023-05-23-hanwha-ocean",
-      "source": {
-       "id": "sed-13680252",
-       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
-       "publishedAt": "2023-05-24",
-       "url": "https://www.sedaily.com/article/13680252",
-       "lang": "ko",
-       "byline": "박호현 기자",
-       "wire": null,
-       "retrieved_at": "2026-11-20",
-       "retrieved_basis": "source-ledger",
-       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
-       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
-       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
-       "wireSummary": null,
-       "editorNote": null,
-       "kind": "contemporary"
-      },
-      "editorNote": null,
-      "dateBasis": []
-     },
-     {
-      "text": "Shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+      "text": "DSME is now part of Hanwha Group, which completed its acquisition, and its shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
       "eventNo": 83,
       "eventId": "evt-2023-05-23-hanwha-ocean",
       "source": {
@@ -59,7 +35,7 @@
       "dateBasis": []
      }
     ],
-    "text": "DSME is now part of Hanwha Group, which completed its acquisition. Shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+    "text": "DSME is now part of Hanwha Group, which completed its acquisition, and its shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
     "entity": "daewoo-shipbuilding",
     "notes": [
      "Daewoo Shipbuilding & Marine Engineering → Hanwha Ocean. Last verified 2026-10-05."
@@ -69,37 +45,13 @@
   {
    "lang": "ko",
    "question": "대우조선해양은 지금 어디에 있나요?",
-   "wording": "llm",
+   "wording": "compiler",
    "answer": {
     "matched": true,
     "topic": null,
     "sentences": [
      {
-      "text": "한화그룹이 대우조선해양 인수를 최종 완료했습니다.",
-      "eventNo": 83,
-      "eventId": "evt-2023-05-23-hanwha-ocean",
-      "source": {
-       "id": "sed-13680252",
-       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
-       "publishedAt": "2023-05-24",
-       "url": "https://www.sedaily.com/article/13680252",
-       "lang": "ko",
-       "byline": "박호현 기자",
-       "wire": null,
-       "retrieved_at": "2026-11-20",
-       "retrieved_basis": "source-ledger",
-       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
-       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
-       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
-       "wireSummary": null,
-       "editorNote": null,
-       "kind": "contemporary"
-      },
-      "editorNote": null,
-      "dateBasis": []
-     },
-     {
-      "text": "대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+      "text": "한화그룹은 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했다.",
       "eventNo": 83,
       "eventId": "evt-2023-05-23-hanwha-ocean",
       "source": {
@@ -123,7 +75,7 @@
       "dateBasis": []
      }
     ],
-    "text": "한화그룹이 대우조선해양 인수를 최종 완료했습니다. 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+    "text": "한화그룹은 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했다.",
     "entity": "daewoo-shipbuilding",
     "notes": [
      "대우조선해양 → 한화오션. 2026-10-05 기준으로 확인했습니다."
@@ -133,13 +85,37 @@
   {
    "lang": "en",
    "question": "Where is Daewoo International now?",
-   "wording": "compiler",
+   "wording": "llm",
    "answer": {
     "matched": true,
     "topic": null,
     "sentences": [
      {
-      "text": "In April 2019 POSCO Daewoo, rooted in Daewoo Industrial, became POSCO International, dropping the Daewoo name POSCO had kept for several years after its 2010 acquisition.",
+      "text": "POSCO Daewoo, rooted in Daewoo Industrial, became POSCO International in April 2019 and dropped the Daewoo name.",
+      "eventNo": 67,
+      "eventId": "evt-2019-04-posco-international",
+      "source": {
+       "id": "sed-12499840",
+       "title": "[김우중 대우 회장 별세]재계 곳곳에 남아있는 대우그룹의 흔적",
+       "publishedAt": "2019-12-10",
+       "url": "https://www.sedaily.com/article/12499840",
+       "lang": "ko",
+       "byline": "양철민 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우실업에서 출발한지 30여년 만인 1998년 대우그룹은 41개 계열사, 396개 해외법인을 거느린 재계 서열 2위 대기업으로까지 성장했다.",
+       "quote_hash": "295a9520e4ff416f33d8ae98f12eb7ff899d509d56d5fc3e18d01b916c300455",
+       "excerpt": "대우그룹 해체 20년을 맞은 올해 4월 대우실업이 모태인 포스코대우가 포스코인터내셔널로 사명을 변경했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "POSCO had kept the Daewoo name for several years after its 2010 acquisition.",
       "eventNo": 67,
       "eventId": "evt-2019-04-posco-international",
       "source": {
@@ -163,7 +139,7 @@
       "dateBasis": []
      }
     ],
-    "text": "In April 2019 POSCO Daewoo, rooted in Daewoo Industrial, became POSCO International, dropping the Daewoo name POSCO had kept for several years after its 2010 acquisition.",
+    "text": "POSCO Daewoo, rooted in Daewoo Industrial, became POSCO International in April 2019 and dropped the Daewoo name. POSCO had kept the Daewoo name for several years after its 2010 acquisition.",
     "entity": "daewoo-international",
     "notes": [
      "Daewoo International → POSCO International. Last verified 2026-11-19."
@@ -173,37 +149,13 @@
   {
    "lang": "ko",
    "question": "대우인터내셔널은 지금 어디에 있나요?",
-   "wording": "llm",
+   "wording": "compiler",
    "answer": {
     "matched": true,
     "topic": null,
     "sentences": [
      {
-      "text": "대우실업이 모태인 포스코대우는 2019년 4월 포스코인터내셔널로 사명을 바꿨다.",
-      "eventNo": 67,
-      "eventId": "evt-2019-04-posco-international",
-      "source": {
-       "id": "sed-12499840",
-       "title": "[김우중 대우 회장 별세]재계 곳곳에 남아있는 대우그룹의 흔적",
-       "publishedAt": "2019-12-10",
-       "url": "https://www.sedaily.com/article/12499840",
-       "lang": "ko",
-       "byline": "양철민 기자",
-       "wire": null,
-       "retrieved_at": "2026-11-20",
-       "retrieved_basis": "source-ledger",
-       "quote": "대우실업에서 출발한지 30여년 만인 1998년 대우그룹은 41개 계열사, 396개 해외법인을 거느린 재계 서열 2위 대기업으로까지 성장했다.",
-       "quote_hash": "295a9520e4ff416f33d8ae98f12eb7ff899d509d56d5fc3e18d01b916c300455",
-       "excerpt": "대우그룹 해체 20년을 맞은 올해 4월 대우실업이 모태인 포스코대우가 포스코인터내셔널로 사명을 변경했다.",
-       "wireSummary": null,
-       "editorNote": null,
-       "kind": "contemporary"
-      },
-      "editorNote": null,
-      "dateBasis": []
-     },
-     {
-      "text": "포스코는 2010년 인수 뒤 몇 년간 '대우' 이름을 썼다.",
+      "text": "2019년 4월 대우실업이 모태인 포스코대우는 포스코인터내셔널로 사명을 바꿨다. 포스코는 2010년 인수 뒤 몇 년간 '대우' 이름을 썼다.",
       "eventNo": 67,
       "eventId": "evt-2019-04-posco-international",
       "source": {
@@ -227,7 +179,7 @@
       "dateBasis": []
      }
     ],
-    "text": "대우실업이 모태인 포스코대우는 2019년 4월 포스코인터내셔널로 사명을 바꿨다. 포스코는 2010년 인수 뒤 몇 년간 '대우' 이름을 썼다.",
+    "text": "2019년 4월 대우실업이 모태인 포스코대우는 포스코인터내셔널로 사명을 바꿨다. 포스코는 2010년 인수 뒤 몇 년간 '대우' 이름을 썼다.",
     "entity": "daewoo-international",
     "notes": [
      "대우인터내셔널 → 포스코인터내셔널. 2026-11-19 기준으로 확인했습니다."
@@ -237,37 +189,13 @@
   {
    "lang": "en",
    "question": "When did Hanwha complete its takeover of DSME?",
-   "wording": "llm",
+   "wording": "compiler",
    "answer": {
     "matched": true,
     "topic": null,
     "sentences": [
      {
-      "text": "The archive records that Hanwha Group completed its acquisition of DSME, and that DSME's shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
-      "eventNo": 83,
-      "eventId": "evt-2023-05-23-hanwha-ocean",
-      "source": {
-       "id": "sed-13680252",
-       "title": "한화오션 출범에…조선 삼국지 ‘인재 삼고초려’ 시작 [biz-플러스]",
-       "publishedAt": "2023-05-24",
-       "url": "https://www.sedaily.com/article/13680252",
-       "lang": "ko",
-       "byline": "박호현 기자",
-       "wire": null,
-       "retrieved_at": "2026-11-20",
-       "retrieved_basis": "source-ledger",
-       "quote": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
-       "quote_hash": "9f9cd15a6ae06e918d12a2ecd99d989675d1461b5e20f2d73c2fc4eb04870789",
-       "excerpt": "대우조선해양은 23일 거제 본사에서 임시 주주총회를 열고 한화오션으로의 사명 변경과 신임 이사 선임, 신규 사업 목적 추가 등 모든 의안을 의결했다.",
-       "wireSummary": null,
-       "editorNote": null,
-       "kind": "contemporary"
-      },
-      "editorNote": null,
-      "dateBasis": []
-     },
-     {
-      "text": "It does not separately state the completion date, so 23 May 2023 is the only date given for the takeover.",
+      "text": "Hanwha Group completed its acquisition of DSME, whose shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
       "eventNo": 83,
       "eventId": "evt-2023-05-23-hanwha-ocean",
       "source": {
@@ -291,7 +219,7 @@
       "dateBasis": []
      }
     ],
-    "text": "The archive records that Hanwha Group completed its acquisition of DSME, and that DSME's shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023. It does not separately state the completion date, so 23 May 2023 is the only date given for the takeover.",
+    "text": "Hanwha Group completed its acquisition of DSME, whose shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
     "entity": "daewoo-shipbuilding",
     "notes": [
      "Daewoo Shipbuilding & Marine Engineering → Hanwha Ocean. Last verified 2026-10-05."
@@ -395,7 +323,7 @@
       "dateBasis": []
      },
      {
-      "text": "Daewoo Securities was left out, as creditors would take it over and sell it to a third party.",
+      "text": "Daewoo Securities was left out, and creditors would take it over and sell it to a third party.",
       "eventNo": 15,
       "eventId": "evt-1999-08-26-workout",
       "source": {
@@ -419,7 +347,7 @@
       "dateBasis": []
      }
     ],
-    "text": "On 26 August 1999, Daewoo's 100 creditor institutions formally selected 12 group companies for workout. They froze the claims on those companies for an initial three months. Daewoo Securities was left out, as creditors would take it over and sell it to a third party.",
+    "text": "On 26 August 1999, Daewoo's 100 creditor institutions formally selected 12 group companies for workout. They froze the claims on those companies for an initial three months. Daewoo Securities was left out, and creditors would take it over and sell it to a third party.",
     "entity": null,
     "notes": []
    }
@@ -457,7 +385,7 @@
       "dateBasis": []
      },
      {
-      "text": "대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌습니다.",
+      "text": "대우증권은 채권단이 인수해 제3자에 팔기로 하여 대상에서 빠졌습니다.",
       "eventNo": 15,
       "eventId": "evt-1999-08-26-workout",
       "source": {
@@ -481,7 +409,7 @@
       "dateBasis": []
      }
     ],
-    "text": "1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했습니다. 대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌습니다.",
+    "text": "1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했습니다. 대우증권은 채권단이 인수해 제3자에 팔기로 하여 대상에서 빠졌습니다.",
     "entity": null,
     "notes": []
    }
@@ -559,13 +487,37 @@
   {
    "lang": "ko",
    "question": "㈜대우는 어떻게 됐나요?",
-   "wording": "llm",
+   "wording": "compiler",
    "answer": {
     "matched": true,
     "topic": null,
     "sentences": [
      {
-      "text": "㈜대우는 2000년 12월 27일 무역 부문의 ㈜대우인터내셔널, 건설 부문의 ㈜대우건설, 그리고 잔존법인 ㈜대우로 나뉘었다.",
+      "text": "1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했다. 대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌다.",
+      "eventNo": 15,
+      "eventId": "evt-1999-08-26-workout",
+      "source": {
+       "id": "sed-10099961",
+       "title": "[대우 워크아웃] 채권행사 3개월 유예",
+       "publishedAt": "1999-08-27",
+       "url": "https://www.sedaily.com/article/10099961",
+       "lang": "ko",
+       "byline": "김영기 기자",
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "quote_hash": "c76694c354e980686244d954a797587fc85fb29b5f9fcc8e0a4d116b5858aeeb",
+       "excerpt": "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일 서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의 12개사를 워크아웃 대상으로 공식 선정했다.",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "contemporary"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "㈜대우는 2000년 12월 27일 무역의 ㈜대우인터내셔널, 건설의 ㈜대우건설, 잔존법인 ㈜대우로 나뉘었다.",
       "eventNo": 25,
       "eventId": "evt-2000-12-27-corp-split",
       "source": {
@@ -592,7 +544,7 @@
       "dateBasis": []
      },
      {
-      "text": "2005년 6월 현재 잔존법인 ㈜대우는 청산 절차를 밟고 있었다.",
+      "text": "2005년 6월 현재 잔존법인 대우중공업과 ㈜대우는 청산 절차를 밟고 있었다.",
       "eventNo": 43,
       "eventId": "evt-2005-06-13-liquidation",
       "source": {
@@ -619,7 +571,7 @@
       "dateBasis": []
      }
     ],
-    "text": "㈜대우는 2000년 12월 27일 무역 부문의 ㈜대우인터내셔널, 건설 부문의 ㈜대우건설, 그리고 잔존법인 ㈜대우로 나뉘었다. 2005년 6월 현재 잔존법인 ㈜대우는 청산 절차를 밟고 있었다.",
+    "text": "1999년 8월 26일 대우그룹 100개 채권금융기관은 12개 계열사를 워크아웃 대상으로 공식 선정하고 1차로 3개월간 채권행사를 유예했다. 대우증권은 채권단이 인수해 제3자에 팔기로 해 대상에서 빠졌다. ㈜대우는 2000년 12월 27일 무역의 ㈜대우인터내셔널, 건설의 ㈜대우건설, 잔존법인 ㈜대우로 나뉘었다. 2005년 6월 현재 잔존법인 대우중공업과 ㈜대우는 청산 절차를 밟고 있었다.",
     "entity": "daewoo-corp",
     "notes": [
      "2000년 12월 ㈜대우 분할 서울경제 자체 기사: 분할일은 연합뉴스 전재 기사에만 있다."
@@ -787,7 +739,7 @@
     "topic": null,
     "sentences": [
      {
-      "text": "Shareholders approved splitting Daewoo Heavy Industries on 27 June 2000, and from 1 August its shipbuilding arm would become Daewoo Shipbuilding.",
+      "text": "Daewoo Heavy Industries was split after shareholders approved it on 27 June 2000, and from 1 August its shipbuilding arm became Daewoo Shipbuilding.",
       "eventNo": 21,
       "eventId": "evt-2000-06-27-heavy-split",
       "source": {
@@ -835,7 +787,31 @@
       "dateBasis": []
      },
      {
-      "text": "Hanwha Group completed its acquisition of DSME in 2023, and shareholders approved the new name Hanwha Ocean on 23 May 2023.",
+      "text": "The Korea Development Bank's stake in the shipbuilder came through financial support during the 1999 Daewoo breakup and again during the 2015 accounting fraud scandal.",
+      "eventNo": 11,
+      "eventId": "evt-1999-kdb-dsme",
+      "source": {
+       "id": "en-2026-10-05-kdb-stakes",
+       "title": "Budget Office Urges KDB to Speed Up Sale of HMM Stake",
+       "publishedAt": "2026-10-05",
+       "url": "https://en.sedaily.com/finance/2026/10/05/budget-office-urges-kdb-to-speed-up-sale-of-hmm-stake",
+       "lang": "en",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "acquired its stake in Hanwha Ocean, formerly Daewoo Shipbuilding & Marine Engineering, through financial support during the 1999 breakup of the Daewoo Group and the 2015 accounting fraud scandal",
+       "quote_hash": "11ab20a05f38f9c351fc24be245af0256d0cc072bea7a027e18209b55b2f983a",
+       "excerpt": "acquired its stake in Hanwha Ocean, formerly Daewoo Shipbuilding & Marine Engineering, through financial support during the 1999 breakup of the Daewoo Group and the 2015 accounting fraud scandal",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "Hanwha Group completed its acquisition of DSME, and shareholders approved the new name Hanwha Ocean on 23 May 2023.",
       "eventNo": 83,
       "eventId": "evt-2023-05-23-hanwha-ocean",
       "source": {
@@ -859,7 +835,7 @@
       "dateBasis": []
      }
     ],
-    "text": "Shareholders approved splitting Daewoo Heavy Industries on 27 June 2000, and from 1 August its shipbuilding arm would become Daewoo Shipbuilding. In 2001 it was the first former Daewoo affiliate to leave its workout. Hanwha Group completed its acquisition of DSME in 2023, and shareholders approved the new name Hanwha Ocean on 23 May 2023.",
+    "text": "Daewoo Heavy Industries was split after shareholders approved it on 27 June 2000, and from 1 August its shipbuilding arm became Daewoo Shipbuilding. In 2001 it was the first former Daewoo affiliate to leave its workout. The Korea Development Bank's stake in the shipbuilder came through financial support during the 1999 Daewoo breakup and again during the 2015 accounting fraud scandal. Hanwha Group completed its acquisition of DSME, and shareholders approved the new name Hanwha Ocean on 23 May 2023.",
     "entity": "daewoo-shipbuilding",
     "notes": [
      "Seoul Economic Daily article of August 2001 on the shipyard's workout exit: The exit is recorded at year precision from a 2022 retrospective; the Seoul Economic Daily page of 23 August 2001 itself has not been found."
@@ -875,7 +851,7 @@
     "topic": null,
     "sentences": [
      {
-      "text": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했습니다.",
+      "text": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다.",
       "eventNo": 26,
       "eventId": "evt-2001-dsme-exit",
       "source": {
@@ -899,7 +875,31 @@
       "dateBasis": []
      },
      {
-      "text": "이후 한화그룹이 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+      "text": "산업은행의 조선사 지분은 2015년 분식회계 사태 때의 금융지원으로도 쌓였다.",
+      "eventNo": 58,
+      "eventId": "evt-2015-dsme-accounting",
+      "source": {
+       "id": "en-2026-10-05-kdb-stakes",
+       "title": "Budget Office Urges KDB to Speed Up Sale of HMM Stake",
+       "publishedAt": "2026-10-05",
+       "url": "https://en.sedaily.com/finance/2026/10/05/budget-office-urges-kdb-to-speed-up-sale-of-hmm-stake",
+       "lang": "en",
+       "byline": null,
+       "wire": null,
+       "retrieved_at": "2026-11-20",
+       "retrieved_basis": "source-ledger",
+       "quote": "acquired its stake in Hanwha Ocean, formerly Daewoo Shipbuilding & Marine Engineering, through financial support during the 1999 breakup of the Daewoo Group and the 2015 accounting fraud scandal",
+       "quote_hash": "11ab20a05f38f9c351fc24be245af0256d0cc072bea7a027e18209b55b2f983a",
+       "excerpt": "acquired its stake in Hanwha Ocean, formerly Daewoo Shipbuilding & Marine Engineering, through financial support during the 1999 breakup of the Daewoo Group and the 2015 accounting fraud scandal",
+       "wireSummary": null,
+       "editorNote": null,
+       "kind": "retrospective"
+      },
+      "editorNote": null,
+      "dateBasis": []
+     },
+     {
+      "text": "한화그룹이 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했다.",
       "eventNo": 83,
       "eventId": "evt-2023-05-23-hanwha-ocean",
       "source": {
@@ -923,7 +923,7 @@
       "dateBasis": []
      }
     ],
-    "text": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했습니다. 이후 한화그룹이 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 임시 주총에서 한화오션으로 사명 변경을 의결했습니다.",
+    "text": "대우조선은 2001년 옛 대우 계열사 가운데 가장 먼저 워크아웃을 졸업했다. 산업은행의 조선사 지분은 2015년 분식회계 사태 때의 금융지원으로도 쌓였다. 한화그룹이 대우조선해양 인수를 최종 완료했고, 대우조선해양은 2023년 5월 23일 거제 본사 임시 주총에서 한화오션으로 사명 변경을 의결했다.",
     "entity": "daewoo-shipbuilding",
     "notes": [
      "대우조선 워크아웃 졸업 당시(2001년 8월) 서울경제 기사: 졸업 사실은 2022년 회고 기사로 연 단위까지만 기록했다. 2001년 8월 23일자 서울경제 지면은 아직 찾지 못했다."
@@ -1078,7 +1078,7 @@
       "dateBasis": []
      },
      {
-      "text": "이후 2002년 4월 30일 '헐값' 논란 속에 12억 달러에 GM에 팔렸고, GM대우차 등 5개사로 나뉘었습니다.",
+      "text": "2002년 4월 30일 '헐값' 논란 속에 12억 달러에 GM에 팔렸고 GM대우차 등 5개사로 나뉘었습니다.",
       "eventNo": 31,
       "eventId": "evt-2002-04-30-gm-sale",
       "source": {
@@ -1129,7 +1129,7 @@
       "dateBasis": []
      },
      {
-      "text": "2011년 1월 20일 GM대우는 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔습니다.",
+      "text": "이후 2011년 1월 20일 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔습니다.",
       "eventNo": 54,
       "eventId": "evt-2011-01-20-gm-korea",
       "source": {
@@ -1153,7 +1153,7 @@
       "dateBasis": []
      }
     ],
-    "text": "대우자동차는 2000년 11월 최종 부도 처리됐습니다. 이후 2002년 4월 30일 '헐값' 논란 속에 12억 달러에 GM에 팔렸고, GM대우차 등 5개사로 나뉘었습니다. GM대우는 2002년 10월 17일 출범했습니다. 2011년 1월 20일 GM대우는 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔습니다.",
+    "text": "대우자동차는 2000년 11월 최종 부도 처리됐습니다. 2002년 4월 30일 '헐값' 논란 속에 12억 달러에 GM에 팔렸고 GM대우차 등 5개사로 나뉘었습니다. GM대우는 2002년 10월 17일 출범했습니다. 이후 2011년 1월 20일 국내 판매 차량을 모두 쉐보레로 바꾸고 사명도 한국지엠으로 바꾼다고 밝혔습니다.",
     "entity": "daewoo-motor",
     "notes": [
      "GM대우 출범 당일(2002년 10월) 기사: 날짜를 2005년 연합뉴스 3주년 기사에서 역산했다."
@@ -1341,7 +1341,7 @@
     "topic": null,
     "sentences": [
      {
-      "text": "Daewoo Securities was bought from KDB by the Mirae Asset consortium, which paid the 2.082 trillion won balance on 7 April 2016.",
+      "text": "Mirae Asset's consortium paid KDB the 2.082 trillion won balance for Daewoo Securities on 7 April 2016, and KDB signed the closing agreement the same day.",
       "eventNo": 61,
       "eventId": "evt-2016-04-07-mirae-closing",
       "source": {
@@ -1365,7 +1365,7 @@
       "dateBasis": []
      },
      {
-      "text": "It then merged with Mirae Asset Securities and was formally launched as Mirae Asset Daewoo on 29 December 2016.",
+      "text": "Daewoo Securities, as Mirae Asset Daewoo, completed its merger with Mirae Asset Securities and was formally launched on 29 December 2016.",
       "eventNo": 63,
       "eventId": "evt-2016-12-29-mirae-asset-daewoo",
       "source": {
@@ -1389,7 +1389,7 @@
       "dateBasis": []
      },
      {
-      "text": "In March 2021 it said it would become Mirae Asset Securities, with the name to be confirmed at the 24 March shareholders' meeting.",
+      "text": "In March 2021, Mirae Asset Daewoo said it would become Mirae Asset Securities, with the name to be confirmed at its 24 March shareholders' meeting.",
       "eventNo": 74,
       "eventId": "evt-2021-03-mirae-asset-securities",
       "source": {
@@ -1413,7 +1413,7 @@
       "dateBasis": []
      }
     ],
-    "text": "Daewoo Securities was bought from KDB by the Mirae Asset consortium, which paid the 2.082 trillion won balance on 7 April 2016. It then merged with Mirae Asset Securities and was formally launched as Mirae Asset Daewoo on 29 December 2016. In March 2021 it said it would become Mirae Asset Securities, with the name to be confirmed at the 24 March shareholders' meeting.",
+    "text": "Mirae Asset's consortium paid KDB the 2.082 trillion won balance for Daewoo Securities on 7 April 2016, and KDB signed the closing agreement the same day. Daewoo Securities, as Mirae Asset Daewoo, completed its merger with Mirae Asset Securities and was formally launched on 29 December 2016. In March 2021, Mirae Asset Daewoo said it would become Mirae Asset Securities, with the name to be confirmed at its 24 March shareholders' meeting.",
     "entity": "daewoo-securities",
     "notes": [
      "When KDB became Daewoo Securities' largest shareholder: Only the June 2005 status is recorded."
@@ -1469,7 +1469,7 @@
     "topic": "kim",
     "sentences": [
      {
-      "text": "Kim Woo-choong founded Daewoo Industrial, a textile company, on 22 March 1967, which was the beginning of the Daewoo Group.",
+      "text": "Kim Woo-choong founded Daewoo Industrial, a textile company, on 22 March 1967, which was the start of the Daewoo Group.",
       "eventNo": 1,
       "eventId": "evt-1967-03-22-founding",
       "source": {
@@ -1493,7 +1493,7 @@
       "dateBasis": []
      },
      {
-      "text": "He later became Daewoo Group Chairman, and on 14 June 2005 he returned to Incheon after more than five years and eight months abroad and surrendered to prosecutors.",
+      "text": "He later became its chairman, and on 14 June 2005 he returned to Incheon after more than five years and eight months abroad and surrendered to prosecutors.",
       "eventNo": 44,
       "eventId": "evt-2005-06-14-kim-returns",
       "source": {
@@ -1517,7 +1517,7 @@
       "dateBasis": []
      },
      {
-      "text": "He died on 9 December 2019, and only 89.2 billion won of about 18 trillion won in penalties had been collected.",
+      "text": "He died on 9 December 2019, with only about 89.2 billion won of roughly 18 trillion won in penalties collected.",
       "eventNo": 68,
       "eventId": "evt-2019-12-09-kim-dies",
       "source": {
@@ -1541,7 +1541,7 @@
       "dateBasis": []
      }
     ],
-    "text": "Kim Woo-choong founded Daewoo Industrial, a textile company, on 22 March 1967, which was the beginning of the Daewoo Group. He later became Daewoo Group Chairman, and on 14 June 2005 he returned to Incheon after more than five years and eight months abroad and surrendered to prosecutors. He died on 9 December 2019, and only 89.2 billion won of about 18 trillion won in penalties had been collected.",
+    "text": "Kim Woo-choong founded Daewoo Industrial, a textile company, on 22 March 1967, which was the start of the Daewoo Group. He later became its chairman, and on 14 June 2005 he returned to Incheon after more than five years and eight months abroad and surrendered to prosecutors. He died on 9 December 2019, with only about 89.2 billion won of roughly 18 trillion won in penalties collected.",
     "entity": null,
     "notes": []
    }
@@ -1801,7 +1801,7 @@
     "topic": null,
     "sentences": [
      {
-      "text": "DSME, Daewoo Shipbuilding's company, is now part of Hanwha Group, which completed its acquisition.",
+      "text": "Hanwha Group completed its acquisition of DSME, so the company is now part of Hanwha Group.",
       "eventNo": 83,
       "eventId": "evt-2023-05-23-hanwha-ocean",
       "source": {
@@ -1849,7 +1849,7 @@
       "dateBasis": []
      }
     ],
-    "text": "DSME, Daewoo Shipbuilding's company, is now part of Hanwha Group, which completed its acquisition. Its shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
+    "text": "Hanwha Group completed its acquisition of DSME, so the company is now part of Hanwha Group. Its shareholders approved the new name Hanwha Ocean at an extraordinary meeting in Geoje on 23 May 2023.",
     "entity": "daewoo-shipbuilding",
     "notes": [
      "Daewoo Shipbuilding & Marine Engineering → Hanwha Ocean. Last verified 2026-10-05."
