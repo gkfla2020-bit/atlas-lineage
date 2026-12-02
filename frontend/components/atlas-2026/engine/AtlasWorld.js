@@ -17,6 +17,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import {
   PATHS, GROUPS, US, US_EVENTS, t as strings, dateToDecimal, groupById, hoverText,
 } from '../data/lineage';
+import { usIslandLayout, builtAt } from '@/lib/world3d/us-buildings';
 
 /* ───────────────────────── tokens (mirrored in DESIGN-SPEC.md) ───────────────────────── */
 
@@ -50,7 +51,7 @@ export const CAMERAS = {
   world: { dir: [-0.45, 0.4, 0.8], target: [4, 2, 0] },
   groups: { dir: [-0.54, 0.56, 0.63], target: [0, 0, 1] },
   underground: { dir: [-0.62, 0.06, 0.78], target: [0, -9, 0] },
-  us: { dir: [-0.5, 0.78, 0.5], target: [0, 0, 0] }, // relative to the island; filled in below
+  us: { dir: [-0.5, 0.72, 0.5], target: [0, 0, 0] }, // relative to the island; filled in below
 };
 export const MOTION = {
   presetMs: 760, focusMs: 820, insetMs: 420, yearTweenMs: 450, labelFadeMs: 200,
@@ -419,30 +420,138 @@ export function createAtlasWorld(canvas, opts = {}) {
     lines.push({ path: p, line, mat, ts, tEnd, marker, baseBoost, end, labelAnchor, towerTopY, label: null, hidden: false });
   }
 
-  /* ── across the sea: the U.S. island — 10 equal buildings in filed-event date order ── */
+  /* ── across the sea: the U.S. island — each building is its own filed events, one floor per event ── */
+  // docs/design/us-island/v1: two blocks across a street (still filing in 2026 / filings ended), date order near → far.
   const usGroup = new THREE.Group(); usGroup.position.copy(US_CENTER); scene.add(usGroup);
-  const ISLE = { w: 8, l: 38, spacing: 3.4, foot: 1.9, h: 5.2 };
+  const US_LAYOUT = usIslandLayout(US_ORDER);
+  const IS = US_LAYOUT.isle;
+  const ISLE = { w: IS.x1 - IS.x0, l: IS.z1 - IS.z0, cx: (IS.x0 + IS.x1) / 2, cz: (IS.z0 + IS.z1) / 2, h: Math.max(...US_LAYOUT.buildings.map((b) => b.height)) };
   const isleGeo = track(new THREE.BoxGeometry(ISLE.w, 1.2, ISLE.l));
   const isle = new THREE.Mesh(isleGeo, track(new THREE.MeshStandardMaterial({ color: '#0c1321', roughness: 0.6, metalness: 0.2 })));
-  isle.position.y = -0.6; usGroup.add(isle);
+  isle.position.set(ISLE.cx, -0.6, ISLE.cz); usGroup.add(isle);
   const isleEdges = new THREE.LineSegments(track(new THREE.EdgesGeometry(isleGeo)), track(new THREE.LineBasicMaterial({ color: '#a59d88', transparent: true, opacity: 0.45 })));
   isleEdges.position.copy(isle.position); usGroup.add(isleEdges);
   const isleGrid = new THREE.Mesh(track(new THREE.PlaneGeometry(ISLE.w, ISLE.l)), track(new THREE.MeshBasicMaterial({
-    map: track(gridTexture(ISLE.w, ISLE.l, 1, 4, 0.04, 0.09, '230,215,185')), transparent: true, depthWrite: false, opacity: 0.8, blending: THREE.AdditiveBlending,
+    map: track(gridTexture(Math.round(ISLE.w), Math.round(ISLE.l), 1, 4, 0.04, 0.09, '230,215,185')), transparent: true, depthWrite: false, opacity: 0.8, blending: THREE.AdditiveBlending,
   })));
-  isleGrid.rotation.x = -Math.PI / 2; isleGrid.position.y = 0.01; usGroup.add(isleGrid);
-  const usLight = new THREE.PointLight(PALETTE.paper, 10, 34, 1.4); usLight.position.set(-4, 10, 2); usGroup.add(usLight);
-  const usGeo = track(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0));
-  const usLit = new Float32Array(US_ORDER.length).fill(0.32), usSel = new Float32Array(US_ORDER.length);
-  usGeo.setAttribute('aLit', new THREE.InstancedBufferAttribute(usLit, 1));
-  usGeo.setAttribute('aSel', new THREE.InstancedBufferAttribute(usSel, 1));
-  const usTowerMesh = new THREE.InstancedMesh(usGeo, makeTowerMaterial('#24221d', PALETTE.paper, '#8f8a7c'), US_ORDER.length);
-  const usItems = US_ORDER.map((u, i) => {
-    const z = ISLE.l / 2 - 2.2 - i * ISLE.spacing;
-    m4.compose(p3.set(0, 0, z), q, s3.set(ISLE.foot, ISLE.h, ISLE.foot)); usTowerMesh.setMatrixAt(i, m4);
-    return { u, index: i, anchor: new THREE.Vector3(US_CENTER.x + ISLE.foot / 2 + 0.2, US_CENTER.y + ISLE.h + 0.2, US_CENTER.z + z), label: null };
+  isleGrid.rotation.x = -Math.PI / 2; isleGrid.position.set(ISLE.cx, 0.01, ISLE.cz); usGroup.add(isleGrid);
+  { // the cross street between the blocks, with a dashed centre line
+    const st = US_LAYOUT.street, zc = (st.z0 + st.z1) / 2;
+    const road = new THREE.Mesh(track(new THREE.PlaneGeometry(ISLE.w, st.z1 - st.z0)), track(new THREE.MeshBasicMaterial({ color: '#111c30', transparent: true, opacity: 0.9, depthWrite: false })));
+    road.rotation.x = -Math.PI / 2; road.position.set(ISLE.cx, 0.02, zc); usGroup.add(road);
+    const g = track(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute([IS.x0 + 0.4, 0.03, zc, IS.x1 - 0.4, 0.03, zc], 3));
+    const mid = new THREE.Line(g, track(new THREE.LineDashedMaterial({ color: '#a59d88', dashSize: 0.7, gapSize: 0.6, transparent: true, opacity: 0.5 })));
+    mid.computeLineDistances(); usGroup.add(mid);
+  }
+  const usLight = new THREE.PointLight(PALETTE.paper, 10, 34, 1.4); usLight.position.set(ISLE.cx - 4, 10, ISLE.cz + 2); usGroup.add(usLight);
+
+  // Instanced parts: floors and the merger bridge (paper windows), acquisition annexes (cyan), latest-filing crowns (amber),
+  // bands (rename amber, Chapter 11 red). Every part belongs to one building (owner) and stands from its event's year.
+  const US_LIT = { body: 0.2, annex: 0.12, crown: 0.3 };
+  function usParts(n, base, litHex, dimHex) {
+    const g = track(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0));
+    const lit = new Float32Array(Math.max(1, n)), sel = new Float32Array(Math.max(1, n));
+    g.setAttribute('aLit', new THREE.InstancedBufferAttribute(lit, 1));
+    g.setAttribute('aSel', new THREE.InstancedBufferAttribute(sel, 1));
+    const mesh = new THREE.InstancedMesh(g, makeTowerMaterial(base, litHex, dimHex), Math.max(1, n));
+    mesh.count = n; usGroup.add(mesh);
+    return { g, lit, sel, mesh, parts: [] };
+  }
+  const usBody = [], usAnnex = [], usCrown = [], usBand = [], usGhost = [], usRing = [];
+  US_LAYOUT.buildings.forEach((b, bi) => {
+    b.floors.forEach((f, fi) => {
+      if (!f.ghost) usBody.push({ bi, fi, kind: 'floor', lit: f.lit });
+      if (f.annex) usAnnex.push({ bi, fi, kind: 'annex' });
+      if (f.band) usBand.push({ bi, fi, color: f.band === 'rename' ? PALETTE.amber : PALETTE.red });
+      if (f.bridge) { usBody.push({ bi, fi, kind: 'bridge', lit: true }); usRing.push({ bi, fi }); }
+      if (f.ghost) usGhost.push({ bi, fi });
+    });
+    if (b.crown) usCrown.push({ bi, kind: 'crown' });
   });
-  usTowerMesh.instanceMatrix.needsUpdate = true; usTowerMesh.computeBoundingSphere(); usGroup.add(usTowerMesh);
+  const bodyM = usParts(usBody.length, '#24221d', PALETTE.paper, '#8f8a7c');
+  const annexM = usParts(usAnnex.length, '#1e2628', '#8fd3dc', '#6f8f99');
+  const crownM = usParts(usCrown.length, '#2a2210', PALETTE.amber, '#8f7a4c');
+  usBody.forEach((pt, i) => { bodyM.lit[i] = pt.lit ? US_LIT.body : 0; });
+  annexM.lit.fill(US_LIT.annex); crownM.lit.fill(US_LIT.crown);
+  const bandM = new THREE.InstancedMesh(track(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)), track(new THREE.MeshBasicMaterial({ color: '#ffffff' })), Math.max(1, usBand.length));
+  bandM.count = usBand.length; usGroup.add(bandM);
+  usBand.forEach((pt, i) => bandM.setColorAt(i, new THREE.Color(pt.color).multiplyScalar(1.15)));
+  if (bandM.instanceColor) bandM.instanceColor.needsUpdate = true;
+  // liquidation floors: a dashed outline only, nothing drawn as standing
+  for (const gh of usGhost) {
+    const f = US_LAYOUT.buildings[gh.bi].floors[gh.fi];
+    const mat = track(new THREE.LineDashedMaterial({ color: PALETTE.grey, dashSize: 0.32, gapSize: 0.24, transparent: true, opacity: 0, depthWrite: false }));
+    const obj = new THREE.LineSegments(track(new THREE.EdgesGeometry(track(new THREE.BoxGeometry(f.w, f.h, f.d).translate(0, f.h / 2, 0)))), mat);
+    obj.computeLineDistances(); obj.visible = false; usGroup.add(obj);
+    gh.obj = obj; gh.mat = mat;
+  }
+  // the merger bridge ends in a ring at the island's edge, toward the company it merged into (named in the tag)
+  for (const rg of usRing) {
+    const mat = track(new THREE.MeshBasicMaterial({ color: new THREE.Color(PALETTE.paper).multiplyScalar(0.9), transparent: true, opacity: 0 }));
+    const obj = new THREE.Mesh(track(new THREE.TorusGeometry(0.34, 0.05, 8, 32)), mat);
+    obj.rotation.y = Math.PI / 2; obj.visible = false; usGroup.add(obj);
+    rg.obj = obj; rg.mat = mat;
+  }
+  const usItems = US_ORDER.map((u, i) => ({ u, index: i, b: US_LAYOUT.buildings[i], anchor: new THREE.Vector3(), tagAt: new THREE.Vector3(), top: 0, label: null }));
+  const usDimOthers = () => !!selected && selected.startsWith('us-');
+  /** Build every U.S. part to the year being shown: floors stack as they are built, so nothing floats. */
+  function applyUS(p) {
+    const tops = new Float32Array(US_LAYOUT.buildings.length);
+    const floorY = US_LAYOUT.buildings.map((b, bi) => {
+      let y = 0;
+      const ys = b.floors.map((f) => { const k = builtAt(f.year, p); const at = { y, k }; y += f.h * k; return at; });
+      const ck = b.crown ? builtAt(b.crown.year, p) : 0;
+      tops[bi] = y + (b.crown ? b.crown.h * ck : 0);
+      return { ys, crownY: y, ck };
+    });
+    const put = (mesh, i, x, y, z, w, h, d, k) => {
+      if (k < 0.001) m4.compose(p3.set(x, y, z), q, s3.set(1e-4, 1e-4, 1e-4));
+      else m4.compose(p3.set(x, y, z), q, s3.set(w, h * k, d));
+      mesh.setMatrixAt(i, m4);
+    };
+    usBody.forEach((pt, i) => {
+      const b = US_LAYOUT.buildings[pt.bi], f = b.floors[pt.fi], { y, k } = floorY[pt.bi].ys[pt.fi];
+      if (pt.kind === 'floor') put(bodyM.mesh, i, b.x + f.x, y, b.z + f.z, f.w, f.h, f.d, k);
+      else { const L = f.bridge.length; put(bodyM.mesh, i, b.x + f.x - f.w / 2 - L / 2, y + f.h * 0.45 * k, b.z + f.z, L, 0.28, 0.28, k > 0.6 ? 1 : 0); }
+    });
+    usAnnex.forEach((pt, i) => {
+      const b = US_LAYOUT.buildings[pt.bi], f = b.floors[pt.fi], a = f.annex, { y, k } = floorY[pt.bi].ys[pt.fi];
+      put(annexM.mesh, i, b.x + a.x, y, b.z + a.z, a.w, a.h, a.d, k);
+    });
+    usCrown.forEach((pt, i) => {
+      const b = US_LAYOUT.buildings[pt.bi], c = b.crown, fy = floorY[pt.bi];
+      put(crownM.mesh, i, b.x + c.x, fy.crownY, b.z + c.z, c.w, c.h, c.d, fy.ck);
+    });
+    usBand.forEach((pt, i) => {
+      const b = US_LAYOUT.buildings[pt.bi], f = b.floors[pt.fi], { y, k } = floorY[pt.bi].ys[pt.fi];
+      put(bandM, i, b.x + f.x, y + 0.04, b.z + f.z, f.w + 0.06, 0.16, f.d + 0.06, k);
+    });
+    const dim = usDimOthers();
+    for (const gh of usGhost) {
+      const b = US_LAYOUT.buildings[gh.bi], f = b.floors[gh.fi], { y, k } = floorY[gh.bi].ys[gh.fi];
+      gh.obj.visible = k > 0.001; gh.obj.position.set(b.x + f.x, y, b.z + f.z); gh.obj.scale.set(1, Math.max(k, 1e-3), 1);
+      gh.mat.opacity = 0.8 * k * (dim && selected !== US_ORDER[gh.bi].id ? 0.4 : 1);
+    }
+    for (const rg of usRing) {
+      const b = US_LAYOUT.buildings[rg.bi], f = b.floors[rg.fi], { y, k } = floorY[rg.bi].ys[rg.fi];
+      rg.obj.visible = k > 0.6; rg.mat.opacity = k > 0.6 ? 0.95 : 0;
+      rg.obj.position.set(b.x + f.x - f.w / 2 - f.bridge.length, y + f.h * 0.45 * k + 0.14, b.z + f.z);
+    }
+    for (const M of [bodyM.mesh, annexM.mesh, crownM.mesh, bandM]) M.instanceMatrix.needsUpdate = true;
+    for (const it of usItems) {
+      it.top = tops[it.index];
+      it.anchor.set(US_CENTER.x + it.b.x, US_CENTER.y + it.top + 0.25, US_CENTER.z + it.b.z);
+      // front row: at the foot on the island's open side, so the tag never covers the building it names
+      if (it.b.row === 'front') it.tagAt.set(US_CENTER.x + it.b.x - it.b.floors[0].w / 2 - 0.2, US_CENTER.y + 0.3, US_CENTER.z + it.b.z + it.b.floors[0].d / 2);
+      else it.tagAt.copy(it.anchor);
+      if (it.label) it.label.sprite.position.copy(it.tagAt);
+    }
+  }
+  // Bounding spheres at full size (2026), the largest the island ever gets, so picking works at any year.
+  applyUS(T_SURFACE);
+  for (const M of [bodyM.mesh, annexM.mesh, crownM.mesh, bandM]) M.computeBoundingSphere();
+  const usPickMeshes = [bodyM, annexM, crownM];
+  const usOwner = (mesh, i) => { const list = mesh === bodyM.mesh ? usBody : mesh === annexM.mesh ? usAnnex : usCrown; return US_ORDER[list[i].bi]?.id ?? null; };
 
   /* ── dust ── */
   const dustCount = mobile ? 220 : 420;
@@ -516,14 +625,24 @@ export function createAtlasWorld(canvas, opts = {}) {
     rule: ((ref) => (st) => (!st.mobile && st.camY < 12 && st.dist(ref) < 115 ? 0.9 : 0))(new THREE.Vector3(RX, yearToY(yr), RZ)),
   }));
   const usTitle = makeLabel({
-    anchor: new THREE.Vector3(US_CENTER.x, US_CENTER.y + ISLE.h + 1.6, US_CENTER.z - ISLE.l / 2 + 1), align: 'above', offsetPx: 6, prio: 1,
+    anchor: new THREE.Vector3(US_CENTER.x + ISLE.cx, US_CENTER.y + ISLE.h + 1.6, US_CENTER.z + IS.z0 + 1), align: 'above', offsetPx: 6, prio: 1,
     content: () => ({ title: (mobile ? S().usSection : S().usIsland).toUpperCase(), color: PALETTE.paper, kind: 'kicker', size: 12 }),
-    rule: (st) => (!st.mobile && !st.nearUS && st.camY > 6 && st.dist(US_CENTER) > 62 ? 1 : 0), // up close the island's own tags say it
+    rule: (st) => (!st.mobile && !st.nearUS && st.camY > 6 && st.dist(US_CENTER) >= 110 ? 1 : 0), // the island's own tags take over inside 110u
   });
+  // block titles at the island's two ends: the far-left corner for the ended block, the near-right corner for the still one
+  for (const key of ['still', 'ended']) {
+    const bl = US_LAYOUT.blocks[key];
+    makeLabel({
+      anchor: key === 'ended' ? new THREE.Vector3(US_CENTER.x + IS.x0, US_CENTER.y + 0.1, US_CENTER.z + IS.z0) : new THREE.Vector3(US_CENTER.x + IS.x1, US_CENTER.y + 0.1, US_CENTER.z + IS.z1),
+      align: key === 'ended' ? 'left' : 'right', offsetPx: 8, prio: 1,
+      content: () => ({ title: `${key === 'still' ? S().usStillBlock : S().usEndedBlock} · ${bl.count}`.toUpperCase(), color: PALETTE.amber, kind: 'kicker', size: 12 }),
+      rule: (st) => (!st.mobile && st.dist(US_CENTER) < 110 ? 1 : 0),
+    });
+  }
   usItems.forEach((it) => {
     it.label = makeLabel({
-      anchor: it.anchor, align: 'right', offsetPx: 10, id: it.u.id, prio: 2,
-      content: () => ({ title: `${nameOf(it.u)} · ${nameOf(US_EVENTS[it.u.event])} · ${it.u.date}`, accent: PALETTE.paper, kind: 'tag', size: 12, slim: true }), // slim: the far buildings sit closer on screen than a full tag is tall
+      anchor: it.tagAt, align: it.b.row === 'back' ? 'right' : 'left', offsetPx: 10, id: it.u.id, prio: 2,
+      content: () => ({ title: nameOf(it.u), sub: `${nameOf(US_EVENTS[it.u.event])} · ${it.u.date}`, accent: PALETTE.paper, kind: 'tag', size: 12, slim: true }),
       rule: (st) => (st.isSel(it.u.id) ? 1 : st.mobile ? 0 : st.dist(US_CENTER) < 110 ? 1 : 0),
     });
   });
@@ -599,6 +718,8 @@ export function createAtlasWorld(canvas, opts = {}) {
       }
     }
     towerGeo.attributes.aLit.needsUpdate = true;
+    applyUS(progress);
+    if (beam.visible && selected && selected.startsWith('us-')) { const a = anchorOf(selected); if (a) beam.position.copy(a.beamPoint); }
     if (beam.visible && selected && !selected.startsWith('us-')) beamMat.uniforms.strength.value = 0.55 * beamLit();
     if (litKey !== lastLitKey) { lastLitKey = litKey; for (const ln of lines) if (ln.path.state === 'still') paintLabel(ln.label); }
     scan.visible = progress < T_SURFACE - 0.01 && progress > T_CHAMBER_TOP;
@@ -621,12 +742,12 @@ export function createAtlasWorld(canvas, opts = {}) {
       if (ln.path.group) aSel[towerOfPath.get(ln.path.id)] = isSel ? 1 : isHov ? 0.55 : selected ? -0.55 : 0;
     }
     towerGeo.attributes.aSel.needsUpdate = true;
-    const usPicked = !!selected && selected.startsWith('us-');
-    for (const it of usItems) {
-      const isSel = selected === it.u.id, isHov = hovered === it.u.id;
-      usSel[it.index] = isSel ? 0.6 : isHov ? 0.35 : usPicked ? -0.5 : 0;
+    const usPicked = usDimOthers();
+    const usSelOf = (bi) => { const id = US_ORDER[bi].id; return selected === id ? 0.6 : hovered === id ? 0.35 : usPicked ? -0.5 : 0; };
+    for (const [M, list] of [[bodyM, usBody], [annexM, usAnnex], [crownM, usCrown]]) {
+      list.forEach((pt, i) => { M.sel[i] = usSelOf(pt.bi); });
+      M.g.attributes.aSel.needsUpdate = true;
     }
-    usGeo.attributes.aSel.needsUpdate = true;
     // a beam only rises where a line reaches the surface (or over a U.S. building); ended, last-known and
     // gap lines get a halo at their last record instead, so nothing is drawn beyond the record.
     const a = selected ? anchorOf(selected) : null;
@@ -652,7 +773,8 @@ export function createAtlasWorld(canvas, opts = {}) {
     world: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, -1.2, 11.5, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.86, 0.86, -0.64, 0.68], mbox: [-0.96, 0.96, -0.36, 0.56] },
     groups: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, 0, 11.5, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.66, 0.84, -0.66, 0.7], mbox: [-0.96, 0.96, -0.5, 0.62] },
     underground: { pts: boxPts(-BLOCK.w / 2, BLOCK.w / 2, BLOCK.bottom, 3, -BLOCK.d / 2, BLOCK.d / 2), box: [-0.72, 0.82, -0.66, 0.6], mbox: [-0.96, 0.96, -0.5, 0.66] },
-    us: { pts: boxPts(US_CENTER.x - 4, US_CENTER.x + 4, 0, 6, US_CENTER.z - 19, US_CENTER.z + 19), box: [-0.85, 0.18, -0.62, 0.55], mbox: [-0.9, 0.1, -0.45, 0.62] },
+    // tags sit on both sides of the island now (back row right, front row left)
+    us: { pts: boxPts(US_CENTER.x + IS.x0 + 1.2, US_CENTER.x + IS.x1 - 1.2, 0, ISLE.h, US_CENTER.z + IS.z0 + 1.2, US_CENTER.z + IS.z1 - 1.2), box: [-0.56, 0.5, -0.66, 0.62], mbox: [-0.9, 0.1, -0.45, 0.62] },
   };
   function boxPts(x0, x1, y0, y1, z0, z1) { const o = []; for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) o.push(new THREE.Vector3(x, y, z)); return o; }
   const fitCam = new THREE.PerspectiveCamera();
@@ -708,7 +830,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     const ln = lines.find((l) => l.path.id === id);
     if (ln) return ln.path.state === 'still' ? { point: ln.labelAnchor.clone(), view: 'groups', dist: 66 } : { point: ln.end.clone(), view: 'underground', dist: 52 };
     const it = usItems.find((x) => x.u.id === id);
-    if (it) return { point: it.anchor.clone(), beamPoint: it.anchor.clone().setX(US_CENTER.x).setY(US_CENTER.y + ISLE.h), view: 'us', dist: 40 };
+    if (it) return { point: it.anchor.clone(), beamPoint: it.anchor.clone().setY(US_CENTER.y + it.top), view: 'us', dist: 40 };
     if (typeof id === 'string' && id.startsWith('tower:')) { const tw = towers[Number(id.slice(6))]; if (tw) return { point: new THREE.Vector3(tw.x, tw.h + 0.2, tw.z), view: 'groups', dist: 66 }; }
     return null;
   }
@@ -763,7 +885,7 @@ export function createAtlasWorld(canvas, opts = {}) {
   const pickables = () => {
     const arr = [towerMesh, chamberShell, ...lines.filter((l) => l.line.visible).map((l) => l.line)];
     for (const l of lines) if (l.marker && l.marker.visible) { if (l.marker.userData.pick) arr.push(...l.marker.userData.pick); else if (l.marker.userData.id) arr.push(l.marker); }
-    arr.push(usTowerMesh);
+    for (const M of usPickMeshes) if (M.mesh.count) arr.push(M.mesh);
     return arr;
   };
   function pick(clientX, clientY) {
@@ -775,7 +897,7 @@ export function createAtlasWorld(canvas, opts = {}) {
     for (const h of hits) {
       // A building with no Daewoo piece answers too (a tag), instead of doing nothing.
       if (h.object === towerMesh) return towers[h.instanceId].pathId || `tower:${h.instanceId}`;
-      if (h.object === usTowerMesh) return usItems[h.instanceId].u.id;
+      if (usPickMeshes.some((M) => M.mesh === h.object)) { const id = usOwner(h.object, h.instanceId); if (id) return id; continue; }
       if (h.object.isLine2) { if (h.faceIndex !== undefined && h.faceIndex >= h.object.geometry.instanceCount) continue; return h.object.userData.id; }
       if (h.object.userData.id) return h.object.userData.id;
     }

@@ -1,12 +1,12 @@
 # ATLAS Lineage · 2026 NOW — design spec (v2, 2026-12-01)
 
-One 3D world in three layers. **Above ground:** Korea's 102 ATLAS groups as a city — the hero of the frame. **Below ground:** 18 lineage lines hang like roots down to the Daewoo Group of 1998, read against a slim year ruler (no glass box). **Across the sea:** 10 U.S. companies as buildings, labelled by their deciding filed event.
+One 3D world in three layers. **Above ground:** Korea's 102 ATLAS groups as a city — the hero of the frame. **Below ground:** 18 lineage lines hang like roots down to the Daewoo Group of 1998, read against a slim year ruler (no glass box). **Across the sea:** 10 U.S. companies as buildings made of their own filed events (one floor per event), labelled by their deciding filed event.
 
 v2 changes: the 92 unnamed towers are low blocks and the 10 named towers share one height; the glass strata box is gone (ruler + rising scan outline instead), the city is about twice as large (2.5u footprint, 6–13u tall), the World camera frames the city, and the U.S. pillars became windowed buildings on an island behind-right of the city.
 
 Two rules hold everywhere:
 - **Invent nothing.** Every company, state and date comes from the brief. Event titles are marked *Placeholder*. Korean names are draft translations to verify.
-- **Layout encodes nothing but the record.** Height marks one thing only: whether this archive has a record for the group (10 named towers, all the same height; 92 low blocks). Heights, sizes and positions never encode revenue, rank or value, and the footer says so on screen.
+- **Layout encodes nothing but the record.** Height marks one thing only: whether this archive has a record for the group (10 named towers, all the same height; 92 low blocks). On the U.S. island, height is the number of filed events in this archive (one floor each). Heights, sizes and positions never encode revenue, rank or value, and the footer says so on screen.
 
 ---
 
@@ -63,7 +63,7 @@ Korean: Noto Serif KR / Noto Sans KR sit second in every stack, mono included. A
 | Lines | `Line2` (fat lines) | 2.4px (mobile 2.8), +2.4px selected, opacity .2 when another item is selected. Amber until 2000, then the state colour. Gap lines are dashed and fade to night over their last 2.4 years. |
 | End marks | meshes | ring at the tower base, beacon beside the city, open ring (last known), end bar (ended), none for a gap |
 | Selection | additive cone | beam over a tower / beacon / pillar. Ended, last-known and gap lines get a flat halo at their last record instead, so nothing is drawn above the record. |
-| U.S. island | 8×38 slab at ground level, behind-right of the city | 10 identical buildings (1.9u, 5.2u tall) — same tower shader with warm paper windows at a fixed level |
+| U.S. island | slab sized to the layout (about 15×27u), behind-right of the city, with a cross street | 10 buildings, one floor per filed event (`lib/world3d/us-buildings.ts`, design `docs/design/us-island/v1`). Same tower shader: floors with paper windows (aLit .2, 0 while in Chapter 11), acquisition annexes in pale cyan, a latest-filing crown in amber, rename (amber) and Chapter 11 (red) bands, liquidation floors as a dashed grey outline only, the merger into Verizon as a bridge ending in a ring |
 
 ## 5. Light and post
 
@@ -82,7 +82,7 @@ FOV 40°, damping .07, distance 9–340, polar angle ≤ 0.64π. Each preset is 
 | World | (−.45, .40, .80) | (4, 2, 0) | city plate + towers (island sits behind-right) · x ±.86, y −.64….68 |
 | Groups today | (−.54, .56, .63) | (0, 0, 1) | plate + towers · x −.66….84, y −.66….7 |
 | Underground | (−.62, .06, .78) | (0, −9, 0) | roots 1998 → surface · x −.72….82 |
-| U.S. | (−.52, .42, .74) | island centre | island · x −.85….18 (room for tags on the right) |
+| U.S. | (−.5, .72, .5) | island centre | buildings · x −.56….5 (back-row tags open right, front-row tags left) |
 
 Reset = World + year 2026 + no selection. Choosing an item from the index or search flies to it (groups / underground / U.S. direction, at 66 / 52 / 40u).
 
@@ -108,14 +108,16 @@ Reset = World + year 2026 + no selection. Choosing an item from the index or sea
 - **Record gap (2):** dashed grey, fades out at the last record. No line, beam or mark beyond it.
 - The six lines that never reach the surface sit under empty plazas, so no unnamed tower is implied.
 - Dates: `YYYY-MM` → mid-month, `YYYY` → mid-year.
-- **U.S. island:** 10 identical buildings ordered by filed-event date (ordinal; near = earlier). The four bare dates in the brief are read as "2026 state", the event given for Apple.
+- **U.S. island:** two blocks across a street: still filing in 2026 (a `current_state` filing: Apple, Microsoft, Amazon, Berkshire, Walmart, Kodak) at the near end, filings ended (Enron, WorldCom, Lehman, Blockbuster) at the far end. Inside each block, deciding-event date order from far to near, in two alternating rows.
+- **U.S. floors:** the 1998 row is a wide first floor (a 1998 merger adds a wing). Then one floor per event in date order: acquisition = annex, rename = amber band, asset sale = the visible side cut back, split-off = the floor shifted, Chapter 11 = red band and lights off until an emergence, emergence = a narrower new floor with lights on, plan effective or liquidation = outline only, merged into = a bridge. A latest filing adds a crown.
+- **U.S. time:** a floor is built while the year readout shows its event's year (0.15 yr grow, floors stack as they grow); the 1998 row stands from the start. Nothing collapses: the record's own dates switch lights off and leave outlines.
 
 ## 9. Label rules
 
 - Full names only, never truncated. HTML wraps; 3D tags widen.
 - **World / Groups today:** group names within 150u of the camera (dimmer before their tower lights), chamber, U.S. title. Ruler bands only from lower angles.
 - **Underground** (camera below +8u, within 120u): end-mark tags with state and date; year ticks 2005–2025.
-- **U.S.** (within 62u): one tag per company — name · filed event · date. Korean tags step aside.
+- **U.S.** (within 110u): one two-line tag per company — name, then filed event · date. Back row: at the roof, opening right. Front row: at the foot on the open side, opening left. Block titles sit at the island's ends (far-left: filings ended, near-right: still filing in 2026). Korean tags step aside.
 - **Hover:** one bright tag with the full name and state, replacing that item's own tag. **Selection:** its tag is always shown.
 - **Mobile:** chamber, short ruler years and the selected item only.
 

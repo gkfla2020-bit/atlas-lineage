@@ -53,7 +53,7 @@
   <div class="eyebrow">DESIGN PLAN · v1 · 콘셉트 스케치</div>
   <h1>미국 섬: 기록으로 지은 건물</h1>
   <p class="lead">미국 기업 10곳을 같은 상자 10개 대신, 각 회사의 공시 기록대로 층을 쌓은 건물로 바꾼다. 층 하나가 사건 하나다.</p>
-  <p class="meta">브랜치 design/us-island-v1 · PR 없음(아직 올리지 않음) · 작성일 2026-12-01 · 엔진 코드는 아직 바꾸지 않음</p>
+  <p class="meta">브랜치 design/us-island-v1 · PR 없음(아직 올리지 않음) · 작성일 2026-12-01 · 스케치 승인 후 3D 엔진에 반영(같은 날)</p>
 
   <section>
     <h2>Problem<small>01</small></h2>
@@ -68,6 +68,23 @@
     <div style="display:grid;gap:16px">
       <figure class="wide"><figcaption>BEFORE (al.sedaily.ai, U.S. 시점, 12/1 14:25 캡처)</figcaption><img src="before/us-island-desktop.png" alt="현재 미국 섬"></figure>
       <figure class="wide"><figcaption>AFTER (콘셉트 스케치, 실제 데이터로 그린 등각 투영. 3D 렌더 아님)</figcaption><img src="after/concept-island.png" alt="시안 미국 섬"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>3D<small>02b</small></h2>
+    <div style="display:grid;gap:16px">
+      <figure class="wide"><figcaption>실제 3D 엔진 · U.S. 시점 · 2026 (헤드리스 크롬, 소프트웨어 GPU라 빛 번짐이 실제보다 약간 흐림)</figcaption><img src="after-3d/us-2026-desktop.png" alt="3D 2026"></figure>
+      <div class="ba">
+        <figure><figcaption>1998: 모두 1998 기준 1층만</figcaption><img src="after-3d/us-1998-desktop.png" alt="3D 1998"></figure>
+        <figure><figcaption>2002: Enron 불 꺼짐, WorldCom 파산보호</figcaption><img src="after-3d/us-2002-desktop.png" alt="3D 2002"></figure>
+        <figure><figcaption>2008: Lehman 파산보호, Enron 윤곽, WorldCom 다리</figcaption><img src="after-3d/us-2008-desktop.png" alt="3D 2008"></figure>
+        <figure><figcaption>2013: Kodak 회생으로 불이 다시 켜짐</figcaption><img src="after-3d/us-2013-desktop.png" alt="3D 2013"></figure>
+      </div>
+      <div class="ba">
+        <figure><figcaption>한국어</figcaption><img src="after-3d/us-2026-ko-desktop.png" alt="3D 한국어"></figure>
+        <figure><figcaption>휴대폰 390×844</figcaption><img src="after-3d/us-2026-mobile.png" alt="3D 휴대폰" style="max-width:240px;margin:0 auto"></figure>
+      </div>
     </div>
   </section>
 
@@ -94,7 +111,7 @@
   <section>
     <h2>Layout<small>04</small></h2>
     <div>
-      <div class="row"><span class="pill">배치</span><div><b>한 줄 대신 두 구역과 그 사이 길</b><span>「2026년에도 공시 중」 6곳(Apple, Microsoft, Amazon, Berkshire, Walmart, Kodak)과 「공시 끝남」 4곳(Enron, WorldCom, Lehman, Blockbuster). 기준은 데이터의 <code>current_state</code> 공시가 있느냐 하나다. 구역 안에서는 지금처럼 결정적 사건 날짜 순이고, 앞뒤 두 줄로 엇갈려 선다.</span></div></div>
+      <div class="row"><span class="pill">배치</span><div><b>한 줄 대신 두 구역과 그 사이 길</b><span>「2026년에도 공시 중」 6곳(Apple, Microsoft, Amazon, Berkshire, Walmart, Kodak)과 「공시 끝남」 4곳(Enron, WorldCom, Lehman, Blockbuster). 기준은 데이터의 <code>current_state</code> 공시가 있느냐 하나다. 구역 안에서는 결정적 사건 날짜 순이고, 앞뒤 두 줄로 엇갈려 선다. 3D에서는 건물이 많은 「공시 중」 구역을 카메라 가까운 쪽에 두었다(먼 쪽에 두면 작게 보여 이름표 3개가 가려졌다).</span></div></div>
       <div class="row"><span class="pill">높이</span><div><b>높이는 이 아카이브에 있는 공시 사건 수(3~6층)</b><span>매출·순위·가치가 아니다. 화면 아래 문장도 「층 하나는 이 아카이브의 공시 사건 하나」로 바꾼다.</span></div></div>
     </div>
   </section>
@@ -112,7 +129,7 @@
     <div>
       <div class="row"><span class="pill">정할 것</span><div><b>부국장님 기준과 맞는지</b><span>「월드맵 재설계 금지」, 「3D 지도 레이아웃 유지」 지시가 있었다. 이 시안은 미국 섬 안쪽만 바꾸고 한국 도시·지하·카메라 구성은 그대로다. 이 정도가 허용되는지 확인이 필요하다.</span></div></div>
       <div class="row"><span class="pill">정할 것</span><div><b>다른 채팅의 P1 「파산 기업 타워 붕괴」와 겹친다</b><span>같은 코드(AtlasWorld.js의 미국 섬 부분)를 고친다. 이 시안을 쓰기로 하면 그 항목은 05 Time 규칙으로 대신한다.</span></div></div>
-      <div class="row"><span class="pill">구현</span><div><b>엔진에서는 지금 쓰는 부품으로 만든다</b><span>층·별관·띠는 지금의 InstancedMesh와 타워 셰이더(aLit로 불 켜고 끄기)에 인스턴스를 늘려서(약 50개), 점선 윤곽은 EdgesGeometry와 점선 재질로, 다리는 Line2로. U.S. 카메라 프레임은 새 섬 크기로 다시 맞춘다. 미검증: 실제 3D 렌더와 휴대폰 화면.</span></div></div>
+      <div class="row"><span class="pill">구현</span><div><b>엔진에서는 지금 쓰는 부품으로 만들었다</b><span>층 모양은 <code>lib/world3d/us-buildings.ts</code>가 데이터에서 계산하고(테스트 <code>tests/world3d/us-buildings.test.ts</code>), <code>AtlasWorld.js</code>는 그 결과를 InstancedMesh 4개와 점선 윤곽 3개로 그린다. 클릭·목록 선택·연도 막대 모두 확인. 범례 문구는 「U.S. company · one floor per filed event」로 바꿨다(화면 아래 문장은 휴대폰에서 4줄로 넘쳐 그대로 둠). 미검증: 실제 GPU에서의 빛 번짐 정도.</span></div></div>
     </div>
   </section>
 </main>
