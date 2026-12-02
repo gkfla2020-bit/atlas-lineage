@@ -114,10 +114,10 @@ describe('LINEAGE', () => {
     expect(r.transcript).toMatchSnapshot();
   });
 
-  it('㈜대우 via #1 includes private records with 열람·검수 전 label', () => {
+  it('㈜대우 via #1 includes private records with the 열람 label', () => {
     const r = run('LINEAGE #1');
     expect(r.result.text).toContain('리서치 기록 (1건, 로컬 전용)');
-    expect(r.result.text).toContain('열람·검수 전');
+    expect(r.result.text).toMatch(/\] 열람(\s|$)/);
     expect(r.transcript).toMatchSnapshot();
   });
 

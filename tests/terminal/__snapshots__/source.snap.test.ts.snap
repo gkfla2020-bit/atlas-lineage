@@ -9,7 +9,7 @@ exports[`SOURCE > Seoul Economic Daily article: every panel field present 1`] = 
   URL         https://www.sedaily.com/article/10099961
   열람일      2026-11-20 (근거: 출처 대장)
   원문 해시   수집 승인 대기
-  상태        열람 확인·검수 전
+  상태        열람 확인
   인용        사건 1건
   발췌        "대우그룹의 100개 채권금융기관(계열사별 채권비율 1% 이상)은 26일
               서울 명동 은행회관에서 채권단 전체회의를 열고 대우그룹 계열의
@@ -37,7 +37,7 @@ exports[`SOURCE > exactly 200-character excerpt is shown with its sha256 1`] = `
   URL         https://example.invalid/FIX-SRC-0002
   열람일      2026-11-22 (근거: 열람 확인 기록)
   원문 해시   수집 승인 대기
-  상태        열람 확인·검수 전
+  상태        열람 확인
   인용        사건 2건
   발췌        "합성 발췌문입니다. 이 문장은 테스트를 위해 만든 것이며 어떤
               기사에서도 가져오지 않았습니다. 가가가가가가가가가가가가가가가가

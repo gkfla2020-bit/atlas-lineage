@@ -27,7 +27,7 @@ serverless function behind `/api/ask`). The SSH and telnet terminal is separate 
 ([docs/DEPLOY.md](docs/DEPLOY.md)).
 ## Try it in 30 seconds
 1. Open https://al.sedaily.ai/. No login. A black modem screen (`ATZ`, `OK`, `ATDT 1998`) waits:
-   press **Enter the archive** or any key for the connect sound, or wait 2 seconds to go in without
+   press **Enter the archive** or any key for the connect sound, or wait 5 seconds to go in without
    sound. `?prologue=0` opens the terminal directly.
 2. Press **F4** (Trace) on the keyboard or on the screen's bottom row: the trading arm's path,
    Daewoo International → POSCO International, one numbered step per recorded event.

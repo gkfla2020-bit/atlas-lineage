@@ -191,6 +191,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
     ],
     [repo, lang],
   );
+  const usGapCount = useMemo(() => gapsAll.filter((g) => g.country === 'US').length, [gapsAll]);
   const privateUnverified = useMemo(() => repo.allEvents().filter((e) => e.origin === 'private' && !e.verified).length, [repo]);
 
   const laneCompanies: Company[] = useMemo(
@@ -228,7 +229,8 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
           {/* the whole archive's totals (Korea + U.S.), folded: the picked company comes first; nothing is dropped from them */}
           <details className="dx-totals">
             <summary>{ko ? '아카이브 전체 집계 (한국 + 미국)' : 'Archive totals (Korea + U.S.)'}</summary>
-            <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람·검수 전(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 검수 완료 사건 ${kpi.reviewed}건 · 빈칸 ${gapsAll.length + privateUnverified}` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened, not yet reviewed (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${kpi.reviewed} events reviewed · ${gapsAll.length + privateUnverified} gaps`}</p>
+            <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 빈칸 ${gapsAll.length + privateUnverified}(한국 ${gapsAll.length - usGapCount} + 미국 ${usGapCount})` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${gapsAll.length + privateUnverified} gaps (Korea ${gapsAll.length - usGapCount} + U.S. ${usGapCount})`}</p>
+            <p className="num">{ko ? `열람 확인 = 출처 쪽을 열어 봤다는 뜻입니다. 편집자의 내용 검수를 거친 사건: ${kpi.reviewed}건.` : `Opened = the source page was opened. Events whose content an editor has reviewed: ${kpi.reviewed}.`}</p>
           </details>
         </div>
         {/* One row of labelled buttons. Time is played from the bar at the bottom only (it was in two places). */}

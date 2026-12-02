@@ -59,6 +59,8 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [status, setStatus] = useState('loading'); // loading | ready | error
+  /** 1 once the scene exists (it is built one frame after mount): effects that talk to the world run again then. */
+  const [worldTick, setWorldTick] = useState(0);
   const [announce, setAnnounce] = useState('');
   /** Watch: { index, year, paused, done } while the story plays, null otherwise. `year` is Watch's own clock. */
   const [watch, setWatch] = useState(null);
@@ -72,7 +74,12 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
     const root = rootRef.current;
     const isMobile = root.getBoundingClientRect().width <= MOBILE_MAX;
     setMobile(isMobile);
-    const world = createAtlasWorld(canvasRef.current, {
+    // Build the scene one frame later: the title, search and buttons paint first, so a slow machine
+    // never shows a dead page while the scene is made.
+    let cancelled = false, world = null, ro = null, raf = 0, timer = 0;
+    raf = requestAnimationFrame(() => { timer = window.setTimeout(() => { if (!cancelled) mountWorld(); }, 0); });
+    function mountWorld() {
+    world = createAtlasWorld(canvasRef.current, {
       lang, mobile: isMobile, still, view: initialView, year: initialYear, selected: initialSelect,
       monoFont: getComputedStyle(root).getPropertyValue('--al-mono').trim() || undefined,
       // The engine reports only the visitor's own picks: a pick in the world leaves Watch.
@@ -83,20 +90,28 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
       onReady: () => setStatus('ready'),
       onError: () => setStatus('error'),
     });
-    if (!world) { setStatus('error'); return undefined; }
+    if (!world) { setStatus('error'); return; }
     worldRef.current = world;
+    setWorldTick(1);
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug')) window.__atlasWorld = world;
-    const ro = new ResizeObserver(([e]) => {
+    ro = new ResizeObserver(([e]) => {
       const m = e.contentRect.width <= MOBILE_MAX;
       setMobile(m); world.setMobile(m);
     });
     ro.observe(root);
-    return () => { ro.disconnect(); world.dispose(); worldRef.current = null; };
+    }
+    return () => {
+      cancelled = true; cancelAnimationFrame(raf); clearTimeout(timer); ro?.disconnect(); worldRef.current = null;
+      // Release the GPU after the terminal is on screen: on a machine without a graphics card the teardown took 2.4 s and
+      // showed as a frozen blue band between 2026 and 1998.
+      const w = world;
+      if (w) window.setTimeout(() => w.dispose(), 700);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => { setLang(langProp); }, [langProp]);
-  useEffect(() => { worldRef.current?.setLang(lang); }, [lang]);
+  useEffect(() => { worldRef.current?.setLang(lang); }, [lang, worldTick]);
   useEffect(() => { if (status === 'error') onNoWebgl?.(); }, [status, onNoWebgl]);
 
   // keep the selected object clear of the panel / sheet, and while Watch plays, of the chapter card
@@ -110,7 +125,7 @@ export default function Atlas2026({ lang: langProp = 'en', initialView = 'world'
     if (!selected) w.setInsets({ right: 0, bottom: cardBottom });
     else if (mobile) w.setInsets({ right: 0, bottom: watchOn ? cardBottom : Math.round((rootRef.current?.clientHeight || 800) * 0.6) });
     else w.setInsets({ right: 404, bottom: cardBottom });
-  }, [selected, mobile, watchOn]);
+  }, [selected, mobile, watchOn, worldTick]);
 
   useEffect(() => {
     if (!selected) { setAnnounce(''); return; }
@@ -461,9 +476,10 @@ function RecordLog({ d, s, onArticle }) {
     const id = setTimeout(() => setShown((n) => Math.min(total, n + 1)), LOG_MS);
     return () => clearTimeout(id);
   }, [shown, total]);
-  // Like a terminal: while lines arrive, the box keeps the newest line in view.
+  // Like a terminal: while lines arrive, the box keeps the newest line in view; when the log is complete it returns to the top,
+  // so the record is always read from its first line.
   const box = useRef(null);
-  useEffect(() => { if (shown < total && box.current) box.current.scrollTop = box.current.scrollHeight; }, [shown, total]);
+  useEffect(() => { if (box.current) box.current.scrollTop = shown < total ? box.current.scrollHeight : 0; }, [shown, total]);
   let line = 1; // line 0 is the command
   const busy = shown < total;
   return (<>

@@ -4,7 +4,7 @@ exports[`LINEAGE > long company name wraps inside 80 columns 1`] = `
 "ATLAS> LINEAGE 가상장기명칭종합상사
  LINEAGE :: 가상장기명칭종합상사개발투자금융산업주식회사 해외건설부문  1998…
    요약  손바뀜 0회 | 미확인 | 1998 법인: 미확인 | 근거 사료 1건
-         2026 법인 미확인 | 사건: 법인 0 · 사업 0
+         2026 법인 미확인 | 사건 0건(변화: 법인 0 · 사업 0)
   가상장기명칭종합상사개발투자금융산업주식회사 해외건설부문 (1998)
   미확인 :: 1998~2026 사이 확인된 변화 기록이 없습니다.
 
@@ -32,12 +32,12 @@ exports[`LINEAGE > roster company with an unverified event shows 미확인 1`] =
 "ATLAS> LINEAGE 가상계열사 04
  LINEAGE :: 가상계열사 04  1998 -> 2026
    요약  손바뀜 1회 | 5년 (1998-2003) | 1998 법인: 존속 | 근거 사료 3건
-         2026 아직 여기에 | 사건: 법인 2 · 사업 0
+         2026 아직 여기에 | 사건 2건(변화: 법인 2 · 사업 0)
   가상계열사 04 (1998)
 
   리서치 기록 (2건, 로컬 전용):
   +-- 1999-08-26 [법인] 워크아웃(announced) 합성 사건: 워크아웃 결정
-  |     [FIX-SRC-0002] 열람·검수 전
+  |     [FIX-SRC-0002] 열람
   \`-- 2003 [법인] 매각(announced) 합성 사건: 매각(근거 열지 못함)
         [FIX-SRC-0004] 미확인
 
@@ -56,30 +56,30 @@ ATLAS>
 "
 `;
 
-exports[`LINEAGE > ㈜대우 via #1 includes private records with 열람·검수 전 label 1`] = `
+exports[`LINEAGE > ㈜대우 via #1 includes private records with the 열람 label 1`] = `
 "ATLAS> LINEAGE #1
  LINEAGE :: ㈜대우  1998 -> 2026
-   요약  손바뀜 0회 | 7년 (1998-2005) | 1998 법인: 청산 | 근거 사료 2건
-         2026 법인 없음 | 사건: 법인 2 · 사업 2 | 사업 2갈래로 승계
+   요약  손바뀜 0회 | 7년 (1998-2005) | 1998 법인: 청산 | 근거 사료 6건
+         2026 법인 없음 | 사건 5건(변화: 법인 2 · 사업 2) | 사업 2갈래로 승계
   ㈜대우 (1998)
   +-- 1999-08-26 [법인] 워크아웃
-  |     [sed-10099961, en-2026-04-28-age-of-banks, sed-10444915] 열람·검수 전
+  |     [sed-10099961, en-2026-04-28-age-of-banks, sed-10444915] 열람
   +-- 2000-12-27 [사업] 분할
-  |     [sed-10162736, sed-10148886] 열람·검수 전
+  |     [sed-10162736, sed-10148886] 열람
   +-- [사업] 갈래 :: 대우인터내셔널
   |   +-- 2000-12-27 [사업] 분할 -> ㈜대우인터내셔널
-  |   |     [sed-10162736, sed-10148886] 열람·검수 전
+  |   |     [sed-10162736, sed-10148886] 열람
   |   +-- 2003-12 [법인] 워크아웃 졸업
-  |   |     [sed-10444915] 열람·검수 전
+  |   |     [sed-10444915] 열람
   |   +-- 2010-11-01 [법인] 인수 -> 포스코
-  |   |     [sed-10827577] 열람·검수 전
+  |   |     [sed-10827577] 열람
   |   +-- 2019-04 [법인] 사명 변경 -> 포스코인터내셔널
-  |   |     [sed-12499840] 열람·검수 전
+  |   |     [sed-12499840] 열람
   |   \`-- 2026 포스코인터내셔널 / 포스코그룹 현재 (2026-11-19)
   |         [en-2026-11-19-posco-intl, en-2026-08-07-posco-holdings]
   +-- [사업] 갈래 :: 대우건설
   |   +-- 2000-12-27 [사업] 분할 -> ㈜대우건설
-  |   |     [sed-10162736, sed-10148886] 열람·검수 전
+  |   |     [sed-10162736, sed-10148886] 열람
   |   +-- 2003-12 [법인] 워크아웃 졸업
  -- 1/2  [N]다음  [P]이전  [Q]그만 --"
 `;
@@ -87,27 +87,27 @@ exports[`LINEAGE > ㈜대우 via #1 includes private records with 열람·검수
 exports[`LINEAGE > 대우중공업: split tree with child branches to 2026 1`] = `
 "ATLAS> LINEAGE 대우중공업
  LINEAGE :: 대우중공업  1998 -> 2026
-   요약  손바뀜 1회 | 7년 (1998-2005) | 1998 법인: 청산 | 근거 사료 1건
-         2026 법인 없음 | 사건: 법인 3 · 사업 1 | 사업 3갈래로 승계
+   요약  손바뀜 1회 | 7년 (1998-2005) | 1998 법인: 청산 | 근거 사료 8건
+         2026 법인 없음 | 사건 5건(변화: 법인 3 · 사업 1) | 사업 3갈래로 승계
   대우중공업 (1998)
   +-- 1999-08-26 [법인] 워크아웃
-  |     [sed-10099961, en-2026-04-28-age-of-banks, sed-10444915] 열람·검수 전
+  |     [sed-10099961, en-2026-04-28-age-of-banks, sed-10444915] 열람
   +-- 1999-09-06 [법인] 은행 관리 -> 채권은행(은행관리)
-  |     [sed-10444915] 열람·검수 전
+  |     [sed-10444915] 열람
   +-- 2000 [사업] 분할
-  |     [sed-10144107, sed-10139653] 열람·검수 전
+  |     [sed-10144107, sed-10139653] 열람
   +-- [사업] 갈래 :: 대우조선해양
   |   +-- 1999 [법인] 산업은행 지원 -> 산업은행
-  |   |     [en-2026-10-05-kdb-stakes] 열람·검수 전
+  |   |     [en-2026-10-05-kdb-stakes] 열람
   |   +-- 2000 [사업] 분할 -> 대우조선공업
-  |   |     [sed-10144107, sed-10139653] 열람·검수 전
+  |   |     [sed-10144107, sed-10139653] 열람
   |   +-- 2001 [법인] 워크아웃 졸업
-  |   |     [sed-13491045] 열람·검수 전
+  |   |     [sed-13491045] 열람
   |   +-- 2015 [법인] 산업은행 지원 -> 산업은행
-  |   |     [en-2026-10-05-kdb-stakes] 열람·검수 전
+  |   |     [en-2026-10-05-kdb-stakes] 열람
   |   +-- 2023-05-23 [법인] 인수 -> 한화그룹
   |   |     [sed-13680252, sed-13670716, en-2026-04-28-ftc-hanwha-dsme,
-  |   |     en-2026-10-05-kdb-stakes] 열람·검수 전
+  |   |     en-2026-10-05-kdb-stakes] 열람
   |   \`-- 2026 한화오션 / 한화그룹 현재 (2026-10-05)
  -- 1/3  [N]다음  [P]이전  [Q]그만 --"
 `;
@@ -115,16 +115,19 @@ exports[`LINEAGE > 대우중공업: split tree with child branches to 2026 1`] =
 exports[`WHOIS > English alias finds the same company 1`] = `
 "ATLAS> WHOIS DSME
  WHOIS :: Daewoo Shipbuilding & Marine Engineering (DSME)
-   SUMMARY  Owner changes: 2 · 1998-2023 (25 yrs) · 1998 entity: sold ·
-            Sources: 3
-            2026: Still here (Hanwha Ocean) · 4 entity + 1 business events
+   SUMMARY  Owner changes: 2 · 1998-2023 (25 yrs) · 1998 entity: sold · 10
+            sources
+            2026: Still here (Hanwha Ocean) · 8 events (changes: 4 entity + 1
+            business)
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        Hanwha Ocean / Hanwha Group
   AS OF       current (2026-10-05)
-  STATUS      source opened · not yet reviewed
+  STATUS      source opened
   ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
-  EVIDENCE    sed-12500837, en-2026-10-05-kdb-stakes,
-              en-2026-04-28-ftc-hanwha-dsme · open one: SOURCE <id>
+  SOURCES     sed-12500837, en-2026-10-05-kdb-stakes, sed-10144107,
+              sed-10139653, sed-13491045, sed-12500036, sed-13680252,
+              sed-13670716, en-2026-04-28-ftc-hanwha-dsme, sed-13657978 · open
+              one: SOURCE <id>
 
   YEAR BY YEAR 1998 -> 2026
   1999         [ENTITY] KDB support -> Korea Development Bank (KDB) *owner
@@ -134,9 +137,6 @@ exports[`WHOIS > English alias finds the same company 1`] = `
   2015         [ENTITY] KDB support -> Korea Development Bank (KDB)
   2023-05-23   [ENTITY] Acquired -> Hanwha Group *owner change
   2026         Hanwha Ocean / Hanwha Group · current (2026-10-05)
-  [ENTITY] company changed · [BUSINESS] business moved between companies ·
-  *owner change: control moved · untagged: source opened, not reviewed ·
-  sources per step: LINEAGE
  -- 1/2  [N]ext  [P]rev  [Q]uit --"
 `;
 
@@ -199,15 +199,17 @@ ATLAS>
 exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence doc ID 1`] = `
 "ATLAS> WHOIS 대우조선해양
  WHOIS :: 대우조선해양
-   요약  손바뀜 2회 | 25년 (1998-2023) | 1998 법인: 매각 | 근거 사료 3건
-         2026 아직 여기에: 한화오션 | 사건: 법인 4 · 사업 1
+   요약  손바뀜 2회 | 25년 (1998-2023) | 1998 법인: 매각 | 근거 사료 10건
+         2026 아직 여기에: 한화오션 | 사건 8건(변화: 법인 4 · 사업 1)
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        한화오션 / 한화그룹
   기준        현재 (2026-10-05 기준)
-  상태        열람 확인·검수 전
+  상태        열람 확인
   ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
-  근거        sed-12500837, en-2026-10-05-kdb-stakes,
-              en-2026-04-28-ftc-hanwha-dsme · 열기: SOURCE <번호>
+  출처        sed-12500837, en-2026-10-05-kdb-stakes, sed-10144107,
+              sed-10139653, sed-13491045, sed-12500036, sed-13680252,
+              sed-13670716, en-2026-04-28-ftc-hanwha-dsme, sed-13657978 ·
+              열기: SOURCE <번호>
 
   연도별 흐름 1998 -> 2026
   1999         [법인] 산업은행 지원 -> 산업은행 *손바뀜
@@ -219,23 +221,23 @@ exports[`WHOIS > 대우조선해양 → 한화오션 with at least one evidence 
   [법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배
   주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
   1. 계보 보기 · 2. 첫 근거 사료 · 3. 기사로 읽기 · 4. 주메뉴
-ATLAS>
-
-"
+ATLAS>"
 `;
 
 exports[`WHOIS year-by-year flow > 대우조선해양: company info, then one line per year from 1999 to 2026 1`] = `
 "ATLAS> WHOIS 대우조선해양
  WHOIS :: 대우조선해양
-   요약  손바뀜 2회 | 25년 (1998-2023) | 1998 법인: 매각 | 근거 사료 3건
-         2026 아직 여기에: 한화오션 | 사건: 법인 4 · 사업 1
+   요약  손바뀜 2회 | 25년 (1998-2023) | 1998 법인: 매각 | 근거 사료 10건
+         2026 아직 여기에: 한화오션 | 사건 8건(변화: 법인 4 · 사업 1)
   1998        대우조선해양 / Daewoo Shipbuilding & Marine Engineering (DSME)
   2026        한화오션 / 한화그룹
   기준        현재 (2026-10-05 기준)
-  상태        열람 확인·검수 전
+  상태        열람 확인
   ATLAS       https://en.sedaily.com/atlas/groups?g=hanwha
-  근거        sed-12500837, en-2026-10-05-kdb-stakes,
-              en-2026-04-28-ftc-hanwha-dsme · 열기: SOURCE <번호>
+  출처        sed-12500837, en-2026-10-05-kdb-stakes, sed-10144107,
+              sed-10139653, sed-13491045, sed-12500036, sed-13680252,
+              sed-13670716, en-2026-04-28-ftc-hanwha-dsme, sed-13657978 ·
+              열기: SOURCE <번호>
 
   연도별 흐름 1998 -> 2026
   1999         [법인] 산업은행 지원 -> 산업은행 *손바뀜
@@ -247,7 +249,5 @@ exports[`WHOIS year-by-year flow > 대우조선해양: company info, then one li
   [법인] 회사 자체 변화 · [사업] 사업이 회사 사이를 옮겨 감 · *손바뀜: 지배
   주체 변경 · 표시 없는 줄: 열람 확인·검수 전 · 줄별 근거: LINEAGE
   1. 계보 보기 · 2. 첫 근거 사료 · 3. 기사로 읽기 · 4. 주메뉴
-ATLAS>
-
-"
+ATLAS>"
 `;

@@ -37,7 +37,7 @@ const L = (x: { en: string; ko: string }, lang: Lang) => (lang === 'ko' ? x.ko :
 function status(s: SourceDoc, ko: boolean) {
   if (s.access !== 'opened') return { cls: 'st-unv', text: ko ? `미확인 · ${s.access === 'no_url' ? 'URL 없음' : '열지 못함'}` : `unverified · ${s.access === 'no_url' ? 'no URL' : 'not opened'}` };
   if (!s.verified) return { cls: 'st-unv', text: ko ? '미확인' : 'unverified' };
-  return { cls: 'st-ok', text: ko ? '열람 확인·검수 전' : 'opened · not yet reviewed' };
+  return { cls: 'st-ok', text: ko ? '열람 확인' : 'source opened' };
 }
 
 function SourceCard({ s, lang, focus }: { s: SourceDoc; lang: Lang; focus: boolean }) {
@@ -148,7 +148,7 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                 {focused.verified ? (
                   <p className="insp-focus-st st-ok">
                     {ko ? `출처 ${focused.docs.length}건 · ` : `${focused.docs.length} ${focused.docs.length === 1 ? 'source' : 'sources'} · `}
-                    {focused.review === 'approve' ? (ko ? '열람 확인·검수 완료' : 'opened and reviewed') : ko ? '열람 확인·검수 전' : 'opened, not yet reviewed'}
+                    {focused.review === 'approve' ? (ko ? '열람 확인·검수 완료' : 'opened and reviewed') : ko ? '열람 확인' : 'source opened'}
                   </p>
                 ) : (
                   <p className="insp-focus-st st-unv">{ko ? '근거 미확인: 이 사건을 뒷받침하는 공개 출처를 아직 열지 못했습니다.' : 'Unverified: no public source for this event has been opened yet.'}</p>
@@ -179,8 +179,8 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
                 <span>{ko ? '결과(1998 법인)' : 'fate (1998 entity)'}</span>
               </div>
               <div>
-                <b className="num">{data.summary.evidenceDocs.length}</b>
-                <span>{ko ? '근거 사료' : 'sources'}</span>
+                <b className="num">{data.summary.record.sources}</b>
+                <span>{ko ? `근거 사료 · 사건 ${data.summary.record.events}건` : `sources · ${data.summary.record.events} events`}</span>
               </div>
             </div>
             <p className="insp-now">
@@ -262,6 +262,11 @@ export default function InspectorPanel({ initialTab, lang, data, gapsAll, privat
             <details className="insp-all" open={allOpen} onToggle={(ev) => setAllOpen(ev.currentTarget.open)}>
               <summary>
                 {ko ? '1차 사료 모두 보기' : 'All primary sources'} <span className="num">{data.sources.length}</span>
+                {data.sources.length > data.summary.record.sources && (
+                  <small className="insp-all-note">
+                    {ko ? ` (사건이 인용한 ${data.summary.record.sources} + 지금 이름·1998 소속 근거 ${data.sources.length - data.summary.record.sources})` : ` (${data.summary.record.sources} cited by events + ${data.sources.length - data.summary.record.sources} for today's name and 1998 membership)`}
+                  </small>
+                )}
               </summary>
               <div className="src-list">
                 {data.sources.map((s) => (

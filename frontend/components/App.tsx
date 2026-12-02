@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import type { Lang } from '@/lib/types';
 import TopBar, { type Mode } from './TopBar';
 import Modern2026 from './Modern2026';
+import { preloadWorld3D } from './atlas-2026/World3DHost';
 import Microfilm from './Microfilm';
 import DialRing, { shouldRing, takeFirstRing } from './DialRing';
 import ConnectPrologue from './ConnectPrologue';
@@ -31,6 +32,17 @@ export default function App() {
   /** 서막 종류: plain = 검은 화면과 한 줄(?prologue=1), connect = 모뎀 접속 시안(?prologue=connect). */
   const [prologueKind, setPrologueKind] = useState<'plain' | 'connect'>('plain');
   const [caseOpen, setCaseOpen] = useState(false);
+  // While the visitor reads the terminal, fetch the 3D code in idle time (after the connect screen is gone).
+  useEffect(() => {
+    if (prologue) return undefined;
+    const run = () => { void preloadWorld3D().catch(() => {}); };
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(run, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(run, 2500);
+    return () => window.clearTimeout(t);
+  }, [prologue]);
   const [lastCompanyKey, setLastCompanyKey] = useState<string | null>(null);
   const [modernCompanyKey, setModernCompanyKey] = useState<string | null>(null);
   const [pending, setPending] = useState<{ id: number; text: string } | null>(null);
