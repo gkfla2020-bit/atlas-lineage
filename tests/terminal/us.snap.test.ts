@@ -85,7 +85,7 @@ describe('US companies in the terminal', () => {
     const t = r.result.text;
     expect(t).toMatch(/한국 · 대우그룹 계보 기록 18곳/);
     expect(t).toMatch(/미국 · 선정 사례 10곳, SEC EDGAR/);
-    expect(t).toMatch(/존속 6 · 합병 1 · 매각 0 · 청산 3 · 미확인 0/);
+    expect(t).toMatch(/존속 6 · 합병 1 · 매각 0 · 청산 3 · 판단 못 함 0/);
     for (const l of lines(t)) expect(displayWidth(l)).toBeLessThanOrEqual(79);
     expect(r.screen).toMatchSnapshot();
   });
@@ -214,7 +214,7 @@ describe('US company facts in WHOIS (headcount, revenue, deals)', () => {
     expect(kr.acquisitionsIn).toBeNull();
     const t = run('GO US').result.text;
     expect(t).toContain(`사업 나감 ${business - inbound} / 인수 ${inbound}`);
-    expect(t).toContain(`사업 나감 ${kr.businessOut} / 인수 수집 안 함`);
-    expect(run('GO US', { lang: 'en' }).result.text).toContain('acquired not collected');
+    expect(t).toContain(`사업 나감 ${kr.businessOut} / 인수 0 (수집 안 함)`);
+    expect(run('GO US', { lang: 'en' }).result.text).toContain('acquired 0 (not collected)');
   });
 });

@@ -230,7 +230,7 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
           <details className="dx-totals">
             <summary>{ko ? '아카이브 전체 집계 (한국 + 미국)' : 'Archive totals (Korea + U.S.)'}</summary>
             <p className="num">{ko ? `사건 ${kpi.events}건(한국 ${kpi.events - kpi.usEvents} + 미국 ${kpi.usEvents}) · 출처 ${kpi.sources}건 중 ${kpi.opened}건 열람(한국 ${kpi.sources - kpi.usSources} + 미국 ${kpi.usSources}) · 빈칸 ${gapsAll.length + privateUnverified}(한국 ${gapsAll.length - usGapCount} + 미국 ${usGapCount})` : `${kpi.events} events (Korea ${kpi.events - kpi.usEvents} + U.S. ${kpi.usEvents}) · ${kpi.opened} of ${kpi.sources} sources opened (Korea ${kpi.sources - kpi.usSources} + U.S. ${kpi.usSources}) · ${gapsAll.length + privateUnverified} gaps (Korea ${gapsAll.length - usGapCount} + U.S. ${usGapCount})`}</p>
-            <p className="num">{ko ? `열람 확인 = 출처 쪽을 열어 봤다는 뜻입니다. 편집자의 내용 검수를 거친 사건: ${kpi.reviewed}건.` : `Opened = the source page was opened. Events whose content an editor has reviewed: ${kpi.reviewed}.`}</p>
+            <p className="num">{ko ? `열람 확인 = 인용한 출처 쪽을 열어 봤다는 뜻입니다. 편집자가 내용을 읽는 검수는 아직 시작 전이라 검수 완료 ${kpi.reviewed}건입니다. 사건이 틀렸다는 뜻이 아니라 검수 대기입니다.` : `Opened = the cited source page was opened. An editor has not started reading the content yet, so ${kpi.reviewed} events are marked reviewed. That means review is pending, not that any event is wrong.`}</p>
           </details>
         </div>
         {/* One row of labelled buttons. Time is played from the bar at the bottom only (it was in two places). */}
@@ -353,7 +353,17 @@ export default function Dashboard2026({ lang, onFilm, initialTab, initialCompany
           {YEAR0} → <b>{year}</b>
         </span>
         <span className="time-meta num">
-          {ko ? '노드' : 'nodes'} {graph.nodes.length} · {ko ? '엣지(사건)' : 'edges (events)'} {graph.edges.length}
+          {(() => {
+            // Lines are not all events: a line that carries an event id is a change; the rest only connect the group and the current state.
+            const evLines = graph.edges.filter((e) => e.eventId);
+            const drawn = new Set(evLines.map((e) => e.eventId)).size;
+            const total = country === 'KR' ? kpi.events - kpi.usEvents : country === 'US' ? kpi.usEvents : kpi.events;
+            const who = country === 'KR' ? { ko: '한국', en: 'Korea' } : country === 'US' ? { ko: '미국', en: 'U.S.' } : { ko: '전체', en: 'all' };
+            const links = graph.edges.length - evLines.length;
+            return ko
+              ? `노드 ${graph.nodes.length} · 선 ${graph.edges.length} = 사건 선 ${evLines.length}(${who.ko} 사건 ${total}건 중 ${drawn}건) + 연결 선 ${links}`
+              : `nodes ${graph.nodes.length} · lines ${graph.edges.length} = ${evLines.length} event lines (${drawn} of ${total} ${who.en} events) + ${links} links`;
+          })()}
         </span>
       </footer>
     </div>
