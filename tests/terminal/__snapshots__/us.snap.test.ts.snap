@@ -32,27 +32,27 @@ exports[`US companies in the terminal > LINEAGE Kodak: Chapter 11, emergence wit
 "ATLAS> LINEAGE Kodak
  LINEAGE :: Eastman Kodak Company  1998 -> 2026
    SUMMARY  Owner changes: 1 · 1998-2025 (27 yrs) · 1998 entity: survives ·
-            Sources: 10
-            2026: Still here (Eastman Kodak Company) · 4 entity + 1 business
-            events
+            10 sources
+            2026: Still here (Eastman Kodak Company) · 5 events (changes: 4
+            entity + 1 business)
   Eastman Kodak Company
   (10 selected U.S. case studies · Chapter 11, 2012 · emerged 2013 · asset
   sale 2013)
   +-- 1998-12-31 [ENTITY] 1998 baseline
   |     1998 baseline: consumer, professional and health imaging
-  |     [sec-31235-000003123599000001] opened·unreviewed
+  |     [sec-31235-000003123599000001] opened
   +-- 2012-01-19 [ENTITY] Chapter 11
   |     Filed for Chapter 11
-  |     [sec-31235-000119312512016443] opened·unreviewed
+  |     [sec-31235-000119312512016443] opened
   +-- 2013-09-03 [ENTITY] emerged *owner change
   |     Emerged; old common stock cancelled (entity survives)
-  |     [sec-31235-000119312513355259-a, sec-31235-000119312513355259-b]
-  |     opened·unreviewed
+  |     [sec-31235-000119312513355259-a, sec-31235-000119312513355259-b] opened
   +-- 2013-09-03 [BUSINESS] asset sale
   |     Sold Personalized and Document Imaging to KPP
-  |     [sec-31235-000119312513361762] opened·unreviewed
+  |     [sec-31235-000119312513361762] opened
   \`-- 2025-12-31 [ENTITY] latest state
         Latest: commercial print and advanced materials
+        [sec-31235-000119312526104214] opened
  -- 1/2  [N]ext  [P]rev  [Q]uit --"
 `;
 
@@ -61,34 +61,34 @@ exports[`US companies in the terminal > LINEAGE Lehman separates [사업] asset 
  LINEAGE :: Lehman Brothers Holdings Inc.  1998 -> 2026
    요약  손바뀜 0회 | 14년 (1998-2012) | 1998 법인: 청산 | 근거 사료 9건
          2026 법인 없음 · 지금: Lehman Brothers Holdings Inc. Plan Trust |
-         사건: 법인 3 · 사업 1
+         사건 4건(변화: 법인 3 · 사업 1)
   Lehman Brothers Holdings Inc.
   (미국 사례 10곳(선정) · 파산보호 신청(Chapter 11) 2008 · 자산 매각 2008 ·
   회생계획 발효 2012)
   +-- 1998-11-30 [법인] 1998 기준
   |     1998 기준: 세계적 투자은행
-  |     [sec-806085-000104746999007702] 열람·검수 전
+  |     [sec-806085-000104746999007702] 열람
   +-- 2008-09-15 [법인] Chapter 11 신청
   |     Chapter 11 파산보호 신청
-  |     [sec-806085-000110465908059632] 열람·검수 전
+  |     [sec-806085-000110465908059632] 열람
   +-- 2008-09-16 [사업] 자산 매각
   |     북미 사업 자산을 Barclays에 매각(15.4억 달러 계약)
-  |     [sec-806085-000110465908059841] 열람·검수 전
+  |     [sec-806085-000110465908059841] 열람
   \`-- 2012-03-06 [법인] 계획 발효
         청산 계획 발효, 청산 신탁(Plan Trust) 설립
-        [sec-806085-000090951812000100-a, sec-806085-000090951812000100-b]
-        열람·검수 전
+        [sec-806085-000090951812000100-a, sec-806085-000090951812000100-b] 열람
 
   [법인] 1998년 회사 자체가 바뀜 [사업] 사업이 회사 사이를 옮겨 감(매각, 또는
   이 회사가 인수) *손바뀜 = 인용한 공시가 지배권 이동을 밝힘
- -- 1/2  [N]다음  [P]이전  [Q]그만 --"
+  1. 지금 어디에 · 2. 기사로 읽기 · 3. 주메뉴
+ATLAS>"
 `;
 
 exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary, CIK, evidence 1`] = `
 "ATLAS> WHOIS Apple
  WHOIS :: Apple Inc. (AAPL)
    요약  손바뀜 0회 | 28년 (1998-2026) | 1998 법인: 존속 | 근거 사료 8건
-         2026 아직 여기에: Apple Inc. | 사건: 법인 3 · 사업 1
+         2026 아직 여기에: Apple Inc. | 사건 4건(변화: 법인 3 · 사업 1)
   1998        Apple Computer, Inc. · 미국 사례 10곳(선정) · 사명 변경 2007 ·
               인수 2014
               1998 기준: iMac(1998년 8월 출시)으로 교육·소비자 시장 공략
@@ -101,7 +101,7 @@ exports[`US companies in the terminal > WHOIS Apple: 1998 name as filed, summary
               달러 (Total net sales)
               [sec-320193-000104746998044981-rev,
               sec-320193-000032019326000026-rev]
-  상태        열람 확인·검수 전
+  상태        열람 확인
   SEC CIK     0000320193
   EDGAR       https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=00
               00320193

@@ -11,7 +11,7 @@ import './connect-prologue.css';
 /** 소리를 끈 방문자가 접속 줄을 기다리는 시간. */
 const QUIET_MS = 500;
 /** 아무것도 누르지 않으면 이 시간 뒤에 소리 없이 들어간다(브라우저는 누르기 전에는 소리를 막는다). */
-const AUTO_ENTER_MS = 2000;
+const AUTO_ENTER_MS = 5000;
 /** CONNECT가 뜬 뒤 파란 화면으로 머무는 시간, 그리고 사라지는 시간. */
 const HOLD_MS = 350;
 const FADE_MS = 250;
@@ -22,7 +22,7 @@ type Phase = 'wait' | 'dial' | 'connected' | 'leaving';
  * 서막(시안, ?prologue=connect): 검은 화면에서 모뎀이 접속을 기다린다. 아무 키나 누르거나 누르면
  * 접속음이 나고(번호 1998), 끝에 CONNECT 2400이 뜬 뒤 화면이 파랗게 바뀌며 터미널로 넘어간다.
  * 브라우저는 키·클릭 없이는 소리를 막으므로 "누르는 순간"이 소리를 시작할 수 있는 유일한 자리다.
- * 접속음 중에 다시 누르면 건너뛴다. 아무것도 안 누르면 2초 뒤에 소리 없이 들어간다.
+ * 접속음 중에 다시 누르면 건너뛴다. 아무것도 안 누르면 5초 뒤에 소리 없이 들어간다(문구를 읽을 시간).
  * 모뎀 줄(ATZ·OK·ATDT)은 표준 응답어이며 사실 주장이 아니다. 그 아래 한 줄 소개는 아카이브의 인용 기사로 뒷받침된다
  * (1998 재계 2위·2000-04 해체·추적한 경로 18개).
  */
@@ -158,8 +158,8 @@ export default function ConnectPrologue({ lang, onDone }: { lang: Lang; onDone: 
           </button>
           <small>
             {touch
-              ? ko ? '또는 2초 기다리기 · 화면을 누르면 접속음이 납니다' : 'or wait 2 seconds · tap for the modem sound'
-              : ko ? '또는 2초 기다리기 · 아무 키나 누르면 접속음이 납니다' : 'or wait 2 seconds · press any key for the modem sound'}
+              ? ko ? '또는 5초 기다리기 · 화면을 누르면 접속음이 납니다' : 'or wait 5 seconds · tap for the modem sound'
+              : ko ? '또는 5초 기다리기 · 아무 키나 누르면 접속음이 납니다' : 'or wait 5 seconds · press any key for the modem sound'}
           </small>
           <a className="cp-go cp-alt" href={`/?v=old&co=daewoo-international&ev=t-daewoo-international-2019-rename${ko ? '&lang=ko' : ''}`}>
             {ko ? '[ 그래프 탐색기로 바로 가기 → ]' : '[ Open the graph explorer → ]'}

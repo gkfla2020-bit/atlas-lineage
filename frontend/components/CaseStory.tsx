@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { PublicRepo } from '@/lib/archive/repo';
-import { affiliateSteps, summarizeAffiliate } from '@/lib/archive/summary';
+import { affiliateSteps, publicRecord, summarizeAffiliate } from '@/lib/archive/summary';
 import { bylineLabel, eventById, L, publisherLabel } from '@/lib/archive/load';
 
 /**
@@ -31,6 +31,7 @@ export default function CaseStory({ lang, onClose, onRun }: Props) {
 
   const steps = aff ? affiliateSteps(aff) : [];
   const summary = aff ? summarizeAffiliate(aff, [], 0) : null;
+  const recordSources = aff ? publicRecord(PublicRepo.allEvents(), aff.id).sources : 0;
   const last = steps[steps.length - 1];
   const lastEvent = last ? eventById.get(last.tr.eventId) : undefined;
   const total = steps.length + 1;
@@ -103,7 +104,7 @@ export default function CaseStory({ lang, onClose, onRun }: Props) {
           <div className="cs-answer-k">{ko ? '지금(기록 기준)' : 'TODAY (AS RECORDED)'}</div>
           <div className="cs-answer-v">{now}</div>
           <div className="cs-answer-s">
-            {ko ? `${summary.now.asOf?.slice(0, 7) ?? ''} 기준 · ${summary.ownerChanges}번 손바뀜 · 출처 ${summary.evidenceDocs.length}건` : `as of ${summary.now.asOf?.slice(0, 7) ?? ''} · ${summary.ownerChanges} owner changes · ${summary.evidenceDocs.length} sources`}
+            {ko ? `${summary.now.asOf?.slice(0, 7) ?? ''} 기준 · ${summary.ownerChanges}번 손바뀜 · 출처 ${recordSources}건` : `as of ${summary.now.asOf?.slice(0, 7) ?? ''} · ${summary.ownerChanges} owner changes · ${recordSources} sources`}
           </div>
         </div>
 

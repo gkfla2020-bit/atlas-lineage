@@ -7,7 +7,7 @@ import { usGap } from '@/lib/archive/global';
 import type { Lang, Localized } from '@/lib/types';
 import type { SourceDoc } from '@/lib/archive/archive-types';
 import type { ArchiveRepo } from '@/lib/archive/repo';
-import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, headcountSummary, researchLayer, revenueSummary, type CompanySummary, type Layer } from '@/lib/archive/summary';
+import { FATE_LABEL, LAYER_LABEL, TRANSITION_LAYER, headcountSummary, researchLayer, revenueSummary, type RecordedSummary, type Layer } from '@/lib/archive/summary';
 import { TRANSITION_LABEL } from '@/lib/lineage/state';
 import { companySummary } from '@/lib/terminal/commands';
 
@@ -33,7 +33,7 @@ export interface Inspection {
   name: Localized;
   country: 'KR' | 'US';
   tag: Localized;
-  summary: CompanySummary;
+  summary: RecordedSummary;
   fate: Localized;
   now: Localized;
   events: InspectorEvent[];
@@ -118,6 +118,26 @@ export function inspect(repo: ArchiveRepo, key: string): Inspection | null {
         origin: 'public',
         publicEventId: t.eventId,
         review: ev?.review?.verdict ?? null,
+      });
+    }
+    // Events of the public timeline that are not a lineage step (for example a signed contract): listed too, so the
+    // explorer shows the same events and sources as the terminal and the 3D world. They have no node in the graph.
+    const stepEvents = new Set(a.transitions.map((t) => t.eventId));
+    for (const ev of repo.allEvents()) {
+      if (ev.origin !== 'public' || !ev.company_ids.includes(a.id) || stepEvents.has(ev.id)) continue;
+      events.push({
+        id: ev.id,
+        date: ev.date,
+        layer: researchLayer(ev.type),
+        type: TRANSITION_LABEL[ev.type] ?? { en: ev.type, ko: ev.type },
+        title: { en: ev.title.en ?? ev.title.ko, ko: ev.title.ko },
+        docs: [...new Set(ev.sources.map((s) => s.doc_id))],
+        verified: ev.verified,
+        ownerChange: false,
+        note: null,
+        origin: 'public',
+        publicEventId: ev.id,
+        review: ev.review?.verdict ?? null,
       });
     }
     for (const g of repo.gapsFor(a.id)) gaps.push(g.subject);

@@ -23,8 +23,8 @@ exports[`HELP > English 1`] = `
   TUI 1998            1998 time machine (6 years, 3 layers)
   LANG EN|KO  COLOR AMBER|GREEN  DIAL  CRT ON|OFF  CLS  BYE
 
-  Labels: "source opened · not yet reviewed" = the source page was opened;
-  content review is still pending. "UNVERIFIED" = no opened source.
+  Labels: "source opened" = the source page was opened; content review is still
+  pending. "UNVERIFIED" = no opened source.
 ATLAS>"
 `;
 
@@ -51,8 +51,8 @@ exports[`HELP > Korean: six main commands first, auxiliary group after 1`] = `
   TUI 1998            1998 타임머신 (6개 시점 · 3겹 이야기)
   LANG EN|KO  COLOR AMBER|GREEN  DIAL  CRT ON|OFF  CLS  BYE
 
-  표시: '열람 확인·검수 전' = 출처 페이지를 열어 확인함, 내용 검수는 아직.
-  '미확인' = 열어 확인한 출처 없음.
+  표시: '열람 확인' = 출처 페이지를 열어 확인함, 내용 검수는 아직. '미확인' =
+  열어 확인한 출처 없음.
 ATLAS>"
 `;
 

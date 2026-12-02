@@ -275,7 +275,7 @@
 .al-root[data-mobile="true"] .al-legend { display: none; }
 .al-root[data-mobile="true"] .al-presets { left: 0; right: 0; bottom: 136px; }
 .al-root[data-mobile="true"] .al-presets-label { display: none; }
-.al-root[data-mobile="true"] .al-presets-row { flex-wrap: nowrap; overflow-x: auto; max-width: none; padding: 2px 16px; scrollbar-width: none; }
+.al-root[data-mobile="true"] .al-presets-row { flex-wrap: wrap; max-width: none; padding: 2px 16px; row-gap: 6px; } /* wraps to a second row: Reset used to sit outside the 390 px screen */
 .al-root[data-mobile="true"] .al-presets-row::-webkit-scrollbar { display: none; }
 .al-root[data-mobile="true"] .al-chip { flex: none; height: 40px; }
 .al-root[data-mobile="true"] .al-timeline { left: 16px; right: 16px; width: auto; max-width: none; transform: none; bottom: 68px; grid-template-columns: 44px 1fr auto; gap: 10px; padding: 8px 12px 8px 8px; }

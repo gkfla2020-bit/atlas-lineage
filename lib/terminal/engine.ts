@@ -16,6 +16,7 @@ import { todayKst } from '@/lib/lineage/dates';
 import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { A, header, para, rule, t } from './format';
 import { parse } from './parser';
+import { usGap } from '@/lib/archive/global';
 import { companySummary, help as mainHelp, lineage, publicTraceList, sourcePanel, toYear, traceCount, whois } from './commands';
 import { companyRef, goTarget, mainMenu } from './navigation';
 import type { Effect } from './effects';
@@ -239,11 +240,21 @@ function askLines(q: string, lang: Lang, cols: number): string[] {
   return out;
 }
 
-function gaps(lang: Lang, cols: number): string[] {
-  const out = [...header(t(lang, `ARCHIVE GAPS :: ${daewoo.gaps.length} ITEMS BEING VERIFIED`, `미확인 항목 :: ${daewoo.gaps.length}건 확인 중`), cols)];
+function gaps(lang: Lang, cols: number, repo: ArchiveRepo): string[] {
+  // Korea's gaps and the U.S. cases' gaps: the same total the explorer's Gaps tab shows.
+  const us = repo.corpus.companies.flatMap((c) => c.gaps.map((_, i) => ({ name: c.name, text: usGap(c, i) })));
+  const total = daewoo.gaps.length + us.length;
+  const out = [
+    ...header(t(lang, `ARCHIVE GAPS :: ${total} ITEMS BEING VERIFIED`, `미확인 항목 :: ${total}건 확인 중`), cols),
+    ...para(t(lang, `Korea ${daewoo.gaps.length} + U.S. ${us.length}`, `한국 ${daewoo.gaps.length} + 미국 ${us.length}`), cols, '  ', A.d),
+  ];
   daewoo.gaps.forEach((g, i) => {
     out.push(`  ${A.b(String(i + 1).padStart(2, '0'))} ${L(g.subject, lang)}`);
     out.push(...para(L(g.why, lang), cols, '     ', A.d));
+  });
+  us.forEach((g, i) => {
+    out.push(`  ${A.b(String(daewoo.gaps.length + i + 1).padStart(2, '0'))} ${g.name} (${t(lang, 'U.S.', '미국')})`);
+    out.push(...para(L(g.text, lang), cols, '     ', A.d));
   });
   return out;
 }
@@ -369,7 +380,7 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
       case 'ASK':
         return out(askLines(c.q, lang, cols));
       case 'GAPS':
-        return out(gaps(lang, cols));
+        return out(gaps(lang, cols, repo));
       case 'NEWS': {
         // 서울경제 영문판 공개 사이트맵에서 그 회사 이름이 나온 기사(제목은 사이트맵에 있을 때만).
         const f = c.q.trim() ? repo.findCompany(c.q) : { match: null, candidates: [] };
@@ -481,8 +492,8 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
               ...para(
                 t(
                   lang,
-                  `${daewoo.sources.length} sources cited: ${ko} Seoul Economic Daily · ${en} SED English edition · ${wire} Yonhap via SED`,
-                  `인용 출처 ${daewoo.sources.length}건: 서울경제 ${ko} · 서울경제 영문판 ${en} · 연합(서울경제 게재) ${wire}`,
+                  `${ch.entries.length} articles cited by the ${events.length} events. The archive lists ${daewoo.sources.length} source documents (${ko} Seoul Economic Daily · ${en} SED English edition · ${wire} Yonhap via SED); ${daewoo.sources.length - ch.entries.length} of them document today's names and 1998 membership.`,
+                  `사건 ${events.length}건이 인용한 기사 ${ch.entries.length}건. 아카이브에 등록된 출처 문서는 ${daewoo.sources.length}건(서울경제 ${ko} · 서울경제 영문판 ${en} · 연합(서울경제 게재) ${wire})이고, 그중 ${daewoo.sources.length - ch.entries.length}건은 지금 이름과 1998 소속의 근거입니다.`,
                 ),
                 cols,
                 '  ',

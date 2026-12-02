@@ -20,7 +20,9 @@ import {
   summarizeAffiliate,
   summarizeGlobal,
   summarizeResearch,
+  publicRecord,
   type CompanySummary,
+  type RecordedSummary,
   type Layer,
 } from '@/lib/archive/summary';
 import { usGap, type GlobalCompany, type GlobalEvent } from '@/lib/archive/global';
@@ -29,8 +31,8 @@ import { A, displayWidth, field, header, padEndToWidth, para, t, truncateToWidth
 const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
 
 export const LABEL = {
-  opened: { en: 'source opened · not yet reviewed', ko: '열람 확인·검수 전' },
-  openedShort: { en: 'opened·unreviewed', ko: '열람·검수 전' },
+  opened: { en: 'source opened', ko: '열람 확인' },
+  openedShort: { en: 'opened', ko: '열람' },
   unverified: { en: 'UNVERIFIED', ko: '미확인' },
   notListed: { en: 'NOT IN ARCHIVE', ko: '미수록' },
   pendingHash: { en: 'pending collection approval', ko: '수집 승인 대기' },
@@ -267,11 +269,16 @@ function sourceList(list: SourceDoc[], lang: Lang, cols: number): string[] {
   return out;
 }
 
-export function companySummary(c: Company, repo: ArchiveRepo): CompanySummary {
-  if (c.global) return summarizeGlobal(c.global);
-  if (c.affiliate) return summarizeAffiliate(c.affiliate, repo.eventsFor(c), repo.children(c).length);
+export function companySummary(c: Company, repo: ArchiveRepo): RecordedSummary {
   const r = c.roster;
-  return summarizeResearch(repo.eventsFor(c), r?.status_2026 ?? null, r?.status_sources ?? [], r?.membership_sources ?? []);
+  const base = c.global
+    ? summarizeGlobal(c.global)
+    : c.affiliate
+      ? summarizeAffiliate(c.affiliate, repo.eventsFor(c), repo.children(c).length)
+      : summarizeResearch(repo.eventsFor(c), r?.status_2026 ?? null, r?.status_sources ?? [], r?.membership_sources ?? []);
+  // Korean affiliates: the public timeline (what the 3D world draws). Others: their own events and documents.
+  const record = c.affiliate ? publicRecord(repo.allEvents(), c.affiliate.id) : { events: base.layers.entity + base.layers.business, sources: base.evidenceDocs.length, sourceIds: base.evidenceDocs };
+  return { ...base, record };
 }
 
 export const layerTag = (l: Layer, lang: Lang) => `[${L(LAYER_LABEL[l], lang)}]`;
@@ -293,13 +300,13 @@ export function summaryBlock(c: Company, repo: ArchiveRepo, lang: Lang, cols: nu
     lang,
     // "1998 entity: sold" beside "2026: Still here": the outcome belongs to the 1998 legal entity, the second
     // line to today's company. A bare "Fate: sold" next to "Still here" read as a contradiction (2026-12-01).
-    `Owner changes: ${s.ownerChanges} · ${span} · 1998 entity: ${L(FATE_LABEL[s.fate], lang)} · Sources: ${s.evidenceDocs.length}`,
-    `손바뀜 ${s.ownerChanges}회 | ${span} | 1998 법인: ${L(FATE_LABEL[s.fate], lang)} | 근거 사료 ${s.evidenceDocs.length}건`,
+    `Owner changes: ${s.ownerChanges} · ${span} · 1998 entity: ${L(FATE_LABEL[s.fate], lang)} · ${s.record.sources} sources`,
+    `손바뀜 ${s.ownerChanges}회 | ${span} | 1998 법인: ${L(FATE_LABEL[s.fate], lang)} | 근거 사료 ${s.record.sources}건`,
   );
   const line2 = t(
     lang,
-    `2026: ${now} · ${s.layers.entity} entity + ${s.layers.business} business ${s.layers.entity + s.layers.business === 1 ? 'event' : 'events'}${kids ? ` · business carried on in ${kids} ${kids === 1 ? 'branch' : 'branches'}` : ''}`,
-    `2026 ${now} | 사건: 법인 ${s.layers.entity} · 사업 ${s.layers.business}${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
+    `2026: ${now} · ${s.record.events} events (changes: ${s.layers.entity} entity + ${s.layers.business} business)${kids ? ` · business carried on in ${kids} ${kids === 1 ? 'branch' : 'branches'}` : ''}`,
+    `2026 ${now} | 사건 ${s.record.events}건(변화: 법인 ${s.layers.entity} · 사업 ${s.layers.business})${kids ? ` | 사업 ${kids}갈래로 승계` : ''}`,
   );
   // 머리표는 첫 줄에만. 둘째 줄부터와 2026 줄은 머리표 폭만큼 들여 쓴다(영어 'SUMMARY'가 길어도 맞게).
   const tag = t(lang, ' SUMMARY ', ' 요약 ');
@@ -545,11 +552,14 @@ export function whois(q: string, repo: ArchiveRepo, lang: Lang, cols: number): s
     if (gaps.length) out.push(...field(t(lang, 'GAP', '빈칸'), gaps.map((g) => `${g.id}: ${L(g.subject, lang)}`).join(' · '), cols));
     else out.push(...field(t(lang, 'GAP', '빈칸'), t(lang, 'no verified source for the 2026 state', '2026년 상태를 뒷받침하는 확인된 출처 없음'), cols));
   }
-  // The evidence line lists the same sources the summary counts ("Sources: 3"), and says how to open one.
-  // It listed only the 2026-state sources before, so the summary said 3 and the line showed 2.
-  const counted = companySummary(c, repo).evidenceDocs;
+  // The sources line lists exactly the sources the summary counts ("7 sources" = those the company's events cite), and says how
+  // to open one. The pages that prove today's name (and a 1998 membership) are listed on their own line, not mixed into the count.
+  const sum = companySummary(c, repo);
+  const counted = sum.record.sourceIds;
   const evidence = counted.length ? counted : [...new Set(docs)];
-  if (evidence.length) out.push(...field(t(lang, 'EVIDENCE', '근거'), `${evidence.join(', ')} · ${t(lang, 'open one: SOURCE <id>', '열기: SOURCE <번호>')}`, cols));
+  if (evidence.length) out.push(...field(t(lang, 'SOURCES', '출처'), `${evidence.join(', ')} · ${t(lang, 'open one: SOURCE <id>', '열기: SOURCE <번호>')}`, cols));
+  const nameProof = sum.evidenceDocs.filter((d) => !counted.includes(d));
+  if (nameProof.length) out.push(...field(t(lang, 'NAME PROOF', '이름 근거'), `${nameProof.join(', ')} · ${t(lang, 'today\'s name and 1998 membership', '지금 이름과 1998 소속의 근거')}`, cols));
   if (c.roster) {
     out.push(
       ...field(

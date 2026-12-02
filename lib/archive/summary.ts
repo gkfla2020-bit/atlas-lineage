@@ -74,6 +74,16 @@ export interface CompanySummary {
   acquisitionsIn: number | null;
 }
 
+/** What the record holds for one company, counted one way on every screen: its events and the distinct sources those events cite. */
+export interface RecordCounts { events: number; sources: number; sourceIds: string[] }
+export type RecordedSummary = CompanySummary & { record: RecordCounts };
+/** Public events of one Korean affiliate (the timeline the 3D world draws) and the distinct sources they cite. */
+export function publicRecord(events: { origin: string; company_ids: string[]; sources: { doc_id: string }[] }[], affiliateId: string): RecordCounts {
+  const mine = events.filter((e) => e.origin === 'public' && e.company_ids.includes(affiliateId));
+  const sourceIds = [...new Set(mine.flatMap((e) => e.sources.map((s) => s.doc_id)))];
+  return { events: mine.length, sources: sourceIds.length, sourceIds };
+}
+
 /** 미국 비교군에서 '이 회사가 사 온' 사건 유형 */
 export const INBOUND_TYPES: ReadonlySet<string> = new Set(['acquisition']);
 

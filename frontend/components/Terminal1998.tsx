@@ -657,10 +657,14 @@ export default function Terminal1998(props: Props) {
   const shownLang = useRef(lang);
   useEffect(() => {
     if (sessionRef.current) sessionRef.current.lang = lang;
-    // 위쪽 EN/한국어를 바꾸면 메뉴를 그 언어로 다시 띄운다(이전 출력은 스크롤백에 남는다). 접속 전·TUI 중에는 하지 않는다.
+    // 위쪽 EN/한국어를 바꾸면 화면을 지우고 메뉴를 그 언어로 다시 띄운다(이전 언어의 출력이 위에 남아 반반 섞이지 않게).
+    // 접속 전·TUI 중에는 하지 않는다.
     if (shownLang.current === lang) return;
     shownLang.current = lang;
-    if (booted && !tmState) runChip('GO MAIN');
+    if (booted && !tmState) {
+      sessionRef.current?.grid.clear();
+      runChip('GO MAIN');
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 

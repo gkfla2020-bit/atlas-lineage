@@ -10,7 +10,9 @@ import type { Lang } from '@/lib/types';
 import { PATHS, US, terminalCommand } from '@/lib/world3d/data';
 import './world3d-host.css';
 
-const Atlas2026 = dynamic(() => import('./react/Atlas2026'), { ssr: false, loading: () => <div className="w3d-loading" aria-hidden /> });
+/** Fetch the 3D code while the visitor reads the terminal, so the first click on 2026 only builds the scene. */
+export const preloadWorld3D = () => import('./react/Atlas2026');
+const Atlas2026 = dynamic(preloadWorld3D, { ssr: false, loading: () => <div className="w3d-loading" aria-hidden /> });
 // Latin only and not preloaded: the fonts download when this view opens; Korean falls back to the app's fonts.
 const sans = Inter({ subsets: ['latin'], variable: '--font-w3d-sans', display: 'swap', preload: false });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-w3d-mono', display: 'swap', preload: false });
