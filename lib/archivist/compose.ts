@@ -256,5 +256,66 @@ export function ask(question: string, lang: Lang): ArchivistAnswer {
     }
   }
   if (best) return answer(best.id, best.events, lang, null);
+  const hints = groupHints(raw, lang);
+  if (hints) return refuse(lang, null, hints);
   return refuse(lang, null, [tx(lang, `Companies in the archive: ${daewoo.affiliates.length}. Name one, or give a year.`, `아카이브의 계열사 ${daewoo.affiliates.length}곳 중 하나의 이름이나 연도를 넣어 주세요.`)]);
+}
+
+/** A company name without its trailing bracket: "Daewoo Shipbuilding & Marine Engineering (DSME)" → "Daewoo Shipbuilding & Marine Engineering". */
+const bare = (name: string) => name.replace(/\s*\(.*\)\s*$/, '');
+
+/** Spellings of a group name a visitor might type: "Hanwha Group" → "hanwha group", "hanwha"; "제너럴모터스(GM)" → "제너럴모터스", "gm". */
+function groupSpellings(name: string): string[] {
+  const out = new Set<string>();
+  for (const m of name.matchAll(/\(([^)]*)\)/g)) out.add(m[1]!.trim());
+  const base = name.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+  out.add(base);
+  out.add(base.replace(/\s*(group|그룹)$/i, '').trim());
+  return [...out].map((s) => s.toLowerCase()).filter((s) => s.length >= 2);
+}
+
+/** Latin spellings match as whole words ("kg", not inside "background"); Hangul ones as written. */
+function mentions(q: string, spelling: string): boolean {
+  if (!/^[a-z0-9 &.-]+$/.test(spelling)) return q.includes(spelling);
+  const esc = spelling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`).test(q);
+}
+
+/**
+ * The question names a group, not one of the archive's companies. Instead of a bare refusal, point
+ * to the companies the records themselves connect to that group (successor records), or, for the
+ * Daewoo Group itself, to a few of its companies. Still a refusal: nothing here is a cited claim.
+ */
+function groupHints(raw: string, lang: Lang): string[] | null {
+  const q = raw.toLowerCase();
+  const hits = daewoo.affiliates.filter((a) => {
+    const g = a.successor?.group;
+    return !!g && [g.en, g.ko].some((n) => groupSpellings(n).some((s) => mentions(q, s)));
+  });
+  if (hits.length) {
+    const names = hits.map((a) => {
+      const now = bare(L(a.successor!.name, lang));
+      const then = bare(L(a.name, lang));
+      return now === then ? now : tx(lang, `${now} (formerly ${then})`, `${now} (옛 ${then})`);
+    });
+    return [
+      tx(
+        lang,
+        `That is a group, not one of the archive's companies. The records connect it to: ${names.join(', ')}. Ask about one of them by name.`,
+        `그룹 이름이라 아카이브의 계열사가 아닙니다. 기록에서 그 그룹으로 이어진 회사: ${names.join(', ')}. 이 이름으로 물어보세요.`,
+      ),
+    ];
+  }
+  const own = [...groupSpellings(daewoo.name.en), ...groupSpellings(daewoo.name.ko)];
+  if (own.some((s) => mentions(q, s))) {
+    const examples = daewoo.affiliates.filter((a) => a.successor?.current).slice(0, 3).map((a) => bare(L(a.name, lang)));
+    return [
+      tx(
+        lang,
+        `The archive records the group through its ${daewoo.affiliates.length} companies. Ask about one of them, for example: ${examples.join(', ')}.`,
+        `아카이브는 그룹을 계열사 ${daewoo.affiliates.length}곳으로 나눠 기록합니다. 그중 하나로 물어보세요. 예: ${examples.join(', ')}.`,
+      ),
+    ];
+  }
+  return null;
 }
