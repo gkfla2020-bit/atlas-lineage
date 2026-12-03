@@ -42,7 +42,7 @@ in KS X 1001 boxes on an 80×25 grid:
 
 <table>
   <tr>
-    <td width="120" align="center" valign="middle"><b>&#9654;</b><br><sub>2:50</sub></td>
+    <td width="110" align="center" valign="middle"><h2>&#9654;</h2><sub>2:50</sub></td>
     <td valign="middle">
       <b>Uploading for Kiroween 2026 (Resurrection)</b><br>
       The walkthrough on the live site: dial in to 1998, trace Daewoo International → POSCO
