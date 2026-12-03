@@ -1,6 +1,6 @@
 # Tasks: 02 Lineage Graph Engine
 
-> Status 2026-11-30: reconciled with the repository (evidence on each line). `[x]` done, `[~]` built under another name or in part, `[ ]` open. Several files named below were never created; the function lives elsewhere (see each line).
+> Status 2026-11-30, re-checked 2026-12-03: reconciled with the repository (evidence on each line). `[x]` done, `[~]` built under another name or in part, `[-]` not built on purpose with the reason on the line, `[ ]` open. Several files named below were never created; the function lives elsewhere (see each line).
 
 - [~] 1. Schema and types
   - [~] 1.1 `lib/types.ts` and `data/schema/lineage-group.schema.json` — `lib/types.ts` is in place; `data/schema/lineage-group.schema.json` was never written, and `data/groups/daewoo.json` has a `$schema` reference to it that points at nothing
@@ -22,7 +22,8 @@
   - [~] 4.1 `lib/lineage/graph.ts`, `findSuccessionCycles`, `traceLineage` — `lib/graph/build.ts` (`buildGraph`, `pathFor`, `hasCycle`), `lib/archive/trace-path.ts`; not `lib/lineage/graph.ts`
   - [~] 4.2 `lib/lineage/snapshot.ts` — `lib/lineage/state.ts` (`stateAt`, `groupExists`); not `snapshot.ts`
   - [~] 4.3 Write property test for **Property 2** (cycles) — example test "has no cycles" in `tests/graph/build.test.ts`; no property test
-  - [ ] 4.4 Write property test for **Property 7** (snapshot monotonicity)
+  - [-] 4.4 Write property test for **Property 7** (snapshot monotonicity) — not written; the
+    year order is checked by example tests in `tests/graph/build.test.ts` and `tests/data/validate.test.ts`, and no randomised check of monotonicity exists
   - _Requirements: 3.1–3.3, 5.2, 5.3_
 - [~] 5. ASCII tree
   - [~] 5.1 `lib/lineage/ascii-tree.ts` (width-aware, `[gap]` markers) — built in `lib/timemachine/screen.ts`, `tui.ts` with `[GAP]` markers; `tests/timemachine/screen.test.ts`

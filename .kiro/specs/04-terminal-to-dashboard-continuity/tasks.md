@@ -1,6 +1,16 @@
 # Tasks: 04 Terminal to Dashboard Continuity
 
-> Status 2026-11-30: all tasks done; merged as PR #68.
+> **Numbering.** Two specs carry the number 04. `04-research-ingest` took 04 on 2026-11-23 and is
+> deferred; this one was written on 2026-11-29 and kept 04 because it continues spec 01's terminal
+> into the 2026 view. The folders are not renamed, because `docs/DEMO.md`, `docs/worklog/` and
+> `docs/kiro/README.md` link to these paths.
+>
+> Status 2026-11-30: all tasks done; merged as PR #68. Re-checked 2026-12-03: every box below is
+> built in the repository (`lib/graph/focus.ts`, `tests/terminal/continuity.test.ts`,
+> `tests/graph/focus.test.ts`), and `npm test` passes.
+>
+> Boxes: `[x]` built and checked, `[~]` built differently, `[-]` not built on purpose with the
+> reason on the line, `[ ]` open.
 
 - [x] 1. Company-context effect in the terminal engine
   - [x] 1.1 Add `company-context` to `Effect` with a stable `companyKey`.
