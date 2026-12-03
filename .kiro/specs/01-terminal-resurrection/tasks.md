@@ -1,6 +1,6 @@
 # Tasks: 01 Terminal Resurrection
 
-> Status 2026-11-30: reconciled with the repository (file and test evidence on each line). `[x]` done, `[~]` built but differently from the text, `[ ]` open. Paths follow the current layout (`frontend/`, `backend/`, `lib/`).
+> Status 2026-11-30, re-checked 2026-12-03: reconciled with the repository (file and test evidence on each line). `[x]` done, `[~]` built but differently from the text, `[-]` not built on purpose with the reason on the line, `[ ]` open. Paths follow the current layout (`frontend/`, `backend/`, `lib/`).
 
 - [x] 1. Text helpers
   - [x] 1.1 `lib/text/width.ts`: `displayWidth()` and `wrapToWidth()` (Hangul/CJK = 2 columns, combining marks = 0) — `lib/text/width.ts` (`displayWidth`, `wrapToWidth`); `tests/terminal/width.test.ts`, `line-width.test.ts`, `cp949.test.ts`; combining marks = 0 not checked
@@ -29,9 +29,9 @@
   - [~] 6.2 CRT overlay: scanlines (low, toggle), flicker off and reduced-motion aware — scanlines and reduced-motion in `frontend/app/globals.css`; no test
   - [~] 6.3 Top bar mode switch; URL state `?mode=&lang=` — mode switch in `frontend/components/TopBar.tsx`, `?lang=` read in `App.tsx`; `?mode=` and URL write-back not found
   - _Requirements: 1.1–1.4, 6.1–6.4_
-- [ ] 7. Demo check
+- [~] 7. Demo check
   - [x] 7.1 Run `npm run bbs` and connect with OpenSSH (macOS `ssh`, 2026-11-23) and a raw TCP client; transcript in `docs/DEMO.md`
-  - [ ] 7.2 (Needs approval) Decide whether and where to expose the SSH port publicly for judges — agenda issue #1 (2026-11-23)
+  - [-] 7.2 (Needs approval) Decide whether and where to expose the SSH port publicly for judges — agenda issue #1 (2026-11-23), still open; not part of the submitted app, which stays on loopback (`backend/bbs/index.ts`, `BBS_HOST` default `127.0.0.1`)
 
 ## Step 1 (2026-11-23) — grid engine and main commands
 
@@ -48,7 +48,7 @@
 - [x] S14. Canvas renderer, xterm.js removed (`components/Terminal1998.tsx`, `lib/terminal/render.ts`) — _S1.5_
 - [x] S15. Response-time test (`tests/terminal/perf.test.ts`) — _S2.7_
 - [x] S16. Private snapshot tests, snapshots stored outside the repo (`vitest.private.config.ts`)
-- [ ] Step 2. Content review of research events; industry and breakup columns for the 37 rows
+- [-] Step 2. Content review of research events; industry and breakup columns for the 37 rows — a person's review, not assigned (README: `reviewed 0`); out of the code scope
 - [x] Step 3. 2026 graph view and the 4-second grid-to-graph transition — built as T7-T9: `frontend/components/MorphOverlay.tsx`, `Dashboard2026.tsx`, `lib/terminal/morph.ts`, `tests/terminal/morph.test.ts`; the 4-second timing is not verified
 
 ## Step 2 (2026-11-23) — dial-up identity, US comparison, 2026 dashboard
@@ -65,4 +65,4 @@
 - [x] T11. MCP server `lineage-archive` (`scripts/mcp/lineage-mcp.ts`), public data only
 - [x] T12. Human review ledger (`tools/review.ts`, private folder only); verdict labels in terminal and dashboard
 - [x] T13. WHOIS year-by-year flow (`lib/terminal/commands.ts`, `affiliateSteps()` in `lib/archive/summary.ts`); BBS pager input fix (`backend/bbs/connection.ts`) — _S8_
-- [ ] Next. Teammate content review of research events (human, `npm run review`; reviewer not assigned yet); decide whether to expose the BBS beyond loopback (7.2, agenda issue #1)
+- [-] Next. Teammate content review of research events (human, `npm run review`; reviewer not assigned yet); decide whether to expose the BBS beyond loopback (7.2, agenda issue #1) — both are people's decisions, tracked in README "Open decisions" and issue #1

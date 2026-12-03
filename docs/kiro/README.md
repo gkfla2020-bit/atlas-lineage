@@ -15,6 +15,30 @@ problem it caught. Every claim points to a committed file or a log entry in
 | Property-based testing | `fast-check` in `tests/terminal/{cp949,parser}.test.ts`, `tests/bbs/transport.test.ts`, `tests/properties/citations.test.ts`, `tests/archivist/{compiler-properties,guard,contract}.test.ts` | 7 files |
 | Config guard | `tests/tools/kiro-config.test.ts`, `tests/tools/kiro-ignore.test.ts`: every hook target, hook matcher and steering pattern must match a real file; `.gitignore` must not hide `.kiro` | 2 files |
 
+## Where the eight specs stand (2026-12-03)
+
+A judge reading `.kiro/specs/` should be able to tell finished work from work that was decided
+against. Every task list uses the same marks: `[x]` built and checked in this repository, `[~]`
+built differently or only in part (the line says how), `[-]` not built on purpose (the line says
+why), `[ ]` open and owned by someone. No box is left `[ ]` without saying who owns it.
+
+| Spec | State |
+|---|---|
+| 01 Terminal Resurrection | Built. Public SSH/telnet exposure is undecided (issue #1); the BBS stays on loopback. |
+| 02 Lineage Graph Engine | Built; the validator lives in `scripts/validate-data.ts` and the graph in `lib/graph/`. No randomised check of year-order monotonicity. |
+| 03 Grounded AI Archivist | Built and live at `/api/ask`; the panel itself was not re-checked in a browser. |
+| 04 Research Ingest | **Deferred, outside the submission scope.** Only the two guards are built (`scripts/check-public-files.mjs`, `scripts/check-gitignore.mjs` + its hook). The rest is design material the decision was made from. |
+| 04 Terminal to Dashboard Continuity | Done; merged as PR #68. |
+| 05 Teammate Port | The port landed as a branch merge rather than task by task. 37 boxes checked, 29 built differently, 13 not built on purpose (records that can no longer be produced, BBS hardening for a port that stays on loopback, a person's approval, and the BBS limit numbers). |
+| 06 Terminal Object | Done; an SSH screen capture next to the VER 3 capture was not taken. |
+| 07 PC Tongsin Screen | Done; converting the STORY and TUI boxes to line characters is left as a later change. |
+
+Two folders carry the number 04. `04-research-ingest` took it on 2026-11-23 and is the deferred
+one; `04-terminal-to-dashboard-continuity` was written on 2026-11-29 and kept 04 because it
+continues spec 01's terminal into the 2026 view. Neither folder is renamed, so that the links
+from `docs/DEMO.md`, `docs/worklog/` and the `fileMatchPattern` of
+`.kiro/steering/research-data.md` keep working; each `tasks.md` says the same thing at the top.
+
 ## Specs: requirements first, then code
 
 Each spec has `requirements.md`, `design.md` and `tasks.md`.

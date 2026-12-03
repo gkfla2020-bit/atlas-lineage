@@ -29,5 +29,5 @@ names on the same line.
 
 ## 6. Parity and records (requirement 8)
 - [x] 6.1 Property test: BBS bytes replayed into a fresh `Grid` show the same rows 1 and 25 as the session. Test: `tests/properties/frame-parity.test.ts` (40 random runs, the whole screen compared, frame checked outside the TUI)
-- [ ] 6.2 SSH capture of the main menu next to the VER 3 capture in `docs/DEMO.md`
+- [-] 6.2 SSH capture of the main menu next to the VER 3 capture in `docs/DEMO.md` — not taken; the SSH screen is covered by the transport-parity test (`tests/properties/frame-parity.test.ts`) and the dial-in transcript in `docs/DEMO.md`, and the BBS stays on loopback (issue #1)
 - [x] 6.3 DEVLOG entry: what the spec, tests and hooks caught (`docs/DEVLOG.md`, 2026-11-30, spec 06)

@@ -253,8 +253,9 @@ and `docs/HANDOFF_*.md` is ignored.)
 SHALL run `npm run --silent validate:research` through the `validate-research-ingest` hook, and
 a non-zero exit SHALL reach the agent.
 11.2 Before the Devpost text names a hook, each hook entry in `.kiro/hooks` (seven entries in
-five files) SHALL be observed firing in a Kiro session opened at `atlas-lineage/`, with the
-outcome logged in `docs/DEVLOG.md`.
+five files when this requirement was written; 13 entries in 10 files on 2026-12-03, after
+the hooks of specs 01, 02 and 06 landed) SHALL be observed firing in a Kiro session opened
+at `atlas-lineage/`, with the outcome logged in `docs/DEVLOG.md`.
 11.3 THE SYSTEM SHALL provide the targets those hooks call, or log them as missing:
 `scripts/validate-data.ts`, `scripts/check-i18n.ts`, `scripts/check-gitignore.mjs`,
 `scripts/hooks/guard-gitignore.mjs`, `scripts/check-public-files.mjs`,
