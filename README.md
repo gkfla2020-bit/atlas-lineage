@@ -206,7 +206,7 @@ behind it; the full mapping is [docs/kiro/README.md](docs/kiro/README.md).
 
 | Kiro feature | Where it lives | What it decided |
 |---|---|---|
-| Specs | `.kiro/specs/` — 8 specs, each with requirements, design and tasks | Designs were compared before code: spec 04 (terminal → dashboard continuity) weighed three state-transfer designs and kept resolution in the isomorphic engine; spec 06 picked one of three directions. Task lists use `[x]` built, `[~]` built differently, `[-]` not built on purpose with the reason on the line, `[ ]` open and owned. |
+| Specs | `.kiro/specs/` — 9 specs, each with requirements, design and tasks | Designs were compared before code: spec 04 (terminal → dashboard continuity) weighed three state-transfer designs and kept resolution in the isomorphic engine; spec 06 picked one of three directions. Task lists use `[x]` built, `[~]` built differently, `[-]` not built on purpose with the reason on the line, `[ ]` open and owned. |
 | Steering | `.kiro/steering/` — 9 files, 4 always on | `journalism-grounding.md` dropped a company whose only source answered 404, kept `founder` empty where every article said "the late Chairman", and refused a Daewoo Motor → GM Korea edge that no fetched article states. |
 | Hooks | `.kiro/hooks/` — 13 hooks in 10 files | Typecheck on save, lineage and US-corpus validation, i18n parity, terminal/BBS and archivist tests, and guards against committing private research or hiding `.kiro` in `.gitignore`. |
 | MCP | `.kiro/settings/mcp.json` → `scripts/mcp/lineage-mcp.ts` | `lineage-archive`: 6 tools over the same terminal engine — `validate_lineage`, `search_archive`, `trace_affiliate`, `list_gaps`, `check_i18n` (read-only, auto-approved) and `run_terminal_command` (asks first). |

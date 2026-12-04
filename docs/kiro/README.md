@@ -8,14 +8,14 @@ problem it caught. Every claim points to a committed file or a log entry in
 
 | Kiro feature | In this repository | Count |
 |---|---|---|
-| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-research-ingest`, `04-terminal-to-dashboard-continuity`, `05-teammate-port`, `06-terminal-object`, `07-pc-tongsin-screen` | 8 specs |
+| Specs (requirements, design, tasks) | `.kiro/specs/01-terminal-resurrection`, `02-lineage-graph-engine`, `03-grounded-ai-archivist`, `04-research-ingest`, `04-terminal-to-dashboard-continuity`, `05-teammate-port`, `06-terminal-object`, `07-pc-tongsin-screen`, `08-2026-3d-world` | 9 specs |
 | Steering | `.kiro/steering/*.md` (4 always on: `journalism-grounding`, `product`, `structure`, `tech`; 5 loaded by file match) | 9 files |
 | Agent hooks | `.kiro/hooks/*.json` (11 after a file is saved or created, 2 before a tool runs) | 13 hooks in 10 files |
 | MCP | `.kiro/settings/mcp.json` → `scripts/mcp/lineage-mcp.ts` | 1 server, 6 tools (5 auto-approved, read-only) |
 | Property-based testing | `fast-check` in `tests/terminal/{cp949,parser}.test.ts`, `tests/bbs/transport.test.ts`, `tests/properties/citations.test.ts`, `tests/archivist/{compiler-properties,guard,contract}.test.ts` | 7 files |
 | Config guard | `tests/tools/kiro-config.test.ts`, `tests/tools/kiro-ignore.test.ts`: every hook target, hook matcher and steering pattern must match a real file; `.gitignore` must not hide `.kiro` | 2 files |
 
-## Where the eight specs stand (2026-12-03)
+## Where the nine specs stand (2026-12-04)
 
 A judge reading `.kiro/specs/` should be able to tell finished work from work that was decided
 against. Every task list uses the same marks: `[x]` built and checked in this repository, `[~]`
@@ -32,6 +32,7 @@ why), `[ ]` open and owned by someone. No box is left `[ ]` without saying who o
 | 05 Teammate Port | The port landed as a branch merge rather than task by task. 37 boxes checked, 29 built differently, 13 not built on purpose (records that can no longer be produced, BBS hardening for a port that stays on loopback, a person's approval, and the BBS limit numbers). |
 | 06 Terminal Object | Done; an SSH screen capture next to the VER 3 capture was not taken. |
 | 07 PC Tongsin Screen | Done; converting the STORY and TUI boxes to line characters is left as a later change. |
+| 08 2026 3D World | Written on 2026-12-04 after the build, from the code and tests. 18 tasks proven by tests, 13 checked in a browser only, 1 not built on purpose (no tower collapse), 2 open: an automated tag-overlap check and the ~4 s first-click stall without a graphics card. |
 
 Two folders carry the number 04. `04-research-ingest` took it on 2026-11-23 and is the deferred
 one; `04-terminal-to-dashboard-continuity` was written on 2026-11-29 and kept 04 because it
