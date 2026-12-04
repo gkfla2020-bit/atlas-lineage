@@ -17,7 +17,7 @@ import { PublicRepo, type ArchiveRepo } from '@/lib/archive/repo';
 import { A, header, para, rule, t } from './format';
 import { parse } from './parser';
 import { usGap } from '@/lib/archive/global';
-import { companySummary, help as mainHelp, lineage, publicTraceList, sourcePanel, toYear, traceCount, whois } from './commands';
+import { companySummary, about, help as mainHelp, lineage, publicTraceList, sourcePanel, toYear, traceCount, whois } from './commands';
 import { companyRef, goTarget, mainMenu } from './navigation';
 import type { Effect } from './effects';
 import type { Hotspot, TmState } from '@/lib/timemachine/screen';
@@ -550,6 +550,8 @@ export function runCommand(line: string, ctx: EngineContext, depth = 0): EngineO
         return out([]);
       case 'COMPARE':
         return out(compareLines(lang, cols));
+      case 'ABOUT':
+        return out(about(lang, cols));
       case 'STORY': {
         const page = storyPage(c.year, lang, cols, repo);
         if (page.menu) effects.push({ type: 'clear' }, { type: 'color', theme: 'pc' });

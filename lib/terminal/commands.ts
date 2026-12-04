@@ -26,6 +26,7 @@ import {
   type Layer,
 } from '@/lib/archive/summary';
 import { usGap, type GlobalCompany, type GlobalEvent } from '@/lib/archive/global';
+import { daewoo } from '@/lib/archive/load';
 import { A, displayWidth, field, header, padEndToWidth, para, t, truncateToWidth, wrapToWidth } from './format';
 
 const L = (x: Localized | null | undefined, lang: Lang) => (x ? (lang === 'ko' ? x.ko : x.en) : '');
@@ -746,6 +747,58 @@ export function toYear(year: number | null, raw: string, lang: Lang, cols: numbe
     lines: para(t(lang, `TO ${shown}: only TO 2026 is supported.`, `TO ${shown}: TO 2026만 지원합니다.`), cols, ' '),
     go: false,
   };
+}
+
+/**
+ * ABOUT (2026-12-04): the visitor who types ABOUT gets the project on one 80×25 screen.
+ * Counts come from the archive data, never typed; the links are the ones the submission uses.
+ * Kept short enough to sit on one page at 80 columns.
+ */
+export function about(lang: Lang, cols: number): string[] {
+  const out: string[] = [...header(t(lang, 'ABOUT :: ATLAS LINEAGE', '소개 :: ATLAS LINEAGE'), cols)];
+  out.push(
+    ...para(
+      t(
+        lang,
+        `Where the ${daewoo.affiliates.length} companies of the Daewoo Group went after 1999, set beside 10 selected U.S. case studies from SEC filings. Read through a working 1998 Korean dial-up terminal and a 2026 lineage graph. Every fact links to the article or public record it came from.`,
+        `1999년 이후 대우그룹 ${daewoo.affiliates.length}개 회사가 어디로 갔는지, 미국 SEC 공시로 만든 사례 10곳과 나란히 놓았습니다. 1998년 한국 PC통신 단말기와 2026년 계보 그래프로 읽고, 모든 사실에 기사나 공식 기록을 연결했습니다.`,
+      ),
+      cols,
+      '  ',
+    ),
+  );
+  out.push('');
+  out.push(...para(t(lang, 'Seoul Economic Daily (1960) · Kiroween 2026, Resurrection · MIT', '서울경제신문(1960년 창간) · 키로윈 2026 Resurrection · MIT'), cols, '  ', A.d));
+  out.push(...para('Live  https://al.sedaily.ai', cols, '  '));
+  out.push(...para('Code  https://github.com/gkfla2020-bit/atlas-lineage', cols, '  '));
+  out.push(...para('Demo  https://youtu.be/0P7mAbgvydE  (2:37)', cols, '  '));
+  out.push('');
+  out.push(
+    ...para(
+      t(
+        lang,
+        `${daewoo.affiliates.length} company records · ${daewoo.events.length} events · ${daewoo.sources.length} sources · ${daewoo.gaps.length} gaps shown as gaps, not filled in from general knowledge.`,
+        `회사 기록 ${daewoo.affiliates.length}곳 · 사건 ${daewoo.events.length}건 · 사료 ${daewoo.sources.length}건 · 기록 공백 ${daewoo.gaps.length}건은 일반 지식으로 메우지 않고 공백으로 표시합니다.`,
+      ),
+      cols,
+      '  ',
+      A.d,
+    ),
+  );
+  out.push('');
+  out.push(
+    ...para(
+      t(
+        lang,
+        "No function keys needed: type a menu number 1-8, or click a key on the screen's last line. HELP lists every command.",
+        'F키 없이도 됩니다: 메뉴 번호 1-8을 입력하거나, 화면 맨 아랫줄의 키를 클릭하세요. 전체 명령은 HELP에 있습니다.',
+      ),
+      cols,
+      '  ',
+      A.hi,
+    ),
+  );
+  return out;
 }
 
 export function help(lang: Lang, cols: number): string[] {

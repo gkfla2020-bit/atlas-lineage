@@ -16,6 +16,15 @@
 .tobj-plaque h1 { margin: 0 0 16px; color: #ffb000; font: 400 32px/1.35 'NeoDunggeunmo Code', var(--mono); text-shadow: 0 0 6px rgba(255, 176, 0, .3); }
 .tobj-plaque h1 span { display: block; }
 .tobj-plaque p { margin: 0 0 18px; color: #b8ad98; font: 14px/1.6 Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif; }
+/* the submitted demo + the no-function-keys hint: the first screen a browser judge lands on */
+.tobj-plaque-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.tobj-demo { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #7a5c14; border-radius: 2px;
+  background: #1a1206; color: #ffd479; font: 700 13px 'NeoDunggeunmo Code', var(--mono); letter-spacing: .02em; text-decoration: none; }
+.tobj-demo:hover { border-color: #ffb000; color: #ffc766; background: #241806; }
+.tobj-demo:focus-visible { outline: 2px solid #fff3d6; outline-offset: 3px; }
+.tobj-keys { color: #9c9078; font: 12px/1.5 Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif; max-width: 32ch; }
+.phosphor-green .tobj-demo { background: #04120a; border-color: #1d4a2a; color: #8affbb; }
+.phosphor-green .tobj-demo:hover { border-color: #3dff8f; color: #3dff8f; }
 .phosphor-green .tobj-plaque h1 { color: #33ff66; text-shadow: 0 0 6px rgba(51, 255, 102, .3); }
 
 /* the monitor: plastic body, dark recess, glass, chin */

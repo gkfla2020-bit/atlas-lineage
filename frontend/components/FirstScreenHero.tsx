@@ -1,6 +1,7 @@
 'use client';
 
 import type { Lang } from '@/lib/types';
+import { DEMO_VIDEO_LENGTH, DEMO_VIDEO_URL } from '@/lib/demo';
 
 interface Props {
   lang: Lang;
@@ -32,6 +33,9 @@ export default function FirstScreenHero({ lang, ready, onTrace, onCase, onFilm }
       </div>
       <div className="hero1-cta">
         <div className="hero1-actions">
+          <a className="hero1-demo" href={DEMO_VIDEO_URL} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden>▶</span> {ko ? `데모 영상 ${DEMO_VIDEO_LENGTH}` : `Demo · ${DEMO_VIDEO_LENGTH}`}
+          </a>
           <button type="button" className="hero1-link" onClick={onCase}>
             {ko ? '옛 조선소는 지금?' : 'Who owns the shipyard?'}
           </button>
@@ -41,6 +45,9 @@ export default function FirstScreenHero({ lang, ready, onTrace, onCase, onFilm }
         </div>
         <div className="hero1-note">
           {ko ? '클릭 한 번. 모든 줄에 출처 기사가 붙습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'One click. Every line cites its source. The same record as 2026, read the way 1998 would.'}
+        </div>
+        <div className="hero1-keys">
+          {ko ? 'F키 없이도 됩니다 — 메뉴 번호 1–8을 입력하거나 화면 아래 키 줄을 클릭하세요.' : 'No function keys needed — type a menu number 1–8, or click a key on the screen’s last line.'}
         </div>
       </div>
     </div>

@@ -213,6 +213,25 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
   const order: Fate[] = ['alive', 'merged', 'sold', 'liquidated', 'unknown'];
   const kr = sideStats(repo, 'KR', (c) => c.affiliate !== null);
   const us = sideStats(repo, 'US');
+  /**
+   * 2026-12-04: "survives 0" beside the 2026 screens' "Still here 12" read as a contradiction to reviewers.
+   * The two count different things: a fate is what happened to the 1998 legal entity; "Still here" only says a
+   * 2026 record carries the old name or business on. Say which is which above the numbers and tie the two counts
+   * in one line, so a reader does not have to reconcile them from memory. Both numbers come from the archive.
+   */
+  const stillHere = repo.companiesIn('KR').filter((c) => c.affiliate !== null && companySummary(c, repo).now.state === 'exists').length;
+  lines.push(
+    ...para(
+      t(
+        lang,
+        'A fate below is what happened to the 1998 legal entity, not whether its name or business is still here in 2026.',
+        "아래 '결과'는 1998년 법인에 일어난 일입니다. 그 이름이나 사업이 2026년에도 이어지는지와는 다른 질문입니다.",
+      ),
+      cols,
+      '  ',
+      A.d,
+    ),
+  );
   const row = (label: string, s: SideStats) => [
     ...para(label, cols, '  ', A.b),
     ...para(order.map((k) => `${k === 'unknown' ? t(lang, 'not determined', '판단 못 함') : L2(FATE_LABEL[k], lang)} ${s.fates[k]}`).join(' · '), cols, '    '),
@@ -262,8 +281,8 @@ export function usCompare(repo: ArchiveRepo, lang: Lang, cols: number): NavOut {
     ...para(
       t(
         lang,
-        "'Survives' = the 1998 legal entity is still the same entity. 'Still here' (2026 screens) = a company with a 2026 record carries the old name or business on, possibly as a different entity.",
-        "'존속' = 1998년의 그 법인이 같은 법인으로 남아 있음. 2026 화면의 '아직 여기에' = 2026년 기록이 있는 회사가 옛 이름이나 사업을 이어 감(다른 법인일 수 있음).",
+        `2026: ${stillHere} of the ${kr.total} names or businesses carry on ('Still here' on the 2026 screens). 'Sold' means the 1998 legal entity changed owner, so its name or business can still be here; 'survives' is the stricter test (the same legal entity), which is what the fate column counts.`,
+        `2026년: ${kr.total}곳 중 ${stillHere}곳의 옛 이름이나 사업이 이어집니다(2026 화면의 '아직 여기에'). '매각'은 1998년 법인이 주인을 바꾼 것이라, 이름이나 사업은 지금도 남아 있을 수 있습니다. '결과'가 세는 '존속'은 더 엄격한 기준(같은 법인)입니다.`,
       ),
       cols,
       '  ',

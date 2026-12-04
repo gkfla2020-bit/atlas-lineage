@@ -65,7 +65,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     watchContinued: (y: string) => `CONNECT 2026 · continuing from ${y}`, watchFromStart: 'From 1998',
     // The question is the 1998 terminal's own plaque line; the answer is counted from the paths.
     answerKicker: 'THE ANSWER · 2026', answerQuestion: 'In 1999 it was said to be over. Where did its pieces go?',
-    answerNote: `${N.paths} pieces of the Daewoo Group, each counted by its own last record in this archive.`,
+    answerNote: `${N.paths} pieces of the Daewoo Group, each counted by its own last record in this archive. "Still here" means a 2026 record carries the old name or business on, not that the 1998 company is the same legal entity — the 1998 terminal counts that stricter fate separately ("survives").`,
     answerIndex: 'See every piece', answerBye: 'Hang up (BYE)',
   },
   ko: {
@@ -116,7 +116,7 @@ export const STRINGS: Record<'en' | 'ko', any> = {
     watchContinued: (y: string) => `CONNECT 2026 · ${y}년부터 이어서`, watchFromStart: '1998부터 보기',
     // 질문은 1998 단말기 안내판의 문장 그대로, 답은 경로에서 센 수.
     answerKicker: '답 · 2026', answerQuestion: '1999년, 끝났다고들 했다. 그 조각들은 지금 어디에?',
-    answerNote: `대우그룹의 조각 ${N.paths}개를, 이 아카이브에 남은 각자의 마지막 기록으로 셌습니다.`,
+    answerNote: `대우그룹의 조각 ${N.paths}개를, 이 아카이브에 남은 각자의 마지막 기록으로 셌습니다. '아직 여기에'는 2026년 기록이 옛 이름이나 사업을 이어 간다는 뜻이고, 1998년 회사가 같은 법인이라는 뜻은 아닙니다(그 더 엄격한 기준은 1998 단말기의 '존속'이 따로 셀니다).`,
     answerIndex: '조각 모두 보기', answerBye: '회선 끊기 (BYE)',
   },
 };

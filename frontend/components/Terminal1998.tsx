@@ -36,6 +36,7 @@ import './terminal-object.css';
 import { keyCells, type FKey } from '@/lib/terminal/frame';
 import { menuHit, touchKeys, type TouchKey } from '@/lib/terminal/touch';
 import { isTouchOnly } from './touch';
+import { DEMO_VIDEO_LENGTH, DEMO_VIDEO_URL } from '@/lib/demo';
 
 interface Props {
   visible: boolean;
@@ -948,6 +949,14 @@ export default function Terminal1998(props: Props) {
           <div className="tobj-plaque">
             <h1>{ko ? <><span>1999년,</span> <span>끝났다고들 했다.</span> <span>그 조각들은</span> <span>지금 어디에?</span></> : <><span>In 1999</span> <span>it was said to be over.</span> <span>Where did</span> <span>its pieces go?</span></>}</h1>
             <p>{ko ? '서울경제신문(1960년 창간)에서 만들었습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'Built at Seoul Economic Daily, founded in 1960. The same record as 2026, read the way 1998 would.'}</p>
+            <p className="tobj-plaque-links">
+              <a className="tobj-demo" href={DEMO_VIDEO_URL} target="_blank" rel="noopener noreferrer">
+                <span aria-hidden>▶</span> {ko ? `데모 영상 ${DEMO_VIDEO_LENGTH}` : `Watch the demo · ${DEMO_VIDEO_LENGTH}`}
+              </a>
+              <span className="tobj-keys">
+                {ko ? 'F키 없이도 됩니다 — 메뉴 번호 1–8을 입력하거나 화면 맨 아랫줄의 키를 클릭하세요.' : 'No function keys needed — type a menu number 1–8, or click a key on the screen’s last line.'}
+              </span>
+            </p>
             {termSwitch}
           </div>
           <div className="tobj-unit">
@@ -1009,6 +1018,14 @@ export default function Terminal1998(props: Props) {
           <div className="gate-plaque">
             <h1>{ko ? <><span>1999년, 끝났다고들 했다.</span> <span>그 조각들은 지금 어디에?</span></> : <><span>In 1999 it was said to be over.</span> <span>Where did its pieces go?</span></>}</h1>
             <p>{ko ? '서울경제신문(1960년 창간)에서 만들었습니다. 2026과 같은 기록을 1998의 방식으로 읽습니다.' : 'Built at Seoul Economic Daily, founded in 1960. The same record as 2026, read the way 1998 would.'}</p>
+            <p className="tobj-plaque-links">
+              <a className="tobj-demo" href={DEMO_VIDEO_URL} target="_blank" rel="noopener noreferrer">
+                <span aria-hidden>▶</span> {ko ? `데모 영상 ${DEMO_VIDEO_LENGTH}` : `Watch the demo · ${DEMO_VIDEO_LENGTH}`}
+              </a>
+              <span className="tobj-keys">
+                {ko ? 'F키 없이도 됩니다 — 메뉴 번호 1–8을 입력하거나 화면의 키 줄을 클릭하세요.' : 'No function keys needed — type a menu number 1–8, or click a key on the screen’s last line.'}
+              </span>
+            </p>
           </div>
           {termSwitch}
         </div>

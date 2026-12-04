@@ -4,6 +4,7 @@
  * PC통신 탐색: GO <코드|번호>, 번호만 입력(번호 선택 메뉴), N/P/Q(쪽 넘기기), SPEED 2400|FAST.
  * 1998 타임머신 TUI: TUI [연도|KEY <키>|SEL <n>|GAP|CMD <명령>|SAVE TXT|OFF].
  * 보조 명령(목업에서 이어 온 것): LIST, EVENT, READ, ASK, GAPS, LANG, COLOR, DIAL, CRT, CLS, MODERN, BYE.
+ * ABOUT: 프로젝트 한 화면(2026-12-04). 예전에는 `?unknown command`였다.
  */
 
 export const MAX_INPUT = 500;
@@ -41,12 +42,13 @@ export type Command =
   | { kind: 'DIAL' }
   | { kind: 'CLS' }
   | { kind: 'COMPARE' }
+  | { kind: 'ABOUT' }
   | { kind: 'MODERN' }
   | { kind: 'BYE' }
   | { kind: 'UNKNOWN'; raw: string; suggest: string | null };
 
 export const MAIN_COMMANDS = ['HELP', 'TRACE', 'WHOIS', 'LINEAGE', 'SOURCE', 'TO', 'GO'] as const;
-export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'ARTICLES', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'COMPARE', 'DIAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
+export const AUX_COMMANDS = ['LIST', 'EVENT', 'READ', 'ASK', 'GAPS', 'NEWS', 'PATH', 'OPEN', 'FULL', 'TEXT', 'ARTICLES', 'SPEED', 'TUI', 'LANG', 'COLOR', 'STORY', 'COMPARE', 'ABOUT', 'DIAL', 'CRT', 'CLS', 'MODERN', 'BYE'] as const;
 
 const ALIASES: Record<string, string> = {
   '?': 'HELP',
@@ -74,6 +76,8 @@ const ALIASES: Record<string, string> = {
   TM: 'TUI',
   ATDT: 'DIAL',
   접속음: 'DIAL',
+  소개: 'ABOUT',
+  INFO: 'ABOUT',
   타임머신: 'TUI',
 };
 
@@ -178,6 +182,8 @@ export function parse(line: string): Command {
     }
     case 'COMPARE':
       return { kind: 'COMPARE' };
+    case 'ABOUT':
+      return { kind: 'ABOUT' };
     case 'DIAL':
       return { kind: 'DIAL' };
     case 'CRT':
