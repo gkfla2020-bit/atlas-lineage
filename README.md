@@ -83,22 +83,32 @@ sources, excerpt rules, gaps.
 
 ## Try it in 30 seconds
 
+No function keys needed. The main menu is a numbered BBS menu: type **1**–**8** and press Enter
+(a phone can tap the menu line). The keys printed on the screen's last line (`F4 Trace`,
+`F5 2026`, …) also run on a mouse click. Every command can be typed in full; `HELP` lists them.
+
+The menu numbers, as the terminal prints them: **1** find by today's name · **2** the story
+1998 → 2000 · **3** Daewoo Group 1998 (KFTC 37) · **4** lineage tree 1998 → 2026 · **5** primary
+sources · **6** Korea vs 10 U.S. cases · **7** open the 2026 graph · **8** Seoul Economic Daily news.
+
 1. Open https://al.sedaily.ai/. No login. A black modem screen (`ATZ`, `OK`, `ATDT 1998`) waits:
    press **Enter the archive** or any key for the connect sound, or wait 5 seconds to go in without
    sound. `?prologue=0` opens the terminal directly.
-2. Press **F4** (Trace) on the keyboard or on the screen's bottom row: the trading arm's path,
-   Daewoo International → POSCO International, one numbered step per recorded event.
+2. Type **4** and Enter: the lineage tree, 1998 → 2026. Or type `PATH Daewoo International` —
+   the `F4 Trace` key on the screen's last line does the same: the trading arm's path, Daewoo
+   International → POSCO International, one numbered step per recorded event.
 3. Type a **number**: that step's article prints in the terminal, in full for a Seoul Economic Daily
    article. A Yonhap story carried on sedaily.com shows our own one-sentence summary instead.
    On a phone, the key bar under the monitor sends the same keystrokes (numbers, F-keys), and the
    numbered menu lines can be tapped.
-4. Press **F5** (2026): the line hangs up (`ATH0`, `NO CARRIER`) and dials 2026. The 3D world then
-   plays the story by itself, eleven chapters from 1998 to 2026, and ends with the four states of
-   the 18 traced companies.
+4. Type **7** or `TO 2026` (or `F5`): the line hangs up (`ATH0`, `NO CARRIER`) and dials 2026. The 3D
+   world then plays the story by itself, eleven chapters from 1998 to 2026, and ends with the four
+   states of the 18 traced companies.
 5. Pick a company and **check the record**: the explorer shows its lineage, each event's sources
    and the gaps; `Read the original` opens the source in the microfilm reader.
-6. Type `GO US` in the terminal: the 10 selected U.S. case studies, each labelled by its own events
+6. Type **6** or `GO US`: the 10 selected U.S. case studies, each labelled by its own events
    (for example Kodak: `Chapter 11, 2012 · emerged 2013`).
+7. Type `ABOUT` for the project, the live site and the demo video on one screen.
 
 ## What is resurrected
 
@@ -118,9 +128,9 @@ Written for Kiroween 2026 in this repository (MIT, see LICENSE):
 - **1998 terminal.** An 80×25 character grid drawn on canvas (CP949 widths, 500-line
   scrollback), BBS navigation (numbered menu, `GO <code>`, [N]/[P]/[Q] paging) and commands on
   real data: `TRACE 37`, `WHOIS`, `LINEAGE`, `SOURCE`, `EVENT <year>`, `READ <no>`, `GAPS`,
-  `NEWS <company>`, `GO US`, `TO 2026`. Each lineage step is tagged [ENTITY] (the company
-  changed) or [BUSINESS] (a business moved elsewhere) and carries its source IDs. 2400 bps
-  streaming is an option (`2400 BPS` button or F2); it is off at start.
+  `NEWS <company>`, `GO US`, `COMPARE`, `TO 2026`, `ABOUT`. Each lineage step is tagged [ENTITY]
+  (the company changed) or [BUSINESS] (a business moved elsewhere) and carries its source IDs.
+  2400 bps streaming is an option (`2400 BPS` button or F2); it is off at start.
 - **First screen.** The connect screen (`ATDT 1998`, `CONNECT 2400`) and the 1998 terminal object:
   a 4:3 monitor whose screen carries a status line on row 1 and the function keys on row 25.
 - **Phones.** Touch copy ("Tap to connect"), a key bar under the monitor and tappable menu lines
