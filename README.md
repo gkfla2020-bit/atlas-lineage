@@ -40,22 +40,11 @@ in KS X 1001 boxes on an 80×25 grid:
 
 ## Demo video
 
-<table>
-  <tr>
-    <td width="110" align="center" valign="middle"><h2>&#9654;</h2><sub>2:50</sub></td>
-    <td valign="middle">
-      <b>Uploading for Kiroween 2026 (Resurrection)</b><br>
-      The walkthrough on the live site: dial in to 1998, trace Daewoo International → POSCO
-      International one event at a time, watch the line drop in 1999, redial 2026, and check one
-      record's sources in the microfilm reader.<br>
-      <sub>This panel becomes the embedded player once the video is public (under 3 minutes, YouTube).</sub>
-    </td>
-  </tr>
-</table>
+[![ATLAS Lineage demo — the 1998 terminal and the 2026 lineage graph](https://img.youtube.com/vi/0P7mAbgvydE/maxresdefault.jpg)](https://youtu.be/0P7mAbgvydE)
 
-<!-- To publish the video, replace the table above with:
-[![ATLAS Lineage demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://youtu.be/VIDEO_ID)
-Keep the one-line caption under it, and the runtime if it differs from 2:50. -->
+**Demo · 2:37 · [YouTube](https://youtu.be/0P7mAbgvydE)** — the walkthrough on the live site: dial
+in to 1998, trace Daewoo International → POSCO International one event at a time, watch the line
+drop in 1999, redial 2026, and check one record's sources in the microfilm reader.
 
 ## Live experience
 
