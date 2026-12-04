@@ -66,8 +66,9 @@ point it at the question people actually ask: where did the company I know today
 - **Rules as code.** The journalism rules (no fact without an accepted source, no successor inferred
   from general knowledge, other outlets shown only with our own sentence) are written once as Kiro
   steering and enforced by a validator, tests and hooks.
-- **Kiro.** Eight specs (requirements, design, tasks), among them the terminal, the graph engine,
-  the archivist, continuity, the terminal object and the PC communication screen; nine steering files;
+- **Kiro.** Nine specs (requirements, design, tasks), among them the terminal, the graph engine,
+  the archivist, continuity, the terminal object, the PC communication screen and the 2026 3D world
+  (written after the build, from its tests); nine steering files;
   hooks that run the validator and tests on save; an MCP server that exposes the archive to the
   agent. Details: `docs/kiro/README.md`.
 - **Stack.** Next.js and React (static export on S3 + CloudFront), three.js for the 3D world, React
