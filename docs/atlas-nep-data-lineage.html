@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>atlas 데이터 리니지 (atlas-nep)</title>
+<style>
+body{font-family:Pretendard,-apple-system,sans-serif;max-width:1100px;margin:32px auto;padding:0 20px;color:#1f2937;line-height:1.6}
+h1{font-size:22px}h2{font-size:17px;margin-top:36px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:start}
+.col h3{font-size:12px;color:#6b7280;margin:0 0 6px;text-align:center}
+.box{background:#eef2ff;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+.src{background:#e8f5ee}.gate{background:#fff1e6}.out{background:#e6f2fb}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #e5e7eb}
+th{background:#f3f4f6}code{background:#f3f4f6;padding:1px 4px;border-radius:4px;font-size:12px}
+.note{background:#f9fafb;border-radius:8px;padding:10px 14px;font-size:13px}
+</style></head><body>
+<h1>atlas 데이터 리니지 (atlas-nep)</h1>
+<p class="note">근거: <code>dev/atlas-nep</code>의 README·STATUS와 <code>07_pipeline</code> 스크립트 docstring(2026-11-27 읽음). 실제 실행·적재 상태, AWS 리소스, 스크립트 본문 로직은 확인하지 않았음. 레포 브랜치 <code>feature/billing-waitlist-20260917</code> 기준.</p>
+
+<h2>1. 전체 흐름</h2>
+<div class="flow">
+<div class="col"><h3>① 원천</h3>
+<div class="box src">DART 기업개황·corpCode 마스터</div>
+<div class="box src">공정위 주주현황·기업집단(owns)</div>
+<div class="box src">국회 OpenAPI: 의원 299명, 22대 의안</div>
+<div class="box src">law.go.kr 법령·약칭</div>
+<div class="box src">빅카인즈 서울경제 기사</div>
+<div class="box src">Tavily(영문명 후보 검색)</div></div>
+<div class="col"><h3>② 수집 · 추출</h3>
+<div class="box">collect_dart_company / by_name</div>
+<div class="box">collect_assembly_members / bills</div>
+<div class="box">collect_regulations</div>
+<div class="box">collect_bigkinds · daily_ingest</div>
+<div class="box">extract_articles → Bedrock 배치 → parse_batch_output</div></div>
+<div class="col"><h3>③ 정제 (05_staging)</h3>
+<div class="box">L8 법령</div><div class="box">L9 DART</div><div class="box">L10 기사 추출</div><div class="box">L11 빅카인즈</div><div class="box">L12 국회(의안·표결)</div></div>
+<div class="col"><h3>④ 정체성 (03_identity)</h3>
+<div class="box">build_crosswalk: 전 키 공간 통합</div>
+<div class="box">build_*_aliases · manual_aliases · variant_log</div>
+<div class="box">build_recognition_index (391,287키)</div>
+<div class="box">resolve_extraction · resolve_bill_affects</div>
+<div class="box gate">resolve_gate: 미해석 있으면 적재 중단</div></div>
+<div class="col"><h3>⑤ Neptune</h3>
+<div class="box">build_neptune_csv</div>
+<div class="box">vertices: companies, groups, persons, members, bills, regulations, agencies, organizations, securities</div>
+<div class="box">edges: owns, controls, belongs_to, issues, proposed, affects, sits_on</div>
+<div class="box">+ 기사 MENTIONS 엣지</div></div>
+<div class="col"><h3>⑥ 소비</h3>
+<div class="box out">build_snapshot → 정적 JSON (D-001: 사이트는 Neptune 직결 안 함)</div>
+<div class="box out">build_investor_view → 08_site/data/investor/</div>
+<div class="box out">build_faq · build_tier_samples (매일 04:50)</div>
+<div class="box out">nep.sedaily.ai → atlas.sedaily.ai</div></div>
+</div>
+
+<h2>2. 단계별 입출력</h2>
+<table>
+<tr><th>단계</th><th>스크립트</th><th>입력</th><th>출력/역할</th></tr>
+<tr><td>수집</td><td><code>collect_dart_company.py</code></td><td>DART</td><td>정식 등기명·종목명·영문명 3층, 법인구분</td></tr>
+<tr><td>수집</td><td><code>collect_dart_by_name.py</code></td><td>법안 AFFECTS 대상 이름</td><td>이름으로 DART 법인 개황 확보</td></tr>
+<tr><td>수집</td><td><code>collect_assembly_members.py</code></td><td>국회 API</td><td>의원 299명 전원 (기존 데이터는 162명)</td></tr>
+<tr><td>수집</td><td><code>collect_bills.py</code></td><td>국회 API</td><td>제22대 의안 전수 (STATUS: 목록 20,006건)</td></tr>
+<tr><td>수집</td><td><code>collect_regulations.py</code></td><td>law.go.kr</td><td>Regulation 원천, 공식 약칭 사전</td></tr>
+<tr><td>수집</td><td><code>collect_bigkinds.py</code>, <code>daily_ingest.py</code></td><td>빅카인즈</td><td>종목·그룹 언급 기사만 선별, 중복(<code>bk-</code>/<code>pk-</code> article_id) 제거, Bedrock 배치 입력 생성. 제출은 사람이 함</td></tr>
+<tr><td>추출</td><td><code>prepare_batch_from_dump</code> → <code>parse_batch_output</code> → <code>rebuild_failed_batch</code></td><td>서울경제 덤프</td><td>mentions·relations JSONL. 잘려 실패한 건 재생성</td></tr>
+<tr><td>정체성</td><td><code>build_crosswalk.py</code></td><td>DART·공정위·종목 키</td><td>기업의 모든 키 공간을 하나로 연결</td></tr>
+<tr><td>정체성</td><td><code>build_recognition_index.py</code> 외 alias 계열</td><td>crosswalk, 수동 별칭, 변형 기록부</td><td>표기 변형을 한 노드로 인식하는 인덱스</td></tr>
+<tr><td>해석</td><td><code>resolve_extraction.py</code>, <code>resolve_bill_affects.py</code>, <code>resolve_member_committees.py</code></td><td>추출·법안·의원 데이터 + 인식 인덱스</td><td>이름 → 노드 ID. 위원회는 SITS_ON 엣지</td></tr>
+<tr><td>게이트</td><td><code>resolve_gate.py</code></td><td>해석 결과</td><td>종료코드 0이어야 CSV 생성 가능</td></tr>
+<tr><td>적재</td><td><code>build_neptune_csv.py</code></td><td>게이트 통과 데이터</td><td><code>06_neptune/csv</code> 벌크로드 CSV (Gremlin)</td></tr>
+<tr><td>소비</td><td><code>snapshot/*.py</code></td><td>Neptune 질의 결과</td><td>정적 JSON, FAQ, 등급별 답변 표본</td></tr>
+</table>
+
+<h2>3. 리니지 규칙 (문서에 명시된 것)</h2>
+<ul>
+<li>모든 엣지에 <code>source</code>와 <code>date</code>가 들어감 (README 절대 규칙 4).</li>
+<li>원본 6개 폴더는 읽기 전용, 대용량 데이터는 복사하지 않고 경로만 참조 (<code>99_archive/original-folders.md</code>).</li>
+<li>게이트를 느슨하게 만드는 변경 금지. 배포는 명시 요청 시에만.</li>
+<li>ID 규칙: <code>02_ontology/id-rules.md</code>. 기사 ID는 <code>bk-{news_id}</code>.</li>
+</ul>
+
+<h2>4. 아직 비어 있는 부분</h2>
+<ul>
+<li>원본 6개 폴더의 실제 경로와 각 파일이 어느 staging 레이어로 들어가는지 (<code>99_archive/original-folders.md</code> 미열람).</li>
+<li>엣지별(owns·controls 등) 원천 매핑: 문서 docstring만으로는 확정하지 못함.</li>
+<li>컬럼 단위 리니지, 스케줄(04:00 배치·04:50 스냅샷) 실제 가동 여부.</li>
+</ul>
+</body></html>
